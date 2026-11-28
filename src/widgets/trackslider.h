@@ -45,6 +45,9 @@ class TrackSlider : public QWidget {
 
   static const char* kSettingsGroup;
 
+  // The value to give the slider, of slider_width pixels, for elapsed of total.
+  static int SliderValue(int elapsed, int total, int slider_width);
+
  public slots:
   void SetValue(int elapsed, int total);
   void SetStopped();
@@ -75,6 +78,7 @@ class TrackSlider : public QWidget {
   MoodbarProxyStyle* moodbar_style_;
 
   bool setting_value_;
+  int elapsed_;  // The position, which the slider's value is rounded from
   bool show_remaining_time_;
   int slider_maximum_value_;  // we cache it to avoid unnecessary updates
 };
