@@ -35,6 +35,7 @@ TrackSlider::TrackSlider(QWidget* parent)
       ui_(new Ui_TrackSlider),
       moodbar_style_(nullptr),
       setting_value_(false),
+      elapsed_(0),
       show_remaining_time_(true),
       slider_maximum_value_(0) {
   ui_->setupUi(this);
@@ -91,13 +92,30 @@ QSize TrackSlider::sizeHint() const {
   return QSize(width, height);
 }
 
+int TrackSlider::SliderValue(int elapsed, int total, int slider_width) {
+  // Change the slider's value only when that moves its handle. Qt's macOS
+  // style gives the native slider a new cell each time the value changes but
+  // the handle stays where it was, and on macOS 27 each of those cells leaks
+  // memory that is never freed, until the app aborts ("AttributeGraph
+  // precondition failure: exhausted data space"). Playback updates the slider
+  // twice a second, which on a long track is less than a pixel each time.
+  // Steps of two points of the slider's width move the handle by more than a
+  // pixel, whatever the screen's scale, as long as the handle takes up less
+  // than half the slider.
+  const int steps = qMax(1, slider_width / 2);
+  const int step = qMax(1, int((qint64(total) + steps - 1) / steps));
+  if (elapsed >= total) return elapsed;
+  return elapsed - elapsed % step;
+}
+
 void TrackSlider::SetValue(int elapsed, int total) {
   setting_value_ =
       true;  // This is so we don't emit from QAbstractSlider::valueChanged
 
+  elapsed_ = elapsed;
   ui_->slider->setMaximum(total);
   if (!ui_->slider->isSliderDown()) {
-    ui_->slider->setValue(elapsed);
+    ui_->slider->setValue(SliderValue(elapsed, total, ui_->slider->width()));
   }
 
   setting_value_ = false;
@@ -131,6 +149,7 @@ void TrackSlider::SetStopped() {
 
   setting_value_ = true;
   ui_->slider->setValue(0);
+  elapsed_ = 0;
   slider_maximum_value_ = 0;
   setting_value_ = false;
 }
@@ -141,12 +160,13 @@ void TrackSlider::SetCanSeek(bool can_seek) {
 
 void TrackSlider::Seek(int gap) {
   if (ui_->slider->isEnabled())
-    ui_->slider->setValue(ui_->slider->value() + gap * kMsecPerSec);
+    ui_->slider->setValue(elapsed_ + gap * kMsecPerSec);
 }
 
 void TrackSlider::ValueMaybeChanged(int value) {
   if (setting_value_) return;
 
+  elapsed_ = value;
   UpdateTimes(value / kMsecPerSec);
   emit ValueChangedSeconds(value / kMsecPerSec);
 }
@@ -169,7 +189,7 @@ void TrackSlider::ToggleTimeDisplay() {
     // we set the value to -1 because the label must be updated
     slider_maximum_value_ = -1;
   }
-  UpdateTimes(ui_->slider->value() / kMsecPerSec);
+  UpdateTimes(elapsed_ / kMsecPerSec);
 
   // save this setting
   QSettings s;
