@@ -20,8 +20,9 @@
 #ifndef CORE_CRASHREPORTING_H_
 #define CORE_CRASHREPORTING_H_
 
-#include <QList>
+#include <QByteArray>
 #include <QString>
+#include <QStringList>
 
 class QWidget;
 
@@ -30,15 +31,15 @@ class QWidget;
 //
 // While an instance of this class is alive, crashes are caught by
 // sentry-native's Crashpad handler, which runs in a process of its own and
-// saves a minidump. Sentry is started with user consent required and consent
-// is never left given, so the handler doesn't upload anything itself. On the
-// next start the minidumps are set aside, and AskToSendPendingReports() asks
-// the user whether to send them.
+// saves a minidump, along with the event Sentry keeps up to date as the run
+// goes on: its release, tags and so on. Sentry is started with user consent
+// required and consent is never left given, so the handler doesn't upload
+// anything itself. On the next start, sentry_init() hands over the crashed
+// run's report, its event and minidump together, which is kept as it is, and
+// AskToSendPendingReports() asks the user whether to send it.
 //
-// A report is sent with what the current run knows, not what the crashed one
-// did, so anything Sentry should know about the crash has to be kept on disk
-// beside its minidump until then. Crashes made with --crash are kept apart
-// that way, and sent tagged with kCrashTypeTag set to kCrashTypeForced.
+// So a report says what the crashed run knew, not the run that sends it:
+// the version that crashed, and tags such as kCrashTypeTag that it set.
 //
 // Builds without ENABLE_SENTRY, or with an empty SENTRY_DSN, get no-op stubs.
 class CrashReporting {
@@ -49,14 +50,6 @@ class CrashReporting {
   // The Sentry tag, and its value, that crashes made with --crash have.
   static const char* kCrashTypeTag;
   static const char* kCrashTypeForced;
-
-  enum class CrashType { kUnexpected, kForced };
-
-  // A crash's minidump, waiting for the user to say whether to send it.
-  struct PendingReport {
-    QString minidump_path;
-    CrashType type;
-  };
 
   CrashReporting();
   ~CrashReporting();
@@ -81,15 +74,14 @@ class CrashReporting {
   // The steps that keep reports in database_path, the directory given to
   // Crashpad, for the user to be asked about. Public for tests.
   //
-  // Records that the next crash is a forced one.
-  static void MarkNextCrashForced(const QString& database_path);
-  // Moves the minidumps Crashpad saved since the last start out of its
-  // database, where sentry_init() would delete them after two days, keeping
-  // apart the forced ones. Run before sentry_init(), while no handler is using
-  // the database.
-  static void CollectNewReports(const QString& database_path);
-  // The reports that CollectNewReports() has kept so far.
-  static QList<PendingReport> PendingReports(const QString& database_path);
+  // Keeps a crashed run's report, a serialized Sentry envelope, under name.
+  static bool KeepReport(const QString& database_path, const QString& name,
+                         const QByteArray& envelope);
+  // The files of the reports that KeepReport() has kept so far.
+  static QStringList PendingReports(const QString& database_path);
+  // Removes what versions before KeepReport() left: minidumps kept without
+  // their events, which can't be sent as the crashed run would have.
+  static void RemoveOldReports(const QString& database_path);
 
  private:
   Q_DISABLE_COPY(CrashReporting)

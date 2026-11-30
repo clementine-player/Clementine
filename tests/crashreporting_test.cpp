@@ -29,21 +29,19 @@ class CrashReportingTest : public ::testing::Test {
  protected:
   void SetUp() override { ASSERT_TRUE(dir_.isValid()); }
 
-  // Saves a minidump where Crashpad would, in subdir of the database.
-  void SaveMinidump(const QString& subdir, const QString& name) {
-    ASSERT_TRUE(QDir(dir_.path()).mkpath(subdir));
-    QFile file(dir_.path() + "/" + subdir + "/" + name);
+  // Saves an empty file at path, relative to the database.
+  void SaveFile(const QString& path) {
+    const QFileInfo info(dir_.path() + "/" + path);
+    ASSERT_TRUE(info.dir().mkpath("."));
+    QFile file(info.filePath());
     ASSERT_TRUE(file.open(QIODevice::WriteOnly));
   }
 
-  // The file names of the pending reports of the given type.
-  QStringList Pending(CrashReporting::CrashType type) const {
+  // The file names of the pending reports.
+  QStringList Pending() const {
     QStringList names;
-    for (const CrashReporting::PendingReport& report :
-         CrashReporting::PendingReports(dir_.path())) {
-      if (report.type == type) {
-        names << QFileInfo(report.minidump_path).fileName();
-      }
+    for (const QString& report : CrashReporting::PendingReports(dir_.path())) {
+      names << QFileInfo(report).fileName();
     }
     return names;
   }
@@ -51,44 +49,34 @@ class CrashReportingTest : public ::testing::Test {
   QTemporaryDir dir_;
 };
 
-TEST_F(CrashReportingTest, CollectsUnexpectedCrashes) {
-  SaveMinidump("pending", "a.dmp");
-  SaveMinidump("completed", "b.dmp");
-  SaveMinidump("reports", "c.dmp");
+TEST_F(CrashReportingTest, KeepsReports) {
+  ASSERT_TRUE(CrashReporting::KeepReport(dir_.path(), "b", "second"));
+  ASSERT_TRUE(CrashReporting::KeepReport(dir_.path(), "a", "first"));
 
-  CrashReporting::CollectNewReports(dir_.path());
+  EXPECT_EQ(QStringList() << "a.envelope" << "b.envelope", Pending());
 
-  EXPECT_EQ(QStringList() << "a.dmp" << "b.dmp" << "c.dmp",
-            Pending(CrashReporting::CrashType::kUnexpected));
-  EXPECT_TRUE(Pending(CrashReporting::CrashType::kForced).isEmpty());
-  EXPECT_FALSE(QFile::exists(dir_.path() + "/pending/a.dmp"));
+  QFile file(CrashReporting::PendingReports(dir_.path()).first());
+  ASSERT_TRUE(file.open(QIODevice::ReadOnly));
+  EXPECT_EQ(QByteArray("first"), file.readAll());
 }
 
-TEST_F(CrashReportingTest, KeepsForcedCrashesApart) {
-  SaveMinidump("pending", "unexpected.dmp");
-  CrashReporting::CollectNewReports(dir_.path());
-
-  CrashReporting::MarkNextCrashForced(dir_.path());
-  SaveMinidump("pending", "forced.dmp");
-  CrashReporting::CollectNewReports(dir_.path());
-
-  EXPECT_EQ(QStringList() << "unexpected.dmp",
-            Pending(CrashReporting::CrashType::kUnexpected));
-  EXPECT_EQ(QStringList() << "forced.dmp",
-            Pending(CrashReporting::CrashType::kForced));
+TEST_F(CrashReportingTest, NoReportsAtFirst) {
+  EXPECT_TRUE(Pending().isEmpty());
 }
 
-TEST_F(CrashReportingTest, ForcedMarkLastsOneStart) {
-  CrashReporting::MarkNextCrashForced(dir_.path());
-  // The forced crash didn't save a report, for whatever reason.
-  CrashReporting::CollectNewReports(dir_.path());
+TEST_F(CrashReportingTest, RemovesOldReports) {
+  SaveFile("unsent/unexpected.dmp");
+  SaveFile("unsent/forced/forced.dmp");
+  SaveFile("next-crash-forced");
+  ASSERT_TRUE(CrashReporting::KeepReport(dir_.path(), "new", "envelope"));
 
-  SaveMinidump("pending", "later.dmp");
-  CrashReporting::CollectNewReports(dir_.path());
+  CrashReporting::RemoveOldReports(dir_.path());
 
-  EXPECT_EQ(QStringList() << "later.dmp",
-            Pending(CrashReporting::CrashType::kUnexpected));
-  EXPECT_TRUE(Pending(CrashReporting::CrashType::kForced).isEmpty());
+  EXPECT_EQ(QStringList() << "new.envelope", Pending());
+  EXPECT_EQ(QStringList() << "new.envelope",
+            QDir(dir_.path() + "/unsent")
+                .entryList(QDir::AllEntries | QDir::NoDotAndDotDot));
+  EXPECT_FALSE(QFile::exists(dir_.path() + "/next-crash-forced"));
 }
 
 }  // namespace
