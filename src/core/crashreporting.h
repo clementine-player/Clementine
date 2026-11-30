@@ -56,6 +56,8 @@ class CrashReporting {
 
   // True if this build can send crash reports at all.
   static bool IsAvailable();
+  // True while crashes are being caught, so a report would be offered.
+  static bool IsRunning() { return sInitialised; }
 
   // If Clementine crashed since the user was last asked, asks whether to send
   // the reports, and sends or deletes them.

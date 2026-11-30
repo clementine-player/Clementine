@@ -27,6 +27,7 @@
 #include <QtDebug>
 
 #include "core/application.h"
+#include "core/breadcrumbs.h"
 #include "core/logging.h"
 #include "core/player.h"
 #include "core/songloader.h"
@@ -174,6 +175,7 @@ int PlaylistManager::New(const QString& name, const SongList& songs,
 
   if (id == -1) qFatal("Couldn't create playlist");
 
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist, "Created a playlist");
   Playlist* playlist = AddPlaylist(id, name, special_type, QString(), false);
   playlist->InsertSongsOrLibraryItems(songs);
 
@@ -188,6 +190,7 @@ int PlaylistManager::New(const QString& name, const SongList& songs,
 }
 
 void PlaylistManager::Load(const QString& filename) {
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist, "Loading a playlist file");
   QFileInfo info(filename);
 
   int id = playlist_backend_->CreatePlaylist(info.baseName(), QString());
@@ -323,6 +326,7 @@ void PlaylistManager::Favorite(int id, bool favorite) {
 
 void PlaylistManager::Clear(int id) {
   if (playlists_.count() <= 1 || !playlists_.contains(id)) return;
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist, "Cleared a playlist");
   playlists_[id].p->Clear();
 }
 
@@ -342,6 +346,7 @@ bool PlaylistManager::Close(int id) {
   if (id == active_) SetActivePlaylist(next_id);
   if (id == current_) SetCurrentPlaylist(next_id);
 
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist, "Closed a playlist");
   Data data = playlists_.take(id);
   emit PlaylistClosed(id);
 
@@ -369,6 +374,8 @@ void PlaylistManager::OneOfPlaylistsChanged() {
 
 void PlaylistManager::SetCurrentPlaylist(int id) {
   Q_ASSERT(playlists_.contains(id));
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist,
+                   "Switched to another playlist");
   current_ = id;
   emit CurrentChanged(current());
   UpdateSummaryText();
@@ -381,6 +388,8 @@ void PlaylistManager::SetActivePlaylist(int id) {
   // setting the new one
   if (active_ != -1 && active_ != id) active()->set_current_row(-1);
 
+  breadcrumbs::Add(breadcrumbs::Category::kPlaylist,
+                   "Changed which playlist is playing");
   active_ = id;
   emit ActiveChanged(active());
 

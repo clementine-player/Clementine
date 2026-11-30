@@ -29,6 +29,7 @@
 
 #include "config.h"
 #include "core/application.h"
+#include "core/breadcrumbs.h"
 #include "core/concurrentrun.h"
 #include "core/database.h"
 #include "core/logging.h"
@@ -372,6 +373,7 @@ void DeviceManager::PhysicalDeviceAdded(const QString& id) {
   DeviceLister* lister = qobject_cast<DeviceLister*>(sender());
 
   qLog(Info) << "Device added:" << id;
+  breadcrumbs::Add(breadcrumbs::Category::kDevices, "Device added");
 
   // Do we have this device already?
   DeviceInfo* info = FindDeviceById(id);
@@ -421,6 +423,7 @@ void DeviceManager::PhysicalDeviceRemoved(const QString& id) {
   DeviceLister* lister = qobject_cast<DeviceLister*>(sender());
 
   qLog(Info) << "Device removed:" << id;
+  breadcrumbs::Add(breadcrumbs::Category::kDevices, "Device removed");
 
   DeviceInfo* info = FindDeviceById(id);
   if (!info) {
@@ -490,6 +493,7 @@ std::shared_ptr<ConnectedDevice> DeviceManager::Connect(DeviceInfo* info) {
   std::shared_ptr<ConnectedDevice> ret;
 
   if (!info) return ret;
+  breadcrumbs::Add(breadcrumbs::Category::kDevices, "Connecting to a device");
   if (info->device_)  // Already connected
     return info->device_;
 
@@ -609,8 +613,11 @@ void DeviceManager::DeviceConnectFinished(const QString& id, bool success) {
   if (!idx.isValid()) return;
 
   if (success) {
+    breadcrumbs::Add(breadcrumbs::Category::kDevices, "Device connected");
     emit DeviceConnected(idx);
   } else {
+    breadcrumbs::Add(breadcrumbs::Category::kDevices,
+                     "Device failed to connect");
     info->device_.reset();
     emit dataChanged(idx, idx);
   }

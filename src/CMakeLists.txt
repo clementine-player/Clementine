@@ -101,6 +101,7 @@ set(SOURCES
   core/appearance.cpp
   core/application.cpp
   core/backgroundstreams.cpp
+  core/breadcrumbs.cpp
   core/commandlineoptions.cpp
   core/crashreporting.cpp
   core/database.cpp
