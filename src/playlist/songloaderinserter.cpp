@@ -19,6 +19,7 @@
 
 #include <QtConcurrentRun>
 
+#include "core/breadcrumbs.h"
 #include "core/logging.h"
 #include "core/songloader.h"
 #include "core/taskmanager.h"
@@ -93,6 +94,7 @@ void SongLoaderInserter::LoadAudioCD(Playlist* destination, int row,
   connect(loader, SIGNAL(LoadAudioCDFinished(bool)),
           SLOT(AudioCDTagsLoaded(bool)));
   qLog(Info) << "Loading audio CD...";
+  breadcrumbs::Add(breadcrumbs::Category::kAudioCd, "Loading an audio CD");
   SongLoader::Result ret = loader->LoadAudioCD();
   if (ret == SongLoader::Error) {
     emit Error(tr("Error while loading audio CD"));
@@ -103,11 +105,13 @@ void SongLoaderInserter::LoadAudioCD(Playlist* destination, int row,
 }
 
 void SongLoaderInserter::AudioCDTracksLoaded(SongLoader* loader) {
+  breadcrumbs::Add(breadcrumbs::Category::kAudioCd, "Audio CD tracks loaded");
   songs_ = loader->songs();
   InsertSongs();
 }
 
 void SongLoaderInserter::AudioCDTagsLoaded(bool success) {
+  breadcrumbs::Add(breadcrumbs::Category::kAudioCd, "Audio CD tags looked up");
   SongLoader* loader = qobject_cast<SongLoader*>(sender());
   if (loader && destination_) {
     if (success)

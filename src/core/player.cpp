@@ -35,6 +35,7 @@
 
 #include "config.h"
 #include "core/application.h"
+#include "core/breadcrumbs.h"
 #include "core/logging.h"
 #include "core/tagreaderclient.h"
 #include "core/urlhandler.h"
@@ -455,14 +456,20 @@ void Player::EngineStateChanged(Engine::State state) {
 
   switch (state) {
     case Engine::Paused:
+      breadcrumbs::Add(breadcrumbs::Category::kPlayback, "Paused");
       emit Paused();
       break;
     case Engine::Playing:
+      breadcrumbs::Add(breadcrumbs::Category::kPlayback, "Playing");
       emit Playing();
       break;
     case Engine::Error:
+      breadcrumbs::Add(breadcrumbs::Category::kPlayback, "Playback failed");
+      emit Stopped();
+      break;
     case Engine::Empty:
     case Engine::Idle:
+      breadcrumbs::Add(breadcrumbs::Category::kPlayback, "Stopped");
       emit Stopped();
       break;
   }
@@ -504,6 +511,7 @@ int Player::GetVolume() const { return engine_->volume(); }
 
 void Player::PlayAt(int index, Engine::TrackChangeFlags change,
                     bool reshuffle) {
+  breadcrumbs::Add(breadcrumbs::Category::kPlayback, "Changing song");
   // Without a current item there's nothing being skipped, even if the engine
   // reports a position.
   if (change == Engine::Manual && current_item_ &&

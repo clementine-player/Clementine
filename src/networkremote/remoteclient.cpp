@@ -20,6 +20,7 @@
 #include <QDataStream>
 #include <QSettings>
 
+#include "core/breadcrumbs.h"
 #include "core/logging.h"
 #include "networkremote.h"
 #include "networkremote/authattemptlimiter.h"
@@ -86,6 +87,7 @@ void RemoteClient::setDownloader(bool downloader) {
 }
 
 void RemoteClient::SocketDisconnected() {
+  breadcrumbs::Add(breadcrumbs::Category::kRemote, "Remote disconnected");
   // This can be deleted a while later, when something's next sent.
   download_hold_.reset();
   emit Disconnected(id_);

@@ -26,6 +26,7 @@
 #include <QTimer>
 
 #include "core/application.h"
+#include "core/breadcrumbs.h"
 #include "core/closure.h"
 #include "core/logging.h"
 #include "core/mergedproxymodel.h"
@@ -857,6 +858,7 @@ bool NetworkRemote::LocalClientsCanReach(const QHostAddress& address) {
 
 void NetworkRemote::CreateRemoteClient(QTcpSocket* client_socket) {
   if (client_socket) {
+    breadcrumbs::Add(breadcrumbs::Category::kRemote, "Remote connected");
     // Add the client to the list
     RemoteClient* client =
         new RemoteClient(app_, client_socket, auth_limiter_.get());
