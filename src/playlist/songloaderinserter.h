@@ -20,6 +20,7 @@
 
 #include <QList>
 #include <QObject>
+#include <QPointer>
 #include <QUrl>
 
 #include "core/song.h"
@@ -50,7 +51,6 @@ class SongLoaderInserter : public QObject {
   void EffectiveLoadFinished(const SongList& songs);
 
  private slots:
-  void DestinationDestroyed();
   void AudioCDTracksLoaded(SongLoader* loader);
   void AudioCDTagsLoaded(bool success);
   void InsertSongs();
@@ -61,7 +61,8 @@ class SongLoaderInserter : public QObject {
  private:
   TaskManager* task_manager_;
 
-  Playlist* destination_;
+  // Null once the playlist has been closed: songs can arrive after that.
+  QPointer<Playlist> destination_;
   int row_;
   bool play_now_;
   bool enqueue_;

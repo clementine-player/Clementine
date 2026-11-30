@@ -28,7 +28,6 @@ SongLoaderInserter::SongLoaderInserter(TaskManager* task_manager,
                                        LibraryBackendInterface* library,
                                        const Player* player)
     : task_manager_(task_manager),
-      destination_(nullptr),
       row_(-1),
       play_now_(true),
       enqueue_(false),
@@ -46,7 +45,6 @@ void SongLoaderInserter::Load(Playlist* destination, int row, bool play_now,
   enqueue_ = enqueue;
   enqueue_next_ = enqueue_next;
 
-  connect(destination, SIGNAL(destroyed()), SLOT(DestinationDestroyed()));
   connect(this, SIGNAL(PreloadFinished()), SLOT(InsertSongs()));
   connect(this, SIGNAL(EffectiveLoadFinished(const SongList&)), destination,
           SLOT(UpdateItems(const SongList&)));
@@ -104,8 +102,6 @@ void SongLoaderInserter::LoadAudioCD(Playlist* destination, int row,
   // slots
 }
 
-void SongLoaderInserter::DestinationDestroyed() { destination_ = nullptr; }
-
 void SongLoaderInserter::AudioCDTracksLoaded(SongLoader* loader) {
   songs_ = loader->songs();
   InsertSongs();
@@ -113,12 +109,12 @@ void SongLoaderInserter::AudioCDTracksLoaded(SongLoader* loader) {
 
 void SongLoaderInserter::AudioCDTagsLoaded(bool success) {
   SongLoader* loader = qobject_cast<SongLoader*>(sender());
-  if (!loader || !destination_) return;
-
-  if (success)
-    destination_->UpdateItems(loader->songs());
-  else
-    qLog(Error) << "Error while getting audio CD metadata from MusicBrainz";
+  if (loader && destination_) {
+    if (success)
+      destination_->UpdateItems(loader->songs());
+    else
+      qLog(Error) << "Error while getting audio CD metadata from MusicBrainz";
+  }
   deleteLater();
 }
 
