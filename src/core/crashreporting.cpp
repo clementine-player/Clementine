@@ -26,6 +26,7 @@
 #include <QMessageBox>
 #include <QPushButton>
 #include <QSettings>
+#include <QUuid>
 #include <cstdlib>
 
 #include "config.h"
@@ -49,69 +50,41 @@ QString UnsentPath(const QString& database_path) {
   return database_path + "/unsent";
 }
 
-// The same, for forced crashes.
-QString UnsentForcedPath(const QString& database_path) {
-  return UnsentPath(database_path) + "/forced";
-}
-
-// Left by a run that's about to crash on purpose.
-QString ForcedCrashMarkerPath(const QString& database_path) {
-  return database_path + "/next-crash-forced";
-}
-
-QFileInfoList Minidumps(const QString& path) {
-  return QDir(path).entryInfoList(QStringList() << "*.dmp", QDir::Files,
-                                  QDir::Name);
-}
-
 }  // namespace
 
-void CrashReporting::MarkNextCrashForced(const QString& database_path) {
-  QFile marker(ForcedCrashMarkerPath(database_path));
-  if (!QDir().mkpath(database_path) || !marker.open(QIODevice::WriteOnly)) {
-    qLog(Warning) << "Couldn't mark the crash as forced:"
-                  << marker.errorString();
+bool CrashReporting::KeepReport(const QString& database_path,
+                                const QString& name,
+                                const QByteArray& envelope) {
+  QDir unsent(UnsentPath(database_path));
+  QFile file(unsent.filePath(name + ".envelope"));
+  if (!unsent.mkpath(".") || !file.open(QIODevice::WriteOnly) ||
+      file.write(envelope) != envelope.size()) {
+    qLog(Warning) << "Couldn't keep crash report" << name << ":"
+                  << file.errorString();
+    file.remove();
+    return false;
   }
+  return true;
 }
 
-void CrashReporting::CollectNewReports(const QString& database_path) {
-  // Only one run, the last one, can have crashed since the last start, so if
-  // it left the marker, all of them are from the forced crash.
-  QFile marker(ForcedCrashMarkerPath(database_path));
-  const bool forced = marker.exists();
-  QDir unsent(forced ? UnsentForcedPath(database_path)
-                     : UnsentPath(database_path));
-
-  // Crashpad keeps reports in "pending" and "completed" on Linux and macOS,
-  // and all of them in "reports" on Windows.
-  for (const char* subdir : {"pending", "completed", "reports"}) {
-    for (const QFileInfo& info :
-         Minidumps(database_path + "/" + QString::fromLatin1(subdir))) {
-      if (!unsent.mkpath(".") ||
-          !QFile::rename(info.absoluteFilePath(),
-                         unsent.filePath(info.fileName()))) {
-        qLog(Warning) << "Couldn't keep crash report"
-                      << info.absoluteFilePath();
-      }
-    }
-  }
-
-  // Whether or not that run made a report, the next crash is a new one.
-  if (forced && !marker.remove()) {
-    qLog(Warning) << "Couldn't remove" << marker.fileName();
-  }
-}
-
-QList<CrashReporting::PendingReport> CrashReporting::PendingReports(
-    const QString& database_path) {
-  QList<PendingReport> reports;
-  for (const QFileInfo& info : Minidumps(UnsentPath(database_path))) {
-    reports << PendingReport{info.absoluteFilePath(), CrashType::kUnexpected};
-  }
-  for (const QFileInfo& info : Minidumps(UnsentForcedPath(database_path))) {
-    reports << PendingReport{info.absoluteFilePath(), CrashType::kForced};
+QStringList CrashReporting::PendingReports(const QString& database_path) {
+  QStringList reports;
+  for (const QFileInfo& info : QDir(UnsentPath(database_path))
+                                   .entryInfoList(QStringList() << "*.envelope",
+                                                  QDir::Files, QDir::Name)) {
+    reports << info.absoluteFilePath();
   }
   return reports;
+}
+
+void CrashReporting::RemoveOldReports(const QString& database_path) {
+  QDir unsent(UnsentPath(database_path));
+  for (const QString& minidump :
+       unsent.entryList(QStringList() << "*.dmp", QDir::Files)) {
+    unsent.remove(minidump);
+  }
+  QDir(unsent.filePath("forced")).removeRecursively();
+  QFile::remove(database_path + "/next-crash-forced");
 }
 
 QString CrashReporting::DatabasePath() {
@@ -134,11 +107,6 @@ void SetHandlerPath(sentry_options_t* options, const QString& path) {
   sentry_options_set_handler_pathw(
       options, reinterpret_cast<const wchar_t*>(path.utf16()));
 }
-
-sentry_uuid_t CaptureMinidump(const QString& path) {
-  return sentry_capture_minidumpw(
-      reinterpret_cast<const wchar_t*>(path.utf16()));
-}
 #else
 void SetDatabasePath(sentry_options_t* options, const QString& path) {
   sentry_options_set_database_path(options,
@@ -148,11 +116,30 @@ void SetDatabasePath(sentry_options_t* options, const QString& path) {
 void SetHandlerPath(sentry_options_t* options, const QString& path) {
   sentry_options_set_handler_path(options, QFile::encodeName(path).constData());
 }
-
-sentry_uuid_t CaptureMinidump(const QString& path) {
-  return sentry_capture_minidump(QFile::encodeName(path).constData());
-}
 #endif
+
+// Called by sentry_init() with the report of each run that crashed: that run's
+// event, breadcrumbs and minidump together. It's kept as it is, to be sent if
+// the user agrees; Crashpad's own copy is deleted after a while.
+void KeepCrashedRunReport(const sentry_envelope_t* envelope,
+                          void* database_path) {
+  size_t size = 0;
+  char* serialized = sentry_envelope_serialize(envelope, &size);
+  if (!serialized) {
+    qLog(Warning) << "Couldn't read a crash report";
+    return;
+  }
+  // Named after the event, so the same crash is never kept twice.
+  QString name =
+      QString::fromUtf8(sentry_value_as_string(sentry_value_get_by_key(
+          sentry_envelope_get_event(envelope), "event_id")));
+  if (name.isEmpty()) {
+    name = QUuid::createUuid().toString(QUuid::WithoutBraces);
+  }
+  CrashReporting::KeepReport(*static_cast<const QString*>(database_path), name,
+                             QByteArray(serialized, size));
+  sentry_free(serialized);
+}
 
 }  // namespace
 
@@ -182,8 +169,12 @@ CrashReporting::CrashReporting() {
   sentry_options_set_auto_session_tracking(options, 0);
   sentry_options_set_send_client_reports(options, 0);
 
-  CollectNewReports(DatabasePath());
-  SetDatabasePath(options, DatabasePath());
+  QString database_path = DatabasePath();
+  RemoveOldReports(database_path);
+  SetDatabasePath(options, database_path);
+  // Only called during sentry_init(), which database_path outlives.
+  sentry_options_set_on_crashed_last_run(options, KeepCrashedRunReport,
+                                         &database_path);
 
   // The macOS and Windows packages put crashpad_handler next to the
   // executable, which is where sentry-native looks by default. Linux installs
@@ -233,7 +224,7 @@ bool CrashReporting::IsAvailable() {
 void CrashReporting::AskToSendPendingReports(QWidget* parent) {
   if (!sInitialised) return;
 
-  const QList<PendingReport> reports = PendingReports(DatabasePath());
+  const QStringList reports = PendingReports(DatabasePath());
   if (reports.isEmpty()) return;
 
   QMessageBox box(QMessageBox::Question,
@@ -254,26 +245,25 @@ void CrashReporting::AskToSendPendingReports(QWidget* parent) {
   box.exec();
 
   if (box.clickedButton() == send) {
-    // Consent is checked when a report is queued, not when it's uploaded, and
-    // the minidump is read in when it's queued, so it's only given for long
-    // enough to queue these ones.
+    // Consent is checked when a report is queued, not when it's uploaded, so
+    // it's only given for long enough to queue these ones.
     sentry_user_consent_give();
-    for (const PendingReport& report : reports) {
-      // The event is made from the scope when it's queued, so the tag is only
-      // set for this one.
-      if (report.type == CrashType::kForced) {
-        sentry_set_tag(kCrashTypeTag, kCrashTypeForced);
+    for (const QString& report : reports) {
+      QFile file(report);
+      if (!file.open(QIODevice::ReadOnly)) {
+        qLog(Warning) << "Couldn't read crash report" << report;
+        continue;
       }
-      CaptureMinidump(report.minidump_path);
-      if (report.type == CrashType::kForced) {
-        sentry_remove_tag(kCrashTypeTag);
-      }
+      const QByteArray envelope = file.readAll();
+      // Takes ownership of the envelope, and ignores a null one.
+      sentry_capture_envelope(
+          sentry_envelope_deserialize(envelope.constData(), envelope.size()));
     }
     sentry_user_consent_revoke();
   }
 
-  for (const PendingReport& report : reports) {
-    QFile::remove(report.minidump_path);
+  for (const QString& report : reports) {
+    QFile::remove(report);
   }
 }
 
@@ -291,7 +281,10 @@ void CrashReporting::AskToSendPendingReports(QWidget*) {}
 
 __attribute__((noinline)) void CrashReporting::CrashForTesting() {
   qLog(Error) << "Crashing on purpose because of --crash";
-  if (sInitialised) MarkNextCrashForced(DatabasePath());
+#ifdef HAVE_SENTRY
+  // Saved with the crashed run's event, so its report has the tag.
+  if (sInitialised) sentry_set_tag(kCrashTypeTag, kCrashTypeForced);
+#endif
   // Both volatile: the pointer so the compiler can't tell it's null, and what
   // it points to so the write isn't dropped as dead before the abort() below.
   volatile int* volatile null_pointer = nullptr;
