@@ -343,7 +343,7 @@ msgstr "%1: moodul Wiimotedev"
 msgid "%L1 other listeners"
 msgstr "%L1 muud kuulajat"
 
-#: playlist/playlistmanager.cpp:463
+#: playlist/playlistmanager.cpp:472
 #, qt-format
 msgid "%L1 selected of"
 msgstr "Valitud %L1  / "
@@ -353,7 +353,7 @@ msgstr "Valitud %L1  / "
 msgid "%L1 total plays"
 msgstr "Kokku %L1 esituskorda"
 
-#: playlist/playlistmanager.cpp:469
+#: playlist/playlistmanager.cpp:478
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 lugu"
@@ -489,7 +489,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 päev"
 
-#: playlist/playlistmanager.cpp:469 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
 msgid "1 track"
 msgstr "1 lugu"
 
@@ -1505,7 +1505,7 @@ msgid ""
 "installed Clementine properly."
 msgstr "Clementine ei suutnud laadida mitte ühtegi projectM visualiseerimist. Palun kontrolli et oleksid Clementine'i paigaldanud korrektselt."
 
-#: core/crashreporting.cpp:241
+#: core/crashreporting.cpp:232
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
@@ -1520,7 +1520,7 @@ msgstr "Clementine pildivaatur"
 msgid "Clementine on %1"
 msgstr "Clementine seadmes „%1“"
 
-#: core/crashreporting.cpp:240
+#: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
 msgstr "Clementine lõpetas ootamatult töö"
 
@@ -1677,7 +1677,7 @@ msgstr "Seadista..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Ühenda Wii pult kasutades aktiveeri/deaktiveeri tegevust"
 
-#: devices/devicemanager.cpp:262 devices/devicemanager.cpp:267
+#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
 msgid "Connect device"
 msgstr "Ühenda seade"
 
@@ -1799,7 +1799,7 @@ msgid ""
 " AirPlay on?"
 msgstr "AirPlay vastuvõtjaga (aadressil %1:%2) ühendamine ei õnnestunud %3 sekundi jooksul.  On ta ikka töös ja AirPlay on lülitatud sisse?"
 
-#: playlist/playlistmanager.cpp:196
+#: playlist/playlistmanager.cpp:199
 msgid "Couldn't create playlist"
 msgstr "Esitusloendi loomine ei õnnestunud"
 
@@ -2192,7 +2192,7 @@ msgstr "Uue täisanalüüsi tegemisel läheb kaotsi kogu metateave, mida sa oled
 msgid "Don't repeat"
 msgstr "Ära korda"
 
-#: core/crashreporting.cpp:252
+#: core/crashreporting.cpp:243
 msgid "Don't send"
 msgstr "Ära saada"
 
@@ -2525,7 +2525,7 @@ msgstr "Viga lugude kustutamisel"
 msgid "Error discovering %1: %2"
 msgstr "Viga tuvastamisel %1: %2"
 
-#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
 #, qt-format
 msgid "Error loading %1"
 msgstr "Viga %1 laadimisel"
@@ -3129,7 +3129,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Kui seadistus on kasutusel, siis lähtefailid kustutatakse. Kui kodeeritud faildel on lähtefailiga võrreldes sama nimi, laiend ja asukoht, siis lähtefail kirjutatakse üle."
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -4378,8 +4378,8 @@ msgid "Playing on %1"
 msgstr "Esitamisel seadmes %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:91 playlist/playlistmanager.cpp:183
-#: playlist/playlistmanager.cpp:563 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
+#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Esitusloend"
 
@@ -4956,7 +4956,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Salvesta esitusloend"
 
-#: playlist/playlistmanager.cpp:262
+#: playlist/playlistmanager.cpp:265
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Salvesta esitusloend"
@@ -5175,7 +5175,7 @@ msgstr "Vali visualiseerimisi..."
 msgid "Select..."
 msgstr "Vali..."
 
-#: core/crashreporting.cpp:251
+#: core/crashreporting.cpp:242
 msgid "Send report"
 msgstr "Saada veateade"
 
@@ -5781,7 +5781,7 @@ msgstr "Renderdaja ei suutnud seda esitada"
 msgid "The renderer couldn't play it: %1"
 msgstr "Renderdaja ei suutnud seda esitada: %1"
 
-#: core/crashreporting.cpp:246
+#: core/crashreporting.cpp:237
 msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
@@ -5906,20 +5906,20 @@ msgstr "Selleks et Clementine saaks kindlaks teha, mis vorminguid ta toetab, pea
 msgid "This device supports the following file formats:"
 msgstr "Seade toetab järgnevaid vorminguid:"
 
-#: devices/devicemanager.cpp:534 devices/devicemanager.cpp:546
+#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
 msgid "This device will not work properly"
 msgstr "See seade ei tööta korralikult"
 
-#: devices/devicemanager.cpp:535
+#: devices/devicemanager.cpp:539
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "See seade kasutab MTP protokolli, kuid Clementine on kompileeritud ilma libmtp toeta."
 
-#: devices/devicemanager.cpp:547
+#: devices/devicemanager.cpp:551
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "See seade on iPod, aga Clementine on kompileeritud ilma libgpod toeta."
 
-#: devices/devicemanager.cpp:263
+#: devices/devicemanager.cpp:264
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5929,7 +5929,7 @@ msgstr "Oled selle seadme ühendanud arvutiga esimest korda. Clementine sirvib t
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Seda seadistust saad hiljem muuta sätete alt valikust „Käitumine“"
 
-#: devices/devicemanager.cpp:564
+#: devices/devicemanager.cpp:568
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Seda tüüpi seade ei ole toetatud: %1"
@@ -6108,7 +6108,7 @@ msgstr "Ei õnnestu alla laadida %1 (%2)"
 #: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:570 playlist/playlistmanager.cpp:571
+#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
 #: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
 msgid "Unknown"
@@ -6296,7 +6296,7 @@ msgid "Variable bit rate"
 msgstr "Varieeruv bitikiirus"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:582 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Erinevad esitajad"
 

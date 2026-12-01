@@ -358,7 +358,7 @@ msgstr "%1: Wiimotedev 모듈"
 msgid "%L1 other listeners"
 msgstr "다른 청취자 %L1명"
 
-#: playlist/playlistmanager.cpp:463
+#: playlist/playlistmanager.cpp:472
 #, qt-format
 msgid "%L1 selected of"
 msgstr ""
@@ -368,7 +368,7 @@ msgstr ""
 msgid "%L1 total plays"
 msgstr "총 %L1번 재생"
 
-#: playlist/playlistmanager.cpp:469
+#: playlist/playlistmanager.cpp:478
 #, qt-format
 msgid "%L1 tracks"
 msgstr ""
@@ -504,7 +504,7 @@ msgstr ""
 msgid "1 day"
 msgstr "1일"
 
-#: playlist/playlistmanager.cpp:469 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
 msgid "1 track"
 msgstr "1개 트랙"
 
@@ -1520,7 +1520,7 @@ msgid ""
 "installed Clementine properly."
 msgstr "Clementine이 projectM 시각화를 불러올 수 없습니다. Clementine이 제대로 설치되었는지 확인하십시오."
 
-#: core/crashreporting.cpp:241
+#: core/crashreporting.cpp:232
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
@@ -1535,7 +1535,7 @@ msgstr "Clementine 이미지 뷰어"
 msgid "Clementine on %1"
 msgstr ""
 
-#: core/crashreporting.cpp:240
+#: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
 msgstr ""
 
@@ -1692,7 +1692,7 @@ msgstr "구성하기..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "활성/비활성 동작을 사용하여 Wii 리모컨 연결"
 
-#: devices/devicemanager.cpp:262 devices/devicemanager.cpp:267
+#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
 msgid "Connect device"
 msgstr "장치 연결"
 
@@ -1814,7 +1814,7 @@ msgid ""
 " AirPlay on?"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:196
+#: playlist/playlistmanager.cpp:199
 msgid "Couldn't create playlist"
 msgstr ""
 
@@ -2207,7 +2207,7 @@ msgstr ""
 msgid "Don't repeat"
 msgstr "반복하지 않기"
 
-#: core/crashreporting.cpp:252
+#: core/crashreporting.cpp:243
 msgid "Don't send"
 msgstr ""
 
@@ -2540,7 +2540,7 @@ msgstr "곡 삭제중 오류"
 msgid "Error discovering %1: %2"
 msgstr ""
 
-#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
 #, qt-format
 msgid "Error loading %1"
 msgstr "%1 불러오기 오류"
@@ -3144,7 +3144,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -4393,8 +4393,8 @@ msgid "Playing on %1"
 msgstr ""
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:91 playlist/playlistmanager.cpp:183
-#: playlist/playlistmanager.cpp:563 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
+#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr ""
 
@@ -4971,7 +4971,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:262
+#: playlist/playlistmanager.cpp:265
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr ""
@@ -5190,7 +5190,7 @@ msgstr "시각화 선택..."
 msgid "Select..."
 msgstr ""
 
-#: core/crashreporting.cpp:251
+#: core/crashreporting.cpp:242
 msgid "Send report"
 msgstr ""
 
@@ -5796,7 +5796,7 @@ msgstr ""
 msgid "The renderer couldn't play it: %1"
 msgstr ""
 
-#: core/crashreporting.cpp:246
+#: core/crashreporting.cpp:237
 msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
@@ -5921,20 +5921,20 @@ msgstr "Clementine이 지원하는 파일 형식을 보려면 먼저 이 장치�
 msgid "This device supports the following file formats:"
 msgstr "이 장치는 다음의 파일 형식을 지원합니다:"
 
-#: devices/devicemanager.cpp:534 devices/devicemanager.cpp:546
+#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
 msgid "This device will not work properly"
 msgstr "이 기기는 완벽하게 작동하지 않을 수 있음."
 
-#: devices/devicemanager.cpp:535
+#: devices/devicemanager.cpp:539
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "MTP 장치이지만 libmtp 지원을 하지 않도록 Clementine이 컴파일 되었습니다."
 
-#: devices/devicemanager.cpp:547
+#: devices/devicemanager.cpp:551
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "iPod 장치이지만 libgpod 지원을 하지 않도록 Clementine이 컴파일 되었습니다."
 
-#: devices/devicemanager.cpp:263
+#: devices/devicemanager.cpp:264
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5944,7 +5944,7 @@ msgstr "이 장치는 처음 연결 되었습니다. Clementine은 지금 장치
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr ""
 
-#: devices/devicemanager.cpp:564
+#: devices/devicemanager.cpp:568
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "이런 유형의 장치는 지원되지 않습니다: %1"
@@ -6123,7 +6123,7 @@ msgstr "%1(%2)를 다운로드 할 수 없습니다"
 #: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:570 playlist/playlistmanager.cpp:571
+#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
 #: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
 msgid "Unknown"
@@ -6311,7 +6311,7 @@ msgid "Variable bit rate"
 msgstr "가변 비트 전송률"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:582 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "다양한 아티스트"
 

@@ -346,7 +346,7 @@ msgstr "%1: Wiimotedev-modulo"
 msgid "%L1 other listeners"
 msgstr "%L1 aliaj aŭskultantoj"
 
-#: playlist/playlistmanager.cpp:463
+#: playlist/playlistmanager.cpp:472
 #, qt-format
 msgid "%L1 selected of"
 msgstr "%L1 elektitaj el"
@@ -356,7 +356,7 @@ msgstr "%L1 elektitaj el"
 msgid "%L1 total plays"
 msgstr "%L1 entute luditaj"
 
-#: playlist/playlistmanager.cpp:469
+#: playlist/playlistmanager.cpp:478
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 trakoj"
@@ -492,7 +492,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 tago"
 
-#: playlist/playlistmanager.cpp:469 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
 msgid "1 track"
 msgstr "1 trako"
 
@@ -1508,7 +1508,7 @@ msgid ""
 "installed Clementine properly."
 msgstr "Clementine ne povis ŝargi bildigojn de projectM. Kontrolu, ke vi ĝuste instalis Clementine."
 
-#: core/crashreporting.cpp:241
+#: core/crashreporting.cpp:232
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
@@ -1523,7 +1523,7 @@ msgstr "Bildrigardilo de Clementine"
 msgid "Clementine on %1"
 msgstr ""
 
-#: core/crashreporting.cpp:240
+#: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
 msgstr ""
 
@@ -1680,7 +1680,7 @@ msgstr "Agordi…"
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Konekti Wii Remote-ojn per la ago aktivigi/malaktivigi"
 
-#: devices/devicemanager.cpp:262 devices/devicemanager.cpp:267
+#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
 msgid "Connect device"
 msgstr "Konekti aparaton"
 
@@ -1802,7 +1802,7 @@ msgid ""
 " AirPlay on?"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:196
+#: playlist/playlistmanager.cpp:199
 msgid "Couldn't create playlist"
 msgstr "Ne povis krei ludliston"
 
@@ -2195,7 +2195,7 @@ msgstr "Plena reskanado forigos ĉiujn metadatumojn, kiujn vi konservis en Cleme
 msgid "Don't repeat"
 msgstr "Ne ripeti"
 
-#: core/crashreporting.cpp:252
+#: core/crashreporting.cpp:243
 msgid "Don't send"
 msgstr ""
 
@@ -2528,7 +2528,7 @@ msgstr "Eraro dum forigado de kantoj"
 msgid "Error discovering %1: %2"
 msgstr "Eraro dum malkovro de %1: %2"
 
-#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
 #, qt-format
 msgid "Error loading %1"
 msgstr "Eraro dum ŝargado de %1"
@@ -3132,7 +3132,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Se ŝaltita, la originalaj dosieroj estos forigitaj. Se la transkoditaj dosieroj havas la saman etendaĵon kaj la celo estas la sama dosierujo kiel ĉe la originalaj dosieroj, la originalaj dosieroj estos anstataŭigitaj."
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -4381,8 +4381,8 @@ msgid "Playing on %1"
 msgstr "Ludado ĉe %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:91 playlist/playlistmanager.cpp:183
-#: playlist/playlistmanager.cpp:563 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
+#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Ludlisto"
 
@@ -4959,7 +4959,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Konservi ludliston"
 
-#: playlist/playlistmanager.cpp:262
+#: playlist/playlistmanager.cpp:265
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Konservi ludliston"
@@ -5178,7 +5178,7 @@ msgstr "Elekti bildigojn…"
 msgid "Select..."
 msgstr "Elekti…"
 
-#: core/crashreporting.cpp:251
+#: core/crashreporting.cpp:242
 msgid "Send report"
 msgstr ""
 
@@ -5784,7 +5784,7 @@ msgstr ""
 msgid "The renderer couldn't play it: %1"
 msgstr ""
 
-#: core/crashreporting.cpp:246
+#: core/crashreporting.cpp:237
 msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
@@ -5909,20 +5909,20 @@ msgstr "Tiu ĉi aparato devas esti konektita kaj malfermita antaŭ ol Clementine
 msgid "This device supports the following file formats:"
 msgstr "Tiu ĉi aparato subtenas la jenajn dosierformatojn:"
 
-#: devices/devicemanager.cpp:534 devices/devicemanager.cpp:546
+#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
 msgid "This device will not work properly"
 msgstr "Tiu ĉi aparato ne funkcios ĝuste"
 
-#: devices/devicemanager.cpp:535
+#: devices/devicemanager.cpp:539
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Ĉi tio estas MTP-aparato, sed vi kompilis Clementine sen subteno de libmtp."
 
-#: devices/devicemanager.cpp:547
+#: devices/devicemanager.cpp:551
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Ĉi tio estas iPod, sed vi kompilis Clementine sen subteno de libgpod."
 
-#: devices/devicemanager.cpp:263
+#: devices/devicemanager.cpp:264
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5932,7 +5932,7 @@ msgstr "Tiu ĉi estas la unua fojo, kiam vi konektis tiun ĉi aparaton. Clementi
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Tiu ĉi opcio povas esti ŝanĝita en la preferoj „Konduto”"
 
-#: devices/devicemanager.cpp:564
+#: devices/devicemanager.cpp:568
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Tiu ĉi speco de aparato ne estas subtenata: %1"
@@ -6111,7 +6111,7 @@ msgstr "Ne eblas elŝuti %1 (%2)"
 #: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:570 playlist/playlistmanager.cpp:571
+#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
 #: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
 msgid "Unknown"
@@ -6299,7 +6299,7 @@ msgid "Variable bit rate"
 msgstr "Varia bitrapideco"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:582 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Diversaj artistoj"
 

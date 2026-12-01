@@ -388,7 +388,7 @@ msgstr "%1 : Module wiimotedev"
 msgid "%L1 other listeners"
 msgstr "%L1 autres auditeurs"
 
-#: playlist/playlistmanager.cpp:463
+#: playlist/playlistmanager.cpp:472
 #, qt-format
 msgid "%L1 selected of"
 msgstr "%L1 sélectionné(s) sur"
@@ -398,7 +398,7 @@ msgstr "%L1 sélectionné(s) sur"
 msgid "%L1 total plays"
 msgstr "%L1 lectures au total"
 
-#: playlist/playlistmanager.cpp:469
+#: playlist/playlistmanager.cpp:478
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 pistes"
@@ -534,7 +534,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 jour"
 
-#: playlist/playlistmanager.cpp:469 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
 msgid "1 track"
 msgstr "Une piste"
 
@@ -1550,7 +1550,7 @@ msgid ""
 "installed Clementine properly."
 msgstr "Clementine n’a pu charger les visualisations projectM. Vérifiez que Clementine est installé correctement."
 
-#: core/crashreporting.cpp:241
+#: core/crashreporting.cpp:232
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
@@ -1565,7 +1565,7 @@ msgstr "Visionneur d’images de Clementine"
 msgid "Clementine on %1"
 msgstr "Clementine sur %1"
 
-#: core/crashreporting.cpp:240
+#: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
 msgstr ""
 
@@ -1722,7 +1722,7 @@ msgstr "Configurer…"
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Connecter Wii Remote en utilisant l’action activer/désactiver"
 
-#: devices/devicemanager.cpp:262 devices/devicemanager.cpp:267
+#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
 msgid "Connect device"
 msgstr "Connexion du périphérique"
 
@@ -1844,7 +1844,7 @@ msgid ""
 " AirPlay on?"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:196
+#: playlist/playlistmanager.cpp:199
 msgid "Couldn't create playlist"
 msgstr ""
 
@@ -2237,7 +2237,7 @@ msgstr ""
 msgid "Don't repeat"
 msgstr "Ne pas répéter"
 
-#: core/crashreporting.cpp:252
+#: core/crashreporting.cpp:243
 msgid "Don't send"
 msgstr ""
 
@@ -2570,7 +2570,7 @@ msgstr "Erreur lors de la suppression des morceaux"
 msgid "Error discovering %1: %2"
 msgstr ""
 
-#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
 #, qt-format
 msgid "Error loading %1"
 msgstr "Erreur lors du chargement de %1"
@@ -3174,7 +3174,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -4423,8 +4423,8 @@ msgid "Playing on %1"
 msgstr ""
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:91 playlist/playlistmanager.cpp:183
-#: playlist/playlistmanager.cpp:563 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
+#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr ""
 
@@ -5001,7 +5001,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:262
+#: playlist/playlistmanager.cpp:265
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr ""
@@ -5220,7 +5220,7 @@ msgstr "Sélectionner visualisation…"
 msgid "Select..."
 msgstr ""
 
-#: core/crashreporting.cpp:251
+#: core/crashreporting.cpp:242
 msgid "Send report"
 msgstr ""
 
@@ -5826,7 +5826,7 @@ msgstr ""
 msgid "The renderer couldn't play it: %1"
 msgstr ""
 
-#: core/crashreporting.cpp:246
+#: core/crashreporting.cpp:237
 msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
@@ -5951,20 +5951,20 @@ msgstr "Ce périphérique doit être connecté et ouvert pour que Clementine pui
 msgid "This device supports the following file formats:"
 msgstr "Ce périphérique supporte les formats suivant :"
 
-#: devices/devicemanager.cpp:534 devices/devicemanager.cpp:546
+#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
 msgid "This device will not work properly"
 msgstr "Ce périphérique ne fonctionne pas correctement"
 
-#: devices/devicemanager.cpp:535
+#: devices/devicemanager.cpp:539
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Ceci est un périphérique MTP, mais vous avez compilé Clementine sans le support libmtp."
 
-#: devices/devicemanager.cpp:547
+#: devices/devicemanager.cpp:551
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Ceci est un iPod, mais vous avez compilé Clementine sans le support libgpod."
 
-#: devices/devicemanager.cpp:263
+#: devices/devicemanager.cpp:264
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5974,7 +5974,7 @@ msgstr "C’est la première fois que vous connectez ce périphérique. Clementi
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr ""
 
-#: devices/devicemanager.cpp:564
+#: devices/devicemanager.cpp:568
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Ce type de périphérique n’est pas supporté : %1"
@@ -6153,7 +6153,7 @@ msgstr "Impossible de télécharger %1 (%2)"
 #: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:570 playlist/playlistmanager.cpp:571
+#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
 #: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
 msgid "Unknown"
@@ -6341,7 +6341,7 @@ msgid "Variable bit rate"
 msgstr "Débit variable"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:582 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Compilations d’artistes"
 
