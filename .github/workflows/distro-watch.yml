@@ -80,7 +80,7 @@ jobs:
 
       - name: Add the release with Claude
         if: steps.check.outputs.action == 'add'
-        uses: anthropics/claude-code-action@v1.0.278
+        uses: anthropics/claude-code-action@v1.0.289
         with:
           anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
@@ -110,7 +110,7 @@ jobs:
 
       - name: Remove the release with Claude
         if: steps.check.outputs.action == 'remove'
-        uses: anthropics/claude-code-action@v1.0.278
+        uses: anthropics/claude-code-action@v1.0.289
         with:
           anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
           anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
@@ -189,7 +189,7 @@ jobs:
       - name: Mint app token
         if: steps.apply.outputs.changed == 'true'
         id: app-token
-        uses: actions/create-github-app-token@v3.3.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ vars.DISTRO_BOT_CLIENT_ID }}
           private-key: ${{ secrets.DISTRO_BOT_PRIVATE_KEY }}
