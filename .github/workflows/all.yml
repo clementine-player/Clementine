@@ -965,7 +965,14 @@ jobs:
         run: mv clementine-*.tar.xz ~/rpmbuild/SOURCES
       - &rpm_sentry_download
         name: Download sentry-native
-        run: spectool --get-files --directory ~/rpmbuild/SOURCES dist/clementine.spec
+        # spectool saves whatever GitHub answers, error pages too, so a
+        # failed download only showed up in %prep as a broken zip. curl
+        # retries, and fails on an HTTP error; unzip checks the archive.
+        run: |
+          url=$(spectool --list-files --source 1 dist/clementine.spec | sed 's/^Source1: *//')
+          curl --fail --location --retry 5 --retry-all-errors --silent --show-error \
+            --output ~/rpmbuild/SOURCES/sentry-native.zip "$url"
+          unzip -tq ~/rpmbuild/SOURCES/sentry-native.zip
       - name: Build RPM
         working-directory: bin
         # Pull requests leave out two slow parts of the build that only
