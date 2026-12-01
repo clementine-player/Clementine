@@ -54,6 +54,11 @@ MoodbarLoader::MoodbarLoader(Application* app, QObject* parent)
 }
 
 MoodbarLoader::~MoodbarLoader() {
+  // The thread runs at idle priority, which on Windows only gets the CPU when
+  // nothing else wants it. While the rest of Clementine shuts down, it can
+  // take longer than the wait below to get round to quitting, and deleting
+  // it while it runs is fatal.
+  if (thread_->isRunning()) thread_->setPriority(QThread::NormalPriority);
   thread_->quit();
   thread_->wait(1000);
 }
