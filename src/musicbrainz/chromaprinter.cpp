@@ -159,14 +159,20 @@ QString Chromaprinter::CreateFingerprint() {
 
   ChromaprintContext* chromaprint =
       chromaprint_new(CHROMAPRINT_ALGORITHM_DEFAULT);
+  if (!chromaprint) return QString();
   chromaprint_start(chromaprint, kDecodeRate, kDecodeChannels);
-  chromaprint_feed(chromaprint, reinterpret_cast<int16_t*>(data.data()),
-                   data.size() / 2);
+  // chromaprint_feed() reads 16-bit samples; skip empty or 1-byte buffers.
+  if (data.size() >= 2) {
+    chromaprint_feed(chromaprint, reinterpret_cast<int16_t*>(data.data()),
+                     data.size() / 2);
+  }
   chromaprint_finish(chromaprint);
 
   int size = 0;
 
-#if CHROMAPRINT_VERSION_MAJOR >= 1 && CHROMAPRINT_VERSION_MINOR >= 4
+// Check > 1 explicitly so Chromaprint 2.0 (MINOR == 0) uses the 1.4+ API.
+#if CHROMAPRINT_VERSION_MAJOR > 1 || \
+    (CHROMAPRINT_VERSION_MAJOR == 1 && CHROMAPRINT_VERSION_MINOR >= 4)
   u_int32_t* fprint = nullptr;
   char* encoded = nullptr;
 #else
