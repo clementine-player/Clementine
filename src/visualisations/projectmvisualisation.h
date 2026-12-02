@@ -52,7 +52,6 @@ class ProjectMVisualisation : public QGraphicsScene, public BufferConsumer {
   void ConsumeBuffer(GstBuffer* buffer, int);
 
  public slots:
-  void SetTextureSize(int size);
   void SetDuration(int seconds);
 
   void SetSelected(const QStringList& paths, bool selected);
@@ -97,7 +96,6 @@ class ProjectMVisualisation : public QGraphicsScene, public BufferConsumer {
   // in the viewport's context.
   QString pending_preset_;
 
-  int texture_size_;
   // As of version 5.6, Qt supports automatic scaling for high-DPI displays. We
   // need to know the pixel ratio so that we can convert coordinates for
   // projectM.
