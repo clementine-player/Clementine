@@ -90,6 +90,7 @@ AirPlaySession::AirPlaySession(const Options& options, QObject* parent)
       event_socket_(new QTcpSocket(this)),
       event_port_(0),
       event_attempts_(0),
+      event_retry_timer_(new QTimer(this)),
       stream_(nullptr),
       volume_(-1),
       have_now_playing_(false),
@@ -129,6 +130,9 @@ AirPlaySession::AirPlaySession(const Options& options, QObject* parent)
   connect(event_socket_, SIGNAL(errorOccurred(QAbstractSocket::SocketError)),
           SLOT(EventError()));
   connect(event_socket_, SIGNAL(readyRead()), SLOT(EventReadyRead()));
+  event_retry_timer_->setSingleShot(true);
+  event_retry_timer_->setInterval(1000);
+  connect(event_retry_timer_, SIGNAL(timeout()), SLOT(ConnectEventChannel()));
 }
 
 // Tears the session down even when Clementine quits: a Mac asks its user
@@ -206,6 +210,7 @@ void AirPlaySession::Close() {
   sync_timer_->stop();
   feedback_timer_->stop();
   now_playing_info_timer_->stop();
+  event_retry_timer_->stop();
   connection_->Close(teardown ? "TEARDOWN" : QByteArray());
   event_socket_->abort();
   event_cipher_.reset();
@@ -597,12 +602,16 @@ bool AirPlaySession::Check(const QByteArray& what, int code) {
 }
 
 void AirPlaySession::ConnectEventChannel() {
+  event_retry_timer_->stop();
   if (state_ != State::SetUp) return;
   ++event_attempts_;
   event_socket_->connectToHost(device_.address, event_port_);
 }
 
-void AirPlaySession::EventConnected() { SetupStream(); }
+void AirPlaySession::EventConnected() {
+  event_retry_timer_->stop();
+  SetupStream();
+}
 
 void AirPlaySession::EventError() {
   if (state_ != State::SetUp) return;
@@ -613,7 +622,9 @@ void AirPlaySession::EventError() {
   }
   qLog(Debug) << "AirPlay event channel:" << event_socket_->errorString();
   event_socket_->abort();
-  QTimer::singleShot(1000, this, SLOT(ConnectEventChannel()));
+  // Use a cancellable member timer rather than singleShot() so Close() or a
+  // fresh connection cannot be hit by a stale retry callback.
+  event_retry_timer_->start();
 }
 
 // The receiver sends RTSP requests on the event channel; each gets 200 OK, as
