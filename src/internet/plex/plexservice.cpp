@@ -147,6 +147,9 @@ PlexService::PlexService(Application* app, InternetModel* parent)
 PlexService::~PlexService() {
   AlbumCoverLoader::SetCoverUrlResolver(kServiceName,
                                         AlbumCoverLoader::CoverUrlResolver());
+  // library_filter_ starts unparented and is reparented by
+  // InternetViewContainer if opened; QPointer clears if destroyed first.
+  delete library_filter_.data();
 }
 
 void PlexService::SetCoverServer(const CoverServer& server) {
