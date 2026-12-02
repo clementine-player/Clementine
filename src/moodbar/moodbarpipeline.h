@@ -21,6 +21,7 @@
 #include <gst/app/gstappsink.h>
 #include <gst/gst.h>
 
+#include <QMutex>
 #include <QObject>
 #include <QUrl>
 #include <memory>
@@ -64,6 +65,8 @@ class MoodbarPipeline : public QObject {
   GstElement* pipeline_;
   GstElement* convert_element_;
 
+  // Guards running_ and builder_ between GStreamer threads and thread_.
+  QMutex mutex_;
   std::unique_ptr<MoodbarBuilder> builder_;
 
   bool success_;
