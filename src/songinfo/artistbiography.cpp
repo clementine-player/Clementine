@@ -53,7 +53,7 @@ QString GetLocale() {
 
 }  // namespace
 
-ArtistBiography::ArtistBiography() : network_(new NetworkAccessManager) {}
+ArtistBiography::ArtistBiography() : network_(new NetworkAccessManager(this)) {}
 
 ArtistBiography::~ArtistBiography() {}
 
