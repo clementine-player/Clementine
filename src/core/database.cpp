@@ -571,9 +571,11 @@ QStringList Database::SongsTables(QSqlDatabase& db, int schema_version) const {
   }
   for (const QString& key : attached_keys) {
     QSqlQuery q(db);
+    // Parenthesize the OR: SQL AND binds tighter than OR, which otherwise
+    // matched non-table sqlite_master rows (indexes/views) ending in "songs".
     q.prepare(
         QString("SELECT NAME FROM %1.sqlite_master"
-                " WHERE type='table' AND name='songs' OR name LIKE '%songs'")
+                " WHERE type='table' AND (name='songs' OR name LIKE '%songs')")
             .arg(key));
     if (q.exec()) {
       while (q.next()) {
