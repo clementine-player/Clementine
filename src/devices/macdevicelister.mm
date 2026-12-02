@@ -275,30 +275,27 @@ namespace {
 
 // Caller is responsible for calling CFRelease().
 CFTypeRef GetUSBRegistryEntry(io_object_t device, CFStringRef key) {
-  io_iterator_t it;
+  if (!device) return nullptr;
+  io_iterator_t it = 0;
   if (IORegistryEntryGetParentIterator(device, kIOServicePlane, &it) == KERN_SUCCESS) {
-    io_object_t next;
+    // Wrap iterators and entries in RAII so early returns never leak.
+    ScopedIOObject scoped_it(it);
+    io_object_t next = 0;
     while ((next = IOIteratorNext(it))) {
+      ScopedIOObject scoped_next(next);
       CFTypeRef registry_entry =
           (CFStringRef)IORegistryEntryCreateCFProperty(next, key, kCFAllocatorDefault, 0);
       if (registry_entry) {
-        IOObjectRelease(next);
-        IOObjectRelease(it);
         return registry_entry;
       }
 
       CFTypeRef ret = GetUSBRegistryEntry(next, key);
       if (ret) {
-        IOObjectRelease(next);
-        IOObjectRelease(it);
         return ret;
       }
-
-      IOObjectRelease(next);
     }
   }
 
-  IOObjectRelease(it);
   return nullptr;
 }
 
@@ -311,8 +308,10 @@ QString GetUSBRegistryEntryString(io_object_t device, CFStringRef key) {
   return QString();
 }
 
+// Returns a retained (+1) property object that the caller must release.
 NSObject* GetPropertyForDevice(io_object_t device, CFStringRef key) {
-  CFMutableDictionaryRef properties;
+  if (!device) return nil;
+  CFMutableDictionaryRef properties = nullptr;
   kern_return_t ret =
       IORegistryEntryCreateCFProperties(device, &properties, kCFAllocatorDefault, 0);
 
@@ -328,9 +327,10 @@ NSObject* GetPropertyForDevice(io_object_t device, CFStringRef key) {
     return prop;
   }
 
-  io_object_t parent;
+  io_object_t parent = 0;
   ret = IORegistryEntryGetParentEntry(device, kIOServicePlane, &parent);
   if (ret == KERN_SUCCESS) {
+    ScopedIOObject scoped_parent(parent);
     return GetPropertyForDevice(parent, key);
   }
 
@@ -358,6 +358,7 @@ QString GetIconForDevice(io_object_t device) {
 
     scoped_nsobject<NSURL> bundle_url(
         (NSURL*)KextManagerCreateURLForBundleIdentifier(kCFAllocatorDefault, (CFStringRef)bundle));
+    if (!bundle_url) return QString();
 
     QString path = QString::fromUtf8([[bundle_url path] UTF8String]);
     path += "/Contents/Resources/";
@@ -383,15 +384,18 @@ QString GetSerialForMTPDevice(io_object_t device) {
 }
 
 QString FindDeviceProperty(const QString& bsd_name, CFStringRef property) {
+  if (bsd_name.isEmpty()) return QString();
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return QString();
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return QString();
 
   ScopedIOObject device(DADiskCopyIOMedia(disk.get()));
   QString ret = GetUSBRegistryEntryString(device.get(), property);
   return ret;
 }
-}
+}  // namespace
 
 quint64 MacDeviceLister::GetFreeSpace(const QUrl& url) {
   QMutexLocker l(&libmtp_mutex_);
@@ -429,12 +433,15 @@ void MacDeviceLister::DiskAddedCallback(DADiskRef disk, void* context) {
   MacDeviceLister* me = reinterpret_cast<MacDeviceLister*>(context);
 
   scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk));
+  if (!properties) return;
 
 #ifdef HAVE_AUDIOCD
   NSString* kind = [properties objectForKey:(NSString*)kDADiskDescriptionMediaKindKey];
   if (kind && strcmp([kind UTF8String], kIOCDMediaClass) == 0) {
     // CD inserted.
-    QString bsd_name = QString::fromLatin1(DADiskGetBSDName(disk));
+    const char* raw_bsd_name = DADiskGetBSDName(disk);
+    if (!raw_bsd_name) return;
+    QString bsd_name = QString::fromLatin1(raw_bsd_name);
     {
       QMutexLocker l(&me->devices_mutex_);
       me->cd_devices_ << bsd_name;
@@ -444,17 +451,22 @@ void MacDeviceLister::DiskAddedCallback(DADiskRef disk, void* context) {
   }
 #endif
 
-  NSURL* volume_path = [[properties objectForKey:(NSString*)kDADiskDescriptionVolumePathKey] copy];
+  // Adopt the +1 reference returned by -copy.
+  scoped_nsobject<NSURL> volume_path(
+      [[properties objectForKey:(NSString*)kDADiskDescriptionVolumePathKey] copy]);
 
   if (volume_path) {
+    // Virtual/synthesized disks may have no IOKit media or class name;
+    // CFStringCompare() crashes on null CFStringRef.
     ScopedIOObject device(DADiskCopyIOMedia(disk));
+    if (!device.get()) return;
     ScopedCFTypeRef<CFStringRef> class_name(IOObjectCopyClass(device.get()));
     if (class_name &&
         CFStringCompare(class_name.get(), CFSTR(kIOMediaClass), 0) == kCFCompareEqualTo) {
       QString vendor = GetUSBRegistryEntryString(device.get(), CFSTR(kUSBVendorString));
       QString product = GetUSBRegistryEntryString(device.get(), CFSTR(kUSBProductString));
 
-      CFMutableDictionaryRef cf_properties;
+      CFMutableDictionaryRef cf_properties = nullptr;
       kern_return_t ret =
           IORegistryEntryCreateCFProperties(device.get(), &cf_properties, kCFAllocatorDefault, 0);
 
@@ -462,10 +474,11 @@ void MacDeviceLister::DiskAddedCallback(DADiskRef disk, void* context) {
         scoped_nsobject<NSDictionary> dict((NSDictionary*)cf_properties);  // Takes ownership.
         if ([[dict objectForKey:@"Removable"] intValue] == 1) {
           QString serial = GetSerialForDevice(device.get());
-          if (!serial.isEmpty()) {
+          const char* raw_bsd_name = DADiskGetBSDName(disk);
+          if (!serial.isEmpty() && raw_bsd_name) {
             {
               QMutexLocker l(&me->devices_mutex_);
-              me->current_devices_[serial] = QString(DADiskGetBSDName(disk));
+              me->current_devices_[serial] = QString::fromLatin1(raw_bsd_name);
             }
             emit me->DeviceAdded(serial);
           }
@@ -480,7 +493,9 @@ void MacDeviceLister::DiskRemovedCallback(DADiskRef disk, void* context) {
   // We cannot access the USB tree when the disk is removed but we still get
   // the BSD disk name.
 
-  QString bsd_name = QString::fromLatin1(DADiskGetBSDName(disk));
+  const char* raw_bsd_name = DADiskGetBSDName(disk);
+  if (!raw_bsd_name) return;
+  QString bsd_name = QString::fromLatin1(raw_bsd_name);
   {
     QMutexLocker l(&me->devices_mutex_);
     // Copy key and unlock devices_mutex_ before emitting DeviceRemoved() so
@@ -524,15 +539,20 @@ bool DeviceRequest(IOUSBDeviceInterface** dev, quint8 direction, quint8 type, qu
 }
 
 int GetBusNumber(io_object_t o) {
-  io_iterator_t it;
+  io_iterator_t it = 0;
   kern_return_t err = IORegistryEntryGetParentIterator(o, kIOServicePlane, &it);
   if (err != KERN_SUCCESS) {
     return -1;
   }
-  while ((o = IOIteratorNext(it))) {
-    NSObject* bus = GetPropertyForDevice(o, CFSTR("USBBusNumber"));
+  // Release iterator, yielded parents, and the +1 NSObject from
+  // GetPropertyForDevice() on every loop exit.
+  ScopedIOObject scoped_it(it);
+  io_object_t parent = 0;
+  while ((parent = IOIteratorNext(it))) {
+    ScopedIOObject scoped_parent(parent);
+    scoped_nsobject<NSObject> bus(GetPropertyForDevice(parent, CFSTR("USBBusNumber")));
     if (bus) {
-      NSNumber* bus_num = (NSNumber*)bus;
+      NSNumber* bus_num = (NSNumber*)bus.get();
       return [bus_num intValue];
     }
   }
@@ -543,16 +563,21 @@ int GetBusNumber(io_object_t o) {
 void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
   MacDeviceLister* me = reinterpret_cast<MacDeviceLister*>(refcon);
 
-  io_object_t object;
+  io_object_t object = 0;
   while ((object = IOIteratorNext(it))) {
     ScopedCFTypeRef<CFStringRef> class_name(IOObjectCopyClass(object));
     auto release_object = qScopeGuard([object] { IOObjectRelease(object); });
 
-    if (CFStringCompare(class_name.get(), CFSTR(kIOUSBDeviceClassName), 0) == kCFCompareEqualTo) {
-      NSString* vendor = (NSString*)GetPropertyForDevice(object, CFSTR(kUSBVendorString));
-      NSString* product = (NSString*)GetPropertyForDevice(object, CFSTR(kUSBProductString));
-      NSNumber* vendor_id = (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBVendorID));
-      NSNumber* product_id = (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBProductID));
+    if (class_name &&
+        CFStringCompare(class_name.get(), CFSTR(kIOUSBDeviceClassName), 0) == kCFCompareEqualTo) {
+      scoped_nsobject<NSString> vendor(
+          (NSString*)GetPropertyForDevice(object, CFSTR(kUSBVendorString)));
+      scoped_nsobject<NSString> product(
+          (NSString*)GetPropertyForDevice(object, CFSTR(kUSBProductString)));
+      scoped_nsobject<NSNumber> vendor_id(
+          (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBVendorID)));
+      scoped_nsobject<NSNumber> product_id(
+          (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBProductID)));
       int interface_class = GetUSBDeviceClass(object);
       qLog(Debug) << "Interface class:" << interface_class;
 
@@ -568,7 +593,8 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
       device.bus = -1;
       device.address = -1;
 
-      if (device.vendor_id == kAppleVendorID ||  // I think we can safely skip Apple products.
+      // I think we can safely skip Apple products.
+      if (device.vendor_id == kAppleVendorID ||
           // Blacklist ilok2 as this probe may be breaking it.
           (device.vendor_id == 0x088e && device.product_id == 0x5036) ||
           // Blacklist eLicenser
@@ -579,7 +605,7 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
         continue;
       }
 
-      NSNumber* addr = (NSNumber*)GetPropertyForDevice(object, CFSTR("USB Address"));
+      scoped_nsobject<NSNumber> addr((NSNumber*)GetPropertyForDevice(object, CFSTR("USB Address")));
       int bus = GetBusNumber(object);
       if (!addr || bus == -1) {
         // Failed to get bus or address number.
@@ -589,19 +615,19 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
       device.address = [addr intValue];
 
       // First check the libmtp device list.
-      QSet<MTPDevice>::const_iterator it = sMTPDeviceList.find(device);
-      if (it != sMTPDeviceList.end()) {
+      QSet<MTPDevice>::const_iterator libmtp_it = sMTPDeviceList.find(device);
+      if (libmtp_it != sMTPDeviceList.end()) {
         // Fill in quirks flags from libmtp.
-        device.quirks = it->quirks;
-        me->FoundMTPDevice(device, GetSerialForMTPDevice(object));
+        device.quirks = libmtp_it->quirks;
+        me->FoundMTPDevice(device, serial);
         continue;
       }
 
       IOCFPlugInInterface** plugin_interface = nullptr;
-      SInt32 score;
+      SInt32 score = 0;
       kern_return_t err = IOCreatePlugInInterfaceForService(
           object, kIOUSBDeviceUserClientTypeID, kIOCFPlugInInterfaceID, &plugin_interface, &score);
-      if (err != KERN_SUCCESS) {
+      if (err != KERN_SUCCESS || !plugin_interface) {
         continue;
       }
 
@@ -619,6 +645,8 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
 
       err = (*dev)->USBDeviceOpen(dev);
       if (err != kIOReturnSuccess) {
+        // Release manually since close_dev only closes an opened device.
+        (*dev)->Release(dev);
         continue;
       }
 
@@ -675,24 +703,14 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
 
 void MacDeviceLister::USBDeviceRemovedCallback(void* refcon, io_iterator_t it) {
   MacDeviceLister* me = reinterpret_cast<MacDeviceLister*>(refcon);
-  io_object_t object;
+  io_object_t object = 0;
   while ((object = IOIteratorNext(it))) {
     ScopedCFTypeRef<CFStringRef> class_name(IOObjectCopyClass(object));
     auto release_object = qScopeGuard([object] { IOObjectRelease(object); });
 
-    if (CFStringCompare(class_name.get(), CFSTR(kIOUSBDeviceClassName), 0) == kCFCompareEqualTo) {
-      NSString* vendor = (NSString*)GetPropertyForDevice(object, CFSTR(kUSBVendorString));
-      NSString* product = (NSString*)GetPropertyForDevice(object, CFSTR(kUSBProductString));
-      NSNumber* vendor_id = (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBVendorID));
-      NSNumber* product_id = (NSNumber*)GetPropertyForDevice(object, CFSTR(kUSBProductID));
+    if (class_name &&
+        CFStringCompare(class_name.get(), CFSTR(kIOUSBDeviceClassName), 0) == kCFCompareEqualTo) {
       QString serial = GetSerialForMTPDevice(object);
-
-      MTPDevice device;
-      device.vendor = QString::fromUtf8([vendor UTF8String]);
-      device.product = QString::fromUtf8([product UTF8String]);
-      device.vendor_id = [vendor_id unsignedShortValue];
-      device.product_id = [product_id unsignedShortValue];
-
       me->RemovedMTPDevice(serial);
     }
   }
@@ -762,8 +780,10 @@ QString MacDeviceLister::MakeFriendlyName(const QString& serial) {
   if (bsd_name.isEmpty()) return QString();
 
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return QString();
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return QString();
 
   if (is_cd) {
     scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk.get()));
@@ -773,7 +793,8 @@ QString MacDeviceLister::MakeFriendlyName(const QString& serial) {
     return QString::fromUtf8([device_name UTF8String]);
   }
 
-  ScopedIOObject device(DADiskCopyIOMedia(disk));
+  ScopedIOObject device(DADiskCopyIOMedia(disk.get()));
+  if (!device.get()) return QString();
 
   QString vendor = GetUSBRegistryEntryString(device.get(), CFSTR(kUSBVendorString));
   QString product = GetUSBRegistryEntryString(device.get(), CFSTR(kUSBProductString));
@@ -816,12 +837,16 @@ QList<QUrl> MacDeviceLister::MakeDeviceUrls(const QString& serial) {
     bsd_name = current_devices_[serial];
   }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return QList<QUrl>();
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return QList<QUrl>();
 
   scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk.get()));
+  if (!properties) return QList<QUrl>();
   scoped_nsobject<NSURL> volume_path(
       [[properties objectForKey:(NSString*)kDADiskDescriptionVolumePathKey] copy]);
+  if (!volume_path) return QList<QUrl>();
 
   QString path = QString::fromUtf8([[volume_path path] UTF8String]);
   QUrl ret = MakeUrlFromLocalPath(path);
@@ -850,13 +875,15 @@ QVariantList MacDeviceLister::DeviceIcons(const QString& serial) {
     bsd_name = current_devices_[serial];
   }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return QVariantList();
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return QVariantList();
 
   ScopedIOObject device(DADiskCopyIOMedia(disk.get()));
   QString icon = GetIconForDevice(device.get());
 
-  scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk));
+  scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk.get()));
   scoped_nsobject<NSURL> volume_path(
       [[properties objectForKey:(NSString*)kDADiskDescriptionVolumePathKey] copy]);
 
@@ -909,18 +936,16 @@ quint64 MacDeviceLister::DeviceCapacity(const QString& serial) {
     bsd_name = current_devices_[serial];
   }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return 0;
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return 0;
 
-  io_object_t device = DADiskCopyIOMedia(disk);
+  ScopedIOObject device(DADiskCopyIOMedia(disk.get()));
+  if (!device.get()) return 0;
 
-  NSNumber* capacity = (NSNumber*)GetPropertyForDevice(device, CFSTR("Size"));
-
-  quint64 ret = [capacity unsignedLongLongValue];
-
-  IOObjectRelease(device);
-
-  return ret;
+  scoped_nsobject<NSNumber> capacity((NSNumber*)GetPropertyForDevice(device.get(), CFSTR("Size")));
+  return capacity ? [capacity unsignedLongLongValue] : 0;
 }
 
 quint64 MacDeviceLister::DeviceFreeSpace(const QString& serial) {
@@ -935,12 +960,16 @@ quint64 MacDeviceLister::DeviceFreeSpace(const QString& serial) {
     bsd_name = current_devices_[serial];
   }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
+  if (!session) return 0;
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
+  if (!disk) return 0;
 
-  scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk));
+  scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk.get()));
+  if (!properties) return 0;
   scoped_nsobject<NSURL> volume_path(
       [[properties objectForKey:(NSString*)kDADiskDescriptionVolumePathKey] copy]);
+  if (!volume_path) return 0;
 
   NSNumber* value = nil;
   NSError* error = nil;
@@ -969,8 +998,9 @@ void MacDeviceLister::UnmountDevice(const QString& serial) {
   if (!loop_session_ || bsd_name.isEmpty()) return;
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, loop_session_, bsd_name.toLatin1().constData()));
+  if (!disk) return;
 
-  DADiskUnmount(disk, kDADiskUnmountOptionDefault, &DiskUnmountCallback, this);
+  DADiskUnmount(disk.get(), kDADiskUnmountOptionDefault, &DiskUnmountCallback, this);
 }
 
 void MacDeviceLister::DiskUnmountCallback(DADiskRef disk, DADissenterRef dissenter, void* context) {
