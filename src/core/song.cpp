@@ -759,32 +759,34 @@ void Song::InitFromItdb(const Itdb_Track* track, const QString& prefix) {
 }
 
 void Song::ToItdb(Itdb_Track* track) const {
-  track->title = strdup(d->title_.toUtf8().constData());
-  track->album = strdup(d->album_.toUtf8().constData());
-  track->artist = strdup(d->artist_.toUtf8().constData());
-  track->albumartist = strdup(d->albumartist_.toUtf8().constData());
-  track->composer = strdup(d->composer_.toUtf8().constData());
-  track->grouping = strdup(d->grouping_.toUtf8().constData());
-  track->track_nr = d->track_;
-  track->cd_nr = d->disc_;
-  track->BPM = d->bpm_;
-  track->year = d->year_;
-  track->genre = strdup(d->genre_.toUtf8().constData());
-  track->comment = strdup(d->comment_.toUtf8().constData());
+  // libgpod frees track strings with g_free() and stores unsigned fields where
+  // Song's -1 sentinels would wrap, so use g_strdup() and clamp to >= 0.
+  track->title = g_strdup(d->title_.toUtf8().constData());
+  track->album = g_strdup(d->album_.toUtf8().constData());
+  track->artist = g_strdup(d->artist_.toUtf8().constData());
+  track->albumartist = g_strdup(d->albumartist_.toUtf8().constData());
+  track->composer = g_strdup(d->composer_.toUtf8().constData());
+  track->grouping = g_strdup(d->grouping_.toUtf8().constData());
+  track->track_nr = qMax(0, d->track_);
+  track->cd_nr = qMax(0, d->disc_);
+  track->BPM = d->bpm_ > 0 ? d->bpm_ : 0;
+  track->year = qMax(0, d->year_);
+  track->genre = g_strdup(d->genre_.toUtf8().constData());
+  track->comment = g_strdup(d->comment_.toUtf8().constData());
   track->compilation = d->compilation_;
-  track->tracklen = length_nanosec() / kNsecPerMsec;
-  track->bitrate = d->bitrate_;
-  track->samplerate = d->samplerate_;
-  track->time_modified = d->mtime_;
-  track->time_added = d->ctime_;
-  track->size = d->filesize_;
+  track->tracklen = length_nanosec() > 0 ? length_nanosec() / kNsecPerMsec : 0;
+  track->bitrate = qMax(0, d->bitrate_);
+  track->samplerate = qMax(0, d->samplerate_);
+  track->time_modified = qMax<qint64>(0, d->mtime_);
+  track->time_added = qMax<qint64>(0, d->ctime_);
+  track->size = qMax<qint64>(0, d->filesize_);
   track->type1 = 0;
   track->type2 = d->filetype_ == Type_Mp4 ? 0 : 1;
-  track->mediatype = 1;              // Audio
-  track->rating = d->rating_ * 100;  // 100 = 20 * 5 stars
-  track->playcount = d->playcount_;
-  track->skipcount = d->skipcount_;
-  track->time_played = d->lastplayed_;
+  track->mediatype = 1;                                   // Audio
+  track->rating = d->rating_ > 0 ? d->rating_ * 100 : 0;  // 100 = 20 * 5 stars
+  track->playcount = qMax(0, d->playcount_);
+  track->skipcount = qMax(0, d->skipcount_);
+  track->time_played = qMax(0, d->lastplayed_);
 }
 #endif
 
