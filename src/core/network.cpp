@@ -185,7 +185,22 @@ RedirectFollower::RedirectFollower(QNetworkReply* first_reply,
     : QObject(nullptr),
       current_reply_(first_reply),
       redirects_remaining_(max_redirects) {
-  ConnectReply(first_reply);
+  if (first_reply) {
+    ConnectReply(first_reply);
+  }
+}
+
+RedirectFollower::~RedirectFollower() {
+  if (current_reply_) {
+    // Disconnect first so abort() cannot trigger slots during destruction,
+    // and defer reply deletion in case NAM or callers still hold references.
+    current_reply_->disconnect(this);
+    if (current_reply_->isRunning()) {
+      current_reply_->abort();
+    }
+    current_reply_->deleteLater();
+    current_reply_.clear();
+  }
 }
 
 void RedirectFollower::ConnectReply(QNetworkReply* reply) {
@@ -200,6 +215,8 @@ void RedirectFollower::ConnectReply(QNetworkReply* reply) {
 }
 
 void RedirectFollower::ReadyRead() {
+  if (!current_reply_) return;
+
   // Don't re-emit this signal for redirect replies.
   if (current_reply_->attribute(QNetworkRequest::RedirectionTargetAttribute)
           .isValid()) {
@@ -210,25 +227,41 @@ void RedirectFollower::ReadyRead() {
 }
 
 void RedirectFollower::ReplyFinished() {
-  current_reply_->deleteLater();
+  // Snapshot and disconnect before scheduling deletion or issuing a redirect,
+  // so re-entrant signals cannot replace current_reply_ mid-method or fire
+  // stale handlers on the completed reply.
+  QNetworkReply* old_reply = current_reply_.data();
+  if (!old_reply) return;
 
-  if (current_reply_->attribute(QNetworkRequest::RedirectionTargetAttribute)
-          .isValid()) {
+  old_reply->disconnect(this);
+  old_reply->deleteLater();
+
+  const QVariant redirect_target =
+      old_reply->attribute(QNetworkRequest::RedirectionTargetAttribute);
+  if (redirect_target.isValid()) {
     if (redirects_remaining_-- == 0) {
       emit finished();
       return;
     }
 
-    const QUrl next_url = current_reply_->url().resolved(
-        current_reply_->attribute(QNetworkRequest::RedirectionTargetAttribute)
-            .toUrl());
+    const QUrl next_url = old_reply->url().resolved(redirect_target.toUrl());
 
-    QNetworkRequest req(current_reply_->request());
+    QNetworkRequest req(old_reply->request());
     req.setUrl(next_url);
 
-    current_reply_ = current_reply_->manager()->get(req);
-    ConnectReply(current_reply_);
-    return;
+    QNetworkAccessManager* manager = old_reply->manager();
+    if (!manager) {
+      // Emit finished() so callers don't hang if the NAM was already destroyed.
+      emit finished();
+      return;
+    }
+
+    current_reply_ = manager->get(req);
+    if (current_reply_) {
+      ConnectReply(current_reply_);
+      return;
+    }
+    // Fall through to emit finished() if get() failed to create a reply.
   }
 
   emit finished();
