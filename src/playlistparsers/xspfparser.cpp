@@ -72,8 +72,10 @@ Song XSPFParser::ParseTrack(QXmlStreamReader* reader, const QDir& dir) const {
         } else if (name == QLatin1String("duration")) {  // in milliseconds.
           const QString duration = reader->readElementText();
           bool ok = false;
-          nanosec = duration.toInt(&ok) * kNsecPerMsec;
-          if (!ok) {
+          // Parse as 64-bit to avoid int overflow on long durations and reject
+          // negative values.
+          nanosec = duration.toLongLong(&ok) * kNsecPerMsec;
+          if (!ok || nanosec < 0) {
             nanosec = -1;
           }
         } else if (name == QLatin1String("trackNum")) {
