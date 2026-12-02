@@ -59,6 +59,9 @@ class IncomingDataParser : public QObject {
   void SetShuffleMode(PlaylistSequence::ShuffleMode mode);
   void InsertSongs(int id, const SongList& songs, int pos, bool play_now,
                    bool enqueue, bool enqueue_next);
+  void InsertSongsInNewPlaylist(const QString& name, const SongList& songs,
+                                int pos, bool play_now, bool enqueue,
+                                bool enqueue_next);
   void RemoveSongs(int id, const QList<int>& indices);
   void SeekTo(int seconds);
   void SendLibrary(RemoteClient* client);
