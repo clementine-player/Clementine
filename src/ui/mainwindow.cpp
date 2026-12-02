@@ -1317,8 +1317,8 @@ void MainWindow::ScrobbleButtonVisibilityChanged(bool value) {
   // when you reshow the buttons
   if (value) {
     // check if the song was scrobbled
-    if (app_->playlist_manager()->active()->get_lastfm_status() ==
-        Playlist::LastFM_Scrobbled) {
+    Playlist* active = app_->playlist_manager()->active();
+    if (active && active->get_lastfm_status() == Playlist::LastFM_Scrobbled) {
       ui_->action_toggle_scrobbling->setIcon(
           IconLoader::Load("as", IconLoader::Lastfm));
     } else {
@@ -2621,7 +2621,7 @@ void MainWindow::DeleteFinished(const SongList& songs_with_errors) {
   if (songs_with_errors.isEmpty()) {
     qLog(Debug) << "Finished deleting songs";
     Playlist* activePlaylist = app_->playlist_manager()->active();
-    if (activePlaylist->id() != -1) {
+    if (activePlaylist && activePlaylist->id() != -1) {
       activePlaylist->RemoveUnavailableSongs();
       qLog(Debug) << "Found active playlist and removed unavailable songs";
     }
