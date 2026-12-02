@@ -42,8 +42,10 @@ class ThreadSafeNetworkDiskCache : public QAbstractNetworkCache {
   void clear();
 
  private:
+  // Serializes disk access to the shared cache directory across threads.
   static QMutex sMutex;
-  static QNetworkDiskCache* sCache;
+  // Owned per instance so QObject thread affinity matches the caller's NAM.
+  QNetworkDiskCache* cache_;
 };
 
 class NetworkAccessManager : public QNetworkAccessManager {

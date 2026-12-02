@@ -30,58 +30,55 @@
 #include "utilities.h"
 
 QMutex ThreadSafeNetworkDiskCache::sMutex;
-QNetworkDiskCache* ThreadSafeNetworkDiskCache::sCache = nullptr;
 
 ThreadSafeNetworkDiskCache::ThreadSafeNetworkDiskCache(QObject* parent)
-    : QAbstractNetworkCache(parent) {
-  QMutexLocker l(&sMutex);
-  if (!sCache) {
-    sCache = new QNetworkDiskCache;
-    sCache->setCacheDirectory(
-        Utilities::GetConfigPath(Utilities::Path_NetworkCache));
-  }
+    : QAbstractNetworkCache(parent), cache_(new QNetworkDiskCache(this)) {
+  // Each instance owns a QNetworkDiskCache on its own thread instead of
+  // sharing one cross-thread QObject; sMutex still guards the shared disk dir.
+  cache_->setCacheDirectory(
+      Utilities::GetConfigPath(Utilities::Path_NetworkCache));
 }
 
 qint64 ThreadSafeNetworkDiskCache::cacheSize() const {
   QMutexLocker l(&sMutex);
-  return sCache->cacheSize();
+  return cache_->cacheSize();
 }
 
 QIODevice* ThreadSafeNetworkDiskCache::data(const QUrl& url) {
   QMutexLocker l(&sMutex);
-  return sCache->data(url);
+  return cache_->data(url);
 }
 
 void ThreadSafeNetworkDiskCache::insert(QIODevice* device) {
   QMutexLocker l(&sMutex);
-  sCache->insert(device);
+  cache_->insert(device);
 }
 
 QNetworkCacheMetaData ThreadSafeNetworkDiskCache::metaData(const QUrl& url) {
   QMutexLocker l(&sMutex);
-  return sCache->metaData(url);
+  return cache_->metaData(url);
 }
 
 QIODevice* ThreadSafeNetworkDiskCache::prepare(
     const QNetworkCacheMetaData& metaData) {
   QMutexLocker l(&sMutex);
-  return sCache->prepare(metaData);
+  return cache_->prepare(metaData);
 }
 
 bool ThreadSafeNetworkDiskCache::remove(const QUrl& url) {
   QMutexLocker l(&sMutex);
-  return sCache->remove(url);
+  return cache_->remove(url);
 }
 
 void ThreadSafeNetworkDiskCache::updateMetaData(
     const QNetworkCacheMetaData& metaData) {
   QMutexLocker l(&sMutex);
-  sCache->updateMetaData(metaData);
+  cache_->updateMetaData(metaData);
 }
 
 void ThreadSafeNetworkDiskCache::clear() {
   QMutexLocker l(&sMutex);
-  sCache->clear();
+  cache_->clear();
 }
 
 NetworkAccessManager::NetworkAccessManager(QObject* parent)
