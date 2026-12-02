@@ -228,9 +228,10 @@ float AlbumCoverFetcherSearch::ScoreImage(const QImage& image) const {
       std::sqrt(static_cast<float>(image.width() * image.height())) /
       kTargetSize;
 
-  // A 1:1 image scores 1.0, anything else scores less
+  // A 1:1 image scores 1.0, anything else scores less (use std::abs so wide
+  // landscape images do not get a negative penalty and score above 1.0).
   const float aspect_score =
-      1.0 - static_cast<float>(image.height() - image.width()) /
+      1.0 - static_cast<float>(std::abs(image.height() - image.width())) /
                 std::max(image.height(), image.width());
 
   return size_score + aspect_score;
