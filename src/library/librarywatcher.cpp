@@ -200,8 +200,9 @@ SubdirectoryList LibraryWatcher::ScanTransaction::GetImmediateSubdirs(
 
   SubdirectoryList ret;
   for (const Subdirectory& subdir : known_subdirs_) {
-    if (subdir.path.left(subdir.path.lastIndexOf(QDir::separator())) == path &&
-        subdir.mtime != 0) {
+    // Subdir paths always use '/' separators even on Windows where
+    // QDir::separator() is '\\'.
+    if (DirectoryPart(subdir.path) == path && subdir.mtime != 0) {
       ret << subdir;
     }
   }
