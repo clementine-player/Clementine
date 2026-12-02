@@ -975,7 +975,7 @@ GstEngine::PluginDetailsList GstEngine::GetPluginList(
   return ret;
 }
 
-shared_ptr<GstEnginePipeline> GstEngine::CreatePipeline() {
+shared_ptr<GstEnginePipeline> GstEngine::CreatePipeline(bool attach_consumers) {
   EnsureInitialised();
 
   shared_ptr<GstEnginePipeline> ret(new GstEnginePipeline(this));
@@ -1001,9 +1001,11 @@ shared_ptr<GstEnginePipeline> GstEngine::CreatePipeline() {
   ret->set_sample_rate(sample_rate_);
   ret->set_format(format_);
 
-  ret->AddBufferConsumer(this);
-  for (BufferConsumer* consumer : buffer_consumers_) {
-    ret->AddBufferConsumer(consumer);
+  if (attach_consumers) {
+    ret->AddBufferConsumer(this);
+    for (BufferConsumer* consumer : buffer_consumers_) {
+      ret->AddBufferConsumer(consumer);
+    }
   }
 
   connect(ret.get(), SIGNAL(EndOfStreamReached(int, bool)),
@@ -1021,8 +1023,9 @@ shared_ptr<GstEnginePipeline> GstEngine::CreatePipeline() {
 }
 
 shared_ptr<GstEnginePipeline> GstEngine::CreatePipeline(
-    const MediaPlaybackRequest& req, qint64 end_nanosec) {
-  shared_ptr<GstEnginePipeline> ret = CreatePipeline();
+    const MediaPlaybackRequest& req, qint64 end_nanosec,
+    bool attach_consumers) {
+  shared_ptr<GstEnginePipeline> ret = CreatePipeline(attach_consumers);
 
   if (req.url_.scheme() == "hypnotoad") {
     if (!ret->InitFromString(kHypnotoadPipeline)) {
@@ -1076,7 +1079,7 @@ void GstEngine::BackgroundStreamPlayDone(GstStateChangeReturn ret,
 }
 
 int GstEngine::AddBackgroundStream(const QUrl& url) {
-  shared_ptr<GstEnginePipeline> pipeline = CreatePipeline(url, 0);
+  shared_ptr<GstEnginePipeline> pipeline = CreatePipeline(url, 0, false);
   if (!pipeline) {
     return -1;
   }
@@ -1091,6 +1094,7 @@ void GstEngine::StopBackgroundStream(int id) {
 
 void GstEngine::BackgroundStreamFinished() {
   GstEnginePipeline* pipeline = qobject_cast<GstEnginePipeline*>(sender());
+  if (!pipeline) return;
   pipeline->SetNextReq(pipeline->url(), 0, 0);
 }
 
