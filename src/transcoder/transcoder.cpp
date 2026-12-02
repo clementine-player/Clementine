@@ -646,10 +646,18 @@ QMap<QUrl, float> Transcoder::GetProgress() const {
     gint64 position = 0;
     gint64 duration = 0;
 
-    gst_element_query_position(state->Pipeline(), GST_FORMAT_TIME, &position);
-    gst_element_query_duration(state->Pipeline(), GST_FORMAT_TIME, &duration);
-
-    ret[state->job_.input] = float(position) / duration;
+    // Guard against un-prerolled pipelines or live streams where queries
+    // fail or duration <= 0 (which would produce NaN/Inf progress).
+    if (gst_element_query_position(state->Pipeline(), GST_FORMAT_TIME,
+                                   &position) &&
+        gst_element_query_duration(state->Pipeline(), GST_FORMAT_TIME,
+                                   &duration) &&
+        duration > 0 && position >= 0) {
+      ret[state->job_.input] =
+          qBound(0.0f, static_cast<float>(position) / duration, 1.0f);
+    } else {
+      ret[state->job_.input] = 0.0f;
+    }
   }
 
   return ret;
