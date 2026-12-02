@@ -64,12 +64,16 @@ class MoodbarLoader : public QObject {
  private:
   QNetworkDiskCache* cache_;
   QThread* thread_;
+  QObject* thread_anchor_;
 
   const int kMaxActiveRequests;
 
   QMap<QUrl, MoodbarPipeline*> requests_;
   QList<QUrl> queued_requests_;
   QSet<QUrl> active_requests_;
+  // Tracks live pipelines on the main thread so ~MoodbarLoader() can delete
+  // them on thread_ without racing against thread_-side deletions.
+  QList<MoodbarPipeline*> pipelines_;
 
   bool save_alongside_originals_;
   bool disable_moodbar_calculation_;
