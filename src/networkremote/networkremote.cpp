@@ -562,6 +562,7 @@ void NetworkRemote::PublishServing(const QList<QHostAddress>& listening) {
   RendererRegistry::Serving serving;
   serving.enabled = running_;
   serving.port = listening.isEmpty() ? 0 : port_;
+  serving.configured_port = running_ ? port_ : 0;
   if (!listen_on_all_addresses_) serving.addresses = listening;
   serving.only_local = only_non_public_ip_;
 
