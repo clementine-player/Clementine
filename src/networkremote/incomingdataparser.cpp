@@ -36,6 +36,8 @@
 
 IncomingDataParser::IncomingDataParser(Application* app)
     : app_(app),
+      doubleclick_playlist_addmode_(MainWindow::PlaylistAddBehaviour_Play),
+      streaming_enabled_(false),
       song_loader_(
           new RemoteSongLoader(app->library_backend(), app->player())) {
   // load settings initially and sign up for updates
@@ -59,11 +61,7 @@ IncomingDataParser::IncomingDataParser(Application* app)
   connect(this, SIGNAL(PlayAt(int, Engine::TrackChangeFlags, bool)), player,
           SLOT(PlayAt(int, Engine::TrackChangeFlags, bool)));
   connect(this, SIGNAL(SeekTo(int)), player, SLOT(SeekTo(int)));
-  connect(this, SIGNAL(Enque(int, int)), playlist_manager,
-          SLOT(Enque(int, int)));
 
-  connect(this, SIGNAL(SetActivePlaylist(int)), playlist_manager,
-          SLOT(SetActivePlaylist(int)));
   connect(this, SIGNAL(ShuffleCurrent()), playlist_manager,
           SLOT(ShuffleCurrent()));
   connect(this, SIGNAL(SetRepeatMode(PlaylistSequence::RepeatMode)),
@@ -113,25 +111,21 @@ void IncomingDataParser::ReloadSettings() {
           .toInt());
 }
 
-bool IncomingDataParser::close_connection() { return close_connection_; }
-
 void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
-  close_connection_ = false;
   RemoteClient* client = qobject_cast<RemoteClient*>(sender());
+  // Drop queued Parse signals arriving after a client started closing.
+  if (!client || client->is_closing()) return;
 
   // Now check what's to do
   switch (msg.type()) {
     case cpb::remote::CONNECT:
       ClientConnect(msg, client);
       break;
-    case cpb::remote::DISCONNECT:
-      close_connection_ = true;
-      break;
     case cpb::remote::REQUEST_PLAYLISTS:
-      SendPlaylists(msg);
+      SendPlaylists(client, msg);
       break;
     case cpb::remote::REQUEST_PLAYLIST_SONGS:
-      GetPlaylistSongs(msg);
+      GetPlaylistSongs(client, msg);
       break;
     case cpb::remote::SET_VOLUME:
       emit SetVolume(msg.request_set_volume().volume());
@@ -190,21 +184,22 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
     case cpb::remote::LOVE:
       emit Love();
       break;
-    case cpb::remote::BAN:
-      emit Ban();
-      break;
     case cpb::remote::GET_LYRICS:
       emit GetLyrics();
       break;
-    case cpb::remote::DOWNLOAD_SONGS:
-      client->song_sender()->SendSongs(msg.request_download_songs());
+    case cpb::remote::DOWNLOAD_SONGS: {
+      // Snapshot current song and playlist state on the main thread first.
+      const std::string data = msg.request_download_songs().SerializeAsString();
+      emit DownloadSongsRequested(client->id(),
+                                  QByteArray(data.data(), data.size()));
       break;
+    }
     case cpb::remote::SONG_OFFER_RESPONSE:
       client->song_sender()->ResponseSongOffer(
           msg.response_song_offer().accepted());
       break;
     case cpb::remote::GET_LIBRARY:
-      emit SendLibrary(client);
+      emit SendLibrary(client->id());
       break;
     case cpb::remote::RATE_SONG:
       RateSong(msg);
@@ -215,13 +210,13 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
     case cpb::remote::REQUEST_FILES:
       emit SendListFiles(
           QString::fromStdString(msg.request_list_files().relative_path()),
-          client);
+          client->id());
       break;
     case cpb::remote::APPEND_FILES:
       AppendFilesToPlaylist(msg);
       break;
     case cpb::remote::REQUEST_SAVED_RADIOS:
-      emit SendSavedRadios(client);
+      emit SendSavedRadios(client->id());
       break;
 
     case cpb::remote::RENDERER_STATUS:
@@ -265,34 +260,17 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
   }
 }
 
-void IncomingDataParser::GetPlaylistSongs(const cpb::remote::Message& msg) {
-  emit SendPlaylistSongs(msg.request_playlist_songs().id());
+void IncomingDataParser::GetPlaylistSongs(RemoteClient* client,
+                                          const cpb::remote::Message& msg) {
+  emit SendPlaylistSongs(client->id(), msg.request_playlist_songs().id());
 }
 
 void IncomingDataParser::ChangeSong(const cpb::remote::Message& msg) {
-  // Get the first entry and check if there is a song
   const cpb::remote::RequestChangeSong& request = msg.request_change_song();
-
-  // Check if we need to change the playlist
-  if (request.playlist_id() != app_->playlist_manager()->active_id()) {
-    emit SetActivePlaylist(request.playlist_id());
-  }
-
-  switch (doubleclick_playlist_addmode_) {
-    // Play the selected song
-    case MainWindow::PlaylistAddBehaviour_Play:
-      emit PlayAt(request.song_index(), Engine::Manual, false);
-      break;
-
-    // Enque the selected song
-    case MainWindow::PlaylistAddBehaviour_Enqueue:
-      emit Enque(request.playlist_id(), request.song_index());
-      if (app_->player()->GetState() != Engine::Playing) {
-        emit PlayAt(request.song_index(), Engine::Manual, false);
-      }
-
-      break;
-  }
+  const bool enqueue_mode =
+      doubleclick_playlist_addmode_ == MainWindow::PlaylistAddBehaviour_Enqueue;
+  emit ChangeSongRequested(request.playlist_id(), request.song_index(),
+                           enqueue_mode);
 }
 
 void IncomingDataParser::SetRepeatMode(const cpb::remote::Repeat& repeat) {
@@ -408,20 +386,19 @@ void IncomingDataParser::InsertUrls(const cpb::remote::Message& msg) {
 void IncomingDataParser::RemoveSongs(const cpb::remote::Message& msg) {
   const cpb::remote::RequestRemoveSongs& request = msg.request_remove_songs();
 
-  // Extract urls
+  // Extract indices
   QList<int> songs;
   for (int i = 0; i < request.songs().size(); i++) {
     songs.append(request.songs(i));
   }
 
-  // Insert the urls
   emit RemoveSongs(request.playlist_id(), songs);
 }
 
 void IncomingDataParser::ClientConnect(const cpb::remote::Message& msg,
                                        RemoteClient* client) {
-  // Always sned the Clementine infos
-  emit SendClementineInfo();
+  // Always send the Clementine info
+  emit SendClementineInfo(client->id());
 
   if (streaming_enabled_ && msg.request_connect().has_renderer()) {
     const std::string caps =
@@ -436,20 +413,18 @@ void IncomingDataParser::ClientConnect(const cpb::remote::Message& msg,
   if (!client->isDownloader()) {
     if (!msg.request_connect().has_send_playlist_songs()  // legacy
         || msg.request_connect().send_playlist_songs()) {
-      emit SendFirstData(true);
+      emit SendFirstData(client->id(), true);
     } else {
-      emit SendFirstData(false);
+      emit SendFirstData(client->id(), false);
     }
   }
 }
 
-void IncomingDataParser::SendPlaylists(const cpb::remote::Message& msg) {
-  if (!msg.has_request_playlists() ||
-      !msg.request_playlists().include_closed()) {
-    emit SendAllActivePlaylists();
-  } else {
-    emit SendAllPlaylists();
-  }
+void IncomingDataParser::SendPlaylists(RemoteClient* client,
+                                       const cpb::remote::Message& msg) {
+  const bool include_closed =
+      msg.has_request_playlists() && msg.request_playlists().include_closed();
+  emit SendPlaylistsRequested(client->id(), include_closed);
 }
 
 void IncomingDataParser::OpenPlaylist(const cpb::remote::Message& msg) {
@@ -489,8 +464,8 @@ void IncomingDataParser::RateSong(const cpb::remote::Message& msg) {
 
 void IncomingDataParser::GlobalSearch(RemoteClient* client,
                                       const cpb::remote::Message& msg) {
-  emit DoGlobalSearch(QStringFromStdString(msg.request_global_search().query()),
-                      client);
+  emit DoGlobalSearch(
+      client->id(), QStringFromStdString(msg.request_global_search().query()));
 }
 
 bool IncomingDataParser::MayAdd(const QUrl& url) const {
@@ -565,11 +540,8 @@ void IncomingDataParser::AppendFilesToPlaylist(
 
   // A file can be a playlist file, whose entries are checked as they're
   // loaded.
-  const bool playing = app_->player()->GetState() == Engine::Playing;
-  if (!req_append.has_new_playlist_name() && req_append.has_playlist_id() &&
-      !playing) {
-    // as me may play the song, we change the current playlist
-    emit SetCurrentPlaylist(req_append.playlist_id());
+  if (!req_append.has_new_playlist_name() && req_append.has_playlist_id()) {
+    emit SetCurrentPlaylistIfNotPlaying(req_append.playlist_id());
   }
   song_loader_->Load(urls, AcceptSong(), this,
                      [this, req_append](const SongList& songs) {

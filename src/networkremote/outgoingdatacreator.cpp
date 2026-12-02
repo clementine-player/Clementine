@@ -17,28 +17,25 @@
 
 #include "outgoingdatacreator.h"
 
+#include <QBuffer>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QMutexLocker>
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
-#include <memory>
 #include <cmath>
 
 #include "core/database.h"
 #include "core/logging.h"
 #include "core/timeconstants.h"
 #include "core/utilities.h"
-#include "globalsearch/librarysearchprovider.h"
-#include "internet/core/internetmodel.h"
-#include "internet/internetradio/savedradio.h"
 #include "library/librarybackend.h"
 #include "networkremote.h"
 #include "networkremote/remotefiles.h"
 #include "networkremote/sync/serverid.h"
 #include "networkremote/sync/syncsong.h"
-#include "ui/iconloader.h"
 
 const quint32 OutgoingDataCreator::kFileChunkSize = 100000;  // in Bytes
 
@@ -65,11 +62,23 @@ struct ScopedDetach {
 }  // namespace
 
 OutgoingDataCreator::OutgoingDataCreator(Application* app)
-    : app_(app), aww_(false), lyrics_fetcher_(nullptr) {
-  // Create Keep Alive Timer
-  keep_alive_timer_ = new QTimer(this);
+    : app_(app),
+      clients_(nullptr),
+      current_row_(-1),
+      current_downloadability_(cpb::remote::DOWNLOADABILITY_UNSPECIFIED),
+      last_state_(Engine::Empty),
+      keep_alive_timer_(new QTimer(this)),
+      track_position_timer_(new QTimer(this)),
+      keep_alive_timeout_(10000),
+      last_track_position_(0),
+      aww_(false),
+      allow_downloads_(false),
+      streaming_enabled_(false),
+      sync_enabled_(false),
+      lyrics_fetcher_(nullptr) {
   connect(keep_alive_timer_, SIGNAL(timeout()), this, SLOT(SendKeepAlive()));
-  keep_alive_timeout_ = 10000;
+  connect(track_position_timer_, SIGNAL(timeout()), this,
+          SLOT(UpdateTrackPosition()));
 }
 
 OutgoingDataCreator::~OutgoingDataCreator() {}
@@ -80,28 +89,55 @@ void OutgoingDataCreator::SetClients(QList<RemoteClient*>* clients) {
   // Default: every 10 seconds
   keep_alive_timer_->start(keep_alive_timeout_);
 
-  // Create the song position timer
-  track_position_timer_ = new QTimer(this);
-  connect(track_position_timer_, SIGNAL(timeout()), this,
-          SLOT(UpdateTrackPosition()));
-
   // Created here, in the remote's thread, where its replies arrive.
   if (!lyrics_fetcher_) {
     lyrics_fetcher_ = new LyricsFetcher(this);
     connect(lyrics_fetcher_, &LyricsFetcher::Finished, this,
             &OutgoingDataCreator::SendLyrics);
   }
+}
 
-  // Setup global search
-  app_->global_search()->ReloadSettings();
+RemoteClient* OutgoingDataCreator::FindClient(int client_id) const {
+  if (!clients_) return nullptr;
+  for (RemoteClient* client : *clients_) {
+    if (client->id() == client_id) return client;
+  }
+  return nullptr;
+}
 
-  connect(app_->global_search(),
-          SIGNAL(ResultsAvailable(int, SearchProvider::ResultList)),
-          SLOT(ResultsAvailable(int, SearchProvider::ResultList)),
-          Qt::QueuedConnection);
+void OutgoingDataCreator::SendDataToClient(int client_id,
+                                           cpb::remote::Message* msg) {
+  RemoteClient* client = FindClient(client_id);
+  if (!client || client->is_closing() || client->isDownloader()) return;
+  if (client->State() == QTcpSocket::ConnectedState) {
+    client->SendData(msg);
+  }
+}
 
-  connect(app_->global_search(), SIGNAL(SearchFinished(int)),
-          SLOT(SearchFinished(int)), Qt::QueuedConnection);
+void OutgoingDataCreator::SendRawToClient(int client_id,
+                                          const QByteArray& serialized_proto) {
+  RemoteClient* client = FindClient(client_id);
+  if (!client || client->is_closing() || client->isDownloader()) return;
+  if (client->State() == QTcpSocket::ConnectedState) {
+    client->SendRaw(serialized_proto);
+  }
+}
+
+void OutgoingDataCreator::SendRawToAllClients(
+    const QByteArray& serialized_proto) {
+  if (!clients_ || clients_->empty()) return;
+
+  // Snapshot clients_ because writing can trigger disconnects that mutate it.
+  const QList<RemoteClient*> snapshot = *clients_;
+  for (RemoteClient* client : snapshot) {
+    if (!clients_->contains(client) || client->isDownloader() ||
+        client->is_closing()) {
+      continue;
+    }
+    if (client->State() == QTcpSocket::ConnectedState) {
+      client->SendRaw(serialized_proto);
+    }
+  }
 }
 
 void OutgoingDataCreator::SendDataToClients(cpb::remote::Message* msg) {
@@ -120,7 +156,8 @@ void OutgoingDataCreator::SendDataToClients(cpb::remote::Message* msg) {
   }
 }
 
-void OutgoingDataCreator::SendClementineInfo() {
+void OutgoingDataCreator::SendClementineInfo(int client_id,
+                                             Engine::State state) {
   // Create the general message and set the message type
   cpb::remote::Message msg;
   msg.set_type(cpb::remote::INFO);
@@ -128,7 +165,7 @@ void OutgoingDataCreator::SendClementineInfo() {
   // Now add the message specific data
   cpb::remote::ResponseClementineInfo* info =
       msg.mutable_response_clementine_info();
-  SetEngineState(info);
+  SetEngineState(state, info);
 
   // allowed extensions for REQUEST_FILES and LIST_FILES
   for (const QString& ext : files_music_extensions_)
@@ -149,12 +186,12 @@ void OutgoingDataCreator::SendClementineInfo() {
   if (sync_enabled_) {
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC);
   }
-  SendDataToClients(&msg);
+  SendDataToClient(client_id, &msg);
 }
 
 void OutgoingDataCreator::SetEngineState(
-    cpb::remote::ResponseClementineInfo* msg) {
-  switch (app_->player()->GetState()) {
+    Engine::State state, cpb::remote::ResponseClementineInfo* msg) {
+  switch (state) {
     case Engine::Idle:
       msg->set_state(cpb::remote::Idle);
       break;
@@ -171,137 +208,88 @@ void OutgoingDataCreator::SetEngineState(
   }
 }
 
-void OutgoingDataCreator::SendAllPlaylists() {
-  // Get all Playlists
-  PlaylistManager* playlist_manager = app_->playlist_manager();
-  int active_playlist = playlist_manager->active_id();
+void OutgoingDataCreator::SendFirstData(
+    int client_id, const Song& current_song, int current_row,
+    int current_downloadability, Engine::State state, int volume,
+    qint64 position_nanosec, const QByteArray& playlists_pb,
+    const QByteArray& playlist_songs_pb,
+    PlaylistSequence::RepeatMode repeat_mode,
+    PlaylistSequence::ShuffleMode shuffle_mode) {
+  RemoteClient* client = FindClient(client_id);
+  if (!client || client->is_closing() || client->isDownloader()) return;
 
-  // Create message
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::PLAYLISTS);
-
-  cpb::remote::ResponsePlaylists* playlists = msg.mutable_response_playlists();
-  playlists->set_include_closed(true);
-
-  // Get all playlists, even ones that are hidden in the UI.
-  for (const PlaylistBackend::Playlist& p :
-       app_->playlist_backend()->GetAllPlaylists()) {
-    bool playlist_open = playlist_manager->IsPlaylistOpen(p.id);
-    int item_count =
-        playlist_open ? playlist_manager->playlist(p.id)->rowCount() : 0;
-
-    // Create a new playlist
-    cpb::remote::Playlist* playlist = playlists->add_playlist();
-    playlist->set_name(DataCommaSizeFromQString(p.name));
-    playlist->set_id(p.id);
-    playlist->set_active((p.id == active_playlist));
-    playlist->set_item_count(item_count);
-    playlist->set_closed(!playlist_open);
-    playlist->set_favorite(p.favorite);
+  // Keep track of current song/state locally for kittens & position updates.
+  const QImage art = (current_song.url() == current_song_.url() || aww_)
+                         ? current_image_
+                         : QImage();
+  if (current_song.is_valid() || !current_song.url().isEmpty()) {
+    current_song_ = current_song;
+    current_row_ = current_row;
+    current_downloadability_ = current_downloadability;
   }
+  last_state_ = state;
 
-  SendDataToClients(&msg);
-}
-
-void OutgoingDataCreator::SendAllActivePlaylists() {
-  // Get all Playlists
-  QList<Playlist*> app_playlists = app_->playlist_manager()->GetAllPlaylists();
-  int active_playlist = app_->playlist_manager()->active_id();
-
-  // Create message
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::PLAYLISTS);
-
-  cpb::remote::ResponsePlaylists* playlists = msg.mutable_response_playlists();
-
-  QListIterator<Playlist*> it(app_playlists);
-  while (it.hasNext()) {
-    // Get the next Playlist
-    Playlist* p = it.next();
-    QString playlist_name = app_->playlist_manager()->GetPlaylistName(p->id());
-
-    // Create a new playlist
-    cpb::remote::Playlist* playlist = playlists->add_playlist();
-    playlist->set_name(DataCommaSizeFromQString(playlist_name));
-    playlist->set_id(p->id());
-    playlist->set_active((p->id() == active_playlist));
-    playlist->set_item_count(p->rowCount());
-    playlist->set_closed(false);
-    playlist->set_favorite(p->is_favorite());
+  cpb::remote::Message meta_msg;
+  meta_msg.set_type(cpb::remote::CURRENT_METAINFO);
+  cpb::remote::SongMetadata* meta =
+      meta_msg.mutable_response_current_metadata()->mutable_song_metadata();
+  CreateSong(current_song, art, current_row, meta);
+  if (NetworkRemote::MediaSyncEnabled() && meta->has_id() &&
+      current_downloadability != cpb::remote::DOWNLOADABILITY_UNSPECIFIED) {
+    meta->set_downloadable(
+        static_cast<cpb::remote::Downloadability>(current_downloadability));
   }
+  SendDataToClient(client_id, &meta_msg);
 
-  SendDataToClients(&msg);
-}
+  cpb::remote::Message vol_msg;
+  vol_msg.set_type(cpb::remote::SET_VOLUME);
+  vol_msg.mutable_request_set_volume()->set_volume(volume);
+  SendDataToClient(client_id, &vol_msg);
 
-void OutgoingDataCreator::ActiveChanged(Playlist* playlist) {
-  // Send the tracks of the active playlist
-  SendPlaylistSongs(playlist->id());
-
-  // Send the changed message after sending the playlist songs
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::ACTIVE_PLAYLIST_CHANGED);
-  msg.mutable_response_active_changed()->set_id(playlist->id());
-  SendDataToClients(&msg);
-}
-
-void OutgoingDataCreator::PlaylistAdded(int id, const QString& name,
-                                        bool favorite) {
-  SendAllActivePlaylists();
-}
-
-void OutgoingDataCreator::PlaylistDeleted(int id) { SendAllActivePlaylists(); }
-
-void OutgoingDataCreator::PlaylistClosed(int id) { SendAllActivePlaylists(); }
-
-void OutgoingDataCreator::PlaylistRenamed(int id, const QString& new_name) {
-  SendAllActivePlaylists();
-}
-
-void OutgoingDataCreator::SendFirstData(bool send_playlist_songs) {
-  Player* player = app_->player();
-  // First Send the current song
-  PlaylistItemPtr item = player->GetCurrentItem();
-  if (!item) {
-    qLog(Info) << "No current item found!";
-  }
-
-  CurrentSongChanged(current_song_, current_uri_, current_image_);
-
-  // then the current volume
-  VolumeChanged(player->GetVolume());
-
-  // Check if we need to start the track position timer
-  if (!track_position_timer_->isActive() &&
-      player->engine()->state() == Engine::Playing) {
+  if (!track_position_timer_->isActive() && state == Engine::Playing) {
     track_position_timer_->start(1000);
   }
 
-  // And the current track position
-  UpdateTrackPosition();
-
-  // And the current playlists
-  SendAllActivePlaylists();
-
-  // Send the tracks of the active playlist
-  if (send_playlist_songs) {
-    SendPlaylistSongs(app_->playlist_manager()->active_id());
+  // Current track position (unicast to joining client)
+  cpb::remote::Message pos_msg;
+  pos_msg.set_type(cpb::remote::UPDATE_TRACK_POSITION);
+  int position = static_cast<int>(std::floor(
+      static_cast<double>(qMax<qint64>(0, position_nanosec)) / kNsecPerSec +
+      0.5));
+  // Check length_nanosec() > 0 so streams with unknown length (-1) aren't
+  // clamped to last_track_position_.
+  if (current_song.length_nanosec() > 0 &&
+      position_nanosec > current_song.length_nanosec()) {
+    position = last_track_position_;
   }
+  pos_msg.mutable_response_update_track_position()->set_position(position);
+  SendDataToClient(client_id, &pos_msg);
 
-  // Send the current random and repeat mode
-  SendShuffleMode(app_->playlist_manager()->sequence()->shuffle_mode());
-  SendRepeatMode(app_->playlist_manager()->sequence()->repeat_mode());
+  if (!playlists_pb.isEmpty()) SendRawToClient(client_id, playlists_pb);
+  if (!playlist_songs_pb.isEmpty())
+    SendRawToClient(client_id, playlist_songs_pb);
 
-  // We send all first data
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::FIRST_DATA_SENT_COMPLETE);
-  SendDataToClients(&msg);
+  cpb::remote::Message shuffle_msg;
+  FillShuffleMessage(shuffle_mode, &shuffle_msg);
+  SendDataToClient(client_id, &shuffle_msg);
+
+  cpb::remote::Message repeat_msg;
+  FillRepeatMessage(repeat_mode, &repeat_msg);
+  SendDataToClient(client_id, &repeat_msg);
+
+  cpb::remote::Message done_msg;
+  done_msg.set_type(cpb::remote::FIRST_DATA_SENT_COMPLETE);
+  SendDataToClient(client_id, &done_msg);
 }
 
 void OutgoingDataCreator::CurrentSongChanged(const Song& song,
                                              const QString& uri,
-                                             const QImage& img) {
+                                             const QImage& img, int current_row,
+                                             int downloadability) {
   current_song_ = song;
   current_uri_ = uri;
+  current_row_ = current_row;
+  current_downloadability_ = downloadability;
 
   if (!aww_) {
     current_image_ = img;
@@ -316,10 +304,14 @@ void OutgoingDataCreator::SendSongMetadata() {
   msg.set_type(cpb::remote::CURRENT_METAINFO);
 
   // If there is no song, create an empty node, otherwise fill it with data
-  int i = app_->playlist_manager()->active()->current_row();
-  CreateSongForSync(
-      current_song_, current_image_, i,
-      msg.mutable_response_current_metadata()->mutable_song_metadata());
+  cpb::remote::SongMetadata* song_metadata =
+      msg.mutable_response_current_metadata()->mutable_song_metadata();
+  CreateSong(current_song_, current_image_, current_row_, song_metadata);
+  if (NetworkRemote::MediaSyncEnabled() && song_metadata->has_id() &&
+      current_downloadability_ != cpb::remote::DOWNLOADABILITY_UNSPECIFIED) {
+    song_metadata->set_downloadable(
+        static_cast<cpb::remote::Downloadability>(current_downloadability_));
+  }
 
   SendDataToClients(&msg);
 }
@@ -333,16 +325,6 @@ cpb::remote::Downloadability OutgoingDataCreator::DownloadabilityOf(
       return cpb::remote::DOWNLOADABILITY_NOT_DOWNLOADABLE;
   }
   return cpb::remote::DOWNLOADABILITY_UNSPECIFIED;
-}
-
-void OutgoingDataCreator::CreateSongForSync(
-    const Song& song, const QImage& art, int index,
-    cpb::remote::SongMetadata* song_metadata) const {
-  CreateSong(song, art, index, song_metadata);
-  if (NetworkRemote::MediaSyncEnabled() && song_metadata->has_id()) {
-    song_metadata->set_downloadable(
-        DownloadabilityOf(song, app_->player()->HandlerForUrl(song.url())));
-  }
 }
 
 void OutgoingDataCreator::CreateSong(const Song& song, const QImage& art,
@@ -410,47 +392,6 @@ void OutgoingDataCreator::VolumeChanged(int volume) {
   SendDataToClients(&msg);
 }
 
-void OutgoingDataCreator::SendPlaylistSongs(int id) {
-  // Get the PlaylistQByteArray(data.data(), data.size()
-  Playlist* playlist = app_->playlist_manager()->playlist(id);
-  if (!playlist) {
-    qLog(Info) << "Could not find playlist with id = " << id;
-    return;
-  }
-
-  // Create the message and the playlist
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::PLAYLIST_SONGS);
-
-  // Create the Response message
-  cpb::remote::ResponsePlaylistSongs* pb_response_playlist_songs =
-      msg.mutable_response_playlist_songs();
-
-  // Create a new playlist
-  cpb::remote::Playlist* pb_playlist =
-      pb_response_playlist_songs->mutable_requested_playlist();
-  pb_playlist->set_id(id);
-
-  // Send all songs
-  int index = 0;
-  SongList song_list = playlist->GetAllSongs();
-  QListIterator<Song> it(song_list);
-  QImage null_img;
-  while (it.hasNext()) {
-    Song song = it.next();
-    cpb::remote::SongMetadata* pb_song =
-        pb_response_playlist_songs->add_songs();
-    CreateSongForSync(song, null_img, index, pb_song);
-    ++index;
-  }
-  SendDataToClients(&msg);
-}
-
-void OutgoingDataCreator::PlaylistChanged(Playlist* playlist) {
-  // If a playlist changed, then send the new songs to the client
-  SendPlaylistSongs(playlist->id());
-}
-
 void OutgoingDataCreator::StateChanged(Engine::State state) {
   // Send state only if it changed
   // When selecting next song, StateChanged is emitted, but we already know
@@ -484,53 +425,62 @@ void OutgoingDataCreator::StateChanged(Engine::State state) {
   SendDataToClients(&msg);
 }
 
-void OutgoingDataCreator::SendRepeatMode(PlaylistSequence::RepeatMode mode) {
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::REPEAT);
+void OutgoingDataCreator::FillRepeatMessage(PlaylistSequence::RepeatMode mode,
+                                            cpb::remote::Message* msg) {
+  msg->set_type(cpb::remote::REPEAT);
 
   switch (mode) {
     case PlaylistSequence::Repeat_Off:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Off);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Off);
       break;
     case PlaylistSequence::Repeat_Track:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Track);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Track);
       break;
     case PlaylistSequence::Repeat_Album:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Album);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Album);
       break;
     case PlaylistSequence::Repeat_Playlist:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Playlist);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Playlist);
       break;
     case PlaylistSequence::Repeat_OneByOne:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_OneByOne);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_OneByOne);
       break;
     case PlaylistSequence::Repeat_Intro:
-      msg.mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Intro);
+      msg->mutable_repeat()->set_repeat_mode(cpb::remote::Repeat_Intro);
       break;
   }
+}
 
+void OutgoingDataCreator::SendRepeatMode(PlaylistSequence::RepeatMode mode) {
+  cpb::remote::Message msg;
+  FillRepeatMessage(mode, &msg);
   SendDataToClients(&msg);
+}
+
+void OutgoingDataCreator::FillShuffleMessage(PlaylistSequence::ShuffleMode mode,
+                                             cpb::remote::Message* msg) {
+  msg->set_type(cpb::remote::SHUFFLE);
+
+  switch (mode) {
+    case PlaylistSequence::Shuffle_Off:
+      msg->mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_Off);
+      break;
+    case PlaylistSequence::Shuffle_All:
+      msg->mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_All);
+      break;
+    case PlaylistSequence::Shuffle_InsideAlbum:
+      msg->mutable_shuffle()->set_shuffle_mode(
+          cpb::remote::Shuffle_InsideAlbum);
+      break;
+    case PlaylistSequence::Shuffle_Albums:
+      msg->mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_Albums);
+      break;
+  }
 }
 
 void OutgoingDataCreator::SendShuffleMode(PlaylistSequence::ShuffleMode mode) {
   cpb::remote::Message msg;
-  msg.set_type(cpb::remote::SHUFFLE);
-
-  switch (mode) {
-    case PlaylistSequence::Shuffle_Off:
-      msg.mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_Off);
-      break;
-    case PlaylistSequence::Shuffle_All:
-      msg.mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_All);
-      break;
-    case PlaylistSequence::Shuffle_InsideAlbum:
-      msg.mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_InsideAlbum);
-      break;
-    case PlaylistSequence::Shuffle_Albums:
-      msg.mutable_shuffle()->set_shuffle_mode(cpb::remote::Shuffle_Albums);
-      break;
-  }
-
+  FillShuffleMessage(mode, &msg);
   SendDataToClients(&msg);
 }
 
@@ -541,10 +491,21 @@ void OutgoingDataCreator::SendKeepAlive() {
 }
 
 void OutgoingDataCreator::UpdateTrackPosition() {
+  if (!clients_ || clients_->empty()) return;
+  // Query the main-thread engine only while an active client is connected.
+  for (RemoteClient* client : *clients_) {
+    if (!client->isDownloader() && !client->is_closing() &&
+        client->State() == QTcpSocket::ConnectedState) {
+      emit RequestTrackPosition();
+      return;
+    }
+  }
+}
+
+void OutgoingDataCreator::SendTrackPosition(qint64 position_nanosec) {
   cpb::remote::Message msg;
   msg.set_type(cpb::remote::UPDATE_TRACK_POSITION);
 
-  qint64 position_nanosec = app_->player()->engine()->position_nanosec();
   int position = static_cast<int>(std::floor(
       static_cast<double>(qMax<qint64>(0, position_nanosec)) / kNsecPerSec +
       0.5));
@@ -592,7 +553,8 @@ void OutgoingDataCreator::SendLyrics(int, const Lyrics& lyrics) {
   SendDataToClients(&msg);
 }
 
-void OutgoingDataCreator::SendLibrary(RemoteClient* client) {
+void OutgoingDataCreator::SendLibrary(int client_id) {
+  RemoteClient* client = FindClient(client_id);
   if (!client || client->is_closing()) return;
 
   // Get a temporary file name
@@ -707,93 +669,7 @@ void OutgoingDataCreator::SendKitten(const QImage& kitten) {
   }
 }
 
-void OutgoingDataCreator::DoGlobalSearch(const QString& query,
-                                         RemoteClient* client) {
-  int id = app_->global_search()->SearchAsync(query);
-
-  GlobalSearchRequest request(id, query, client);
-  global_search_result_map_.insert(id, request);
-
-  // Send status message
-  cpb::remote::Message msg;
-  cpb::remote::ResponseGlobalSearchStatus* status =
-      msg.mutable_response_global_search_status();
-
-  msg.set_type(cpb::remote::GLOBAL_SEARCH_STATUS);
-  status->set_id(id);
-  status->set_query(DataCommaSizeFromQString(query));
-  status->set_status(cpb::remote::GlobalSearchStarted);
-
-  client->SendData(&msg);
-
-  qLog(Debug) << "DoGlobalSearch" << id << query;
-}
-
-void OutgoingDataCreator::ResultsAvailable(
-    int id, const SearchProvider::ResultList& results) {
-  if (!global_search_result_map_.contains(id)) return;
-
-  GlobalSearchRequest search_request = global_search_result_map_.value(id);
-  RemoteClient* client = search_request.client_;
-  if (!client) {
-    // The client disconnected while the search was running.
-    global_search_result_map_.remove(id);
-    return;
-  }
-  QImage null_img;
-
-  cpb::remote::Message msg;
-  cpb::remote::ResponseGlobalSearch* response =
-      msg.mutable_response_global_search();
-
-  msg.set_type(cpb::remote::GLOBAL_SEARCH_RESULT);
-  response->set_id(search_request.id_);
-  response->set_query(DataCommaSizeFromQString(search_request.query_));
-  response->set_search_provider(
-      DataCommaSizeFromQString(results.first().provider_->name()));
-
-  // Append the icon
-  QImage icon_image(results.first().provider_->icon_as_image());
-  QByteArray byte_array;
-  QBuffer buf(&byte_array);
-  buf.open(QIODevice::WriteOnly);
-  icon_image.save(&buf, "PNG");
-  response->set_search_provider_icon(byte_array.constData(), byte_array.size());
-
-  for (const SearchProvider::Result& result : results) {
-    cpb::remote::SongMetadata* pb_song = response->add_song_metadata();
-    CreateSongForSync(result.metadata_, null_img, 0, pb_song);
-  }
-
-  client->SendData(&msg);
-
-  qLog(Debug) << "ResultsAvailable" << id << results.first().provider_->name()
-              << results.size();
-}
-
-void OutgoingDataCreator::SearchFinished(int id) {
-  if (!global_search_result_map_.contains(id)) return;
-
-  GlobalSearchRequest req = global_search_result_map_.take(id);
-  if (!req.client_) return;
-
-  // Send status message
-  cpb::remote::Message msg;
-  cpb::remote::ResponseGlobalSearchStatus* status =
-      msg.mutable_response_global_search_status();
-
-  msg.set_type(cpb::remote::GLOBAL_SEARCH_STATUS);
-  status->set_id(req.id_);
-  status->set_query(DataCommaSizeFromQString(req.query_));
-  status->set_status(cpb::remote::GlobalSearchFinished);
-
-  req.client_->SendData(&msg);
-
-  qLog(Debug) << "SearchFinished" << req.id_ << req.query_;
-}
-
-void OutgoingDataCreator::SendListFiles(QString relative_path,
-                                        RemoteClient* client) {
+void OutgoingDataCreator::SendListFiles(QString relative_path, int client_id) {
   cpb::remote::Message msg;
   msg.set_type(cpb::remote::LIST_FILES);
   cpb::remote::ResponseListFiles* files = msg.mutable_response_list_files();
@@ -827,25 +703,5 @@ void OutgoingDataCreator::SendListFiles(QString relative_path,
       break;
     }
   }
-  client->SendData(&msg);
-}
-
-void OutgoingDataCreator::SendSavedRadios(RemoteClient* client) {
-  cpb::remote::Message msg;
-  msg.set_type(cpb::remote::REQUEST_SAVED_RADIOS);
-
-  SavedRadio* radio_service = static_cast<SavedRadio*>(
-      InternetModel::ServiceByName(SavedRadio::kServiceName));
-  if (radio_service) {
-    cpb::remote::ResponseSavedRadios* radios =
-        msg.mutable_response_saved_radios();
-    for (const auto& stream : radio_service->Streams()) {
-      cpb::remote::Stream* pb_stream = radios->add_streams();
-      pb_stream->set_name(stream.name_.toStdString());
-      pb_stream->set_url(stream.url_.toString().toStdString());
-      if (!stream.url_logo_.isEmpty())
-        pb_stream->set_url_logo(stream.url_logo_.toString().toStdString());
-    }
-  }
-  client->SendData(&msg);
+  SendDataToClient(client_id, &msg);
 }
