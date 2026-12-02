@@ -21,10 +21,40 @@
 
 #include <QFile>
 #include <QUrl>
+#include <QUuid>
 
 #include "albumcoverexporter.h"
+#include "core/logging.h"
 #include "core/song.h"
 #include "core/tagreaderclient.h"
+
+namespace {
+
+bool BackupExistingCover(const QString& file, QString* backup_file) {
+  *backup_file =
+      file + ".bak-" + QUuid::createUuid().toString(QUuid::WithoutBraces);
+  if (QFile::rename(file, *backup_file)) return true;
+  backup_file->clear();
+  return false;
+}
+
+void FinalizeCoverBackup(const QString& file, const QString& backup_file,
+                         bool export_ok) {
+  if (backup_file.isEmpty()) return;
+  if (export_ok) {
+    QFile::remove(backup_file);
+    return;
+  }
+  // Remove any partial file left by the failed save/copy so QFile::rename()
+  // can restore the backup.
+  if (QFile::exists(file)) QFile::remove(file);
+  if (!QFile::rename(backup_file, file)) {
+    qLog(Warning) << "Failed to restore cover backup" << backup_file << "to"
+                  << file;
+  }
+}
+
+}  // namespace
 
 CoverExportRunnable::CoverExportRunnable(
     const AlbumCoverExport::DialogResult& dialog_result, const Song& song)
@@ -108,8 +138,7 @@ void CoverExportRunnable::ProcessAndExportCover() {
     return;
   }
 
-  // we're handling overwrite as remove + copy so we need to delete the old file
-  // first
+  QString backup_file;
   if (QFile::exists(new_file) &&
       dialog_result_.overwrite_ != AlbumCoverExport::OverwriteMode_None) {
     // if the mode is "overwrite smaller" then skip the cover if a bigger one
@@ -126,13 +155,17 @@ void CoverExportRunnable::ProcessAndExportCover() {
       }
     }
 
-    if (!QFile::remove(new_file)) {
+    // Move the existing cover aside rather than deleting it up front, so we
+    // can restore it if writing the replacement fails.
+    if (!BackupExistingCover(new_file, &backup_file)) {
       EmitCoverSkipped();
       return;
     }
   }
 
-  if (cover.save(new_file)) {
+  const bool ok = cover.save(new_file);
+  FinalizeCoverBackup(new_file, backup_file, ok);
+  if (ok) {
     EmitCoverExported();
   } else {
     EmitCoverSkipped();
@@ -156,32 +189,33 @@ void CoverExportRunnable::ExportCover() {
     return;
   }
 
-  // we're handling overwrite as remove + copy so we need to delete the old file
-  // first
+  QString backup_file;
   if (dialog_result_.overwrite_ != AlbumCoverExport::OverwriteMode_None &&
       QFile::exists(new_file)) {
-    if (!QFile::remove(new_file)) {
+    // Move the existing cover aside so failed export/copy can roll back.
+    if (!BackupExistingCover(new_file, &backup_file)) {
       EmitCoverSkipped();
       return;
     }
   }
 
+  bool ok = false;
   if (cover_path == Song::kEmbeddedCover) {
     // an embedded cover
     QImage embedded = TagReaderClient::Instance()->LoadEmbeddedArtBlocking(
         song_.url().toLocalFile());
-    if (!embedded.save(new_file)) {
-      EmitCoverSkipped();
-      return;
-    }
+    ok = !embedded.isNull() && embedded.save(new_file);
   } else {
     // automatic or manual cover, available in an image file
-    if (!QFile::copy(cover_path, new_file)) {
-      EmitCoverSkipped();
-      return;
-    }
+    ok = QFile::copy(cover_path, new_file);
   }
-  EmitCoverExported();
+
+  FinalizeCoverBackup(new_file, backup_file, ok);
+  if (ok) {
+    EmitCoverExported();
+  } else {
+    EmitCoverSkipped();
+  }
 }
 
 void CoverExportRunnable::EmitCoverExported() { emit CoverExported(); }
