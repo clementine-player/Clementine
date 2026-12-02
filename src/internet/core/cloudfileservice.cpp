@@ -219,7 +219,8 @@ QString CloudFileService::GuessMimeTypeForFile(const QString& filename) const {
     return "audio/mpeg";
   } else if (filename.endsWith(".m4a", Qt::CaseInsensitive) ||
              filename.endsWith(".m4b", Qt::CaseInsensitive)) {
-    return "audio/mpeg";
+    // M4A/M4B use the MP4 container, not MPEG audio.
+    return "audio/mp4";
   } else if (filename.endsWith(".ogg", Qt::CaseInsensitive) ||
              filename.endsWith(".opus", Qt::CaseInsensitive)) {
     return "application/ogg";
