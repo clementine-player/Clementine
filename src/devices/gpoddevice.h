@@ -72,6 +72,9 @@ class GPodDevice : public ConnectedDevice, public virtual MusicStorage {
   QWaitCondition db_wait_cond_;
   QMutex db_mutex_;
   Itdb_iTunesDB* db_;
+  // Tracks completion separately from db_ != nullptr because failed parses set
+  // db_ to nullptr; guards against spurious wakeups in StartCopy().
+  bool load_finished_ = false;
 
   QMutex db_busy_;
   SongList songs_to_add_;

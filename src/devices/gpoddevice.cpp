@@ -73,9 +73,13 @@ GPodDevice::~GPodDevice() {
 }
 
 void GPodDevice::LoadFinished(Itdb_iTunesDB* db) {
-  QMutexLocker l(&db_mutex_);
-  db_ = db;
-  db_wait_cond_.wakeAll();
+  // Wake any StartCopy() waiter via load_finished_ even when db is nullptr.
+  {
+    QMutexLocker l(&db_mutex_);
+    db_ = db;
+    load_finished_ = true;
+    db_wait_cond_.wakeAll();
+  }
 
   if (loader_thread_) {
     loader_thread_->quit();
@@ -95,7 +99,14 @@ bool GPodDevice::StartCopy(QList<Song::FileType>* supported_filetypes) {
   {
     // Wait for the database to be loaded
     QMutexLocker l(&db_mutex_);
-    if (!db_) db_wait_cond_.wait(&db_mutex_);
+    // Wait on load_finished_ (not db_) so failed itdb_parse() returns false
+    // instead of blocking forever.
+    while (!load_finished_) {
+      db_wait_cond_.wait(&db_mutex_);
+    }
+    if (!db_) {
+      return false;
+    }
   }
 
   // Ensure only one "organise files" can be active at any one time
@@ -128,7 +139,7 @@ void GPodDevice::AddTrackToModel(Itdb_Track* track, const QString& prefix) {
 }
 
 bool GPodDevice::CopyToStorage(const CopyJob& job) {
-  Q_ASSERT(db_);
+  if (!db_) return false;
 
   Itdb_Track* track = AddTrackToITunesDb(job.metadata_);
 
@@ -158,7 +169,7 @@ bool GPodDevice::CopyToStorage(const CopyJob& job) {
 }
 
 void GPodDevice::WriteDatabase(bool success) {
-  if (success) {
+  if (success && db_) {
     // Write the itunes database
     GError* error = nullptr;
     itdb_write(db_, &error);
@@ -230,7 +241,7 @@ bool GPodDevice::RemoveTrackFromITunesDb(const QString& path,
 }
 
 bool GPodDevice::DeleteFromStorage(const DeleteJob& job) {
-  Q_ASSERT(db_);
+  if (!db_) return false;
 
   if (!RemoveTrackFromITunesDb(job.metadata_.url().toLocalFile(), url_.path()))
     return false;
