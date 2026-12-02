@@ -108,6 +108,10 @@ GstEngine::GstEngine(Application* app)
       buffering_task_id_(-1),
       latest_buffer_(nullptr),
       equalizer_enabled_(false),
+      equalizer_preamp_(0),
+      // Pre-size 10 bands matching kEqBandCount in case Load() runs before
+      // SetEqualizerParameters().
+      equalizer_gains_(10, 0),
       stereo_balance_(0.0f),
       rg_enabled_(false),
       rg_mode_(0),
@@ -117,13 +121,18 @@ GstEngine::GstEngine(Application* app)
       buffer_min_fill_(33),
       mono_playback_(false),
       sample_rate_(kAutoSampleRate),
+      can_decode_success_(false),
+      can_decode_last_(false),
       seek_timer_(new QTimer(this)),
+      waiting_to_seek_(false),
+      seek_pos_(0),
       timer_id_(-1),
       next_element_id_(0),
       is_fading_out_to_pause_(false),
       has_faded_out_(false),
       scope_chunk_(0),
-      have_new_buffer_(false) {
+      have_new_buffer_(false),
+      scope_chunks_(0) {
   seek_timer_->setSingleShot(true);
   seek_timer_->setInterval(kSeekDelayNanosec / kNsecPerMsec);
   connect(seek_timer_, SIGNAL(timeout()), SLOT(SeekNow()));
