@@ -2964,8 +2964,10 @@ void MainWindow::Exit() {
   dirty_playback_ = true;
   settings_.setValue("show_sidebar",
                      ui_->action_toggle_show_sidebar->isChecked());
-  settings_.endGroup();
-  SaveSettings(&settings_);
+  // MainWindow keeps kSettingsGroup open on settings_; save directly instead
+  // of calling SaveSettings() (which pops the group) before fadeout returns.
+  if (dirty_geometry_) SaveGeometry(&settings_);
+  if (dirty_playback_) SavePlaybackStatus(&settings_);
   settings_.sync();
 
   if (app_->player()->engine()->is_fadeout_enabled()) {
