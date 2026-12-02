@@ -395,11 +395,15 @@ void UpnpEngine::SetVolumeSW(uint) {
 
 void UpnpEngine::PlayerVolumeChanged(int volume) {
   renderer_volume_ = volume;
+  // Don't move Clementine's slider while we aren't actively controlling this
+  // renderer (e.g. before Play() or after Stop() switched outputs).
+  if (!in_control_) return;
   if (volume_set_.isValid() && volume_set_.elapsed() < kOwnVolumeMsec) {
     // Once that's past, whatever it's settled on, if that isn't where the
     // slider is: someone else may have changed it meanwhile.
     QTimer::singleShot(kOwnVolumeMsec - volume_set_.elapsed(), this, [this]() {
-      if (volume_set_.elapsed() < kOwnVolumeMsec) return;
+      // Re-check in_control_ in case Stop() switched outputs during the delay.
+      if (!in_control_ || volume_set_.elapsed() < kOwnVolumeMsec) return;
       if (renderer_volume_ != static_cast<int>(volume_)) {
         emit OutputVolumeChanged(renderer_volume_);
       }
