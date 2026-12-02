@@ -506,6 +506,8 @@ void RipCDDialog::SetWorking(bool working) {
 
 void RipCDDialog::ResetDialog() {
   songs_.clear();
+  // setRowCount(0) deletes the cell QCheckBox widgets; drop dangling pointers.
+  checkboxes_.clear();
   ui_->tableWidget->setRowCount(0);
   ui_->albumLineEdit->clear();
   ui_->artistLineEdit->clear();
