@@ -260,23 +260,28 @@ QDialog* AlbumCoverChoiceController::ShowCoverPrivate(const Song& song) {
       (window() && window()->windowHandle() ? window()->windowHandle()->screen()
                                             : QGuiApplication::primaryScreen());
 #endif
+  // Fall back to the primary screen if the widget isn't on one yet, and guard
+  // against headless environments where even primaryScreen() is null.
+  if (!screen) screen = QGuiApplication::primaryScreen();
 
-  QRect screenGeometry = screen->availableGeometry();
-  int desktop_height = screenGeometry.height();
-  int desktop_width = screenGeometry.width();
+  if (screen) {
+    QRect screenGeometry = screen->availableGeometry();
+    int desktop_height = screenGeometry.height();
+    int desktop_width = screenGeometry.width();
 
-  // resize differently if monitor is in portrait mode
-  if (desktop_width < desktop_height) {
-    const int new_width = (double)desktop_width * 0.95;
-    if (new_width < label->pixmap().width()) {
-      label->setPixmap(
-          label->pixmap().scaledToWidth(new_width, Qt::SmoothTransformation));
-    }
-  } else {
-    const int new_height = (double)desktop_height * 0.85;
-    if (new_height < label->pixmap().height()) {
-      label->setPixmap(
-          label->pixmap().scaledToHeight(new_height, Qt::SmoothTransformation));
+    // resize differently if monitor is in portrait mode
+    if (desktop_width < desktop_height) {
+      const int new_width = (double)desktop_width * 0.95;
+      if (new_width < label->pixmap().width()) {
+        label->setPixmap(
+            label->pixmap().scaledToWidth(new_width, Qt::SmoothTransformation));
+      }
+    } else {
+      const int new_height = (double)desktop_height * 0.85;
+      if (new_height < label->pixmap().height()) {
+        label->setPixmap(label->pixmap().scaledToHeight(
+            new_height, Qt::SmoothTransformation));
+      }
     }
   }
 
