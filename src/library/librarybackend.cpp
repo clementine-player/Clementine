@@ -725,6 +725,9 @@ Song LibraryBackend::GetSongByUrl(const QUrl& url, qint64 beginning) {
   query.AddWhere("beginning", beginning);
 
   Song song;
+  // ExecQuery uses the caller thread's connection without locking; hold
+  // db_->Mutex() to serialize against concurrent library writes.
+  QMutexLocker l(db_->Mutex());
   if (ExecQuery(&query) && query.Next()) {
     song.InitFromQuery(query, true);
   }
@@ -737,6 +740,9 @@ SongList LibraryBackend::GetSongsByUrl(const QUrl& url) {
   query.AddWhere("filename", url.toEncoded());
 
   SongList songlist;
+  // ExecQuery uses the caller thread's connection without locking; hold
+  // db_->Mutex() to serialize against concurrent library writes.
+  QMutexLocker l(db_->Mutex());
   if (ExecQuery(&query)) {
     while (query.Next()) {
       Song song;
