@@ -18,6 +18,7 @@
 #include "udisks2lister.h"
 
 #include <QDBusConnection>
+#include <QTimer>
 
 #include "core/logging.h"
 #include "core/utilities.h"
@@ -320,20 +321,36 @@ QList<QDBusObjectPath> Udisks2Lister::GetMountedPartitionsFromDBusArgument(
 
 void Udisks2Lister::JobCompleted(bool success, const QString& message) {
   auto job = qobject_cast<OrgFreedesktopUDisks2JobInterface*>(sender());
+  if (!job) return;
   QDBusObjectPath jobPath(job->path());
 
-  if (!job->isValid() || !success || !mounting_jobs_.contains(jobPath)) return;
+  // Take the job under jobs_lock_ so D-Bus reads/removal run unlocked.
+  Udisks2Job job_info;
+  {
+    QMutexLocker locker(&jobs_lock_);
+    if (!job->isValid() || !mounting_jobs_.contains(jobPath)) {
+      return;
+    }
+    job_info = mounting_jobs_.take(jobPath);
+  }
 
   qLog(Debug) << "Pending Job Completed | Path = " << job->path()
-              << " | Mount? = " << mounting_jobs_[jobPath].is_mount
+              << " | Mount? = " << job_info.is_mount
               << " | Success = " << success;
 
-  for (const auto& mounted_object :
-       mounting_jobs_[jobPath].mounted_partitions) {
+  // Defer destroying the job interface (sender()) past this slot so Qt's
+  // signal dispatch finishes cleanly even when success is false.
+  if (job_info.dbus_interface) {
+    auto held_job = std::move(job_info.dbus_interface);
+    QTimer::singleShot(0, this, [held_job]() mutable { held_job.reset(); });
+  }
+  if (!success) return;
+
+  for (const auto& mounted_object : job_info.mounted_partitions) {
     auto partition_data = ReadPartitionData(mounted_object);
     if (partition_data.dbus_path.isEmpty()) continue;
 
-    mounting_jobs_[jobPath].is_mount
+    job_info.is_mount
         ? HandleFinishedMountJob(partition_data)
         : HandleFinishedUnmountJob(partition_data, mounted_object);
   }
