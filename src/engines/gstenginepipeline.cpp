@@ -977,15 +977,14 @@ GstPadProbeReturn GstEnginePipeline::HandoffCallback(GstPad*,
   GstEnginePipeline* instance = reinterpret_cast<GstEnginePipeline*>(self);
   GstBuffer* buf = gst_pad_probe_info_get_buffer(info);
 
-  QList<BufferConsumer*> consumers;
   {
+    // Keep buffer_consumers_mutex_ locked across ConsumeBuffer() so
+    // RemoveBufferConsumer() cannot free a consumer mid-callback.
     QMutexLocker l(&instance->buffer_consumers_mutex_);
-    consumers = instance->buffer_consumers_;
-  }
-
-  for (BufferConsumer* consumer : consumers) {
-    gst_buffer_ref(buf);
-    consumer->ConsumeBuffer(buf, instance->id());
+    for (BufferConsumer* consumer : instance->buffer_consumers_) {
+      gst_buffer_ref(buf);
+      consumer->ConsumeBuffer(buf, instance->id());
+    }
   }
 
   // Calculate the end time of this buffer so we can stop playback if it's
