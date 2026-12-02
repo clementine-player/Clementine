@@ -74,6 +74,13 @@ VisualisationContainer::VisualisationContainer(SleepInhibitor* sleep_inhibitor,
   setMinimumSize(64, 64);
 }
 
+VisualisationContainer::~VisualisationContainer() {
+  // Unregister vis_ before child destruction so audio callbacks cannot fire
+  // into a dying scene; also free overlay_ if Init() never added it to scene.
+  if (engine_) engine_->RemoveBufferConsumer(vis_);
+  if (!overlay_proxy_) delete overlay_;
+}
+
 void VisualisationContainer::Init() {
   setWindowTitle(tr("Clementine Visualization"));
   setWindowIcon(QIcon(":/icon.png"));
@@ -301,4 +308,3 @@ void VisualisationContainer::SetFps(int fps) {
 void VisualisationContainer::ShowPopupMenu(const QPoint& global_pos) {
   menu_->popup(global_pos);
 }
-
