@@ -490,8 +490,10 @@ void GoogleDriveService::OpenWithDrive() {
 
   // Ask the library for the songs for these indexes.
   for (const Song& song : library_model_->GetChildSongs(library_indexes)) {
-    QDesktopServices::openUrl(
-        QUrl(QString(kDriveEditFileUrl).arg(song.url().path())));
+    // URLs are stored as googledrive:/<id>; strip the leading '/' for Drive.
+    QString file_id = song.url().path();
+    if (file_id.startsWith('/')) file_id.remove(0, 1);
+    QDesktopServices::openUrl(QUrl(QString(kDriveEditFileUrl).arg(file_id)));
   }
 }
 
