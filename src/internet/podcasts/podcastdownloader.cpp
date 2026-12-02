@@ -150,6 +150,9 @@ void PodcastDownloader::ReloadSettings() {
 QString PodcastDownloader::FilenameForEpisode(
     const QString& directory, const PodcastEpisode& episode) const {
   const QString file_extension = QFileInfo(episode.url().path()).suffix();
+  // Omit the '.' separator when the episode URL has no file extension.
+  const QString extension_suffix =
+      file_extension.isEmpty() ? QString() : ("." + file_extension);
   int count = 0;
 
   // The file name contains the publication date and episode title
@@ -164,11 +167,11 @@ QString PodcastDownloader::FilenameForEpisode(
 
     if (count == 0) {
       filename =
-          QString("%1/%2.%3").arg(directory, base_filename, file_extension);
+          QString("%1/%2%3").arg(directory, base_filename, extension_suffix);
     } else {
-      filename = QString("%1/%2 (%3).%4")
+      filename = QString("%1/%2 (%3)%4")
                      .arg(directory, base_filename, QString::number(count),
-                          file_extension);
+                          extension_suffix);
     }
 
     if (!QFile::exists(filename)) {
