@@ -1987,7 +1987,11 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
   // previously created
   if (playlist_add_to_another_ != nullptr) {
     playlist_menu_->removeAction(playlist_add_to_another_);
-    delete playlist_add_to_another_;
+    // playlist_add_to_another_ is only the submenu's menuAction(); deleting
+    // the QMenu frees the menu, menuAction(), and child actions parented to it,
+    // whereas deleting the action alone leaked the QMenu on every right-click.
+    delete playlist_add_to_another_->menu();
+    playlist_add_to_another_ = nullptr;
   }
 
   // create the playlist submenu
@@ -1998,7 +2002,7 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
        app_->playlist_backend()->GetAllOpenPlaylists()) {
     // don't add the current playlist
     if (playlist.id != app_->playlist_manager()->current()->id()) {
-      QAction* existing_playlist = new QAction(this);
+      QAction* existing_playlist = new QAction(add_to_another_menu);
       existing_playlist->setText(playlist.name);
       existing_playlist->setData(playlist.id);
       add_to_another_menu->addAction(existing_playlist);
@@ -2007,7 +2011,7 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
 
   add_to_another_menu->addSeparator();
   // add to a new playlist
-  QAction* new_playlist = new QAction(this);
+  QAction* new_playlist = new QAction(add_to_another_menu);
   new_playlist->setText(tr("New playlist"));
   new_playlist->setData(-1);  // fake id
   add_to_another_menu->addAction(new_playlist);
