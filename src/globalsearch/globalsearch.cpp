@@ -121,6 +121,8 @@ void GlobalSearch::DoSearchAsync(int id, const QString& query) {
 }
 
 void GlobalSearch::CancelSearch(int id) {
+  // Drop tracking so late provider completions do not emit SearchFinished.
+  pending_search_providers_.remove(id);
   QMap<int, DelayedSearch>::iterator it;
   for (it = delayed_searches_.begin(); it != delayed_searches_.end(); ++it) {
     if (it.value().id_ == id) {
