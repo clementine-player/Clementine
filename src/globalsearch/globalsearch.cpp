@@ -136,10 +136,16 @@ void GlobalSearch::CancelSearch(int id) {
 void GlobalSearch::timerEvent(QTimerEvent* e) {
   QMap<int, DelayedSearch>::iterator it = delayed_searches_.find(e->timerId());
   if (it != delayed_searches_.end()) {
-    for (SearchProvider* provider : it.value().providers_) {
-      provider->SearchAsync(it.value().id_, it.value().query_);
-    }
+    // startTimer() is repeating; kill it and pop the entry before invoking
+    // SearchAsync(), which may re-enter or destroy providers mid-loop.
+    killTimer(e->timerId());
+    DelayedSearch search = it.value();
     delayed_searches_.erase(it);
+    for (SearchProvider* provider : search.providers_) {
+      if (providers_.contains(provider) || provider == url_provider_) {
+        provider->SearchAsync(search.id_, search.query_);
+      }
+    }
     return;
   }
 
