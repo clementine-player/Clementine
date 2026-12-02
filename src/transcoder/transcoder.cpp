@@ -419,7 +419,13 @@ void Transcoder::NewPadCallback(GstElement*, GstPad* pad, gpointer data) {
 
   if (GST_PAD_IS_LINKED(audiopad)) {
     qLog(Debug) << "audiopad is already linked, unlinking old pad";
-    gst_pad_unlink(audiopad, GST_PAD_PEER(audiopad));
+    // Use thread-safe gst_pad_get_peer() (not unlocked GST_PAD_PEER) and
+    // pass (src, sink) to gst_pad_unlink().
+    GstPad* peer = gst_pad_get_peer(audiopad);
+    if (peer) {
+      gst_pad_unlink(peer, audiopad);
+      gst_object_unref(peer);
+    }
   }
 
   gst_pad_link(pad, audiopad);
