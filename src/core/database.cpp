@@ -702,15 +702,25 @@ void Database::BackupFile(const QString& filename) {
   }
 
   int ret = SQLITE_OK;
+  int busy_retries = 0;
+  constexpr int kMaxBusyRetries = 100;
   do {
     ret = sqlite3_backup_step(backup, 16);
     const int page_count = sqlite3_backup_pagecount(backup);
     app_->task_manager()->SetTaskProgress(
         task_id, page_count - sqlite3_backup_remaining(backup), page_count);
-  } while (ret == SQLITE_OK);
+    // Retry transient contention from other connections; reset on progress
+    // so large DBs only abort after kMaxBusyRetries consecutive stalls.
+    if (ret == SQLITE_BUSY || ret == SQLITE_LOCKED) {
+      if (++busy_retries > kMaxBusyRetries) break;
+      sqlite3_sleep(50);
+    } else {
+      busy_retries = 0;
+    }
+  } while (ret == SQLITE_OK || ret == SQLITE_BUSY || ret == SQLITE_LOCKED);
 
   if (ret != SQLITE_DONE) {
-    qLog(Error) << "Database backup failed";
+    qLog(Error) << "Database backup failed with sqlite code:" << ret;
   }
 
   sqlite3_backup_finish(backup);
