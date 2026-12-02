@@ -97,6 +97,8 @@ void GlobalSearch::DoSearchAsync(int id, const QString& query) {
   int timer_id = -1;
 
   if (url_provider_->LooksLikeUrl(query)) {
+    // SearchFinishedSlot decrements this count to detect completion.
+    pending_search_providers_[id]++;
     url_provider_->SearchAsync(id, query);
   } else {
     for (SearchProvider* provider : providers_.keys()) {
