@@ -25,6 +25,7 @@
 #include <QLinkedList>
 #include <QMimeData>
 #include <QMutableListIterator>
+#include <QPointer>
 #include <QSortFilterProxyModel>
 #include <QUndoStack>
 #include <QtConcurrentRun>
@@ -1636,7 +1637,7 @@ void Playlist::ItemsLoaded(PlaylistItemList items) {
 
   // should we gray out deleted songs asynchronously on startup?
   if (s.value("greyoutdeleted", false).toBool()) {
-    (void)QtConcurrent::run(&Playlist::InvalidateDeletedSongs, this);
+    InvalidateDeletedSongs();
   }
 }
 
@@ -2230,27 +2231,70 @@ void Playlist::InformOfCurrentSongChange() {
 }
 
 void Playlist::InvalidateDeletedSongs() {
-  QList<int> invalidated_rows;
+  struct CheckItem {
+    PlaylistItemPtr item;
+    QString local_file;
+  };
 
-  for (int row = 0; row < items_.count(); ++row) {
-    PlaylistItemPtr item = items_[row];
-    Song song = item->Metadata();
-
+  // Snapshot paths and shared item pointers on the GUI thread so the
+  // background QFile::exists() pass never reads items_ or mutates UI
+  // state off-thread.
+  QList<CheckItem> snapshot;
+  snapshot.reserve(items_.count());
+  for (const PlaylistItemPtr& item : items_) {
+    const Song song = item->Metadata();
     if (!song.is_stream()) {
-      bool exists = QFile::exists(song.url().toLocalFile());
-
-      if (!exists && !item->HasForegroundColor(kInvalidSongPriority)) {
-        // gray out the song if it's not there
-        item->SetForegroundColor(kInvalidSongPriority, kInvalidSongColor);
-        invalidated_rows.append(row);
-      } else if (exists && item->HasForegroundColor(kInvalidSongPriority)) {
-        item->RemoveForegroundColor(kInvalidSongPriority);
-        invalidated_rows.append(row);
+      const QString local_file = song.url().toLocalFile();
+      if (!local_file.isEmpty()) {
+        snapshot.append({item, local_file});
       }
     }
   }
+  if (snapshot.isEmpty()) return;
 
-  ReloadItems(invalidated_rows);
+  QPointer<Playlist> self(this);
+  (void)QtConcurrent::run([self, snapshot = std::move(snapshot)]() {
+    QList<QPair<PlaylistItemPtr, bool>> results;
+    results.reserve(snapshot.size());
+    for (const CheckItem& entry : snapshot) {
+      results.append({entry.item, QFile::exists(entry.local_file)});
+    }
+    // Post via QCoreApplication so the callback runs on the main thread
+    // and can safely check QPointer<Playlist>; remap items_ by pointer
+    // because rows may have shifted or been removed while checking disk.
+    QCoreApplication* app = QCoreApplication::instance();
+    if (!app) return;
+    QMetaObject::invokeMethod(
+        app,
+        [self, results = std::move(results)]() {
+          if (!self) return;
+          QHash<PlaylistItem*, int> row_by_item;
+          row_by_item.reserve(self->items_.size());
+          for (int r = 0; r < self->items_.size(); ++r) {
+            row_by_item.insert(self->items_[r].get(), r);
+          }
+          QList<int> invalidated_rows;
+          for (const auto& entry : results) {
+            const int row = row_by_item.value(entry.first.get(), -1);
+            if (row == -1) continue;
+            if (!entry.second &&
+                !entry.first->HasForegroundColor(kInvalidSongPriority)) {
+              // gray out the song if it's not there
+              entry.first->SetForegroundColor(kInvalidSongPriority,
+                                              kInvalidSongColor);
+              invalidated_rows.append(row);
+            } else if (entry.second &&
+                       entry.first->HasForegroundColor(kInvalidSongPriority)) {
+              entry.first->RemoveForegroundColor(kInvalidSongPriority);
+              invalidated_rows.append(row);
+            }
+          }
+          if (!invalidated_rows.isEmpty()) {
+            self->ReloadItems(invalidated_rows);
+          }
+        },
+        Qt::QueuedConnection);
+  });
 }
 
 void Playlist::RemoveDeletedSongs() {
