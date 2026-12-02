@@ -195,6 +195,18 @@ void GlobalSearch::SearchFinishedSlot(int id) {
 
 void GlobalSearch::ProviderDestroyedSlot(QObject* object) {
   SearchProvider* provider = static_cast<SearchProvider*>(object);
+  // Scrub the destroyed pointer from queued delayed searches before timerEvent
+  // can dereference it.
+  for (auto it = delayed_searches_.begin(); it != delayed_searches_.end();) {
+    it->providers_.removeAll(provider);
+    if (it->providers_.isEmpty()) {
+      killTimer(it.key());
+      it = delayed_searches_.erase(it);
+    } else {
+      ++it;
+    }
+  }
+
   if (!providers_.contains(provider)) return;
 
   providers_.remove(provider);
