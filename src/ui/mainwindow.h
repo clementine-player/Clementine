@@ -133,6 +133,7 @@ class MainWindow : public QMainWindow, public PlatformInterface {
  protected:
   void keyPressEvent(QKeyEvent*);
   void changeEvent(QEvent*);
+  void moveEvent(QMoveEvent*) override;
   void resizeEvent(QResizeEvent*);
   void closeEvent(QCloseEvent*);
   void hideEvent(QHideEvent*);
@@ -276,6 +277,7 @@ class MainWindow : public QMainWindow, public PlatformInterface {
   void ShowSongInfoConfig();
 
   void SaveGeometry(QSettings* settings);
+  void MarkGeometryDirty();
   void SavePlaybackStatus(QSettings* settings);
   void LoadPlaybackStatus();
   void ResumePlayback();
