@@ -192,7 +192,17 @@ GTlsDatabase* GstEngine::MacTlsDatabase() {
 GstEngine::~GstEngine() {
   EnsureInitialised();
 
+  // Destroy all pipelines before tls_database_ and ~GstEngine() tear down,
+  // since pipeline callbacks and elements dereference `this` and tls_database_.
   current_pipeline_.reset();
+  fadeout_pipeline_.reset();
+  fadeout_pause_pipeline_.reset();
+  background_streams_.clear();
+
+  if (latest_buffer_) {
+    gst_buffer_unref(latest_buffer_);
+    latest_buffer_ = nullptr;
+  }
 
   qDeleteAll(device_finders_);
 
