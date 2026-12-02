@@ -205,7 +205,7 @@ void SkydriveService::ListFilesFinished(QNetworkReply* reply) {
                          item["lastModifiedDateTime"].toString(), Qt::ISODate)
                          .toSecsSinceEpoch());
       song.set_comment(item["description"].toString());
-      song.set_filesize(item["size"].toInt());
+      song.set_filesize(item["size"].toInteger());
       song.set_title(name);
 
       QUrl download_url = ItemUrl(id, "content");
