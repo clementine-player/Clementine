@@ -1051,7 +1051,15 @@ void GstEngine::AddBufferConsumer(BufferConsumer* consumer) {
 
 void GstEngine::RemoveBufferConsumer(BufferConsumer* consumer) {
   buffer_consumers_.removeAll(consumer);
+  // Also detach from draining fadeout and background pipelines so GStreamer
+  // streaming threads cannot invoke ConsumeBuffer() on a destroyed consumer.
   if (current_pipeline_) current_pipeline_->RemoveBufferConsumer(consumer);
+  if (fadeout_pipeline_) fadeout_pipeline_->RemoveBufferConsumer(consumer);
+  if (fadeout_pause_pipeline_)
+    fadeout_pause_pipeline_->RemoveBufferConsumer(consumer);
+  for (const shared_ptr<GstEnginePipeline>& pipeline : background_streams_) {
+    if (pipeline) pipeline->RemoveBufferConsumer(consumer);
+  }
 }
 
 int GstEngine::AddBackgroundStream(shared_ptr<GstEnginePipeline> pipeline) {
