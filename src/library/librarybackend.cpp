@@ -522,7 +522,19 @@ void LibraryBackend::MarkSongsUnavailable(const SongList& songs,
   }
   transaction.Commit();
 
-  emit SongsDeleted(songs);
+  // Re-enabled songs (unavailable == false) must be announced via
+  // SongsDiscovered rather than SongsDeleted so models re-add them.
+  if (unavailable) {
+    emit SongsDeleted(songs);
+  } else {
+    SongList available_songs;
+    available_songs.reserve(songs.size());
+    for (Song song : songs) {
+      song.set_unavailable(false);
+      available_songs << song;
+    }
+    emit SongsDiscovered(available_songs);
+  }
   UpdateTotalSongCountAsync();
 }
 
