@@ -119,12 +119,19 @@ QList<QUrl> Udisks2Lister::MakeDeviceUrls(const QString& id) {
 }
 
 void Udisks2Lister::UnmountDevice(const QString& id) {
-  QReadLocker locker(&device_data_lock_);
-  if (!device_data_.contains(id)) return;
+  // Copy D-Bus paths under QReadLocker, run blocking D-Bus unmount/eject calls
+  // unlocked, then acquire QWriteLocker to remove the entry before emitting.
+  QString dbus_path;
+  QString dbus_drive_path;
+  {
+    QReadLocker locker(&device_data_lock_);
+    if (!device_data_.contains(id)) return;
+    dbus_path = device_data_[id].dbus_path;
+    dbus_drive_path = device_data_[id].dbus_drive_path;
+  }
 
   OrgFreedesktopUDisks2FilesystemInterface filesystem(
-      udisks2_service_, device_data_[id].dbus_path,
-      QDBusConnection::systemBus());
+      udisks2_service_, dbus_path, QDBusConnection::systemBus());
 
   if (filesystem.isValid()) {
     auto unmount_result = filesystem.Unmount(QVariantMap());
@@ -136,8 +143,7 @@ void Udisks2Lister::UnmountDevice(const QString& id) {
       return;
     }
 
-    OrgFreedesktopUDisks2DriveInterface drive(udisks2_service_,
-                                              device_data_[id].dbus_drive_path,
+    OrgFreedesktopUDisks2DriveInterface drive(udisks2_service_, dbus_drive_path,
                                               QDBusConnection::systemBus());
 
     if (drive.isValid()) {
@@ -149,15 +155,31 @@ void Udisks2Lister::UnmountDevice(const QString& id) {
                       << eject_result.error();
     }
 
-    device_data_.remove(id);
+    {
+      QWriteLocker locker(&device_data_lock_);
+      device_data_.remove(id);
+    }
     emit DeviceRemoved(id);
   }
 }
 
 void Udisks2Lister::UpdateDeviceFreeSpace(const QString& id) {
-  QWriteLocker locker(&device_data_lock_);
-  device_data_[id].free_space =
-      Utilities::FileSystemFreeSpace(device_data_[id].mount_paths.at(0));
+  // Stat the filesystem outside the lock, then re-verify id before writing.
+  QString mount_path;
+  {
+    QReadLocker locker(&device_data_lock_);
+    if (!device_data_.contains(id) || device_data_[id].mount_paths.isEmpty()) {
+      return;
+    }
+    mount_path = device_data_[id].mount_paths.at(0);
+  }
+
+  const quint64 free_space = Utilities::FileSystemFreeSpace(mount_path);
+  {
+    QWriteLocker locker(&device_data_lock_);
+    if (!device_data_.contains(id)) return;
+    device_data_[id].free_space = free_space;
+  }
 
   emit DeviceChanged(id);
 }
@@ -187,7 +209,13 @@ void Udisks2Lister::Init() {
     }
   }
 
-  for (const auto& id : device_data_.keys()) {
+  // Snapshot IDs so DeviceAdded() is emitted without holding device_data_lock_.
+  QStringList added_ids;
+  {
+    QReadLocker locker(&device_data_lock_);
+    added_ids = device_data_.keys();
+  }
+  for (const auto& id : added_ids) {
     emit DeviceAdded(id);
   }
 
@@ -256,19 +284,22 @@ bool Udisks2Lister::isPendingJob(const QDBusObjectPath& job_path) {
 }
 
 void Udisks2Lister::RemoveDevice(const QDBusObjectPath& device_path) {
-  QWriteLocker locker(&device_data_lock_);
   QString id;
-  for (const auto& data : device_data_) {
-    if (data.dbus_path == device_path.path()) {
-      id = data.unique_id();
-      break;
+  {
+    QWriteLocker locker(&device_data_lock_);
+    for (const auto& data : device_data_) {
+      if (data.dbus_path == device_path.path()) {
+        id = data.unique_id();
+        break;
+      }
     }
+
+    if (id.isEmpty()) return;
+
+    qLog(Debug) << "UDisks2 device removed: " << device_path.path();
+    device_data_.remove(id);
   }
-
-  if (id.isEmpty()) return;
-
-  qLog(Debug) << "UDisks2 device removed: " << device_path.path();
-  device_data_.remove(id);
+  // Emit after releasing device_data_lock_ so slots can query Udisks2Lister.
   emit DeviceRemoved(id);
 }
 
@@ -313,9 +344,13 @@ void Udisks2Lister::HandleFinishedMountJob(
   qLog(Debug) << "UDisks2 mount job finished: Drive = "
               << partition_data.dbus_drive_path
               << " | Partition = " << partition_data.dbus_path;
-  QWriteLocker locker(&device_data_lock_);
-  device_data_[partition_data.unique_id()] = partition_data;
-  emit DeviceAdded(partition_data.unique_id());
+  // Release device_data_lock_ before emitting DeviceAdded().
+  const QString id = partition_data.unique_id();
+  {
+    QWriteLocker locker(&device_data_lock_);
+    device_data_[id] = partition_data;
+  }
+  emit DeviceAdded(id);
 }
 
 void Udisks2Lister::HandleFinishedUnmountJob(
