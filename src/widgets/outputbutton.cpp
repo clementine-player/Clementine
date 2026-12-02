@@ -158,10 +158,18 @@ void OutputButton::PlayOn(Engine::Base* engine) {
     return;
   }
 
+  // Ask() runs a modal dialog event loop during which remote/cast
+  // devices can disconnect and destroy `engine`; re-verify membership.
+  const QPointer<Engine::Base> safe_engine(engine);
   const QString name = OutputName(engine);
-  switch (Ask(name, registry_->ReachMessage(reach, name), reach)) {
+  const Answer answer = Ask(name, registry_->ReachMessage(reach, name), reach);
+  if (!safe_engine || !router_ ||
+      !router_->outputs().contains(safe_engine.data())) {
+    return;
+  }
+  switch (answer) {
     case Answer::TurnOn:
-      pending_ = engine;
+      pending_ = safe_engine;
       emit TurnOnNetworkRemote();
       break;
     case Answer::Settings:
