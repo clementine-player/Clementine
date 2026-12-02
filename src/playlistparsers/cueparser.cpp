@@ -111,8 +111,10 @@ SongList CueParser::Load(QIODevice* device, const QString& playlist_path,
 
         // REM
       } else if (line_name == kRem) {
+        // Ignore bare/two-token REM lines instead of breaking out of the
+        // header loop prematurely.
         if (splitted.size() < 3) {
-          break;
+          continue;
         }
 
         // REM GENRE
