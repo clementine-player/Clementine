@@ -285,9 +285,9 @@ int InternetModel::rowCount(const QModelIndex& parent) const {
 void InternetModel::RowsAboutToBeRemoved(const QModelIndex& parent, int first,
                                          int last) {
   for (int i = first; i <= last; i++) {
-    // Assuming we're always looking at column 0
+    // Map each removed row i (not just first) from merged_model_ to source.
     QModelIndex removing =
-        merged_model_->mapToSource(merged_model_->index(first, 0, parent));
+        merged_model_->mapToSource(merged_model_->index(i, 0, parent));
     IndexAboutToBeRemoved(removing);
   }
 }
@@ -340,8 +340,10 @@ QStringList InternetModel::mimeTypes() const {
 QMimeData* InternetModel::mimeData(const QModelIndexList& indexes) const {
   if (indexes.count() == 1 &&
       indexes[0].data(Role_Type).toInt() == Type_SmartPlaylist) {
-    GeneratorPtr generator = InternetModel::ServiceForIndex(indexes[0])
-                                 ->CreateGenerator(itemFromIndex(indexes[0]));
+    InternetService* service = InternetModel::ServiceForIndex(indexes[0]);
+    if (!service) return nullptr;
+    GeneratorPtr generator =
+        service->CreateGenerator(itemFromIndex(indexes[0]));
     if (!generator) return nullptr;
     GeneratorMimeData* data = new GeneratorMimeData(generator);
     data->setData(LibraryModel::kSmartPlaylistsMimeType, QByteArray());
@@ -365,22 +367,25 @@ QMimeData* InternetModel::mimeData(const QModelIndexList& indexes) const {
       while (child.isValid()) {
         new_indexes << child;
         urls << child.data(Role_Url).toUrl();
-        QModelIndex child_prev = child;
-        child = index.model()->index(++row, column, child_prev);
+        // Step across siblings under |index|, not nested under |child|.
+        child = index.model()->index(++row, column, index);
       }
     } else {
-      new_indexes = indexes;
+      // Append each non-container item without clobbering earlier items.
+      new_indexes << index;
       urls << index.data(Role_Url).toUrl();
     }
   }
 
-  if (urls.isEmpty()) return nullptr;
+  // None of the selected indexes were playable or owned by a service.
+  if (urls.isEmpty() || !last_valid_index.isValid()) return nullptr;
+  InternetService* service = InternetModel::ServiceForIndex(last_valid_index);
+  if (!service) return nullptr;
 
   InternetMimeData* data = new InternetMimeData(this);
   data->setUrls(urls);
   data->indexes = new_indexes;
-  data->name_for_new_playlist_ =
-      InternetModel::ServiceForIndex(last_valid_index)->name();
+  data->name_for_new_playlist_ = service->name();
 
   return data;
 }
@@ -393,7 +398,9 @@ bool InternetModel::dropMimeData(const QMimeData* data, Qt::DropAction action,
   }
   if (parent.data(Role_CanBeModified).toBool() ||
       parent.parent().data(Role_CanBeModified).toBool()) {
-    InternetModel::ServiceForIndex(parent)->DropMimeData(data, parent);
+    InternetService* service = InternetModel::ServiceForIndex(parent);
+    if (!service) return false;
+    service->DropMimeData(data, parent);
   }
 
   return true;
