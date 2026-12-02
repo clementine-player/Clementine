@@ -400,15 +400,21 @@ void GioLister::DeviceInfo::ReadMountInfo(GMount* mount) {
   // Get the icon name(s)
   mount_icon_names.clear();
   GIcon* icon = g_mount_get_icon(mount);
-  if (G_IS_THEMED_ICON(icon)) {
-    const char* const* icons = g_themed_icon_get_names(G_THEMED_ICON(icon));
-    for (const char* const* p = icons; *p; ++p) {
-      mount_icon_names << QString::fromUtf8(*p);
+  if (icon) {
+    if (G_IS_THEMED_ICON(icon)) {
+      const char* const* icons = g_themed_icon_get_names(G_THEMED_ICON(icon));
+      for (const char* const* p = icons; *p; ++p) {
+        mount_icon_names << QString::fromUtf8(*p);
+      }
     }
+    g_object_unref(icon);
   }
-  g_object_unref(icon);
 
   GFile* root = g_mount_get_root(mount);
+  if (!root) {
+    invalid_enclosing_mount = true;
+    return;
+  }
 
   // Get the mount path
   mount_path = ConvertAndFree(g_file_get_path(root));
@@ -419,10 +425,13 @@ void GioLister::DeviceInfo::ReadMountInfo(GMount* mount) {
   // and we end up reading information about the / filesystem by mistake.
   GError* error = nullptr;
   GMount* actual_mount = g_file_find_enclosing_mount(root, nullptr, &error);
+  // Either error or a null actual_mount can occur independently during
+  // teardown, so free/unref each non-null pointer safely.
   if (error || !actual_mount) {
-    g_error_free(error);
+    if (error) g_error_free(error);
+    if (actual_mount) g_object_unref(actual_mount);
     invalid_enclosing_mount = true;
-  } else if (actual_mount) {
+  } else {
     g_object_unref(actual_mount);
   }
 
@@ -436,7 +445,8 @@ void GioLister::DeviceInfo::ReadMountInfo(GMount* mount) {
   if (error) {
     qLog(Warning) << QString::fromLocal8Bit(error->message);
     g_error_free(error);
-  } else {
+  } else if (info) {
+    // GIO can return a null GFileInfo even when error is unset.
     filesystem_size = g_file_info_get_attribute_uint64(
         info, G_FILE_ATTRIBUTE_FILESYSTEM_SIZE);
     filesystem_free = g_file_info_get_attribute_uint64(
@@ -455,7 +465,7 @@ void GioLister::DeviceInfo::ReadMountInfo(GMount* mount) {
   if (error) {
     qLog(Warning) << QString::fromLocal8Bit(error->message);
     g_error_free(error);
-  } else {
+  } else if (info) {
     is_mountpoint = g_file_info_get_attribute_boolean(
         info, G_FILE_ATTRIBUTE_UNIX_IS_MOUNTPOINT);
 
@@ -481,7 +491,7 @@ void GioLister::DeviceInfo::ReadVolumeInfo(GVolume* volume) {
 
   GFile* root = g_volume_get_activation_root(volume);
   if (root) {
-    volume_root_uri = g_file_get_uri(root);
+    volume_root_uri = ConvertAndFree(g_file_get_uri(root));
     g_object_unref(root);
   }
 }
@@ -562,9 +572,12 @@ void GioLister::UpdateDeviceFreeSpace(const QString& id) {
     QMutexLocker l(&mutex_);
     if (!devices_.contains(id)) return;
 
-    DeviceInfo& device_info = devices_[id];
+    DeviceInfo* device_info = &devices_[id];
+    // Unmounted volumes live in devices_ with mount_ == nullptr.
+    if (!device_info->mount_) return;
 
-    GFile* root = g_mount_get_root(device_info.mount_);
+    GFile* root = g_mount_get_root(device_info->mount_);
+    if (!root) return;
 
     GError* error = nullptr;
     GFileInfo* info = g_file_query_filesystem_info(
@@ -572,8 +585,8 @@ void GioLister::UpdateDeviceFreeSpace(const QString& id) {
     if (error) {
       qLog(Warning) << QString::fromLocal8Bit(error->message);
       g_error_free(error);
-    } else {
-      device_info.filesystem_free = g_file_info_get_attribute_uint64(
+    } else if (info) {
+      device_info->filesystem_free = g_file_info_get_attribute_uint64(
           info, G_FILE_ATTRIBUTE_FILESYSTEM_FREE);
       g_object_unref(info);
     }
