@@ -1795,7 +1795,8 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
   playlist_menu_index_ = source_index;
 
   // Is this song currently playing?
-  if (app_->playlist_manager()->current()->current_row() ==
+  if (source_index.isValid() &&
+      app_->playlist_manager()->current()->current_row() ==
           source_index.row() &&
       app_->player()->GetState() == Engine::Playing) {
     playlist_play_pause_->setText(tr("Pause"));
@@ -2020,6 +2021,7 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
 }
 
 void MainWindow::PlaylistPlay() {
+  if (!playlist_menu_index_.isValid()) return;
   if (app_->playlist_manager()->current()->current_row() ==
       playlist_menu_index_.row()) {
     app_->player()->PlayPause();
@@ -2029,6 +2031,7 @@ void MainWindow::PlaylistPlay() {
 }
 
 void MainWindow::PlaylistStopAfter() {
+  if (!playlist_menu_index_.isValid()) return;
   app_->playlist_manager()->current()->StopAfter(playlist_menu_index_.row());
 }
 
@@ -2066,8 +2069,11 @@ void MainWindow::EditTagDialogAccepted() {
 }
 
 void MainWindow::DiscoverStreamDetails() {
+  if (!playlist_menu_index_.isValid()) return;
   int row = playlist_menu_index_.row();
-  Song song = app_->playlist_manager()->current()->item_at(row)->Metadata();
+  PlaylistItemPtr item = app_->playlist_manager()->current()->item_at(row);
+  if (!item) return;
+  Song song = item->Metadata();
 
   QString url = song.url().toString();
   stream_discoverer_->Discover(url);
