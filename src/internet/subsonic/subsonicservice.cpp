@@ -200,7 +200,6 @@ void SubsonicService::ReloadSettings() {
   UpdateServer(s.value("server").toString());
   username_ = s.value("username").toString();
   password_ = s.value("password").toString();
-  usesslv3_ = s.value("usesslv3").toBool();
   verifycert_ = s.value("verifycert", true).toBool();
 
   Login();
@@ -232,12 +231,10 @@ void SubsonicService::Login() {
 }
 
 void SubsonicService::Login(const QString& server, const QString& username,
-                            const QString& password, const bool& usesslv3,
-                            const bool& verifycert) {
+                            const QString& password, bool verifycert) {
   UpdateServer(server);
   username_ = username;
   password_ = password;
-  usesslv3_ = usesslv3;
   verifycert_ = verifycert;
   Login();
 }
@@ -276,9 +273,6 @@ QNetworkReply* SubsonicService::Send(const QUrl& url) {
   QSslConfiguration sslconfig = QSslConfiguration::defaultConfiguration();
   sslconfig.setPeerVerifyMode(verifycert_ ? QSslSocket::VerifyPeer
                                           : QSslSocket::VerifyNone);
-  // QSsl::SslV3 was removed in Qt6 (SSLv3 is broken and unsupported by
-  // any modern TLS stack); usesslv3_ is kept as a settable option but has
-  // no effect any more.
   request.setSslConfiguration(sslconfig);
   QNetworkReply* reply = network_->get(request);
   return reply;

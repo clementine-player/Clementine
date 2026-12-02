@@ -98,8 +98,7 @@ class SubsonicService : public InternetService {
 
   void Login();
   void Login(const QString& server, const QString& username,
-             const QString& password, const bool& usesslv3,
-             const bool& verifycert);
+             const QString& password, bool verifycert);
 
   LoginState login_state() const { return login_state_; }
 
@@ -160,7 +159,6 @@ class SubsonicService : public InternetService {
   QString configured_server_;
   QString username_;
   QString password_;
-  bool usesslv3_;
   bool verifycert_;
 
   LoginState login_state_;
