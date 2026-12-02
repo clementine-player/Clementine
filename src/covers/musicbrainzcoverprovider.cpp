@@ -61,6 +61,16 @@ void MusicbrainzCoverProvider::ReleaseSearchFinished(QNetworkReply* reply,
                                                      int id) {
   reply->deleteLater();
 
+  // Search may have been cancelled while the release query was in flight.
+  if (!cover_names_.contains(id)) return;
+
+  // Always emit SearchFinished on error/empty so the fetcher doesn't stall 10s.
+  if (reply->error() != QNetworkReply::NoError) {
+    cover_names_.remove(id);
+    emit SearchFinished(id, QList<CoverSearchResult>());
+    return;
+  }
+
   QList<QString> releases;
 
   QXmlStreamReader reader(reply);
@@ -73,6 +83,12 @@ void MusicbrainzCoverProvider::ReleaseSearchFinished(QNetworkReply* reply,
         releases.append(release_id.toString());
       }
     }
+  }
+
+  if (releases.isEmpty()) {
+    cover_names_.remove(id);
+    emit SearchFinished(id, QList<CoverSearchResult>());
+    return;
   }
 
   for (const QString& release_id : releases) {
