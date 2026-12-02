@@ -219,15 +219,28 @@ SubdirectoryList LibraryWatcher::ScanTransaction::GetAllSubdirs() {
 void LibraryWatcher::WatchList::StopAll() {
   QMutexLocker l(&mutex_);
   for (WatchedDir& wdir : list_) {
-    wdir.active_ = false;
+    wdir.stop();
   }
 }
 
 void LibraryWatcher::WatchList::Stop(int dir_id) {
   QMutexLocker l(&mutex_);
   if (list_.contains(dir_id)) {
-    list_[dir_id].active_ = false;
+    list_[dir_id].stop();
   }
+}
+
+bool LibraryWatcher::WatchList::TryGet(int dir_id, WatchedDir* out) const {
+  QMutexLocker l(&mutex_);
+  auto it = list_.constFind(dir_id);
+  if (it == list_.constEnd()) return false;
+  if (out) *out = it.value();
+  return true;
+}
+
+QList<LibraryWatcher::WatchedDir> LibraryWatcher::WatchList::Values() const {
+  QMutexLocker l(&mutex_);
+  return list_.values();
 }
 
 void LibraryWatcher::WatchList::Remove(int id) {
@@ -246,7 +259,8 @@ void LibraryWatcher::AddDirectory(const Directory& dir,
                                   const SubdirectoryList& subdirs) {
   qLog(Debug) << "Add directory" << dir.GetPath();
   watched_dirs_.Add(dir);
-  const WatchedDir& new_dir = watched_dirs_.list_[dir.id];
+  WatchedDir new_dir;
+  if (!watched_dirs_.TryGet(dir.id, &new_dir)) return;
 
   if (subdirs.isEmpty()) {
     // This is a new directory that we've never seen before.
@@ -283,7 +297,7 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
   // Do not scan symlinked dirs that are already in collection
   if (path_info.isSymLink()) {
     QString real_path = path_info.symLinkTarget();
-    for (const Directory& dir : watched_dirs_.list_) {
+    for (const WatchedDir& dir : watched_dirs_.Values()) {
       if (real_path.startsWith(dir.path)) {
         t->AddToProgress(1);
         return;
@@ -738,7 +752,9 @@ void LibraryWatcher::RemoveDirectory(int dir_id) {
 void LibraryWatcher::DoRemoveDirectory(int dir_id) {
   rescan_queue_.remove(dir_id);
 
-  const WatchedDir& dir = watched_dirs_.list_[dir_id];
+  WatchedDir dir;
+  if (!watched_dirs_.TryGet(dir_id, &dir)) return;
+
   // Stop watching the directory's subdirectories
   for (const QString& subdir_path : subdir_mapping_.keys(dir)) {
     if (fs_watcher_) fs_watcher_->RemovePath(subdir_path);
@@ -779,13 +795,13 @@ void LibraryWatcher::DirectoryChanged(const QString& subdir) {
 
 void LibraryWatcher::RescanPathsNow() {
   for (int id : rescan_queue_.keys()) {
-    if (!watched_dirs_.list_.contains(id)) {
+    WatchedDir dir;
+    if (!watched_dirs_.TryGet(id, &dir)) {
       qLog(Warning) << "Rescan id" << id << "not in watch list.";
       continue;
     }
-    const WatchedDir& dir = watched_dirs_.list_[id];
 
-    if (!dir.active_) continue;
+    if (!dir.is_active()) continue;
 
     ScanTransaction transaction(this, dir, false);
     transaction.AddToProgressMax(rescan_queue_[id].count());
@@ -910,7 +926,7 @@ void LibraryWatcher::ReloadSettings() {
     if (fs_watcher_) fs_watcher_->Clear();
   } else if (monitor_ && !was_monitoring_before) {
     // Add all directories to all QFileSystemWatchers again
-    for (const Directory& dir : watched_dirs_.list_.values()) {
+    for (const Directory& dir : watched_dirs_.Values()) {
       SubdirectoryList subdirs = backend_->SubdirsInDirectory(dir.id);
       for (const Subdirectory& subdir : subdirs) {
         AddWatch(dir, subdir.path);
@@ -942,7 +958,8 @@ void LibraryWatcher::IncrementalScanNow() { PerformScan(true, false); }
 void LibraryWatcher::FullScanNow() { PerformScan(false, true); }
 
 void LibraryWatcher::PerformScan(bool incremental, bool ignore_mtimes) {
-  for (const WatchedDir& dir : watched_dirs_.list_.values()) {
+  for (const WatchedDir& dir : watched_dirs_.Values()) {
+    if (!dir.is_active()) continue;
     qLog(Debug) << "Scanning library directory" << dir.GetPath();
     ScanTransaction transaction(this, dir, incremental, ignore_mtimes);
     SubdirectoryList subdirs(transaction.GetAllSubdirs());
