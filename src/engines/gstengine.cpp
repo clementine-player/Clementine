@@ -555,7 +555,7 @@ bool GstEngine::Load(const MediaPlaybackRequest& req,
 
   if (crossfade) StartFadeout();
 
-  BufferingFinished();
+  FinishBufferingTask();
   current_pipeline_ = pipeline;
 
   SetVolume(volume_);
@@ -637,7 +637,7 @@ void GstEngine::PlayDone(GstStateChangeReturn ret, const quint64 offset_nanosec,
     // Failure - give up
     qLog(Warning) << "Could not set thread to PLAYING.";
     current_pipeline_.reset();
-    BufferingFinished();
+    FinishBufferingTask();
     return;
   }
 
@@ -674,7 +674,7 @@ void GstEngine::Stop(bool stop_after) {
   if (fadeout_enabled_ && current_pipeline_ && !stop_after) StartFadeout();
 
   current_pipeline_.reset();
-  BufferingFinished();
+  FinishBufferingTask();
   emit StateChanged(Engine::Empty);
 }
 
@@ -858,7 +858,7 @@ void GstEngine::HandlePipelineError(int pipeline_id, const QString& message,
 
   current_pipeline_.reset();
 
-  BufferingFinished();
+  FinishBufferingTask();
   emit StateChanged(Engine::Error);
   // Unable to play this media request
   emit InvalidMediaRequested(playback_req_);
@@ -884,7 +884,7 @@ void GstEngine::EndOfStreamReached(int pipeline_id, bool has_next_track) {
 
   if (!has_next_track) {
     current_pipeline_.reset();
-    BufferingFinished();
+    FinishBufferingTask();
   }
   emit TrackEnded();
 }
@@ -1069,6 +1069,10 @@ void GstEngine::SetBackgroundStreamVolume(int id, int volume) {
 }
 
 void GstEngine::BufferingStarted() {
+  // Ignore buffering signals from crossfading, background, or old pipelines
+  // so they don't overwrite or prematurely close current_pipeline_'s task.
+  if (sender() && sender() != current_pipeline_.get()) return;
+
   if (buffering_task_id_ != -1) {
     task_manager_->SetTaskFinished(buffering_task_id_);
   }
@@ -1078,10 +1082,20 @@ void GstEngine::BufferingStarted() {
 }
 
 void GstEngine::BufferingProgress(int percent) {
+  if (sender() && sender() != current_pipeline_.get()) return;
+  // GStreamer can emit late progress after the buffering task finished.
+  if (buffering_task_id_ == -1) return;
+
   task_manager_->SetTaskProgress(buffering_task_id_, percent, 100);
 }
 
 void GstEngine::BufferingFinished() {
+  if (sender() && sender() != current_pipeline_.get()) return;
+
+  FinishBufferingTask();
+}
+
+void GstEngine::FinishBufferingTask() {
   if (buffering_task_id_ != -1) {
     task_manager_->SetTaskFinished(buffering_task_id_);
     buffering_task_id_ = -1;
