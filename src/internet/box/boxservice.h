@@ -45,6 +45,7 @@ class BoxService : public CloudFileService {
 
  signals:
   void Connected();
+  void ConnectAttemptFinished();
 
  private slots:
   void ConnectFinished(OAuthenticator* oauth);

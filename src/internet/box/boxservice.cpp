@@ -76,9 +76,15 @@ void BoxService::EnsureConnected() {
   if (is_authenticated()) {
     return;
   }
+  // Without a refresh token, Connect() would open browser OAuth and hang
+  // WaitForSignal during unattended playback.
+  if (!has_credentials()) {
+    qLog(Warning) << "Box: cannot ensure connection, not linked yet";
+    return;
+  }
 
   Connect();
-  WaitForSignal(this, SIGNAL(Connected()));
+  WaitForSignal(this, SIGNAL(ConnectAttemptFinished()));
 }
 
 void BoxService::Connect() {
@@ -97,9 +103,22 @@ void BoxService::Connect() {
 void BoxService::ConnectFinished(OAuthenticator* oauth) {
   oauth->deleteLater();
 
+  if (oauth->access_token().isEmpty()) {
+    qLog(Error) << "Box authentication failed";
+    access_token_.clear();
+    expiry_time_ = QDateTime();
+    // Unblock WaitForSignal in EnsureConnected() without signalling success to
+    // settings pages.
+    emit ConnectAttemptFinished();
+    return;
+  }
+
   QSettings s;
   s.beginGroup(kSettingsGroup);
-  s.setValue("refresh_token", oauth->refresh_token());
+  // Refresh responses may omit refresh_token; keep the saved one.
+  if (!oauth->refresh_token().isEmpty()) {
+    s.setValue("refresh_token", oauth->refresh_token());
+  }
 
   access_token_ = oauth->access_token();
   expiry_time_ = oauth->expiry_time();
@@ -114,6 +133,7 @@ void BoxService::ConnectFinished(OAuthenticator* oauth) {
                &BoxService::FetchUserInfoFinished, reply);
   } else {
     emit Connected();
+    emit ConnectAttemptFinished();
   }
   UpdateFiles();
 }
@@ -137,9 +157,14 @@ void BoxService::FetchUserInfoFinished(QNetworkReply* reply) {
   }
 
   emit Connected();
+  emit ConnectAttemptFinished();
 }
 
 void BoxService::ForgetCredentials() {
+  // Clear cached tokens too so is_authenticated() immediately turns false.
+  access_token_.clear();
+  expiry_time_ = QDateTime();
+
   QSettings s;
   s.beginGroup(kSettingsGroup);
 
@@ -323,6 +348,8 @@ void BoxService::FetchEventsFinished(QNetworkReply* reply) {
 
 QUrl BoxService::GetStreamingUrlFromSongId(const QString& id) {
   EnsureConnected();
+  // EnsureConnected() returns without auth if unlinked or refresh failed.
+  if (!is_authenticated()) return QUrl();
   QNetworkReply* reply = FetchContentUrlForFile(id);
   WaitForSignal(reply, SIGNAL(finished()));
   reply->deleteLater();
