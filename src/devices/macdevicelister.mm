@@ -402,7 +402,8 @@ quint64 MacDeviceLister::GetFreeSpace(const QUrl& url) {
   MtpConnection connection(url);
   if (!connection.is_valid()) {
     qLog(Warning) << "Error connecting to MTP device, couldn't get device free space";
-    return -1;
+    // Return 0 on failure so -1 does not wrap on unsigned quint64.
+    return 0;
   }
   LIBMTP_devicestorage_t* storage = connection.device()->storage;
   quint64 free_bytes = 0;
@@ -418,7 +419,8 @@ quint64 MacDeviceLister::GetCapacity(const QUrl& url) {
   MtpConnection connection(url);
   if (!connection.is_valid()) {
     qLog(Warning) << "Error connecting to MTP device, couldn't get device capacity";
-    return -1;
+    // Return 0 on failure so -1 does not wrap on unsigned quint64.
+    return 0;
   }
   LIBMTP_devicestorage_t* storage = connection.device()->storage;
   quint64 capacity_bytes = 0;
@@ -661,24 +663,30 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
       QByteArray data;
       bool ret = DeviceRequest(dev, kUSBIn, kUSBStandard, kUSBDevice, kUSBRqGetDescriptor,
                                (kUSBStringDesc << 8) | 0xee, 0x0409, 2, &data);
-      if (!ret) continue;
+      if (!ret || data.isEmpty()) continue;
 
-      UInt8 string_len = data[0];
+      // Cast byte 0 unsigned so lengths >= 128 don't sign-extend, and reject
+      // descriptors shorter than the 2-byte USB string header.
+      UInt8 string_len = static_cast<UInt8>(data[0]);
+      if (string_len < 2) continue;
 
       ret = DeviceRequest(dev, kUSBIn, kUSBStandard, kUSBDevice, kUSBRqGetDescriptor,
                           (kUSBStringDesc << 8) | 0xee, 0x0409, string_len, &data);
-      if (!ret) continue;
+      // Require the 2-byte USB header plus at least one UTF-16 code unit.
+      if (!ret || data.size() < 4) continue;
 
       // The device actually returned something. That's a good sign.
       // Because this was designed by MS, the characters are in UTF-16 (LE?).
-      QString str =
-          QString::fromUtf16(reinterpret_cast<ushort*>(data.data() + 2), (data.size() / 2) - 2);
+      QString str = QString::fromUtf16(reinterpret_cast<const char16_t*>(data.constData() + 2),
+                                       (data.size() - 2) / 2);
 
       if (str.startsWith("MSFT100")) {
+        // Byte 16 holds bMS_VendorCode; 0x12..0x14 hold the "MTP" ID (0x15).
+        if (data.size() < 17) continue;
         // We got the OS descriptor!
         char vendor_code = data[16];
         ret = DeviceRequest(dev, kUSBIn, kUSBVendor, kUSBDevice, vendor_code, 0, 4, 256, &data);
-        if (!ret || data.at(0) != 0x28) continue;
+        if (!ret || data.size() < 0x15 || data.at(0) != 0x28) continue;
 
         if (QString::fromLatin1(data.data() + 0x12, 3) != "MTP") {
           // Not quite.
@@ -686,7 +694,7 @@ void MacDeviceLister::USBDeviceAddedCallback(void* refcon, io_iterator_t it) {
         }
 
         ret = DeviceRequest(dev, kUSBIn, kUSBVendor, kUSBDevice, vendor_code, 0, 5, 256, &data);
-        if (!ret || data.at(0) != 0x28) {
+        if (!ret || data.size() < 0x15 || data.at(0) != 0x28) {
           continue;
         }
 
