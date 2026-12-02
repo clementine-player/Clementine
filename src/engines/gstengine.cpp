@@ -425,6 +425,10 @@ void GstEngine::AddBufferToScope(GstBuffer* buf, int pipeline_id) {
 }
 
 const Engine::Scope& GstEngine::scope(int chunk_length) {
+  if (chunk_length <= 0) {
+    return scope_;
+  }
+
   // the new buffer could have a different size
   if (have_new_buffer_) {
     if (latest_buffer_ != nullptr) {
@@ -451,48 +455,58 @@ const Engine::Scope& GstEngine::scope(int chunk_length) {
 void GstEngine::UpdateScope(int chunk_length) {
   typedef Engine::Scope::value_type sample_type;
 
+  if (chunk_length <= 0) return;
+
   // prevent dbz or invalid chunk size
-  if (!GST_CLOCK_TIME_IS_VALID(GST_BUFFER_DURATION(latest_buffer_))) return;
-  if (GST_BUFFER_DURATION(latest_buffer_) == 0) return;
+  const GstClockTime duration = GST_BUFFER_DURATION(latest_buffer_);
+  if (!GST_CLOCK_TIME_IS_VALID(duration) || duration == 0) return;
 
   GstMapInfo map;
-  gst_buffer_map(latest_buffer_, &map, GST_MAP_READ);
+  if (!gst_buffer_map(latest_buffer_, &map, GST_MAP_READ)) return;
 
-  // determine where to split the buffer
-  int chunk_density =
-      (map.size * kNsecPerMsec) / GST_BUFFER_DURATION(latest_buffer_);
-
-  int chunk_size = chunk_length * chunk_density;
+  // Compute byte offsets in 64-bit: map.size * kNsecPerMsec overflows 32-bit
+  // int even for small audio buffers.
+  const quint64 chunk_density =
+      (static_cast<quint64>(map.size) * kNsecPerMsec) / duration;
+  const quint64 chunk_size = static_cast<quint64>(chunk_length) * chunk_density;
 
   // in case a buffer doesn't arrive in time
-  if (scope_chunk_ >= scope_chunks_) {
+  if (scope_chunk_ < 0 || scope_chunk_ >= scope_chunks_ || chunk_size == 0) {
     scope_chunk_ = 0;
     gst_buffer_unmap(latest_buffer_, &map);
     return;
   }
 
-  const sample_type* source = reinterpret_cast<sample_type*>(map.data);
-  sample_type* dest = scope_.data();
-  source += (chunk_size / sizeof(sample_type)) * scope_chunk_;
-
-  int bytes = 0;
-
-  // make sure we don't go beyond the end of the buffer
-  if (scope_chunk_ == scope_chunks_ - 1) {
-    bytes = qMin(static_cast<Engine::Scope::size_type>(
-                     map.size - (chunk_size * scope_chunk_)),
-                 scope_.size() * sizeof(sample_type));
-  } else {
-    bytes = qMin(static_cast<Engine::Scope::size_type>(chunk_size),
-                 scope_.size() * sizeof(sample_type));
+  // Clamp both source offset and copy size to map.size and scope_.size() so
+  // short or odd-sized buffers cannot read or write out of bounds.
+  const quint64 offset_bytes = chunk_size * static_cast<quint64>(scope_chunk_);
+  if (offset_bytes >= map.size) {
+    scope_chunk_ = 0;
+    gst_buffer_unmap(latest_buffer_, &map);
+    return;
   }
 
+  const gsize max_scope_bytes = scope_.size() * sizeof(sample_type);
+  const gsize remaining_bytes = map.size - offset_bytes;
+  const gsize bytes =
+      (scope_chunk_ == scope_chunks_ - 1)
+          ? qMin(remaining_bytes, max_scope_bytes)
+          : qMin<gsize>(remaining_bytes,
+                        qMin<gsize>(chunk_size, max_scope_bytes));
+
+  const sample_type* source =
+      reinterpret_cast<const sample_type*>(map.data + offset_bytes);
+  sample_type* dest = scope_.data();
+
   scope_chunk_++;
-  memcpy(dest, source, bytes);
+  if (bytes > 0) {
+    memcpy(dest, source, bytes);
+  }
 
   gst_buffer_unmap(latest_buffer_, &map);
 
-  if (scope_chunk_ == scope_chunks_) {
+  // Use >= so any overshoot still unrefs and releases latest_buffer_.
+  if (scope_chunk_ >= scope_chunks_) {
     gst_buffer_unref(latest_buffer_);
     latest_buffer_ = nullptr;
   }
