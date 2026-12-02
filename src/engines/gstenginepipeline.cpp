@@ -159,9 +159,7 @@ void GstEnginePipeline::set_mono_playback(bool enabled) {
 
 void GstEnginePipeline::set_sample_rate(int rate) { sample_rate_ = rate; }
 
-bool GstEnginePipeline::ReplaceDecodeBin(GstElement* new_bin) {
-  if (!new_bin) return false;
-
+void GstEnginePipeline::ReplaceDecodeBin(GstElement* new_bin) {
   // Take the old decode bin out of the pipeline.  Removing it drops the
   // pipeline's reference, which is usually the last one, so keep one for the
   // caller: it MUST hand the old uridecodebin_ to sElementDeleter, which stops
@@ -178,13 +176,13 @@ bool GstEnginePipeline::ReplaceDecodeBin(GstElement* new_bin) {
   }
   pipeline_is_connected_ = false;
   gst_bin_add(GST_BIN(pipeline_), uridecodebin_);
-
-  return true;
 }
 
 bool GstEnginePipeline::ReplaceDecodeBin(const QUrl& url) {
   GstElement* new_bin = CreateDecodeBinFromUrl(url);
-  return ReplaceDecodeBin(new_bin);
+  if (!new_bin) return false;
+  ReplaceDecodeBin(new_bin);
+  return true;
 }
 
 QByteArray GstEnginePipeline::GstUriFromUrl(const QUrl& url) {
@@ -519,10 +517,7 @@ bool GstEnginePipeline::InitFromString(const QString& pipeline) {
     return false;
   }
 
-  if (!ReplaceDecodeBin(new_bin)) {
-    gst_object_unref(GST_OBJECT(new_bin));
-    return false;
-  }
+  ReplaceDecodeBin(new_bin);
 
   if (!InitAudioBin()) return false;
   return gst_element_link(new_bin, audiobin_);
@@ -630,10 +625,10 @@ GstBusSyncReply GstEnginePipeline::BusCallbackSync(GstBus*, GstMessage* msg,
       break;
 
     case GST_MESSAGE_STREAM_START:
-      if (instance->emit_track_ended_on_stream_start_) {
+      // Claim atomically so chained stream-start messages don't re-arm twice.
+      if (instance->emit_track_ended_on_stream_start_.exchange(false)) {
         qLog(Debug) << "New segment started, EOS will signal on next buffer "
                        "discontinuity";
-        instance->emit_track_ended_on_stream_start_ = false;
         instance->emit_track_ended_on_time_discontinuity_ = true;
       }
       break;
@@ -801,9 +796,11 @@ void GstEnginePipeline::StateChangedMessageReceived(GstMessage* msg) {
   if (!pipeline_is_initialised_ &&
       (new_state == GST_STATE_PAUSED || new_state == GST_STATE_PLAYING)) {
     pipeline_is_initialised_ = true;
-    if (pending_seek_nanosec_ != -1 && pipeline_is_connected_) {
+    // Load once so a concurrent Seek() cannot reset it to -1 mid-check.
+    const qint64 pending_seek = pending_seek_nanosec_.load();
+    if (pending_seek != -1 && pipeline_is_connected_) {
       QMetaObject::invokeMethod(this, "Seek", Qt::QueuedConnection,
-                                Q_ARG(qint64, pending_seek_nanosec_));
+                                Q_ARG(qint64, pending_seek));
     }
   }
 
@@ -938,10 +935,11 @@ void GstEnginePipeline::NewPadCallback(GstElement*, GstPad* pad,
       DecodebinProbe, instance, nullptr);
 
   instance->pipeline_is_connected_ = true;
-  if (instance->pending_seek_nanosec_ != -1 &&
-      instance->pipeline_is_initialised_) {
+  // Load once so a concurrent Seek() cannot reset it to -1 mid-check.
+  const qint64 pending_seek = instance->pending_seek_nanosec_.load();
+  if (pending_seek != -1 && instance->pipeline_is_initialised_) {
     QMetaObject::invokeMethod(instance, "Seek", Qt::QueuedConnection,
-                              Q_ARG(qint64, instance->pending_seek_nanosec_));
+                              Q_ARG(qint64, pending_seek));
   }
 }
 
@@ -1006,75 +1004,106 @@ GstPadProbeReturn GstEnginePipeline::HandoffCallback(GstPad*,
 
   // Calculate the end time of this buffer so we can stop playback if it's
   // after the end time of this song.
+  // Snapshot current_segment_ before locking req_mutex_ so the two mutexes
+  // never nest, and defer transitions/signals until req_mutex_ unlocks.
+  enum EndAction {
+    EndAction_None,
+    EndAction_Transition,
+    EndAction_EmitHasNext,
+    EndAction_EmitNoNext,
+  };
+  EndAction action = EndAction_None;
+
   GstSegment seg;
   {
     QMutexLocker seg_lock(&instance->segment_mutex_);
     seg = instance->current_segment_;
   }
 
-  if (instance->end_offset_nanosec_ > 0 &&
-      GST_CLOCK_TIME_IS_VALID(GST_BUFFER_TIMESTAMP(buf))) {
-    const GstClockTime pts = GST_BUFFER_TIMESTAMP(buf);
-    GstClockTime start_time = pts;
-    bool valid_start_time = true;
-    if (seg.format == GST_FORMAT_TIME) {
-      // Convert PTS to stream time so CUE end-offset checks don't rely on
-      // raw buffer PTS; check pts < seg.start to avoid unsigned underflow.
-      const GstClockTime stream_time =
-          gst_segment_to_stream_time(&seg, GST_FORMAT_TIME, pts);
-      if (GST_CLOCK_TIME_IS_VALID(stream_time)) {
-        start_time = stream_time;
-      } else if (pts < seg.start) {
-        valid_start_time = false;
-      } else {
-        start_time = seg.time + (pts - seg.start);
-      }
-    }
-    if (valid_start_time) {
-      const quint64 duration =
-          GST_CLOCK_TIME_IS_VALID(GST_BUFFER_DURATION(buf))
-              ? GST_BUFFER_DURATION(buf)
-              : 0;
-      const quint64 end_time = start_time + duration;
-
-      if (end_time > static_cast<quint64>(instance->end_offset_nanosec_)) {
-        if (instance->has_next_valid_url()) {
-          if (instance->next_.url_ == instance->current_.url_ &&
-              instance->next_beginning_offset_nanosec_ ==
-                  instance->end_offset_nanosec_) {
-            // The "next" song is actually the next segment of this file - so
-            // cheat and keep on playing, but just tell the Engine we've moved
-            // on.
-            instance->end_offset_nanosec_ = instance->next_end_offset_nanosec_;
-            instance->next_ = MediaPlaybackRequest();
-            instance->next_beginning_offset_nanosec_ = 0;
-            instance->next_end_offset_nanosec_ = 0;
-
-            // GstEngine will try to seek to the start of the new section, but
-            // we're already there so ignore it.
-            instance->ignore_next_seek_ = true;
-            emit instance->EndOfStreamReached(instance->id(), true);
-          } else {
-            // We have a next song but we can't cheat, so move to it normally.
-            instance->TransitionToNext();
-          }
+  {
+    QMutexLocker l(&instance->req_mutex_);
+    if (instance->end_offset_nanosec_ > 0 &&
+        GST_CLOCK_TIME_IS_VALID(GST_BUFFER_TIMESTAMP(buf))) {
+      const GstClockTime pts = GST_BUFFER_TIMESTAMP(buf);
+      GstClockTime start_time = pts;
+      bool valid_start_time = true;
+      if (seg.format == GST_FORMAT_TIME) {
+        // Convert PTS to stream time so CUE end-offset checks don't rely on
+        // raw buffer PTS; check pts < seg.start to avoid unsigned underflow.
+        const GstClockTime stream_time =
+            gst_segment_to_stream_time(&seg, GST_FORMAT_TIME, pts);
+        if (GST_CLOCK_TIME_IS_VALID(stream_time)) {
+          start_time = stream_time;
+        } else if (pts < seg.start) {
+          valid_start_time = false;
         } else {
-          // There's no next song; clear end_offset_nanosec_ so draining
-          // buffers don't emit EndOfStreamReached(..., false) repeatedly.
-          instance->end_offset_nanosec_ = -1;
-          emit instance->EndOfStreamReached(instance->id(), false);
+          start_time = seg.time + (pts - seg.start);
+        }
+      }
+      if (valid_start_time) {
+        const quint64 duration =
+            GST_CLOCK_TIME_IS_VALID(GST_BUFFER_DURATION(buf))
+                ? GST_BUFFER_DURATION(buf)
+                : 0;
+        const quint64 end_time = start_time + duration;
+
+        if (end_time > static_cast<quint64>(instance->end_offset_nanosec_)) {
+          if (instance->next_.url_.isValid()) {
+            if (instance->next_.url_ == instance->current_.url_ &&
+                instance->next_beginning_offset_nanosec_ ==
+                    instance->end_offset_nanosec_) {
+              // The "next" song is actually the next segment of this file - so
+              // cheat and keep on playing, but just tell the Engine we've moved
+              // on.
+              instance->end_offset_nanosec_ =
+                  instance->next_end_offset_nanosec_;
+              instance->next_ = MediaPlaybackRequest();
+              instance->next_beginning_offset_nanosec_ = 0;
+              instance->next_end_offset_nanosec_ = 0;
+
+              // GstEngine will try to seek to the start of the new section, but
+              // we're already there so ignore it.
+              instance->ignore_next_seek_ = true;
+              action = EndAction_EmitHasNext;
+            } else {
+              // We have a next song but we can't cheat, so move to it
+              // normally.
+              action = EndAction_Transition;
+            }
+          } else {
+            // There's no next song; clear end_offset_nanosec_ so draining
+            // buffers don't emit EndOfStreamReached(..., false) repeatedly.
+            instance->end_offset_nanosec_ = -1;
+            action = EndAction_EmitNoNext;
+          }
         }
       }
     }
   }
 
-  if (instance->emit_track_ended_on_time_discontinuity_) {
+  switch (action) {
+    case EndAction_Transition:
+      instance->TransitionToNext();
+      break;
+    case EndAction_EmitHasNext:
+      emit instance->EndOfStreamReached(instance->id(), true);
+      break;
+    case EndAction_EmitNoNext:
+      emit instance->EndOfStreamReached(instance->id(), false);
+      break;
+    case EndAction_None:
+      break;
+  }
+
+  if (instance->emit_track_ended_on_time_discontinuity_.load()) {
     if (GST_BUFFER_FLAG_IS_SET(buf, GST_BUFFER_FLAG_DISCONT) ||
         GST_BUFFER_OFFSET(buf) < instance->last_buffer_offset_ ||
         !GST_BUFFER_OFFSET_IS_VALID(buf)) {
-      qLog(Debug) << "Buffer discontinuity - emitting EOS";
-      instance->emit_track_ended_on_time_discontinuity_ = false;
-      emit instance->EndOfStreamReached(instance->id(), true);
+      // Claim atomically so back-to-back discontinuous buffers emit EOS once.
+      if (instance->emit_track_ended_on_time_discontinuity_.exchange(false)) {
+        qLog(Debug) << "Buffer discontinuity - emitting EOS";
+        emit instance->EndOfStreamReached(instance->id(), true);
+      }
     }
   }
 
@@ -1113,7 +1142,10 @@ void GstEnginePipeline::SourceDrainedCallback(GstURIDecodeBin* bin,
   GstEnginePipeline* instance = reinterpret_cast<GstEnginePipeline*>(self);
 
   if (instance->has_next_valid_url()) {
-    instance->TransitionToNext();
+    // Pass `bin` so TransitionToNext() verifies uridecodebin_ under
+    // transition_mutex_, avoiding a data race and TOCTOU with
+    // ReplaceDecodeBin().
+    instance->TransitionToNext(GST_ELEMENT(bin));
   }
 }
 
@@ -1126,17 +1158,27 @@ void GstEnginePipeline::SourceSetupCallback(GstURIDecodeBin* bin,
     return;
   }
 
+  QString source_device;
+  QMap<QByteArray, QByteArray> headers;
+  {
+    // Snapshot under req_mutex_ so TransitionToNext() updating current_
+    // concurrently cannot race with reading source_device_ or headers.
+    QMutexLocker l(&instance->req_mutex_);
+    source_device = instance->source_device_;
+    headers = instance->current_.headers_;
+  }
+
   if (g_object_class_find_property(G_OBJECT_GET_CLASS(element), "device") &&
-      !instance->source_device().isEmpty()) {
+      !source_device.isEmpty()) {
     // Gstreamer is not able to handle device in URL (referring to Gstreamer
     // documentation, this might be added in the future). Despite that, for now
     // we include device inside URL: we decompose it during Init and set device
     // here, when this callback is called.
-    g_object_set(element, "device",
-                 instance->source_device().toLocal8Bit().constData(), nullptr);
+    g_object_set(element, "device", source_device.toLocal8Bit().constData(),
+                 nullptr);
   }
 #ifdef HAVE_AUDIOCD
-  if (instance->source_device().isEmpty()) {
+  if (source_device.isEmpty()) {
     CddaDevice::SetDefaultDrive(element);
   }
 #endif
@@ -1158,9 +1200,9 @@ void GstEnginePipeline::SourceSetupCallback(GstURIDecodeBin* bin,
 
   if (g_object_class_find_property(G_OBJECT_GET_CLASS(element),
                                    "extra-headers")) {
-    if (!instance->current_.headers_.empty()) {
+    if (!headers.empty()) {
       GstStructure* gheaders = gst_structure_new_empty("headers");
-      QMapIterator<QByteArray, QByteArray> i(instance->current_.headers_);
+      QMapIterator<QByteArray, QByteArray> i(headers);
       while (i.hasNext()) {
         i.next();
         qLog(Debug) << "Adding header" << i.key();
@@ -1175,36 +1217,75 @@ void GstEnginePipeline::SourceSetupCallback(GstURIDecodeBin* bin,
   g_object_unref(element);
 }
 
-void GstEnginePipeline::TransitionToNext() {
-  GstElement* old_decode_bin = uridecodebin_;
+void GstEnginePipeline::TransitionToNext(GstElement* expected_bin) {
+  // Serialize decodebin replacement because SourceDrainedCallback (decodebin
+  // thread) and HandoffCallback (probe_queue thread) can both call this.
+  QMutexLocker transition_locker(&transition_mutex_);
+  if (expected_bin && expected_bin != uridecodebin_) return;
+  MediaPlaybackRequest next_req;
+  qint64 next_end = 0;
+  quint64 next_gen = 0;
+  {
+    QMutexLocker req_locker(&req_mutex_);
+    if (!next_.url_.isValid()) return;
+    next_req = next_;
+    next_end = next_end_offset_nanosec_;
+    next_gen = next_generation_;
+  }
 
+  GstElement* old_decode_bin = uridecodebin_;
   ignore_tags_ = true;
 
-  if (!ReplaceDecodeBin(next_.url_)) {
-    qLog(Error) << "ReplaceDecodeBin failed with " << next_.url_;
+  GstElement* new_bin = CreateDecodeBinFromUrl(next_req.url_);
+  if (!new_bin) {
+    {
+      QMutexLocker req_locker(&req_mutex_);
+      // Only clear next_ if SetNextReq() hasn't already queued a newer track.
+      if (next_generation_ == next_gen) {
+        next_ = MediaPlaybackRequest();
+        next_beginning_offset_nanosec_ = 0;
+        next_end_offset_nanosec_ = 0;
+      }
+    }
+    ignore_tags_ = false;
+    qLog(Error) << "CreateDecodeBinFromUrl failed with " << next_req.url_;
     return;
   }
-  gst_element_set_state(uridecodebin_, GST_STATE_PLAYING);
-  MaybeLinkDecodeToAudio();
 
-  current_ = next_;
-  end_offset_nanosec_ = next_end_offset_nanosec_;
-  next_ = MediaPlaybackRequest();
-  next_beginning_offset_nanosec_ = 0;
-  next_end_offset_nanosec_ = 0;
+  if (old_decode_bin) {
+    // The old bin can still be streaming until the deleter stops it, and the
+    // deleter can outlive this pipeline, so its signals mustn't call back here.
+    g_signal_handlers_disconnect_by_data(old_decode_bin, this);
+  }
+
+  {
+    // Update current_ before ReplaceDecodeBin()/PLAYING so SourceSetupCallback
+    // immediately reads the new track's headers rather than the old track's.
+    QMutexLocker req_locker(&req_mutex_);
+    current_ = next_req;
+    end_offset_nanosec_ = next_end;
+    if (next_generation_ == next_gen) {
+      next_ = MediaPlaybackRequest();
+      next_beginning_offset_nanosec_ = 0;
+      next_end_offset_nanosec_ = 0;
+    }
+  }
+
+  ReplaceDecodeBin(new_bin);
 
   // This function gets called when the source has been drained, even if the
   // song hasn't finished playing yet.  We'll get a new stream when it really
   // does finish, so emit TrackEnded then.
   emit_track_ended_on_stream_start_ = true;
 
-  // The old bin can still be streaming until the deleter stops it, and the
-  // deleter can outlive this pipeline, so its signals mustn't call back here.
-  g_signal_handlers_disconnect_by_data(old_decode_bin, this);
+  gst_element_set_state(uridecodebin_, GST_STATE_PLAYING);
+  MaybeLinkDecodeToAudio();
 
   // This has to happen *after* the gst_element_set_state on the new bin to
   // fix an occasional race condition deadlock.
-  sElementDeleter->DeleteElementLater(old_decode_bin);
+  if (old_decode_bin) {
+    sElementDeleter->DeleteElementLater(old_decode_bin);
+  }
 
   ignore_tags_ = false;
 }
@@ -1239,8 +1320,7 @@ QFuture<GstStateChangeReturn> GstEnginePipeline::SetState(GstState state) {
 }
 
 bool GstEnginePipeline::Seek(qint64 nanosec) {
-  if (ignore_next_seek_) {
-    ignore_next_seek_ = false;
+  if (ignore_next_seek_.exchange(false)) {
     return true;
   }
 
@@ -1495,7 +1575,9 @@ void GstEnginePipeline::RemoveAllBufferConsumers() {
 void GstEnginePipeline::SetNextReq(const MediaPlaybackRequest& req,
                                    qint64 beginning_nanosec,
                                    qint64 end_nanosec) {
+  QMutexLocker l(&req_mutex_);
   next_ = req;
   next_beginning_offset_nanosec_ = beginning_nanosec;
   next_end_offset_nanosec_ = end_nanosec;
+  ++next_generation_;
 }
