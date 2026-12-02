@@ -168,10 +168,11 @@ void AlbumCoverLoader::NextState(Task* task) {
 
 AlbumCoverLoader::TryLoadResult AlbumCoverLoader::TryLoadImage(
     const Task& task) {
-  // An image embedded in the song itself takes priority
+  // An image embedded in the song itself takes priority. Return it unscaled:
+  // ProcessTask() applies ScaleAndPad() once and forwards the raw original via
+  // the 3-argument ImageLoaded signal.
   if (!task.embedded_image.isNull())
-    return TryLoadResult(false, true,
-                         ScaleAndPad(task.options, task.embedded_image));
+    return TryLoadResult(false, true, task.embedded_image);
 
   QString filename;
   switch (task.state) {
@@ -191,9 +192,8 @@ AlbumCoverLoader::TryLoadResult AlbumCoverLoader::TryLoadImage(
         TagReaderClient::Instance()->LoadEmbeddedArtBlocking(
             task.song_filename);
 
-    if (!taglib_image.isNull())
-      return TryLoadResult(false, true,
-                           ScaleAndPad(task.options, taglib_image));
+    // Leave unscaled; ProcessTask() applies ScaleAndPad() (see above).
+    if (!taglib_image.isNull()) return TryLoadResult(false, true, taglib_image);
   }
 
   if (filename.toLower().startsWith("http://") ||
