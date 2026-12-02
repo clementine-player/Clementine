@@ -240,6 +240,13 @@ bool SubsonicService::IsConfigured() const {
 bool SubsonicService::IsAmpache() const { return is_ampache_; }
 
 void SubsonicService::Login() {
+  // Cancel any in-flight scan and task before replacing network_.
+  scanner_->Cancel();
+  if (load_database_task_id_) {
+    app_->task_manager()->SetTaskFinished(load_database_task_id_);
+    load_database_task_id_ = 0;
+  }
+
   // Recreate fresh network state, otherwise old HTTPS settings seem to get
   // reused
   network_->deleteLater();
@@ -326,6 +333,12 @@ void SubsonicService::ReloadDatabase() {
 void SubsonicService::ReloadDatabaseFinished() {
   app_->task_manager()->SetTaskFinished(load_database_task_id_);
   load_database_task_id_ = 0;
+
+  // Keep the existing cached library if the scan failed or was cancelled.
+  if (scanner_->has_failed()) {
+    qLog(Warning) << "Subsonic scan failed; keeping the existing library";
+    return;
+  }
 
   library_backend_->DeleteAll();
   library_backend_->AddOrUpdateSongs(scanner_->GetSongs());
@@ -452,7 +465,7 @@ const int SubsonicLibraryScanner::kCoverArtSize = 1024;
 
 SubsonicLibraryScanner::SubsonicLibraryScanner(SubsonicService* service,
                                                QObject* parent)
-    : QObject(parent), service_(service), scanning_(false) {}
+    : QObject(parent), service_(service), scanning_(false), failed_(false) {}
 
 SubsonicLibraryScanner::~SubsonicLibraryScanner() {}
 
@@ -464,13 +477,34 @@ void SubsonicLibraryScanner::Scan() {
   album_queue_.clear();
   pending_requests_.clear();
   songs_.clear();
+  failed_ = false;
   scanning_ = true;
   GetAlbumList(0);
+}
+
+void SubsonicLibraryScanner::Cancel() {
+  if (!scanning_) return;
+  scanning_ = false;
+  failed_ = true;
+  album_queue_.clear();
+  // Copy and clear pending_requests_ before abort() because abort() can
+  // synchronously emit finished() -> OnGetAlbumFinished() and mutate it.
+  const QSet<QNetworkReply*> replies = pending_requests_;
+  pending_requests_.clear();
+  for (QNetworkReply* reply : replies) {
+    reply->abort();
+  }
 }
 
 void SubsonicLibraryScanner::OnGetAlbumListFinished(QNetworkReply* reply,
                                                     int offset) {
   reply->deleteLater();
+  // Bail out after deleteLater() if Cancel() or ParsingError() already ran.
+  if (!scanning_) return;
+  if (reply->error() != QNetworkReply::NoError) {
+    ParsingError(reply->errorString());
+    return;
+  }
 
   bool skip_read_albums = false;
 
@@ -539,6 +573,12 @@ void SubsonicLibraryScanner::OnGetAlbumListFinished(QNetworkReply* reply,
 void SubsonicLibraryScanner::OnGetAlbumFinished(QNetworkReply* reply) {
   reply->deleteLater();
   pending_requests_.remove(reply);
+  // Bail out after deleteLater() if Cancel() or ParsingError() already ran.
+  if (!scanning_) return;
+  if (reply->error() != QNetworkReply::NoError) {
+    ParsingError(reply->errorString());
+    return;
+  }
 
   QXmlStreamReader reader(reply);
   reader.readNextStartElement();
@@ -549,7 +589,7 @@ void SubsonicLibraryScanner::OnGetAlbumFinished(QNetworkReply* reply) {
   }
 
   if (reader.attributes().value("status") != QLatin1String("ok")) {
-    // TODO(Alan Briolat): error handling
+    ParsingError("Response status not ok. Aborting scan.");
     return;
   }
 
@@ -622,7 +662,15 @@ void SubsonicLibraryScanner::GetAlbum(const QString& id) {
 
 void SubsonicLibraryScanner::ParsingError(const QString& message) {
   qLog(Warning) << "Subsonic parsing error: " << message;
+  failed_ = true;
   scanning_ = false;
+  album_queue_.clear();
+  // Copy and clear pending_requests_ before abort() (see Cancel()).
+  const QSet<QNetworkReply*> replies = pending_requests_;
+  pending_requests_.clear();
+  for (QNetworkReply* reply : replies) {
+    reply->abort();
+  }
   emit ScanFinished();
 }
 

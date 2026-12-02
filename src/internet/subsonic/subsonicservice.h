@@ -188,6 +188,8 @@ class SubsonicLibraryScanner : public QObject {
   ~SubsonicLibraryScanner() override;
 
   void Scan();
+  void Cancel();
+  bool has_failed() const { return failed_; }
   const SongList& GetSongs() const { return songs_; }
 
   static const int kAlbumChunkSize;
@@ -210,6 +212,7 @@ class SubsonicLibraryScanner : public QObject {
 
   SubsonicService* service_;
   bool scanning_;
+  bool failed_;
   QQueue<QString> album_queue_;
   QSet<QNetworkReply*> pending_requests_;
   SongList songs_;
