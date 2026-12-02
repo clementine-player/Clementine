@@ -748,6 +748,8 @@ bool EditTagDialog::eventFilter(QObject* o, QEvent* e) {
         const QModelIndexList sel =
             ui_->song_list->selectionModel()->selectedIndexes();
         Song* song = GetFirstSelected();
+        // Drops can arrive when no row is selected (e.g., all non-editable).
+        if (!song) break;
 
         const QString cover =
             album_cover_choice_controller_->SaveCover(song, event);
