@@ -105,27 +105,17 @@ void OutgoingDataCreator::SetClients(QList<RemoteClient*>* clients) {
 }
 
 void OutgoingDataCreator::SendDataToClients(cpb::remote::Message* msg) {
-  // Check if we have clients to send data to
-  if (clients_->empty()) {
-    return;
-  }
+  if (!clients_ || clients_->empty()) return;
 
-  for (RemoteClient* client : *clients_) {
-    // Do not send data to downloaders
-    if (client->isDownloader()) {
-      if (client->State() != QTcpSocket::ConnectedState) {
-        clients_->removeAt(clients_->indexOf(client));
-        delete client;
-      }
+  // Snapshot clients_ because writing can trigger disconnects that mutate it.
+  const QList<RemoteClient*> snapshot = *clients_;
+  for (RemoteClient* client : snapshot) {
+    if (!clients_->contains(client) || client->isDownloader() ||
+        client->is_closing()) {
       continue;
     }
-
-    // Check if the client is still active
     if (client->State() == QTcpSocket::ConnectedState) {
       client->SendData(msg);
-    } else {
-      clients_->removeAt(clients_->indexOf(client));
-      delete client;
     }
   }
 }
@@ -555,11 +545,15 @@ void OutgoingDataCreator::UpdateTrackPosition() {
   msg.set_type(cpb::remote::UPDATE_TRACK_POSITION);
 
   qint64 position_nanosec = app_->player()->engine()->position_nanosec();
-  int position = static_cast<int>(
-      std::floor(static_cast<double>(position_nanosec) / kNsecPerSec + 0.5));
+  int position = static_cast<int>(std::floor(
+      static_cast<double>(qMax<qint64>(0, position_nanosec)) / kNsecPerSec +
+      0.5));
 
-  if (position_nanosec > current_song_.length_nanosec())
+  // Skip clamping for streams with unknown length (-1).
+  if (current_song_.length_nanosec() > 0 &&
+      position_nanosec > current_song_.length_nanosec()) {
     position = last_track_position_;
+  }
 
   msg.mutable_response_update_track_position()->set_position(position);
 
