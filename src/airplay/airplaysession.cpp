@@ -1178,6 +1178,9 @@ void AirPlaySession::PairM5(const QByteArray& srp_key) {
         options_.receiver_pairing_id = id;
         options_.receiver_public_key = public_key;
         emit PairedPersistently(id, public_key);
+        // Slots on PairedPersistently (e.g. idle UI pairing) may Close() the
+        // session synchronously; don't start PairVerify() on a closed session.
+        if (state_ == State::Closed) return;
         // Long-term keys are then used as on every later connection.
         PairVerify();
       });
@@ -1187,6 +1190,7 @@ void AirPlaySession::PairM5(const QByteArray& srp_key) {
 // key, which gives the connection's keys without a PIN (HomeKit Accessory
 // Protocol specification, "Pair Verify").
 void AirPlaySession::PairVerify() {
+  if (state_ == State::Closed) return;
   namespace tlv8 = airplay::tlv8;
   const QByteArray secret = airplay::RandomKey();
   const QByteArray our_public = airplay::X25519PublicKey(secret);
