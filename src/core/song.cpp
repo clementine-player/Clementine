@@ -209,9 +209,11 @@ struct Song::Private : public QSharedData {
   int directory_id_;
   QUrl url_;
   QString basefilename_;
-  int mtime_;
-  int ctime_;
-  int filesize_;
+  // 64-bit so >2 GiB files, post-2038 timestamps, and -1 sentinels don't
+  // overflow.
+  qint64 mtime_;
+  qint64 ctime_;
+  qint64 filesize_;
   FileType filetype_;
 
   // If the song has a CUE, this contains it's path.
@@ -329,9 +331,9 @@ int Song::samplerate() const { return d->samplerate_; }
 int Song::directory_id() const { return d->directory_id_; }
 const QUrl& Song::url() const { return d->url_; }
 const QString& Song::basefilename() const { return d->basefilename_; }
-uint Song::mtime() const { return d->mtime_; }
-uint Song::ctime() const { return d->ctime_; }
-int Song::filesize() const { return d->filesize_; }
+qint64 Song::mtime() const { return d->mtime_; }
+qint64 Song::ctime() const { return d->ctime_; }
+qint64 Song::filesize() const { return d->filesize_; }
 Song::FileType Song::filetype() const { return d->filetype_; }
 bool Song::is_stream() const { return d->filetype_ == Type_Stream; }
 bool Song::is_cdda() const { return d->filetype_ == Type_Cdda; }
@@ -375,9 +377,9 @@ void Song::set_end_nanosec(qint64 v) { d->end_ = v; }
 void Song::set_length_nanosec(qint64 v) { d->end_ = d->beginning_ + v; }
 void Song::set_bitrate(int v) { d->bitrate_ = v; }
 void Song::set_samplerate(int v) { d->samplerate_ = v; }
-void Song::set_mtime(int v) { d->mtime_ = v; }
-void Song::set_ctime(int v) { d->ctime_ = v; }
-void Song::set_filesize(int v) { d->filesize_ = v; }
+void Song::set_mtime(qint64 v) { d->mtime_ = v; }
+void Song::set_ctime(qint64 v) { d->ctime_ = v; }
+void Song::set_filesize(qint64 v) { d->filesize_ = v; }
 void Song::set_filetype(FileType v) { d->filetype_ = v; }
 void Song::set_art_automatic(const QString& v) { d->art_automatic_ = v; }
 void Song::set_art_manual(const QString& v) { d->art_manual_ = v; }
@@ -634,9 +636,9 @@ void Song::InitFromQuery(const SqlRow& q, bool reliable_metadata, int col) {
   d->directory_id_ = toint(col + 15);
   set_url(QUrl::fromEncoded(tostr(col + 16).toUtf8()));
   d->basefilename_ = QFileInfo(d->url_.toLocalFile()).fileName();
-  d->mtime_ = toint(col + 17);
-  d->ctime_ = toint(col + 18);
-  d->filesize_ = toint(col + 19);
+  d->mtime_ = tolonglong(col + 17);
+  d->ctime_ = tolonglong(col + 18);
+  d->filesize_ = tolonglong(col + 19);
 
   d->sampler_ = q.value(col + 20).toBool();
 

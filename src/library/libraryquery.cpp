@@ -138,7 +138,8 @@ LibraryQuery::LibraryQuery(const QueryOptions& options)
           } else if (Song::kDateColumns.contains(columntoken)) {
             int seconds = GetSecondsFromToken(val);
             if (seconds > 0) {
-              int now = QDateTime::currentDateTime().toSecsSinceEpoch();
+              // Use 64-bit epoch seconds to avoid 2038 overflow.
+              qint64 now = QDateTime::currentDateTime().toSecsSinceEpoch();
               QString dt = QString("(%1-%2)").arg(now).arg(columntoken);
               AddWhere(dt, seconds, op);
             }
@@ -164,7 +165,8 @@ LibraryQuery::LibraryQuery(const QueryOptions& options)
   }
 
   if (options.max_age() != -1) {
-    int cutoff =
+    // 64-bit epoch cutoff matches Song::ctime() and avoids 2038 overflow.
+    qint64 cutoff =
         QDateTime::currentDateTime().toSecsSinceEpoch() - options.max_age();
 
     where_clauses_ << "ctime > ?";
@@ -305,7 +307,7 @@ QVariant LibraryQuery::Value(int column) const { return query_.value(column); }
 
 bool QueryOptions::Matches(const Song& song) const {
   if (max_age_ != -1) {
-    const uint cutoff =
+    const qint64 cutoff =
         QDateTime::currentDateTime().toSecsSinceEpoch() - max_age_;
     if (song.ctime() <= cutoff) return false;
   }
