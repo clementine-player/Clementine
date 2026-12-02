@@ -54,6 +54,12 @@ UpnpSubscription::UpnpSubscription(
 }
 
 UpnpSubscription::~UpnpSubscription() {
+  // Abort any in-flight SUBSCRIBE; its deleteLater is wired to reply itself
+  // so teardown doesn't leave the network_-owned reply leaked.
+  if (pending_reply_) {
+    pending_reply_->disconnect(this);
+    pending_reply_->abort();
+  }
   callbacks_->Remove(token_);
   Unsubscribe();
 }
@@ -67,6 +73,12 @@ void UpnpSubscription::Start(const QUrl& base) {
 void UpnpSubscription::Renew() { Subscribe(true); }
 
 void UpnpSubscription::Subscribe(bool renewing) {
+  // Cancel any overlapping SUBSCRIBE/renewal before starting a new one.
+  if (pending_reply_) {
+    pending_reply_->disconnect(this);
+    pending_reply_->abort();
+    pending_reply_ = nullptr;
+  }
   QNetworkRequest request(event_url_);
   request.setTransferTimeout(kRequestTimeoutMsec);
   if (renewing) {
@@ -82,8 +94,12 @@ void UpnpSubscription::Subscribe(bool renewing) {
   request.setRawHeader("TIMEOUT", "Second-" + QByteArray::number(kTimeoutSec));
 
   QNetworkReply* reply = network_->sendCustomRequest(request, "SUBSCRIBE");
+  pending_reply_ = reply;
+  // Tie deleteLater to reply rather than this so destructor teardown can't
+  // disconnect cleanup.
+  connect(reply, &QNetworkReply::finished, reply, &QObject::deleteLater);
   connect(reply, &QNetworkReply::finished, this, [this, reply, renewing]() {
-    reply->deleteLater();
+    if (pending_reply_ == reply) pending_reply_ = nullptr;
     SubscribeFinished(reply, renewing);
   });
 }
