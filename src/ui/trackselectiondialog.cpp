@@ -68,7 +68,12 @@ TrackSelectionDialog::TrackSelectionDialog(QWidget* parent)
   ui_->results->setColumnWidth(4, 160);  // Album column
 }
 
-TrackSelectionDialog::~TrackSelectionDialog() { delete ui_; }
+TrackSelectionDialog::~TrackSelectionDialog() {
+  // SaveData runs via QtConcurrent::run with raw `this` and emits Error;
+  // wait for completion before tearing down `this` and `ui_`.
+  if (save_future_.isRunning()) save_future_.waitForFinished();
+  delete ui_;
+}
 
 void TrackSelectionDialog::Init(const SongList& songs) {
   ui_->song_list->clear();
@@ -255,9 +260,9 @@ void TrackSelectionDialog::accept() {
     SetLoading(tr("Saving tracks") + "...");
 
     // Save tags in the background
-    QFuture<void> future =
+    save_future_ =
         QtConcurrent::run(&TrackSelectionDialog::SaveData, this, data_);
-    NewClosure(future, this, &TrackSelectionDialog::AcceptFinished);
+    NewClosure(save_future_, this, &TrackSelectionDialog::AcceptFinished);
     return;
   }
 
