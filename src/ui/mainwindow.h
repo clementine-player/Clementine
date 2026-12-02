@@ -139,7 +139,8 @@ class MainWindow : public QMainWindow, public PlatformInterface {
   void showEvent(QShowEvent*);
 
 #ifdef Q_OS_WIN32
-  bool winEvent(MSG* message, long* result);
+  bool nativeEvent(const QByteArray& eventType, void* message,
+                   qintptr* result) override;
 #endif
 
   // PlatformInterface
