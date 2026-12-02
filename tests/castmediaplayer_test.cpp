@@ -56,6 +56,8 @@ class FakeChannel : public CastChannel {
     emit MessageReceived(name_space, source, payload);
   }
 
+  void DropConnection(const QString& reason) { emit Closed(reason); }
+
   // The last message of |type|, or an empty one.
   QJsonObject Last(const QString& type) const {
     for (int i = sent_.size() - 1; i >= 0; --i) {
@@ -390,6 +392,21 @@ TEST_F(CastMediaPlayerTest, StopsTheApp) {
   EXPECT_EQ("session-1", channel_.sent_.last().payload["sessionId"].toString());
   EXPECT_EQ(1, stopped.count());
   EXPECT_FALSE(player_.is_ready());
+}
+
+TEST_F(CastMediaPlayerTest, ResetsWhenChannelCloses) {
+  Launch();
+  LoadAndPlay(5);
+  EXPECT_TRUE(player_.is_ready());
+  EXPECT_EQ(CastMediaPlayer::Playing, player_.state());
+
+  channel_.DropConnection("connection lost");
+  EXPECT_FALSE(player_.is_ready());
+  EXPECT_EQ(CastMediaPlayer::Idle, player_.state());
+
+  // Subsequent playback must relaunch instead of reusing the dead session.
+  player_.Launch();
+  EXPECT_EQ("LAUNCH", channel_.sent_.last().payload["type"].toString());
 }
 
 // Runs the event loop until |done| or |timeout_ms| pass.

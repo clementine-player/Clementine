@@ -65,6 +65,11 @@ class CastMediaPlayer : public QObject {
   void StopApp();
   bool is_ready() const { return !transport_id_.isEmpty(); }
 
+ public slots:
+  // Resets session and media tracking state (e.g. when the channel closes).
+  void Reset();
+
+ public:
   void Load(const CastMediaInfo& info, qint64 start_ms, bool autoplay);
   void Play();
   void Pause();
