@@ -25,6 +25,7 @@
 #include <QBuffer>
 #include <QDirIterator>
 #include <QFileInfo>
+#include <QScopeGuard>
 #include <QTimer>
 #include <QUrl>
 #include <QtDebug>
@@ -678,6 +679,9 @@ bool SongLoader::LoadRemotePlaylist(const QUrl& url) {
 
   // Getting headers:
   QNetworkReply* const headers_reply = manager.head(req);
+  // Delete replies on return since QNetworkAccessManager retains ownership.
+  auto cleanup_headers =
+      qScopeGuard([headers_reply] { headers_reply->deleteLater(); });
   WaitForSignal(headers_reply, SIGNAL(finished()));
 
   if (headers_reply->error() != QNetworkReply::NoError) {
@@ -698,6 +702,7 @@ bool SongLoader::LoadRemotePlaylist(const QUrl& url) {
   // We know it is a playlist!
   // Getting its contents:
   QNetworkReply* const data_reply = manager.get(req);
+  auto cleanup_data = qScopeGuard([data_reply] { data_reply->deleteLater(); });
   WaitForSignal(data_reply, SIGNAL(finished()));
 
   if (data_reply->error() != QNetworkReply::NoError) {
