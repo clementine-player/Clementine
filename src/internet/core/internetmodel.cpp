@@ -118,6 +118,23 @@ InternetModel::InternetModel(Application* app, QObject* parent)
   UpdateServices();
 }
 
+InternetModel::~InternetModel() {
+  // Disconnect services before QObject child destruction so ~QObject() does
+  // not invoke ServiceDeleted() during teardown, and free hidden root
+  // items that HideService() took out of invisibleRootItem().
+  for (auto it = shown_services_.begin(); it != shown_services_.end(); ++it) {
+    InternetService* service = it.key();
+    disconnect(service, 0, this, 0);
+    if (sServices && sServices->value(service->name()) == service) {
+      sServices->remove(service->name());
+    }
+    if (!it.value().shown) {
+      delete it.value().item;
+    }
+  }
+  shown_services_.clear();
+}
+
 void InternetModel::AddService(InternetService* service) {
   QStandardItem* root = service->CreateRootItem();
   if (!root) {
@@ -146,7 +163,12 @@ void InternetModel::AddService(InternetService* service) {
           SIGNAL(AddToPlaylist(QMimeData*)));
   connect(service, SIGNAL(ScrollToIndex(QModelIndex)),
           SIGNAL(ScrollToIndex(QModelIndex)));
-  connect(service, SIGNAL(destroyed()), SLOT(ServiceDeleted()));
+  // Capture pointers and names upfront: inside QObject::destroyed, the
+  // subclass destructor has already run so qobject_cast/name() would fail.
+  const QString service_name = service->name();
+  connect(service, &QObject::destroyed, this, [this, service, service_name]() {
+    ServiceDeleted(service, service_name);
+  });
 
   if (service->has_initial_load_settings()) {
     service->InitialLoadSettings();
@@ -156,7 +178,7 @@ void InternetModel::AddService(InternetService* service) {
 }
 
 void InternetModel::RemoveService(InternetService* service) {
-  if (!sServices->contains(service->name())) return;
+  if (!service || !sServices->contains(service->name())) return;
 
   // Find and remove the root item that this service created
   for (int i = 0; i < invisibleRootItem()->rowCount(); ++i) {
@@ -168,19 +190,45 @@ void InternetModel::RemoveService(InternetService* service) {
     }
   }
 
-  // Remove the service from the list
-  sServices->remove(service->name());
+  // Delete the detached root item if the service is currently hidden.
+  if (shown_services_.contains(service)) {
+    const ServiceItem service_item = shown_services_.take(service);
+    if (!service_item.shown) {
+      delete service_item.item;
+    }
+  }
 
-  // Don't forget to delete from shown_services too
-  shown_services_.remove(service);
+  // Guard against replacing a newer instance registered under the same name.
+  if (sServices->value(service->name()) == service) {
+    sServices->remove(service->name());
+  }
 
   // Disconnect the service
   disconnect(service, 0, this, 0);
 }
 
-void InternetModel::ServiceDeleted() {
-  InternetService* service = qobject_cast<InternetService*>(sender());
-  if (service) RemoveService(service);
+void InternetModel::ServiceDeleted(InternetService* service,
+                                   const QString& name) {
+  // |service| is already destroyed; compare it only as an opaque pointer.
+  for (int i = 0; i < invisibleRootItem()->rowCount(); ++i) {
+    QStandardItem* item = invisibleRootItem()->child(i);
+    if (item && item->data(Role_Service).value<InternetService*>() == service) {
+      invisibleRootItem()->removeRow(i);
+      break;
+    }
+  }
+
+  if (shown_services_.contains(service)) {
+    const ServiceItem service_item = shown_services_.take(service);
+    // Hidden services own detached root items outside invisibleRootItem().
+    if (!service_item.shown) {
+      delete service_item.item;
+    }
+  }
+
+  if (sServices && sServices->value(name) == service) {
+    sServices->remove(name);
+  }
 }
 
 InternetService* InternetModel::ServiceByName(const QString& name) {
