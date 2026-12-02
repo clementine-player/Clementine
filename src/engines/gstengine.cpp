@@ -632,6 +632,20 @@ void GstEngine::PlayDone(GstStateChangeReturn ret, const quint64 offset_nanosec,
       MediaPlaybackRequest new_req = playback_req_;
       new_req.url_ = redirect_url;
       current_pipeline_ = CreatePipeline(new_req, end_nanosec_);
+      if (!current_pipeline_) {
+        qLog(Warning) << "Could not create pipeline for redirect"
+                      << redirect_url;
+        FinishBufferingTask();
+        emit StateChanged(Engine::Error);
+        emit InvalidMediaRequested(playback_req_);
+        return;
+      }
+      // Re-apply audio settings because CreatePipeline creates a fresh
+      // pipeline with default volume, EQ, and balance values.
+      SetVolume(volume_);
+      SetEqualizerEnabled(equalizer_enabled_);
+      SetEqualizerParameters(equalizer_preamp_, equalizer_gains_);
+      SetStereoBalance(stereo_balance_);
       Play(offset_nanosec);
       return;
     }
