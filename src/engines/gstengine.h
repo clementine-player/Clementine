@@ -205,6 +205,9 @@ class GstEngine : public Engine::Base, public BufferConsumer {
   int AddBackgroundStream(std::shared_ptr<GstEnginePipeline> pipeline);
 
   bool IsCurrentPipeline(int id);
+  // Finishes buffering_task_id_ unconditionally (unlike BufferingFinished(),
+  // which ignores signals from non-current pipelines).
+  void FinishBufferingTask();
 
  private:
   static const qint64 kTimerIntervalNanosec = 1000 * kNsecPerMsec;  // 1s
