@@ -229,9 +229,15 @@ int GlobalSearch::LoadArtAsync(const SearchProvider::Result& result) {
 
   pending_art_searches_[id] = result.pixmap_cache_key_;
 
-  if (providers_.contains(result.provider_) &&
-      !is_provider_usable(result.provider_)) {
+  // Guard against a null/destroyed provider and clean up pending_art_searches_
+  // on early return.
+  if (!result.provider_ ||
+      (!providers_.contains(result.provider_) &&
+       result.provider_ != url_provider_) ||
+      (providers_.contains(result.provider_) &&
+       !is_provider_usable(result.provider_))) {
     emit ArtLoaded(id, QPixmap());
+    pending_art_searches_.remove(id);
     return id;
   }
 
