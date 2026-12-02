@@ -101,7 +101,12 @@ void ChromecastEngine::SetDevice(const CastDevice& device) {
 
   // The token is only for the old address, and the connection's to it.
   PublishItems();
-  if (channel_.is_open()) channel_.Close();
+  if (channel_.is_open()) {
+    // CastChannel::Close() does not emit Closed(), so reset player_ here to
+    // clear the previous device's transport_id_ and session state.
+    channel_.Close();
+    player_.Reset();
+  }
 }
 
 void ChromecastEngine::PublishItems() {
