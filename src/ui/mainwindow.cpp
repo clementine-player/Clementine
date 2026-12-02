@@ -2097,30 +2097,37 @@ void MainWindow::ShowStreamDetails(const StreamDetails& details) {
 }
 
 void MainWindow::RenumberTracks() {
+  Playlist* current = app_->playlist_manager()->current();
+  if (!current) return;
+
   QModelIndexList indexes =
       ui_->playlist->view()->selectionModel()->selection().indexes();
   int track = 1;
 
-  // Get the index list in order
+  // Get the index list in visual (proxy) order
   std::stable_sort(indexes.begin(), indexes.end());
 
-  // if first selected song has a track number set, start from that offset
-  if (!indexes.isEmpty()) {
-    const Song first_song = app_->playlist_manager()
-                                ->current()
-                                ->item_at(indexes[0].row())
-                                ->Metadata();
+  // Sort while still in proxy order so numbering follows what the user sees,
+  // then map column-0 rows to source indexes before calling item_at().
+  QModelIndexList source_indexes;
+  for (const QModelIndex& index : indexes) {
+    if (index.column() != 0) continue;
+    const QModelIndex source_index = current->proxy()->mapToSource(index);
+    if (source_index.isValid()) source_indexes << source_index;
+  }
+  if (source_indexes.isEmpty()) return;
 
+  // if first selected song has a track number set, start from that offset
+  if (PlaylistItemPtr first_item = current->item_at(source_indexes[0].row())) {
+    const Song first_song = first_item->Metadata();
     if (first_song.track() > 0) track = first_song.track();
   }
 
-  for (const QModelIndex& index : indexes) {
-    if (index.column() != 0) continue;
-
-    const QModelIndex source_index =
-        app_->playlist_manager()->current()->proxy()->mapToSource(index);
+  for (const QModelIndex& source_index : source_indexes) {
     int row = source_index.row();
-    Song song = app_->playlist_manager()->current()->item_at(row)->Metadata();
+    PlaylistItemPtr item = current->item_at(row);
+    if (!item) continue;
+    Song song = item->Metadata();
 
     if (song.IsEditable()) {
       song.set_track(track);
