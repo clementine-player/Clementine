@@ -125,29 +125,34 @@ void LibraryBackend::ChangeDirPath(int id, const QString& old_path,
   q.exec();
   if (db_->CheckErrors(q)) return;
 
-  const QByteArray old_url = QUrl::fromLocalFile(old_path).toEncoded();
+  const QString old_url =
+      QString::fromUtf8(QUrl::fromLocalFile(old_path).toEncoded());
   const QByteArray new_url = QUrl::fromLocalFile(new_path).toEncoded();
 
-  const int path_len = old_url.length();
-
+  // subdirs stores local filesystem paths while songs stores encoded URLs.
+  // SQLite's substr() is 1-based and counts Unicode code points (like SQLite
+  // length()), whereas QString::length() counts UTF-16 code units and
+  // QByteArray::length() counts UTF-8 bytes.
   // Do the subdirs table
   q = QSqlQuery(db);
-  q.prepare(QString("UPDATE %1 SET path=:path || substr(path, %2)"
-                    " WHERE directory=:id")
-                .arg(subdirs_table_)
-                .arg(path_len));
-  q.bindValue(":path", new_url);
+  q.prepare(
+      QString("UPDATE %1 SET path=:path || substr(path, length(:old_path) + 1)"
+              " WHERE directory=:id")
+          .arg(subdirs_table_));
+  q.bindValue(":path", new_path);
+  q.bindValue(":old_path", old_path);
   q.bindValue(":id", id);
   q.exec();
   if (db_->CheckErrors(q)) return;
 
   // Do the songs table
   q = QSqlQuery(db);
-  q.prepare(QString("UPDATE %1 SET filename=:path || substr(filename, %2)"
+  q.prepare(QString("UPDATE %1 SET filename=:path || substr(filename, "
+                    "length(:old_url) + 1)"
                     " WHERE directory=:id")
-                .arg(songs_table_)
-                .arg(path_len));
+                .arg(songs_table_));
   q.bindValue(":path", new_url);
+  q.bindValue(":old_url", old_url);
   q.bindValue(":id", id);
   q.exec();
   if (db_->CheckErrors(q)) return;
