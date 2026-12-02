@@ -315,16 +315,19 @@ FancyTabWidget::FancyTabWidget(QWidget* parent)
 }
 
 void FancyTabWidget::loadSettings(const QSettings& settings) {
+  // Remove hidden tabs in reverse order first so shifting indices don't
+  // skip subsequent tabs, then reorder surviving tabs in a second pass.
+  for (int i = count() - 1; i >= 0; --i) {
+    int originalIndex = tabBar()->tabData(i).toInt();
+    QString k = "tab_index_" + QString::number(originalIndex);
+    int newIndex = settings.value(k, i).toInt();
+    if (newIndex < 0) removeTab(i);  // Does not delete page
+  }
   for (int i = 0; i < count(); i++) {
     int originalIndex = tabBar()->tabData(i).toInt();
     QString k = "tab_index_" + QString::number(originalIndex);
-
     int newIndex = settings.value(k, i).toInt();
-
-    if (newIndex >= 0)
-      tabBar()->moveTab(i, newIndex);
-    else
-      removeTab(i);  // Does not delete page
+    if (newIndex >= 0) tabBar()->moveTab(i, newIndex);
   }
 }
 
