@@ -123,6 +123,9 @@ void GioLister::Init() {
 }
 
 GioLister::~GioLister() {
+  // monitor_ is created asynchronously in Init(); it can be null if destroyed
+  // before the lister thread finishes starting.
+  if (!monitor_) return;
   for (gulong signal : signals_) {
     g_signal_handler_disconnect(monitor_, signal);
   }
