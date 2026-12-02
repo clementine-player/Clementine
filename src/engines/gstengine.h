@@ -196,9 +196,13 @@ class GstEngine : public Engine::Base, public BufferConsumer {
   void StartTimers();
   void StopTimers();
 
-  std::shared_ptr<GstEnginePipeline> CreatePipeline();
+  // Background streams pass attach_consumers = false so ambient audio isn't
+  // routed into scope/visualiser consumers.
   std::shared_ptr<GstEnginePipeline> CreatePipeline(
-      const MediaPlaybackRequest& req, qint64 end_nanosec);
+      bool attach_consumers = true);
+  std::shared_ptr<GstEnginePipeline> CreatePipeline(
+      const MediaPlaybackRequest& req, qint64 end_nanosec,
+      bool attach_consumers = true);
 
   void UpdateScope(int chunk_length);
 
