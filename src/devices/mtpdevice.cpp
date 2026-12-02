@@ -125,7 +125,8 @@ static int ProgressCallback(uint64_t const sent, uint64_t const total,
                             void const* const data) {
   const MusicStorage::CopyJob* job =
       reinterpret_cast<const MusicStorage::CopyJob*>(data);
-  job->progress_(float(sent) / total);
+  // Guard against division by zero if libmtp reports total == 0.
+  job->progress_(total > 0 ? float(sent) / total : 0.0f);
 
   return 0;
 }
