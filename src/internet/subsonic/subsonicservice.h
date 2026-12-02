@@ -22,6 +22,7 @@
 #ifndef INTERNET_SUBSONIC_SUBSONICSERVICE_H_
 #define INTERNET_SUBSONIC_SUBSONICSERVICE_H_
 
+#include <QMutex>
 #include <QQueue>
 #include <memory>
 
@@ -156,6 +157,8 @@ class SubsonicService : public InternetService {
 
   // Configuration
   // The server that shows up in the GUI (use UpdateServer() to update)
+  // Guards server/credential fields read from AlbumCoverLoader's thread.
+  mutable QMutex config_mutex_;
   QString configured_server_;
   QString username_;
   QString password_;

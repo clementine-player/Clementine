@@ -40,6 +40,7 @@
 #include "core/taskmanager.h"
 #include "core/timeconstants.h"
 #include "core/utilities.h"
+#include "covers/albumcoverloader.h"
 #include "globalsearch/globalsearch.h"
 #include "globalsearch/librarysearchprovider.h"
 #include "internet/core/internetmodel.h"
@@ -153,9 +154,31 @@ SubsonicService::SubsonicService(Application* app, InternetModel* parent)
   app_->global_search()->AddProvider(new LibrarySearchProvider(
       library_backend_.get(), tr("Subsonic"), "subsonic",
       IconLoader::Load("subsonic", IconLoader::Provider), true, app_, this));
+
+  // Resolve subsonic://cover?id=... dynamically so credentials are never
+  // persisted into SQLite art_automatic; runs on AlbumCoverLoader's thread.
+  AlbumCoverLoader::SetCoverUrlResolver(
+      kServiceName, [this](const QString& art) {
+        const QUrl url(art);
+        if (url.scheme() != "subsonic" || url.host() != "cover") {
+          return QUrl();
+        }
+        const QString cover_id = QUrlQuery(url.query()).queryItemValue("id");
+        if (cover_id.isEmpty()) return QUrl();
+        QUrl resolved = BuildRequestUrl("getCoverArt");
+        if (!resolved.isValid()) return QUrl();
+        QUrlQuery query(resolved.query());
+        query.addQueryItem("id", cover_id);
+        resolved.setQuery(query);
+        return resolved;
+      });
 }
 
-SubsonicService::~SubsonicService() {}
+SubsonicService::~SubsonicService() {
+  // Unregister the resolver before |this| is destroyed.
+  AlbumCoverLoader::SetCoverUrlResolver(kServiceName,
+                                        AlbumCoverLoader::CoverUrlResolver());
+}
 
 QStandardItem* SubsonicService::CreateRootItem() {
   root_ = new QStandardItem(IconLoader::Load("subsonic", IconLoader::Provider),
@@ -198,14 +221,18 @@ void SubsonicService::ReloadSettings() {
   s.beginGroup(kSettingsGroup);
 
   UpdateServer(s.value("server").toString());
-  username_ = s.value("username").toString();
-  password_ = s.value("password").toString();
+  {
+    QMutexLocker l(&config_mutex_);
+    username_ = s.value("username").toString();
+    password_ = s.value("password").toString();
+  }
   verifycert_ = s.value("verifycert", true).toBool();
 
   Login();
 }
 
 bool SubsonicService::IsConfigured() const {
+  QMutexLocker l(&config_mutex_);
   return !configured_server_.isEmpty() && !username_.isEmpty() &&
          !password_.isEmpty();
 }
@@ -233,8 +260,11 @@ void SubsonicService::Login() {
 void SubsonicService::Login(const QString& server, const QString& username,
                             const QString& password, bool verifycert) {
   UpdateServer(server);
-  username_ = username;
-  password_ = password;
+  {
+    QMutexLocker l(&config_mutex_);
+    username_ = username;
+    password_ = password;
+  }
   verifycert_ = verifycert;
   Login();
 }
@@ -246,6 +276,9 @@ void SubsonicService::Ping() {
 }
 
 QUrl SubsonicService::BuildRequestUrl(const QString& view) const {
+  // Lock because AlbumCoverLoader calls this from its background thread.
+  QMutexLocker l(&config_mutex_);
+  if (working_server_.isEmpty()) return QUrl();
   QUrl url(working_server_ + "/rest/" + view + ".view");
   QUrlQuery url_query;
   url_query.addQueryItem("v", kApiVersion);
@@ -354,7 +387,11 @@ void SubsonicService::OnPingFinished(QNetworkReply* reply) {
                     << redirect_url.toString(QUrl::RemoveQuery)
                     << ", current redirect count is " << redirect_count_;
         if (redirect_count_ <= kMaxRedirects) {
-          working_server_ = ScrubUrl(redirect_url).toString(QUrl::RemoveQuery);
+          {
+            QMutexLocker l(&config_mutex_);
+            working_server_ =
+                ScrubUrl(redirect_url).toString(QUrl::RemoveQuery);
+          }
           Ping();
           // To avoid the LoginStateChanged, as it will come from the recursive
           // request.
@@ -403,6 +440,7 @@ void SubsonicService::ShowConfig() {
 }
 
 void SubsonicService::UpdateServer(const QString& server) {
+  QMutexLocker l(&config_mutex_);
   configured_server_ = server;
   working_server_ = server;
   redirect_count_ = 0;
@@ -608,11 +646,16 @@ Song SubsonicService::ReadSong(QXmlStreamReader& reader) {
   song_query.addQueryItem("id", id);
   url.setQuery(song_query);
 
-  QUrl cover_url = BuildRequestUrl("getCoverArt");
-  QUrlQuery cover_url_query(cover_url.query());
-  cover_url_query.addQueryItem("id", cover_art_id);
-  cover_url.setQuery(cover_url_query);
-  song.set_art_automatic(cover_url.toEncoded());
+  // Store credential-free cover URIs; AlbumCoverLoader resolves them.
+  if (!cover_art_id.isEmpty()) {
+    QUrl cover_url;
+    cover_url.setScheme("subsonic");
+    cover_url.setHost("cover");
+    QUrlQuery cover_url_query;
+    cover_url_query.addQueryItem("id", cover_art_id);
+    cover_url.setQuery(cover_url_query);
+    song.set_art_automatic(cover_url.toEncoded());
+  }
 
   song.set_url(url);
   song.set_filesize(reader.attributes().value("size").toString().toInt());

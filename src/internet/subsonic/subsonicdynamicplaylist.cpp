@@ -110,8 +110,10 @@ PlaylistItemList SubsonicDynamicPlaylist::GenerateMoreSongs(int count) {
   reply->deleteLater();
 
   if (reply->error() != QNetworkReply::NoError) {
+    // Strip query parameters so Subsonic credentials are not logged.
     qLog(Warning) << "HTTP error returned from Subsonic:"
-                  << reply->errorString() << ", url:" << url.toString();
+                  << reply->errorString()
+                  << ", url:" << url.toString(QUrl::RemoveQuery);
     return items;  // empty
   }
 
@@ -178,8 +180,10 @@ PlaylistItemList SubsonicDynamicPlaylist::GenerateMoreAlbums(int count) {
   reply->deleteLater();
 
   if (reply->error() != QNetworkReply::NoError) {
+    // Strip query parameters so Subsonic credentials are not logged.
     qLog(Warning) << "HTTP error returned from Subsonic:"
-                  << reply->errorString() << ", url:" << url.toString();
+                  << reply->errorString()
+                  << ", url:" << url.toString(QUrl::RemoveQuery);
     return items;  // empty
   }
 
@@ -237,7 +241,8 @@ void SubsonicDynamicPlaylist::GetAlbum(PlaylistItemList* list,
 
   if (reply->error() != QNetworkReply::NoError) {
     qLog(Warning) << "HTTP error returned from Subsonic:"
-                  << reply->errorString() << ", url:" << url.toString();
+                  << reply->errorString()
+                  << ", url:" << url.toString(QUrl::RemoveQuery);
     return;
   }
 
