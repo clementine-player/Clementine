@@ -495,7 +495,7 @@ bool Transcoder::StartJob(const Job& job) {
       "Codec/Muxer", job.preset.muxer_mimetype_, state->Pipeline());
   GstElement* sink = CreateElement("filesink", state->Pipeline());
 
-  if (!decode || !convert || !sink) return false;
+  if (!decode || !convert || !resample || !sink) return false;
 
   if (!codec && !job.preset.codec_mimetype_.isEmpty()) {
     emit LogLine(
