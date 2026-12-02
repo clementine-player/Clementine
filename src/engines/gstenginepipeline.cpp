@@ -870,7 +870,12 @@ void GstEnginePipeline::NewPadCallback(GstElement*, GstPad* pad,
   if (GST_PAD_IS_LINKED(audiopad)) {
     qLog(Warning) << instance->id()
                   << "audiopad is already linked, unlinking old pad";
-    gst_pad_unlink(audiopad, GST_PAD_PEER(audiopad));
+    // gst_pad_unlink takes (src, sink): pass peer src first, then audiopad.
+    GstPad* peer = gst_pad_get_peer(audiopad);
+    if (peer) {
+      gst_pad_unlink(peer, audiopad);
+      gst_object_unref(peer);
+    }
   }
 
   // See what the decoder bin wants to output.
