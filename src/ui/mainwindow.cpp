@@ -1448,31 +1448,33 @@ void MainWindow::PlayIndex(const QModelIndex& index) {
 void MainWindow::PlaylistDoubleClick(const QModelIndex& index) {
   if (!index.isValid()) return;
 
-  int row = index.row();
-  if (index.model() == app_->playlist_manager()->current()->proxy()) {
+  Playlist* current = app_->playlist_manager()->current();
+  if (!current) return;
+
+  QModelIndex source_index = index;
+  if (index.model() == current->proxy()) {
     // The index was in the proxy model (might've been filtered), so we need
     // to get the actual row in the source model.
-    row =
-        app_->playlist_manager()->current()->proxy()->mapToSource(index).row();
+    source_index = current->proxy()->mapToSource(index);
   }
+  if (!source_index.isValid()) return;
 
   QModelIndexList dummyIndexList;
 
   switch (doubleclick_playlist_addmode_) {
     case PlaylistAddBehaviour_Play:
       app_->playlist_manager()->SetActiveToCurrent();
-      app_->player()->PlayAt(row, Engine::Manual, true);
+      app_->player()->PlayAt(source_index.row(), Engine::Manual, true);
       break;
 
     case PlaylistAddBehaviour_Enqueue:
-      dummyIndexList.append(index);
-      app_->playlist_manager()->current()->queue()->ToggleTracks(
-          dummyIndexList);
+      // Queue expects source-model indexes, not filtered/sorted proxy indexes.
+      dummyIndexList.append(source_index);
+      current->queue()->ToggleTracks(dummyIndexList);
       if (app_->player()->GetState() != Engine::Playing) {
         app_->playlist_manager()->SetActiveToCurrent();
-        app_->player()->PlayAt(
-            app_->playlist_manager()->current()->queue()->TakeNext(),
-            Engine::Manual, true);
+        app_->player()->PlayAt(current->queue()->TakeNext(), Engine::Manual,
+                               true);
       }
       break;
   }
