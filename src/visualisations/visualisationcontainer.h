@@ -39,6 +39,7 @@ class VisualisationContainer : public QGraphicsView {
  public:
   explicit VisualisationContainer(SleepInhibitor* sleep_inhibitor,
                                   QWidget* parent = nullptr);
+  ~VisualisationContainer() override;
 
   static const int kLowFramerate;
   static const int kMediumFramerate;
