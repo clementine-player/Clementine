@@ -146,15 +146,24 @@ bool GPodDevice::CopyToStorage(const CopyJob& job) {
 
   // Copy the file
   GError* error = nullptr;
-  itdb_cp_track_to_ipod(
+  const bool copied = itdb_cp_track_to_ipod(
       track, QDir::toNativeSeparators(job.source_).toLocal8Bit().constData(),
       &error);
-  if (error) {
-    qLog(Error) << "copying failed:" << QString::fromUtf8(error->message);
-    app_->AddError(QString::fromUtf8(error->message));
-    g_error_free(error);
+  // itdb_cp_track_to_ipod() can return false without setting error.
+  if (!copied || error) {
+    if (error) {
+      qLog(Error) << "copying failed:" << QString::fromUtf8(error->message);
+      app_->AddError(QString::fromUtf8(error->message));
+      g_error_free(error);
+    }
 
-    // Need to remove the track from the db again
+    // AddTrackToITunesDb() inserted track into the master playlist (mpl);
+    // unlink it from mpl before itdb_track_remove() frees track, or
+    // itdb_write() will dereference a dangling entry.
+    Itdb_Playlist* mpl = itdb_playlist_mpl(db_);
+    if (mpl && itdb_playlist_contains_track(mpl, track)) {
+      itdb_playlist_remove_track(mpl, track);
+    }
     itdb_track_remove(track);
     return false;
   }
