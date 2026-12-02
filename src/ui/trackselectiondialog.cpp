@@ -284,12 +284,17 @@ void TrackSelectionDialog::AcceptFinished() {
 }
 
 void TrackSelectionDialog::NextSong() {
-  int row = (ui_->song_list->currentRow() + 1) % ui_->song_list->count();
+  // Guard against empty song_list so shortcuts don't divide by zero (% 0).
+  const int count = ui_->song_list->count();
+  if (count == 0) return;
+  int row = (ui_->song_list->currentRow() + 1) % count;
   ui_->song_list->setCurrentRow(row);
 }
 
 void TrackSelectionDialog::PreviousSong() {
-  int row = (ui_->song_list->currentRow() - 1 + ui_->song_list->count()) %
-            ui_->song_list->count();
+  // Guard against empty song_list so shortcuts don't divide by zero (% 0).
+  const int count = ui_->song_list->count();
+  if (count == 0) return;
+  int row = (ui_->song_list->currentRow() - 1 + count) % count;
   ui_->song_list->setCurrentRow(row);
 }
