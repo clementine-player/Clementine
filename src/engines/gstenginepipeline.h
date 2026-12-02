@@ -98,7 +98,6 @@ class GstEnginePipeline : public GstPipelineBase {
   // Returns this pipeline's state. May return GST_STATE_NULL if the state check
   // timed out. The timeout value is a reasonable default.
   GstState state() const;
-  qint64 segment_start() const { return segment_start_; }
 
   // Don't allow the user to change the playback state (playing/paused) while
   // the pipeline is buffering.
@@ -198,8 +197,6 @@ class GstEnginePipeline : public GstPipelineBase {
   // These get called when there is a new audio buffer available
   QList<BufferConsumer*> buffer_consumers_;
   QMutex buffer_consumers_mutex_;
-  qint64 segment_start_;
-  bool segment_start_received_;
   bool emit_track_ended_on_stream_start_;
   bool emit_track_ended_on_time_discontinuity_;
   qint64 last_buffer_offset_;
@@ -228,6 +225,10 @@ class GstEnginePipeline : public GstPipelineBase {
   bool mono_playback_;
   int sample_rate_;
   QString format_;
+
+  // Protects last_decodebin_segment_ and current_segment_ across pad probes &
+  // RestartAudioSinkNow.
+  QMutex segment_mutex_;
 
   // The URL that is currently playing, and the URL that is to be preloaded
   // when the current track is close to finishing.
@@ -307,6 +308,7 @@ class GstEnginePipeline : public GstPipelineBase {
   QThreadPool set_state_threadpool_;
 
   GstSegment last_decodebin_segment_;
+  GstSegment current_segment_;
 };
 
 #endif  // GSTENGINEPIPELINE_H
