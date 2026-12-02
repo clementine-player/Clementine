@@ -668,7 +668,7 @@ void Song::InitFromQuery(const SqlRow& q, bool reliable_metadata, int col) {
   d->unavailable_ = q.value(col + 35).toBool();
 
   // effective_albumartist = 36
-  // etag = 37
+  d->etag_ = tostr(col + 37);
 
   d->performer_ = tostr(col + 38);
   d->grouping_ = tostr(col + 39);
