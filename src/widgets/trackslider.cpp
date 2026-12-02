@@ -198,7 +198,8 @@ bool TrackSlider::event(QEvent* e) {
     default:
       break;
   }
-  return false;
+  // Delegate unhandled events to QWidget so paint, resize, and polish run.
+  return QWidget::event(e);
 }
 
 void TrackSlider::ToggleTimeDisplay() {
