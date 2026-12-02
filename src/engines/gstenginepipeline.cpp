@@ -487,8 +487,9 @@ bool GstEnginePipeline::InitAudioBin() {
                     nullptr);
   gst_object_unref(pad);
   GstBus* bus = gst_pipeline_get_bus(GST_PIPELINE(pipeline_));
+  // Handle all messages in the sync handler instead of adding a GLib bus
+  // watch that can queue messages or fire after pipeline teardown.
   gst_bus_set_sync_handler(bus, BusCallbackSync, this, nullptr);
-  gst_bus_add_watch(bus, BusCallback, this);
   gst_object_unref(bus);
 
   return true;
@@ -558,13 +559,19 @@ GstEnginePipeline::~GstEnginePipeline() {
   set_state_threadpool_.waitForDone();
 
   if (pipeline_) {
+    // Detach the sync handler before going to NULL, then disconnect decodebin
+    // signals afterward, so teardown cannot invoke callbacks on `this`.
     GstBus* bus = gst_pipeline_get_bus(GST_PIPELINE(pipeline_));
-    gst_bus_remove_watch(bus);
-
-    gst_bus_set_sync_handler(bus, nullptr, nullptr, nullptr);
-    gst_object_unref(bus);
+    if (bus) {
+      gst_bus_set_sync_handler(bus, nullptr, nullptr, nullptr);
+      gst_object_unref(bus);
+    }
 
     gst_element_set_state(pipeline_, GST_STATE_NULL);
+
+    if (uridecodebin_) {
+      g_signal_handlers_disconnect_by_data(uridecodebin_, this);
+    }
 
     if (tee_) {
       // Request pads are not automatically released and dereferenced. They
@@ -579,33 +586,6 @@ GstEnginePipeline::~GstEnginePipeline() {
       }
     }
   }
-}
-
-gboolean GstEnginePipeline::BusCallback(GstBus*, GstMessage* msg,
-                                        gpointer self) {
-  GstEnginePipeline* instance = reinterpret_cast<GstEnginePipeline*>(self);
-
-  qLogCat(Debug, "GstEnginePipelineCallbacks")
-      << instance->id() << "bus message" << GST_MESSAGE_TYPE_NAME(msg);
-
-  switch (GST_MESSAGE_TYPE(msg)) {
-    case GST_MESSAGE_ERROR:
-      instance->ErrorMessageReceived(msg);
-      break;
-
-    case GST_MESSAGE_TAG:
-      instance->TagMessageReceived(msg);
-      break;
-
-    case GST_MESSAGE_STATE_CHANGED:
-      instance->StateChangedMessageReceived(msg);
-      break;
-
-    default:
-      break;
-  }
-
-  return FALSE;
 }
 
 GstBusSyncReply GstEnginePipeline::BusCallbackSync(GstBus*, GstMessage* msg,
@@ -657,7 +637,10 @@ GstBusSyncReply GstEnginePipeline::BusCallbackSync(GstBus*, GstMessage* msg,
       break;
   }
 
-  return GST_BUS_PASS;
+  // Unref and drop every message; returning GST_BUS_PASS without a GLib bus
+  // watch would queue messages onto the bus forever and leak them.
+  gst_message_unref(msg);
+  return GST_BUS_DROP;
 }
 
 void GstEnginePipeline::StreamStatusMessageReceived(GstMessage* msg) {
