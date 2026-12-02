@@ -531,11 +531,17 @@ void OutgoingDataCreator::DisconnectAllClients() {
   SendDataToClients(&msg);
 }
 
-void OutgoingDataCreator::GetLyrics() {
-  if (lyrics_fetcher_) lyrics_fetcher_->Fetch(current_song_);
+void OutgoingDataCreator::GetLyrics(int client_id) {
+  if (!lyrics_fetcher_) return;
+  const int req_id = lyrics_fetcher_->Fetch(current_song_);
+  if (lyrics_requests_.size() > 64) lyrics_requests_.clear();
+  lyrics_requests_.insert(req_id, client_id);
 }
 
-void OutgoingDataCreator::SendLyrics(int, const Lyrics& lyrics) {
+void OutgoingDataCreator::SendLyrics(int id, const Lyrics& lyrics) {
+  const int client_id = lyrics_requests_.take(id);
+  if (!client_id) return;
+
   cpb::remote::Message msg;
   msg.set_type(cpb::remote::LYRICS);
   cpb::remote::ResponseLyrics* response = msg.mutable_response_lyrics();
@@ -550,7 +556,7 @@ void OutgoingDataCreator::SendLyrics(int, const Lyrics& lyrics) {
     lyric->set_title(DataCommaSizeFromQString(lyrics.title));
     lyric->set_content(DataCommaSizeFromQString(content));
   }
-  SendDataToClients(&msg);
+  SendDataToClient(client_id, &msg);
 }
 
 void OutgoingDataCreator::SendLibrary(int client_id) {

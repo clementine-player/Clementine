@@ -76,7 +76,7 @@ class OutgoingDataCreator : public QObject {
   void UpdateTrackPosition();
   void SendTrackPosition(qint64 position_nanosec);
   void DisconnectAllClients();
-  void GetLyrics();
+  void GetLyrics(int client_id);
   void SendLyrics(int id, const Lyrics& lyrics);
   void SendLibrary(int client_id);
   void EnableKittens(bool aww);
@@ -114,6 +114,7 @@ class OutgoingDataCreator : public QObject {
   bool sync_enabled_;
 
   LyricsFetcher* lyrics_fetcher_;
+  QHash<int, int> lyrics_requests_;
 };
 
 #endif  // OUTGOINGDATACREATOR_H
