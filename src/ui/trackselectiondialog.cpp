@@ -216,7 +216,7 @@ void TrackSelectionDialog::ResultSelected() {
   if (!ui_->results->currentItem()) return;
 
   const int song_row = ui_->song_list->currentRow();
-  if (song_row == -1) return;
+  if (song_row < 0 || song_row >= data_.count()) return;
 
   const int result_index =
       ui_->results->currentItem()->data(0, Qt::UserRole).toInt();
