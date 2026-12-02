@@ -248,14 +248,17 @@ SongLoader::Result SongLoader::LoadLocalAsync(const QString& filename) {
   if (QFile::exists(matching_cue)) {
     // it's a cue - create virtual tracks
     QFile cue(matching_cue);
-    (void)cue.open(QIODevice::ReadOnly);
-
-    SongList song_list = cue_parser_->Load(&cue, matching_cue,
-                                           QDir(filename.section('/', 0, -2)));
-    for (const Song& song : song_list) {
-      if (song.is_valid()) songs_ << song;
+    if (!cue.open(QIODevice::ReadOnly)) {
+      // Fall through to load the raw audio file if the CUE cannot be opened.
+      qLog(Warning) << "Failed to open CUE sheet" << matching_cue;
+    } else {
+      // Use info.dir() instead of splitting '/' so Windows paths work.
+      SongList song_list = cue_parser_->Load(&cue, matching_cue, info.dir());
+      for (const Song& song : song_list) {
+        if (song.is_valid()) songs_ << song;
+      }
+      return Success;
     }
-    return Success;
   }
 
   // Assume it's just a normal file
