@@ -364,11 +364,15 @@ bool Queue::dropMimeData(const QMimeData* data, Qt::DropAction action, int row,
     QList<int> source_rows;
     QDataStream stream(data->data(Playlist::kRowsMimetype));
     stream.readRawData(reinterpret_cast<char*>(&playlist), sizeof(playlist));
+    // Ignore drops dragged from a different Playlist rather than indexing
+    // this Queue's playlist_ with foreign row numbers.
+    if (playlist != playlist_) return false;
     stream >> source_rows;
 
     QModelIndexList source_indexes;
     for (int source_row : source_rows) {
       const QModelIndex source_index = sourceModel()->index(source_row, 0);
+      if (!source_index.isValid()) continue;
       const QModelIndex proxy_index = mapFromSource(source_index);
       if (proxy_index.isValid()) {
         // This row was already in the queue, so no need to add it again
