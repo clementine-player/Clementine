@@ -522,8 +522,8 @@ bool Transcoder::StartJob(const Job& job) {
 
   // Set properties
   GstDecodeAudioOnly(decode);
-  g_object_set(decode, "uri", job.input.toString().toUtf8().constData(),
-               nullptr);
+  g_object_set(decode, "uri",
+               Utilities::GetUriForGstreamer(job.input).constData(), nullptr);
   g_object_set(sink, "location", job.output.toUtf8().constData(), nullptr);
 
   // Create target directory, if it does not exist
