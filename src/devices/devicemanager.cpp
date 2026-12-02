@@ -127,6 +127,9 @@ DeviceManager::DeviceManager(Application* app, QObject* parent)
 }
 
 DeviceManager::~DeviceManager() {
+  // Drain LoadAllDevices() before destroying listers_, backend_, and root_.
+  thread_pool_.waitForDone();
+
   for (DeviceLister* lister : listers_) {
     lister->ShutDown();
     delete lister;
