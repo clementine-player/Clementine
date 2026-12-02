@@ -18,8 +18,12 @@
 #include "outgoingdatacreator.h"
 
 #include <QDir>
+#include <QFile>
+#include <QMutexLocker>
 #include <QSqlDatabase>
+#include <QSqlError>
 #include <QSqlQuery>
+#include <memory>
 #include <cmath>
 
 #include "core/database.h"
@@ -37,6 +41,28 @@
 #include "ui/iconloader.h"
 
 const quint32 OutgoingDataCreator::kFileChunkSize = 100000;  // in Bytes
+
+namespace {
+
+constexpr qint64 kMaxLibraryBufferedBytes = 512 * 1024;
+
+// Detaches songs_export on scope exit after QSqlQuery completes so SQL errors
+// cannot leave the temp database attached (risking SQLITE_BUSY or crashes).
+struct ScopedDetach {
+  explicit ScopedDetach(QSqlDatabase* database) : db(database), active(false) {}
+  ~ScopedDetach() {
+    if (!active) return;
+    QSqlQuery detach(*db);
+    if (!detach.exec("DETACH DATABASE songs_export;")) {
+      qLog(Warning) << "Failed to detach songs_export:"
+                    << detach.lastError().text();
+    }
+  }
+  QSqlDatabase* db;
+  bool active;
+};
+
+}  // namespace
 
 OutgoingDataCreator::OutgoingDataCreator(Application* app)
     : app_(app), aww_(false), lyrics_fetcher_(nullptr) {
@@ -573,67 +599,109 @@ void OutgoingDataCreator::SendLyrics(int, const Lyrics& lyrics) {
 }
 
 void OutgoingDataCreator::SendLibrary(RemoteClient* client) {
+  if (!client || client->is_closing()) return;
+
   // Get a temporary file name
-  QString temp_file_name = Utilities::GetTemporaryFileName();
+  const QString temp_file_name = Utilities::GetTemporaryFileName();
+  bool export_ok = false;
 
-  // Attach this file to the database
-  Database::AttachedDatabase adb(temp_file_name, "", true);
-  QSqlDatabase db(app_->database()->Connect());
+  {
+    // Serialize access to the shared DB connection across attach/export/detach.
+    QMutexLocker l(app_->database()->Mutex());
+    QSqlDatabase db(app_->database()->Connect());
+    ScopedDetach detach_guard(&db);
 
-  app_->database()->AttachDatabaseOnDbConnection("songs_export", adb, db);
-
-  // Copy the content of the song table to this temporary database
-  QSqlQuery q(QString("create table songs_export.songs as SELECT * FROM songs "
-                      "where unavailable = 0;"),
-              db);
-
-  if (app_->database()->CheckErrors(q)) return;
-
-  // Detach the database
-  app_->database()->DetachDatabase("songs_export");
-
-  // Open the file
-  QFile file(temp_file_name);
-
-  // Get the sha1 hash
-  QByteArray sha1 = Utilities::Sha1File(file).toHex();
-  qLog(Debug) << "Library sha1" << sha1;
-
-  (void)file.open(QIODevice::ReadOnly);
-
-  QByteArray data;
-  cpb::remote::Message msg;
-  cpb::remote::ResponseLibraryChunk* chunk =
-      msg.mutable_response_library_chunk();
-  msg.set_type(cpb::remote::LIBRARY_CHUNK);
-
-  // Calculate the number of chunks
-  int chunk_count = qRound((file.size() / kFileChunkSize) + 0.5);
-  int chunk_number = 1;
-
-  while (!file.atEnd()) {
-    // Read file chunk
-    data = file.read(kFileChunkSize);
-
-    // Set chunk data
-    chunk->set_chunk_count(chunk_count);
-    chunk->set_chunk_number(chunk_number);
-    chunk->set_size(file.size());
-    chunk->set_data(data.data(), data.size());
-    chunk->set_file_hash(sha1.data(), sha1.size());
-
-    // Send data directly to the client
-    client->SendData(&msg);
-
-    // Clear working data
-    chunk->Clear();
-    data.clear();
-
-    chunk_number++;
+    QSqlQuery attach(db);
+    attach.prepare("ATTACH DATABASE :filename AS songs_export");
+    attach.bindValue(":filename", temp_file_name);
+    if (!attach.exec()) {
+      qLog(Warning) << "Failed to attach songs_export database:"
+                    << attach.lastError().text();
+    } else {
+      detach_guard.active = true;
+      QSqlQuery q(db);
+      if (!q.exec("CREATE TABLE songs_export.songs AS SELECT * FROM songs "
+                  "WHERE unavailable = 0;")) {
+        qLog(Warning) << "Failed to export songs table:"
+                      << q.lastError().text();
+      } else {
+        export_ok = true;
+      }
+    }
   }
 
-  // Remove temporary file
-  file.remove();
+  if (!export_ok) {
+    QFile::remove(temp_file_name);
+    // Disconnect instead of returning silently so mobile downloaders don't
+    // hang waiting for chunks.
+    client->DisconnectClient(cpb::remote::Server_Shutdown);
+    return;
+  }
+
+  // Compute sha1 while file is closed (Sha1File opens and closes it).
+  QFile sha_file(temp_file_name);
+  const QByteArray sha1 = Utilities::Sha1File(sha_file).toHex();
+  qLog(Debug) << "Library sha1" << sha1;
+
+  // Tie temp-file cleanup to file destruction so disconnects free it.
+  QFile* file = new QFile(temp_file_name, client);
+  connect(file, &QObject::destroyed,
+          [temp_file_name]() { QFile::remove(temp_file_name); });
+
+  if (!file->open(QIODevice::ReadOnly) || file->size() <= 0) {
+    qLog(Warning) << "Failed to open exported library file" << temp_file_name;
+    file->close();
+    file->deleteLater();
+    client->DisconnectClient(cpb::remote::Server_Shutdown);
+    return;
+  }
+
+  const qint64 file_size = file->size();
+  // Round up with integer division; exact kFileChunkSize multiples must not
+  // emit an extra phantom chunk.
+  const int chunk_count =
+      static_cast<int>((file_size + kFileChunkSize - 1) / kFileChunkSize);
+  auto chunk_number = std::make_shared<int>(1);
+
+  // Stream chunks via BytesWritten with bounded buffering instead of
+  // queuing the entire SQLite export synchronously in socket memory.
+  auto pump = [client, file, sha1, file_size, chunk_count, chunk_number]() {
+    if (!file->isOpen()) return;
+    if (client->is_closing() || client->State() != QTcpSocket::ConnectedState) {
+      file->close();
+      file->deleteLater();
+      return;
+    }
+
+    cpb::remote::Message msg;
+    cpb::remote::ResponseLibraryChunk* chunk =
+        msg.mutable_response_library_chunk();
+    msg.set_type(cpb::remote::LIBRARY_CHUNK);
+
+    while (file->isOpen() && !file->atEnd() &&
+           client->bytesToWrite() < kMaxLibraryBufferedBytes) {
+      const QByteArray data = file->read(kFileChunkSize);
+      if (data.isEmpty()) break;
+
+      chunk->set_chunk_count(chunk_count);
+      chunk->set_chunk_number(*chunk_number);
+      chunk->set_size(file_size);
+      chunk->set_data(data.data(), data.size());
+      chunk->set_file_hash(sha1.data(), sha1.size());
+
+      client->SendData(&msg);
+      chunk->Clear();
+      (*chunk_number)++;
+    }
+
+    if (!file->isOpen() || file->atEnd() || file->error() != QFile::NoError) {
+      file->close();
+      file->deleteLater();
+    }
+  };
+
+  connect(client, &RemoteClient::BytesWritten, file, pump);
+  pump();
 }
 
 void OutgoingDataCreator::EnableKittens(bool aww) { aww_ = aww; }
