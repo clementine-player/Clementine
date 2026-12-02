@@ -1548,11 +1548,15 @@ void MainWindow::FilePathChanged(const QString& path) {
 }
 
 void MainWindow::Seeked(qlonglong microseconds) {
-  const int position = microseconds / kUsecPerSec;
-  const int length =
-      app_->player()->GetCurrentItem()->Metadata().length_nanosec() /
-      kNsecPerSec;
-  if (tray_icon_) tray_icon_->SetProgress(double(position) / length * 100);
+  PlaylistItemPtr item = app_->player()->GetCurrentItem();
+  if (item) {
+    const qint64 length = item->Metadata().length_nanosec() / kNsecPerSec;
+    // Streams/unknown-length items have length <= 0; skip to avoid / 0.
+    if (length > 0 && tray_icon_) {
+      const qint64 position = microseconds / kUsecPerSec;
+      tray_icon_->SetProgress(double(position) / length * 100);
+    }
+  }
 
   // if we seeked, scrobbling is canceled, update the icon
   if (ui_->action_toggle_scrobbling->isVisible()) SetToggleScrobblingIcon(true);
@@ -1564,8 +1568,9 @@ void MainWindow::Seeked(qlonglong microseconds) {
 void MainWindow::UpdateTrackPosition() {
   // Track position in seconds
   Playlist* playlist = app_->playlist_manager()->active();
-
   PlaylistItemPtr item(app_->player()->GetCurrentItem());
+  if (!playlist || !item) return;
+
   const int position = std::floor(
       float(app_->player()->engine()->position_nanosec()) / kNsecPerSec + 0.5);
   const int length = app_->player()->engine()->length_nanosec() / kNsecPerSec;
