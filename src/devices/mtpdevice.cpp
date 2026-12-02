@@ -72,6 +72,7 @@ bool MtpDevice::Init() {
 
 void MtpDevice::ConnectAsync() {
   db_busy_.lock();
+  db_busy_locked_ = true;
   loader_thread_->start();
 }
 
@@ -80,7 +81,9 @@ void MtpDevice::LoadFinished(bool success) {
     loader_->deleteLater();
     loader_ = nullptr;
   }
-  db_busy_.unlock();
+  if (db_busy_locked_.exchange(false)) {
+    db_busy_.unlock();
+  }
   loader_thread_->quit();
   emit ConnectFinished(unique_id_, success);
 }
@@ -90,14 +93,27 @@ void MtpDevice::LoaderError(const QString& message) { app_->AddError(message); }
 bool MtpDevice::StartCopy(QList<Song::FileType>* supported_types) {
   // Ensure only one "organise files" can be active at any one time
   db_busy_.lock();
+  db_busy_locked_ = true;
 
   // Connect to the device
+  // Release connection_ and db_busy_ via db_busy_locked_ on failure so a
+  // caller that still invokes FinishCopy(false) will not double-unlock.
   connection_.reset(new MtpConnection(url_));
+  if (!connection_->is_valid()) {
+    connection_.reset();
+    if (db_busy_locked_.exchange(false)) {
+      db_busy_.unlock();
+    }
+    return false;
+  }
 
   // Did the caller want a list of supported types?
   if (supported_types) {
     if (!GetSupportedFiletypes(supported_types, connection_->device())) {
-      FinishCopy(false);
+      connection_.reset();
+      if (db_busy_locked_.exchange(false)) {
+        db_busy_.unlock();
+      }
       return false;
     }
   }
@@ -115,7 +131,7 @@ static int ProgressCallback(uint64_t const sent, uint64_t const total,
 }
 
 bool MtpDevice::CopyToStorage(const CopyJob& job) {
-  if (!connection_->is_valid()) return false;
+  if (!connection_ || !connection_->is_valid()) return false;
 
   // Convert metadata
   LIBMTP_track_t track;
@@ -152,7 +168,10 @@ void MtpDevice::FinishCopy(bool success) {
 
   connection_.reset();
 
-  db_busy_.unlock();
+  // Guard unlock because StartCopy() may have already released db_busy_.
+  if (db_busy_locked_.exchange(false)) {
+    db_busy_.unlock();
+  }
 
   ConnectedDevice::FinishCopy(success);
 }
@@ -160,6 +179,8 @@ void MtpDevice::FinishCopy(bool success) {
 void MtpDevice::StartDelete() { StartCopy(nullptr); }
 
 bool MtpDevice::DeleteFromStorage(const DeleteJob& job) {
+  if (!connection_ || !connection_->is_valid()) return false;
+
   // Extract the ID from the song's URL
   QString filename = job.metadata_.url().path();
   filename.remove('/');
