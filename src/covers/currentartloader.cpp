@@ -36,8 +36,11 @@ CurrentArtLoader::CurrentArtLoader(Application* app, QObject* parent)
   options_.scale_output_image_ = false;
   options_.pad_output_image_ = false;
   QIcon nocover = IconLoader::Load("nocover", IconLoader::Other);
+  // availableSizes() may be empty for SVG-only or missing icon themes.
+  const QList<QSize> sizes = nocover.availableSizes();
   options_.default_output_image_ =
-      nocover.pixmap(nocover.availableSizes().last()).toImage();
+      nocover.pixmap(sizes.isEmpty() ? QSize(128, 128) : sizes.last())
+          .toImage();
 
   connect(app_->album_cover_loader(), SIGNAL(ImageLoaded(quint64, QImage)),
           SLOT(TempArtLoaded(quint64, QImage)));
