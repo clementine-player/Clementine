@@ -367,7 +367,10 @@ void Player::PlayPause() {
       // Stopping seems like a reasonable thing to do (especially on mac where
       // there
       // is no media key for stop).
-      if (current_item_->options() & PlaylistItem::PauseDisabled) {
+      // Check current_item_ since the engine can still report Playing briefly
+      // while current_item_ is cleared during transitions/stop.
+      if (current_item_ &&
+          (current_item_->options() & PlaylistItem::PauseDisabled)) {
         Stop();
       } else {
         engine_->Pause();
@@ -530,6 +533,7 @@ void Player::PlayAt(int index, Engine::TrackChangeFlags change,
   }
 
   current_item_ = app_->playlist_manager()->active()->current_item();
+  if (!current_item_) return;
   const QUrl url = current_item_->Url();
 
   if (url_handlers_.contains(url.scheme())) {
@@ -691,7 +695,10 @@ void Player::TrackAboutToEnd() {
     // If the next track is on the same album (or same cue file), and the
     // user doesn't want to crossfade between tracks on the same album, then
     // don't do this automatic crossfading.
+    // Guard current_item_ in case TrackAboutToEnd fires after Stop() or an
+    // invalid track cleared it.
     if (engine_->crossfade_same_album() || !has_next_row || !next_item ||
+        !current_item_ ||
         !current_item_->Metadata().IsOnSameAlbum(next_item->Metadata())) {
       TrackEnded();
       return;
