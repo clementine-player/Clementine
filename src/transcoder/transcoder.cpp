@@ -123,20 +123,26 @@ SuitableElement Transcoder::FindBestElementForMimeType(
         if (pad_template->direction != GST_PAD_SRC) continue;
 
         // Does this pad support the mime type we want?
+        // gst_static_pad_template_get_caps() returns a new ref that must
+        // be unreffed.
         GstCaps* caps = gst_static_pad_template_get_caps(pad_template);
-        GstCaps* intersection = gst_caps_intersect(caps, target_caps);
+        if (caps) {
+          GstCaps* intersection = gst_caps_intersect(caps, target_caps);
+          gst_caps_unref(caps);
 
-        if (intersection) {
-          if (!gst_caps_is_empty(intersection)) {
-            int rank = gst_plugin_feature_get_rank(GST_PLUGIN_FEATURE(factory));
-            QString name = GST_OBJECT_NAME(factory);
+          if (intersection) {
+            if (!gst_caps_is_empty(intersection)) {
+              int rank =
+                  gst_plugin_feature_get_rank(GST_PLUGIN_FEATURE(factory));
+              QString name = GST_OBJECT_NAME(factory);
 
-            if (name.startsWith("ffmux") || name.startsWith("ffenc"))
-              rank = -1;  // ffmpeg usually sucks
+              if (name.startsWith("ffmux") || name.startsWith("ffenc"))
+                rank = -1;  // ffmpeg usually sucks
 
-            suitable_elements_ << SuitableElement(name, rank);
+              suitable_elements_ << SuitableElement(name, rank);
+            }
+            gst_caps_unref(intersection);
           }
-          gst_caps_unref(intersection);
         }
       }
     }
@@ -436,7 +442,10 @@ GstBusSyncReply Transcoder::BusCallbackSync(GstBus*, GstMessage* msg,
     default:
       break;
   }
-  return GST_BUS_PASS;
+  // No async bus watch drains this bus, so drop and unref messages here
+  // instead of returning GST_BUS_PASS and leaking them on the bus queue.
+  gst_message_unref(msg);
+  return GST_BUS_DROP;
 }
 
 void Transcoder::JobState::ReportError(GstMessage* msg) {
@@ -521,9 +530,11 @@ bool Transcoder::StartJob(const Job& job) {
 #ifdef HAVE_AUDIOCD
   CHECKED_GCONNECT(decode, "source-setup", &SourceSetupCallback, state.get());
 #endif
-  gst_bus_set_sync_handler(
-      gst_pipeline_get_bus(GST_PIPELINE(state->Pipeline())), BusCallbackSync,
-      state.get(), nullptr);
+  // gst_pipeline_get_bus() returns a new ref that must be unreffed.
+  if (GstBus* bus = gst_pipeline_get_bus(GST_PIPELINE(state->Pipeline()))) {
+    gst_bus_set_sync_handler(bus, BusCallbackSync, state.get(), nullptr);
+    gst_object_unref(bus);
+  }
 
   // Start the pipeline
   gst_element_set_state(state->Pipeline(), GST_STATE_PLAYING);
@@ -558,9 +569,11 @@ bool Transcoder::event(QEvent* e) {
 
     // Remove event handlers from the gstreamer pipeline so they don't get
     // called after the pipeline is shutting down
-    gst_bus_set_sync_handler(
-        gst_pipeline_get_bus(GST_PIPELINE(finished_event->state_->Pipeline())),
-        nullptr, nullptr, nullptr);
+    if (GstBus* bus = gst_pipeline_get_bus(
+            GST_PIPELINE(finished_event->state_->Pipeline()))) {
+      gst_bus_set_sync_handler(bus, nullptr, nullptr, nullptr);
+      gst_object_unref(bus);
+    }
 
     // Remove it from the list - this will also destroy the GStreamer pipeline
     model_->RemovePipeline((*it)->id());
@@ -589,9 +602,10 @@ void Transcoder::Cancel() {
 
     // Remove event handlers from the gstreamer pipeline so they don't get
     // called after the pipeline is shutting down
-    gst_bus_set_sync_handler(
-        gst_pipeline_get_bus(GST_PIPELINE(state->Pipeline())), nullptr, nullptr,
-        nullptr);
+    if (GstBus* bus = gst_pipeline_get_bus(GST_PIPELINE(state->Pipeline()))) {
+      gst_bus_set_sync_handler(bus, nullptr, nullptr, nullptr);
+      gst_object_unref(bus);
+    }
 
     // Stop the pipeline
     if (gst_element_set_state(state->Pipeline(), GST_STATE_NULL) ==
