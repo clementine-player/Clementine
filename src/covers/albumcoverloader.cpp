@@ -227,10 +227,14 @@ void AlbumCoverLoader::RemoteFetchFinished(QNetworkReply* reply) {
       reply->attribute(QNetworkRequest::RedirectionTargetAttribute);
   if (redirect.isValid()) {
     if (++task.redirects > kMaxRedirects) {
+      // Advance state so the task falls back or emits the default cover
+      // instead of dropping the request without emitting ImageLoaded.
+      NextState(&task);
       return;  // Give up.
     }
     QNetworkRequest request = reply->request();
-    request.setUrl(redirect.toUrl());
+    // Resolve against reply->url() so relative Location redirects work.
+    request.setUrl(reply->url().resolved(redirect.toUrl()));
     QNetworkReply* redirected_reply = network_->get(request);
     NewClosure(redirected_reply, &QNetworkReply::finished, this,
                &AlbumCoverLoader::RemoteFetchFinished, redirected_reply);
