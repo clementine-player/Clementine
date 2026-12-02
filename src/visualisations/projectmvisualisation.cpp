@@ -338,6 +338,8 @@ void ProjectMVisualisation::Load() {
 }
 
 void ProjectMVisualisation::Save() {
+  // preset_model_ is created lazily in InitProjectM() on first GL render.
+  if (!preset_model_) return;
   QStringList keys;
 
   for (const ProjectMPresetModel::Preset& preset :
