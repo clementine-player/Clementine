@@ -40,10 +40,12 @@ MoodbarLoader::MoodbarLoader(Application* app, QObject* parent)
     : QObject(parent),
       cache_(new QNetworkDiskCache(this)),
       thread_(new QThread(this)),
+      thread_anchor_(new QObject),
       kMaxActiveRequests(qMax(1, QThread::idealThreadCount() / 2)),
       save_alongside_originals_(false),
       disable_moodbar_calculation_(false) {
   thread_->setObjectName("Moodbar loader");
+  thread_anchor_->moveToThread(thread_);
   cache_->setCacheDirectory(
       Utilities::GetConfigPath(Utilities::Path_MoodbarCache));
   cache_->setMaximumCacheSize(60 * 1024 *
@@ -54,13 +56,39 @@ MoodbarLoader::MoodbarLoader(Application* app, QObject* parent)
 }
 
 MoodbarLoader::~MoodbarLoader() {
-  // The thread runs at idle priority, which on Windows only gets the CPU when
-  // nothing else wants it. While the rest of Clementine shuts down, it can
-  // take longer than the wait below to get round to quitting, and deleting
-  // it while it runs is fatal.
-  if (thread_->isRunning()) thread_->setPriority(QThread::NormalPriority);
-  thread_->quit();
-  thread_->wait(1000);
+  // MoodbarPipeline lives on thread_ and ~MoodbarPipeline() asserts that it
+  // runs on thread_ (not the main thread). Move remaining pipelines and
+  // thread_anchor_ into a single BlockingQueuedConnection on thread_anchor_:
+  // any earlier queued deletions run first in FIFO order, then all remaining
+  // pipelines and thread_anchor_ are deleted on thread_ before quitting.
+  if (!pipelines_.isEmpty() && !thread_->isRunning()) {
+    thread_->start(QThread::NormalPriority);
+  }
+  if (thread_->isRunning()) {
+    // The thread runs at idle priority, which on Windows only gets the CPU when
+    // nothing else wants it. While the rest of Clementine shuts down, it can
+    // take longer than the wait below to run queued deletions or quit, and
+    // deleting it while it runs is fatal.
+    thread_->setPriority(QThread::NormalPriority);
+    QList<MoodbarPipeline*> remaining;
+    remaining.swap(pipelines_);
+    QObject* anchor = thread_anchor_;
+    thread_anchor_ = nullptr;
+    QMetaObject::invokeMethod(
+        anchor,
+        [remaining, anchor]() {
+          qDeleteAll(remaining);
+          delete anchor;
+        },
+        Qt::BlockingQueuedConnection);
+    thread_->quit();
+    thread_->wait(1000);
+  } else {
+    qDeleteAll(pipelines_);
+    pipelines_.clear();
+    delete thread_anchor_;
+    thread_anchor_ = nullptr;
+  }
 }
 
 void MoodbarLoader::ReloadSettings() {
@@ -128,6 +156,9 @@ MoodbarLoader::Result MoodbarLoader::Load(const QUrl& url, QByteArray* data,
   NewClosure(pipeline, &MoodbarPipeline::Finished, this,
              &MoodbarLoader::RequestFinished, pipeline, url);
 
+  // Track live pipelines on the main thread so ~MoodbarLoader() can delete
+  // them on thread_ without racing against thread_-side deletions.
+  pipelines_ << pipeline;
   requests_[url] = pipeline;
   queued_requests_ << url;
 
@@ -191,11 +222,26 @@ void MoodbarLoader::RequestFinished(bool success, MoodbarPipeline* request,
     }
   }
 
-  // Remove the request from the active list and delete it
+  // Remove the request from the active list and delete it on thread_ after
+  // other queued Finished() listeners on the main thread have read
+  // request->data(). Remove from pipelines_ on the main thread before posting
+  // deletion to thread_anchor_ so ~MoodbarLoader() cannot race with deletion.
   requests_.remove(url);
   active_requests_.remove(url);
 
-  QTimer::singleShot(1000, request, SLOT(deleteLater()));
+  QMetaObject::invokeMethod(
+      this,
+      [this, request]() {
+        if (!pipelines_.removeOne(request)) return;
+        if (thread_->isRunning()) {
+          QMetaObject::invokeMethod(
+              thread_anchor_, [request]() { delete request; },
+              Qt::QueuedConnection);
+        } else {
+          delete request;
+        }
+      },
+      Qt::QueuedConnection);
 
   MaybeTakeNextRequest();
 }
