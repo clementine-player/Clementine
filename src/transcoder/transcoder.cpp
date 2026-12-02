@@ -244,6 +244,10 @@ Transcoder::Transcoder(QObject* parent, const QString& settings_postfix)
   }
 }
 
+// Tear down GStreamer bus sync handlers and pipelines before destruction
+// so streaming threads cannot post events or touch freed JobStates.
+Transcoder::~Transcoder() { Cancel(); }
+
 QList<TranscoderPreset> Transcoder::GetAllPresets() {
   QList<TranscoderPreset> ret;
   ret << PresetForFileType(Song::Type_Flac);
