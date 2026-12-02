@@ -33,16 +33,20 @@ StandardItemIconLoader::StandardItemIconLoader(AlbumCoverLoader* cover_loader,
 }
 
 void StandardItemIconLoader::SetModel(QStandardItemModel* model) {
+  // Cancel pending tasks and disconnect from the previous model so stale
+  // QStandardItem* pointers cannot fire ImageLoaded after switching models.
+  ModelReset();
   if (model_) {
-    disconnect(model_, SIGNAL(rowsAboutToBeRemoved(QModelIndex, int, int)),
-               this, SLOT(RowsAboutToBeRemoved(QModelIndex, int, int)));
+    disconnect(model_, nullptr, this, nullptr);
   }
 
   model_ = model;
 
-  connect(model_, SIGNAL(rowsAboutToBeRemoved(QModelIndex, int, int)),
-          SLOT(RowsAboutToBeRemoved(QModelIndex, int, int)));
-  connect(model_, SIGNAL(modelAboutToBeReset()), SLOT(ModelReset()));
+  if (model_) {
+    connect(model_, SIGNAL(rowsAboutToBeRemoved(QModelIndex, int, int)),
+            SLOT(RowsAboutToBeRemoved(QModelIndex, int, int)));
+    connect(model_, SIGNAL(modelAboutToBeReset()), SLOT(ModelReset()));
+  }
 }
 
 void StandardItemIconLoader::LoadIcon(const QString& art_automatic,
