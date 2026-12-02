@@ -151,6 +151,7 @@ QUrl ExtractImageUrl(const QJsonObject& json) {
       }
     } else if (it.key() == "imageinfo") {
       QJsonArray imageinfos = it.value().toArray();
+      if (imageinfos.isEmpty()) continue;
       QJsonObject imageinfo = imageinfos.first().toObject();
       int width = imageinfo["width"].toInt();
       int height = imageinfo["height"].toInt();
