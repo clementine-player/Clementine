@@ -39,12 +39,28 @@ QStringList Udisks2Lister::DeviceUniqueIDs() {
 }
 
 QVariantList Udisks2Lister::DeviceIcons(const QString& id) {
-  QReadLocker locker(&device_data_lock_);
-  if (!device_data_.contains(id)) return QVariantList();
-  QString path = device_data_[id].mount_paths.at(0);
-  return QVariantList() << GuessIconForPath(path)
-                        << GuessIconForModel(DeviceManufacturer(id),
-                                             DeviceModel(id));
+  // Copy vendor/model under one QReadLocker instead of calling
+  // DeviceManufacturer()/DeviceModel(), which would recursively re-lock a
+  // non-recursive QReadWriteLock and deadlock against a pending writer.
+  QString path;
+  QString vendor;
+  QString model;
+  {
+    QReadLocker locker(&device_data_lock_);
+    if (!device_data_.contains(id)) return QVariantList();
+    const PartitionData& data = device_data_[id];
+    if (!data.mount_paths.isEmpty()) {
+      path = data.mount_paths.at(0);
+    }
+    vendor = data.vendor;
+    model = data.model;
+  }
+  QVariantList icons;
+  if (!path.isEmpty()) {
+    icons << GuessIconForPath(path);
+  }
+  icons << GuessIconForModel(vendor, model);
+  return icons;
 }
 
 QString Udisks2Lister::DeviceManufacturer(const QString& id) {
@@ -95,7 +111,9 @@ QString Udisks2Lister::MakeFriendlyName(const QString& id) {
 
 QList<QUrl> Udisks2Lister::MakeDeviceUrls(const QString& id) {
   QReadLocker locker(&device_data_lock_);
-  if (!device_data_.contains(id)) return QList<QUrl>();
+  if (!device_data_.contains(id) || device_data_[id].mount_paths.isEmpty()) {
+    return QList<QUrl>();
+  }
   return QList<QUrl>() << MakeUrlFromLocalPath(
              device_data_[id].mount_paths.at(0));
 }
