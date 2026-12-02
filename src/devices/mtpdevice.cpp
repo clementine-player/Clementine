@@ -46,7 +46,13 @@ MtpDevice::MtpDevice(const QUrl& url, DeviceLister* lister,
   }
 }
 
-MtpDevice::~MtpDevice() {}
+MtpDevice::~MtpDevice() {
+  // Join loader_thread_ before ~QObject tears down a running child QThread.
+  if (loader_thread_) {
+    loader_thread_->quit();
+    loader_thread_->wait();
+  }
+}
 
 bool MtpDevice::Init() {
   InitBackendDirectory("/", first_time_, false);
@@ -70,8 +76,10 @@ void MtpDevice::ConnectAsync() {
 }
 
 void MtpDevice::LoadFinished(bool success) {
-  loader_->deleteLater();
-  loader_ = nullptr;
+  if (loader_) {
+    loader_->deleteLater();
+    loader_ = nullptr;
+  }
   db_busy_.unlock();
   loader_thread_->quit();
   emit ConnectFinished(unique_id_, success);
