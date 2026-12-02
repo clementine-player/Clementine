@@ -194,6 +194,9 @@ QList<QUrl> GioLister::MakeDeviceUrls(const QString& id) {
   QString unix_device;
   {
     QMutexLocker l(&mutex_);
+    // Guard with contains() so a concurrent removal does not default-insert an
+    // empty DeviceInfo entry via operator[].
+    if (!devices_.contains(id)) return QList<QUrl>();
     mount_point = devices_[id].mount_path;
     uri = devices_[id].mount_uri;
     unix_device = devices_[id].volume_unix_device;
@@ -309,6 +312,7 @@ void GioLister::MountAdded(GMount* mount) {
   }
 
   QString old_id;
+  QString removed_id;
   {
     QMutexLocker l(&mutex_);
 
@@ -324,12 +328,16 @@ void GioLister::MountAdded(GMount* mount) {
       // If the ID has changed (for example, after it's been mounted), we need
       // to remove the old device.
       devices_.remove(old_id);
-      emit DeviceRemoved(old_id);
+      removed_id = old_id;
 
       old_id = QString();
     }
     devices_[info.unique_id()] = info;
   }
+
+  // Emit signals after releasing mutex_ so slots querying GioLister do not
+  // deadlock on this non-recursive mutex.
+  if (!removed_id.isEmpty()) emit DeviceRemoved(removed_id);
 
   if (!old_id.isEmpty())
     emit DeviceChanged(old_id);
@@ -540,29 +548,37 @@ void GioLister::MountUnmountFinished(GObject* object, GAsyncResult* result,
 }
 
 void GioLister::UnmountDevice(const QString& id) {
-  QMutexLocker l(&mutex_);
-  if (!devices_.contains(id)) return;
+  // Ref GVolume/GMount under mutex_ and release the lock before calling GIO so
+  // concurrent removals cannot free them mid-call or deadlock callbacks.
+  ScopedGObject<GVolume> volume;
+  ScopedGObject<GMount> mount;
+  {
+    QMutexLocker l(&mutex_);
+    if (!devices_.contains(id)) return;
 
-  const DeviceInfo& info = devices_[id];
+    const DeviceInfo& info = devices_[id];
+    if (!info.mount_) return;
 
-  if (!info.mount_) return;
+    volume = info.volume_;
+    mount = info.mount_;
+  }
 
-  if (info.volume_) {
-    if (g_volume_can_eject(info.volume_)) {
+  if (volume) {
+    if (g_volume_can_eject(volume)) {
       g_volume_eject_with_operation(
-          info.volume_, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
+          volume, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
           (GAsyncReadyCallback)VolumeEjectFinished, nullptr);
       return;
     }
   }
 
-  if (g_mount_can_eject(info.mount_)) {
-    g_mount_eject_with_operation(
-        info.mount_, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
-        (GAsyncReadyCallback)MountEjectFinished, nullptr);
-  } else if (g_mount_can_unmount(info.mount_)) {
+  if (g_mount_can_eject(mount)) {
+    g_mount_eject_with_operation(mount, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
+                                 (GAsyncReadyCallback)MountEjectFinished,
+                                 nullptr);
+  } else if (g_mount_can_unmount(mount)) {
     g_mount_unmount_with_operation(
-        info.mount_, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
+        mount, G_MOUNT_UNMOUNT_NONE, nullptr, nullptr,
         (GAsyncReadyCallback)MountUnmountFinished, nullptr);
   }
 }
@@ -610,20 +626,34 @@ int GioLister::MountDevice(const QString& id) {
 }
 
 void GioLister::DoMountDevice(const QString& id, int request_id) {
-  QMutexLocker l(&mutex_);
-  if (!devices_.contains(id)) {
-    emit DeviceMounted(id, request_id, false);
-    return;
+  // Hold an extra GVolume ref and unlock mutex_ before mounting or emitting
+  // DeviceMounted() so callbacks/slots cannot deadlock or hit a freed volume.
+  ScopedGObject<GVolume> volume;
+  {
+    QMutexLocker l(&mutex_);
+    if (!devices_.contains(id)) {
+      l.unlock();
+      emit DeviceMounted(id, request_id, false);
+      return;
+    }
+
+    const DeviceInfo& info = devices_[id];
+    if (info.mount_) {
+      // Already mounted
+      l.unlock();
+      emit DeviceMounted(id, request_id, true);
+      return;
+    }
+
+    if (!info.volume_) {
+      l.unlock();
+      emit DeviceMounted(id, request_id, false);
+      return;
+    }
+    volume = info.volume_;
   }
 
-  const DeviceInfo& info = devices_[id];
-  if (info.mount_) {
-    // Already mounted
-    emit DeviceMounted(id, request_id, true);
-    return;
-  }
-
-  g_volume_mount(info.volume_, G_MOUNT_MOUNT_NONE, nullptr, nullptr,
+  g_volume_mount(volume, G_MOUNT_MOUNT_NONE, nullptr, nullptr,
                  VolumeMountFinished, nullptr);
   emit DeviceMounted(id, request_id, true);
 }
