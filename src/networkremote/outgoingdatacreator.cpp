@@ -31,6 +31,7 @@
 #include "internet/internetradio/savedradio.h"
 #include "library/librarybackend.h"
 #include "networkremote.h"
+#include "networkremote/remotefiles.h"
 #include "networkremote/sync/serverid.h"
 #include "networkremote/sync/syncsong.h"
 #include "ui/iconloader.h"
@@ -734,44 +735,34 @@ void OutgoingDataCreator::SendListFiles(QString relative_path,
   cpb::remote::Message msg;
   msg.set_type(cpb::remote::LIST_FILES);
   cpb::remote::ResponseListFiles* files = msg.mutable_response_list_files();
-  // Security checks
-  if (files_root_folder_.isEmpty()) {
-    files->set_error(cpb::remote::ResponseListFiles::ROOT_DIR_NOT_SET);
-    SendDataToClients(&msg);
-    return;
-  }
 
-  QDir root_dir(files_root_folder_);
-  if (!root_dir.exists())
-    files->set_error(cpb::remote::ResponseListFiles::ROOT_DIR_NOT_SET);
-  else if (relative_path.startsWith("..") || relative_path.startsWith("./.."))
-    files->set_error(cpb::remote::ResponseListFiles::DIR_NOT_ACCESSIBLE);
-  else {
-    if (relative_path.startsWith("/")) relative_path.remove(0, 1);
-
-    QFileInfo fi_folder(root_dir, relative_path);
-    if (!fi_folder.exists())
-      files->set_error(cpb::remote::ResponseListFiles::DIR_NOT_EXIST);
-    else if (!fi_folder.isDir())
-      files->set_error(cpb::remote::ResponseListFiles::DIR_NOT_EXIST);
-    else if (root_dir.relativeFilePath(fi_folder.absoluteFilePath())
-                 .startsWith("../"))
+  const RemoteFiles::DirResult result =
+      RemoteFiles::ResolveDir(files_root_folder_, relative_path);
+  switch (result.status) {
+    case RemoteFiles::DirStatus::RootNotSet:
+      files->set_error(cpb::remote::ResponseListFiles::ROOT_DIR_NOT_SET);
+      break;
+    case RemoteFiles::DirStatus::NotAccessible:
       files->set_error(cpb::remote::ResponseListFiles::DIR_NOT_ACCESSIBLE);
-    else {
-      files->set_relative_path(
-          root_dir.relativeFilePath(fi_folder.absoluteFilePath())
-              .toStdString());
-      QDir dir(fi_folder.absoluteFilePath());
+      break;
+    case RemoteFiles::DirStatus::NotExist:
+      files->set_error(cpb::remote::ResponseListFiles::DIR_NOT_EXIST);
+      break;
+    case RemoteFiles::DirStatus::Ok: {
+      files->set_relative_path(result.relative_path.toStdString());
+      QDir dir(result.dir);
       dir.setFilter(QDir::NoDotAndDotDot | QDir::AllEntries);
       dir.setSorting(QDir::Name | QDir::DirsFirst);
 
       for (const QFileInfo& fi : dir.entryInfoList()) {
-        if (fi.isDir() || files_music_extensions_.contains(fi.suffix())) {
+        if (fi.isDir() || files_music_extensions_.contains(
+                              fi.suffix(), Qt::CaseInsensitive)) {
           cpb::remote::FileMetadata* pb_file = files->add_files();
           pb_file->set_is_dir(fi.isDir());
           pb_file->set_filename(fi.fileName().toStdString());
         }
       }
+      break;
     }
   }
   client->SendData(&msg);

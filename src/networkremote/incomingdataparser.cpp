@@ -335,7 +335,7 @@ void IncomingDataParser::InsertUrls(const cpb::remote::Message& msg) {
   if (!request.urls().empty()) {
     QList<QUrl> urls;
     for (auto it = request.urls().begin(); it != request.urls().end(); ++it) {
-      const QUrl url(QString::fromStdString(*it));
+      const QUrl url = RemoteFiles::ParseUrl(*it);
       if (MayAdd(url)) urls << url;
     }
 
@@ -507,7 +507,7 @@ Song IncomingDataParser::CreateSongFromProtobuf(
   song.set_year(QStringFromStdString(pb.pretty_year()).toInt());
   song.set_track(pb.track());
   song.set_disc(pb.disc());
-  song.set_url(QUrl(QStringFromStdString(pb.url())));
+  song.set_url(RemoteFiles::ParseUrl(pb.url()));
   song.set_filesize(pb.file_size());
   song.set_rating(pb.rating());
   song.set_basefilename(QStringFromStdString(pb.filename()));
@@ -520,44 +520,26 @@ Song IncomingDataParser::CreateSongFromProtobuf(
 
 void IncomingDataParser::AppendFilesToPlaylist(
     const cpb::remote::Message& msg) {
-  if (files_root_folder_.isEmpty()) {  // should never happen...
-    qLog(Warning) << "Remote root dir is not set although receiving "
-                     "APPEND_FILES request...";
-    return;
-  }
-  QDir root_dir(files_root_folder_);
-  if (!root_dir.exists()) {
-    qLog(Warning) << "Remote root dir doesn't exist...";
-    return;
-  }
-
   const cpb::remote::RequestAppendFiles& req_append =
       msg.request_append_files();
-  QString relative_path = QString::fromStdString(req_append.relative_path());
-  if (relative_path.startsWith("/")) relative_path.remove(0, 1);
-
-  QFileInfo fi_folder(root_dir, relative_path);
-  if (!fi_folder.exists()) {
-    qLog(Warning) << "Remote relative path " << relative_path
-                  << " doesn't exist...";
-    return;
-  } else if (!fi_folder.isDir()) {
-    qLog(Warning) << "Remote relative path " << relative_path
-                  << " is not a directory...";
-    return;
-  } else if (root_dir.relativeFilePath(fi_folder.absoluteFilePath())
-                 .startsWith("../")) {
-    qLog(Warning) << "Remote relative path " << relative_path
-                  << " should not be accessed...";
+  const QString relative_path =
+      QString::fromStdString(req_append.relative_path());
+  const RemoteFiles::DirResult dir =
+      RemoteFiles::ResolveDir(files_root_folder_, relative_path);
+  if (!dir.ok()) {
+    qLog(Warning) << "Cannot append files from remote relative path"
+                  << relative_path;
     return;
   }
 
   QList<QUrl> urls;
-  QDir dir(fi_folder.absoluteFilePath());
   for (const auto& file : req_append.files()) {
-    QFileInfo fi(dir, file.c_str());
-    if (fi.exists() && RemoteFiles::IsWithin(root_dir, fi))
-      urls << QUrl::fromLocalFile(fi.canonicalFilePath());
+    QFileInfo fi(dir.dir, QString::fromStdString(file));
+    // Use absoluteFilePath() rather than canonicalFilePath() so symlinks under
+    // files_root follow consistently with IsWithin() and MayAdd() (containment
+    // is checked on the unresolved path).
+    if (fi.exists() && RemoteFiles::IsWithin(dir.root, fi))
+      urls << QUrl::fromLocalFile(fi.absoluteFilePath());
   }
   if (urls.isEmpty()) return;
 
