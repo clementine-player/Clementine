@@ -629,6 +629,7 @@ void AirPlaySession::EventReadyRead() {
     const int end = event_buffer_.indexOf("\r\n\r\n");
     if (end < 0) return;
     int length = 0;
+    bool invalid_length = false;
     QByteArray cseq;
     const QList<QByteArray> lines = event_buffer_.left(end).split('\n');
     for (const QByteArray& line : lines) {
@@ -636,10 +637,22 @@ void AirPlaySession::EventReadyRead() {
       if (colon < 0) continue;
       const QByteArray key = line.left(colon).trimmed().toLower();
       const QByteArray value = line.mid(colon + 1).trimmed();
-      if (key == "content-length") length = value.toInt();
+      if (key == "content-length") {
+        bool ok = false;
+        length = value.toInt(&ok);
+        if (!ok || length < 0) invalid_length = true;
+      }
       if (key == "cseq") cseq = value;
     }
-    if (event_buffer_.size() < end + 4 + length) return;
+    // Abort on malformed/negative Content-Length so we don't spin or misframe.
+    if (invalid_length) {
+      qLog(Warning) << "Invalid Content-Length on AirPlay event channel";
+      event_buffer_.clear();
+      event_socket_->abort();
+      return;
+    }
+    // Subtract instead of adding (end + 4 + length) to avoid signed overflow.
+    if (length > event_buffer_.size() - (end + 4)) return;
     const QByteArray body = event_buffer_.mid(end + 4, length);
     event_buffer_.remove(0, end + 4 + length);
     QVariant plist;
