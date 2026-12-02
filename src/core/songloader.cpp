@@ -64,6 +64,8 @@ using std::placeholders::_1;
 
 QSet<QString> SongLoader::sRawUriSchemes;
 const int SongLoader::kDefaultTimeout = 5000;
+// 50 MiB accommodates large podcast feeds without unbounded remote buffering.
+const int SongLoader::kMaxRemotePlaylistSize = 50 * 1024 * 1024;
 
 SongLoader::SongLoader(LibraryBackendInterface* library, const Player* player,
                        QObject* parent)
@@ -581,7 +583,10 @@ GstPadProbeReturn SongLoader::DataReady(GstPad*, GstPadProbeInfo* info,
   }
 
   bool check_magic = false;
+  bool hit_buffer_limit = false;
+  bool should_stop = false;
   State current_state = Finished;
+  int current_size = 0;
 
   {
     QMutexLocker l(&instance->mutex_);
@@ -592,17 +597,33 @@ GstPadProbeReturn SongLoader::DataReady(GstPad*, GstPadProbeInfo* info,
       return GST_PAD_PROBE_OK;
     }
 
-    // Append the data to the buffer
-    instance->buffer_.append(reinterpret_cast<const char*>(map.data), map.size);
-    qLog(Debug) << "Received total" << instance->buffer_.size() << "bytes";
+    // Cap buffered bytes so non-audio streams can't grow buffer_ unboundedly.
+    const int remaining = kMaxRemotePlaylistSize - instance->buffer_.size();
+    if (remaining > 0) {
+      const int to_copy = qMin(static_cast<int>(map.size), remaining);
+      instance->buffer_.append(reinterpret_cast<const char*>(map.data),
+                               to_copy);
+      qLog(Debug) << "Received total" << instance->buffer_.size() << "bytes";
+    }
 
     current_state = instance->state_;
-    if (current_state == WaitingForMagic &&
-        instance->buffer_.size() >= PlaylistParser::kMagicSize) {
+    current_size = instance->buffer_.size();
+    if (current_size >= kMaxRemotePlaylistSize) {
+      hit_buffer_limit = true;
+      should_stop = instance->StopTypefindAsyncLocked(false);
+    } else if (current_state == WaitingForMagic &&
+               current_size >= PlaylistParser::kMagicSize) {
       check_magic = true;
     }
   }
   gst_buffer_unmap(buffer, &map);
+
+  if (hit_buffer_limit) {
+    qLog(Warning) << "Remote buffer limit exceeded for"
+                  << instance->url_.toString();
+    if (should_stop) PostTo(instance, &SongLoader::StopTypefind);
+    return GST_PAD_PROBE_OK;
+  }
 
   // Query pipeline state and inspect magic outside mutex_ to avoid lock-order
   // inversion with GStreamer locks.
