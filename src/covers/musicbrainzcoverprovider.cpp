@@ -114,8 +114,10 @@ void MusicbrainzCoverProvider::ImageCheckFinished(int id) {
     QList<CoverSearchResult> results;
     for (QNetworkReply* reply : replies) {
       reply->deleteLater();
-      if (reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() <
-          400) {
+      // Require NoError: failed requests have HTTP status 0 (< 400).
+      if (reply->error() == QNetworkReply::NoError &&
+          reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() <
+              400) {
         CoverSearchResult result;
         result.description = cover_name;
         result.image_url = reply->url();
