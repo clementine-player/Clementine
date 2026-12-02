@@ -254,21 +254,54 @@ void Library::WriteAllSongsStatisticsToFiles() {
 void Library::Stopped() { CurrentSongChanged(Song()); }
 
 void Library::CurrentSongChanged(const Song& song) {
-  TagReaderReply* reply = nullptr;
-  if (queued_rating_.is_valid()) {
-    reply = app_->tag_reader_client()->UpdateSongRating(queued_rating_);
-    queued_rating_ = Song();
-  } else if (queued_statistics_.is_valid()) {
-    reply = app_->tag_reader_client()->UpdateSongStatistics(queued_statistics_);
-    queued_statistics_ = Song();
+  // Snapshot and clear both pending WMA updates before dispatching so
+  // both rating and statistics are saved and re-entrancy can't double-send.
+  const Song rating_song = queued_rating_;
+  const Song stats_song = queued_statistics_;
+  queued_rating_ = Song();
+  queued_statistics_ = Song();
+
+  auto send_statistics = [this](const Song& stats) {
+    if (!stats.is_valid()) return;
+    TagReaderReply* reply =
+        app_->tag_reader_client()->UpdateSongStatistics(stats);
+    if (reply) {
+      connect(reply, SIGNAL(Finished(bool)), reply, SLOT(deleteLater()));
+    }
+  };
+
+  if (rating_song.is_valid()) {
+    TagReaderReply* reply =
+        app_->tag_reader_client()->UpdateSongRating(rating_song);
+    if (reply) {
+      connect(reply, SIGNAL(Finished(bool)), reply, SLOT(deleteLater()));
+      // Chain statistics after rating finishes instead of running both
+      // concurrently so two workers don't race writing the same WMA file.
+      if (stats_song.is_valid()) {
+        connect(
+            reply, &_MessageReplyBase::Finished, this,
+            [this, stats_song](bool) {
+              TagReaderReply* stats_reply =
+                  app_->tag_reader_client()->UpdateSongStatistics(stats_song);
+              if (stats_reply) {
+                connect(stats_reply, SIGNAL(Finished(bool)), stats_reply,
+                        SLOT(deleteLater()));
+              }
+            });
+      }
+    } else {
+      send_statistics(stats_song);
+    }
+  } else {
+    send_statistics(stats_song);
   }
 
-  if (reply) {
-    connect(reply, SIGNAL(Finished(bool)), reply, SLOT(deleteLater()));
-  }
-
+  // Clear current_wma_song_url_ when playing a non-WMA track or stopping
+  // so future edits to the previous WMA file aren't deferred indefinitely.
   if (song.filetype() == Song::Type_Asf) {
     current_wma_song_url_ = song.url();
+  } else {
+    current_wma_song_url_.clear();
   }
 }
 
