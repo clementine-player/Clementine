@@ -88,6 +88,11 @@ void SongLoaderInserter::LoadAudioCD(Playlist* destination, int row,
   enqueue_ = enqueue;
   enqueue_next_ = enqueue_next;
 
+  if (!destination) {
+    deleteLater();
+    return;
+  }
+
   SongLoader* loader = new SongLoader(library_, player_, this);
   NewClosure(loader, &SongLoader::AudioCDTracksLoaded, this,
              &SongLoaderInserter::AudioCDTracksLoaded, loader);
@@ -99,6 +104,7 @@ void SongLoaderInserter::LoadAudioCD(Playlist* destination, int row,
   if (ret == SongLoader::Error) {
     emit Error(tr("Error while loading audio CD"));
     delete loader;
+    deleteLater();
   }
   // Songs will be loaded later: see AudioCDTracksLoaded and AudioCDTagsLoaded
   // slots
@@ -113,6 +119,7 @@ void SongLoaderInserter::AudioCDTracksLoaded(SongLoader* loader) {
 void SongLoaderInserter::AudioCDTagsLoaded(bool success) {
   breadcrumbs::Add(breadcrumbs::Category::kAudioCd, "Audio CD tags looked up");
   SongLoader* loader = qobject_cast<SongLoader*>(sender());
+  // Always call deleteLater() even if destination_ closed during lookup.
   if (loader && destination_) {
     if (success)
       destination_->UpdateItems(loader->songs());
