@@ -65,6 +65,8 @@ void PrettyImage::LazyLoad() {
   // Start fetching the image
   QNetworkReply* reply = network_->get(QNetworkRequest(url_));
   RedirectFollower* follower = new RedirectFollower(reply);
+  // Parent to `this` so an in-flight request isn't leaked if destroyed.
+  follower->setParent(this);
   state_ = State_Fetching;
   NewClosure(follower, &RedirectFollower::finished, this,
              &PrettyImage::ImageFetched, follower);
