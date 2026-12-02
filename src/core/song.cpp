@@ -799,11 +799,15 @@ void Song::InitFromMTP(const LIBMTP_track_t* track, const QString& host) {
   d->album_ = QString::fromUtf8(track->album);
   d->composer_ = QString::fromUtf8(track->composer);
   d->genre_ = QString::fromUtf8(track->genre);
-  d->url_ = QUrl(QString("mtp://%1/%2").arg(host, track->item_id));
+  // Chain .arg() calls: the two-arg QString::arg(QString, int) treats item_id
+  // as a field width rather than the %2 placeholder.
+  d->url_ = QUrl(QString("mtp://%1/%2").arg(host).arg(track->item_id));
   d->basefilename_ = QString::number(track->item_id);
 
   d->track_ = track->tracknumber;
-  set_length_nanosec(track->duration * kNsecPerMsec);
+  // Widen uint32_t milliseconds before multiplying so long tracks don't
+  // overflow.
+  set_length_nanosec(static_cast<qint64>(track->duration) * kNsecPerMsec);
   d->samplerate_ = track->samplerate;
   d->bitrate_ = track->bitrate;
   d->filesize_ = track->filesize;
@@ -857,22 +861,22 @@ void Song::ToMTP(LIBMTP_track_t* track) const {
   track->album = strdup(d->album_.toUtf8().constData());
   track->composer = strdup(d->composer_.toUtf8().constData());
   track->genre = strdup(d->genre_.toUtf8().constData());
-  track->title = strdup(d->title_.toUtf8().constData());
   track->date = nullptr;
 
   track->filename = strdup(d->basefilename_.toUtf8().constData());
 
-  track->tracknumber = d->track_;
-  track->duration = length_nanosec() / kNsecPerMsec;
-  track->samplerate = d->samplerate_;
+  // Clamp Song's -1 sentinels to 0 because LIBMTP_track_t fields are unsigned.
+  track->tracknumber = qMax(0, d->track_);
+  track->duration = length_nanosec() > 0 ? length_nanosec() / kNsecPerMsec : 0;
+  track->samplerate = qMax(0, d->samplerate_);
   track->nochannels = 0;
   track->wavecodec = 0;
-  track->bitrate = d->bitrate_;
+  track->bitrate = qMax(0, d->bitrate_);
   track->bitratetype = 0;
-  track->rating = d->rating_ * 100;
-  track->usecount = d->playcount_;
-  track->filesize = d->filesize_;
-  track->modificationdate = d->mtime_;
+  track->rating = d->rating_ > 0 ? d->rating_ * 100 : 0;
+  track->usecount = qMax(0, d->playcount_);
+  track->filesize = qMax<qint64>(0, d->filesize_);
+  track->modificationdate = qMax<qint64>(0, d->mtime_);
 
   switch (d->filetype_) {
     case Type_Asf:
