@@ -449,14 +449,15 @@ GstBusSyncReply Transcoder::BusCallbackSync(GstBus*, GstMessage* msg,
 }
 
 void Transcoder::JobState::ReportError(GstMessage* msg) {
-  GError* error;
-  gchar* debugs;
+  GError* error = nullptr;
+  gchar* debugs = nullptr;
 
   gst_message_parse_error(msg, &error, &debugs);
-  QString message = QString::fromLocal8Bit(error->message);
+  QString message = error ? QString::fromLocal8Bit(error->message) : QString();
 
-  g_error_free(error);
-  free(debugs);
+  if (error) g_error_free(error);
+  // debugs is allocated by GLib and must be freed with g_free().
+  g_free(debugs);
 
   // clean up output file if it was already created
   if (QFile::exists(job_.output)) {
