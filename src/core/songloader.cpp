@@ -155,10 +155,12 @@ SongLoader::Result SongLoader::LoadLocalPartial(const QString& filename) {
 
 SongLoader::Result SongLoader::LoadAudioCD() {
 #ifdef HAVE_AUDIOCD
-  CddaSongLoader* cdda_song_loader = new CddaSongLoader;
+  // Parent the loader and pass `this` as the lambda receiver so destroying
+  // SongLoader early disconnects the signal and avoids a dangling `this`.
+  CddaSongLoader* cdda_song_loader = new CddaSongLoader(QUrl(), this);
   connect(cdda_song_loader, &CddaSongLoader::SongsUpdated, this,
           &SongLoader::AudioCDTracksLoadedSlot);
-  connect(cdda_song_loader, &CddaSongLoader::Finished,
+  connect(cdda_song_loader, &CddaSongLoader::Finished, this,
           [this, cdda_song_loader]() {
             cdda_song_loader->deleteLater();
             emit LoadAudioCDFinished(true);
