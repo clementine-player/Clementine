@@ -238,6 +238,12 @@ void PlexService::ReloadSettings() {
     return;
   }
 
+  // Cancel any active scan and close its task before clearing server state.
+  scanner_->Cancel();
+  if (sync_task_id_) {
+    app_->task_manager()->SetTaskFinished(sync_task_id_);
+    sync_task_id_ = 0;
+  }
   listener_->Stop();
   base_url_ = QUrl();
   SetCoverServer(CoverServer());
