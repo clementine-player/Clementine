@@ -102,6 +102,10 @@ void MusicbrainzCoverProvider::ReleaseSearchFinished(QNetworkReply* reply,
 
 void MusicbrainzCoverProvider::ImageCheckFinished(int id) {
   QList<QNetworkReply*> replies = image_checks_.values(id);
+  // Bail out if CancelSearch() already cleared this search.
+  if (replies.isEmpty() || !cover_names_.contains(id)) {
+    return;
+  }
   int finished_count =
       std::count_if(replies.constBegin(), replies.constEnd(),
                     [](QNetworkReply* reply) { return reply->isFinished(); });
@@ -124,10 +128,13 @@ void MusicbrainzCoverProvider::ImageCheckFinished(int id) {
 }
 
 void MusicbrainzCoverProvider::CancelSearch(int id) {
+  // Remove tracking state before abort(), which may synchronously emit
+  // finished() and re-enter ImageCheckFinished().
+  cover_names_.remove(id);
   QList<QNetworkReply*> replies = image_checks_.values(id);
+  image_checks_.remove(id);
   for (QNetworkReply* reply : replies) {
     reply->abort();
     reply->deleteLater();
   }
-  image_checks_.remove(id);
 }
