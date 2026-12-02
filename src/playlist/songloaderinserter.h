@@ -61,7 +61,8 @@ class SongLoaderInserter : public QObject {
  private:
   TaskManager* task_manager_;
 
-  // Null once the playlist has been closed: songs can arrive after that.
+  // Guarded with QPointer because the user can close the playlist tab while
+  // async loading or MusicBrainz CD lookups are in flight.
   QPointer<Playlist> destination_;
   int row_;
   bool play_now_;
