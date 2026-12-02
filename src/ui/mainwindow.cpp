@@ -30,8 +30,10 @@
 #include <QSettings>
 #include <QShortcut>
 #include <QSortFilterProxyModel>
+#include <QSplitter>
 #include <QStatusBar>
 #include <QSystemTrayIcon>
+#include <QTabBar>
 #include <QTimer>
 #include <QUndoStack>
 #include <QtDebug>
@@ -1031,6 +1033,17 @@ MainWindow::MainWindow(Application* app, SystemTrayIcon* tray_icon, OSD* osd,
   // how to restore it.  This must be set after the state is restored above.
   ui_->splitter->setChildrenCollapsible(false);
 
+  // Connected after restoring state above so startup restoration doesn't mark
+  // geometry dirty; covers splitter drags, tab switches/modes, and reordering.
+  connect(ui_->splitter, &QSplitter::splitterMoved, this,
+          [this](int, int) { MarkGeometryDirty(); });
+  connect(ui_->tabs, &FancyTabWidget::CurrentChanged, this,
+          [this](int) { MarkGeometryDirty(); });
+  connect(ui_->tabs, &FancyTabWidget::ModeChanged, this,
+          [this](FancyTabWidget::Mode) { MarkGeometryDirty(); });
+  connect(ui_->tabs->tabBar(), &QTabBar::tabMoved, this,
+          [this](int, int) { MarkGeometryDirty(); });
+
   ReloadSettings();
 
   // The "GlobalSearchView" requires that "InternetModel" has already been
@@ -1323,6 +1336,7 @@ void MainWindow::SaveSettings(QSettings* settings) {
 }
 
 void MainWindow::changeEvent(QEvent* e) {
+  QMainWindow::changeEvent(e);
   if (e && e->type() == QEvent::PaletteChange) {
     // The sidebar paints itself from a base colour derived from the palette
     // rather than going through the style, and StyleHelper caches that colour,
@@ -1332,14 +1346,21 @@ void MainWindow::changeEvent(QEvent* e) {
     StyleHelper::setBaseColor(palette().color(QPalette::Highlight).darker());
     ui_->tabs->update();
   }
+  if (e && e->type() == QEvent::WindowStateChange) {
+    // Only window-state changes (maximize/minimize) affect saved geometry;
+    // marking dirty on focus/activation events caused needless disk writes.
+    MarkGeometryDirty();
+  }
+}
+
+void MainWindow::MarkGeometryDirty() {
   dirty_geometry_ = true;
   app_->DirtySettings();
 }
 
-void MainWindow::resizeEvent(QResizeEvent*) {
-  dirty_geometry_ = true;
-  app_->DirtySettings();
-}
+void MainWindow::moveEvent(QMoveEvent*) { MarkGeometryDirty(); }
+
+void MainWindow::resizeEvent(QResizeEvent*) { MarkGeometryDirty(); }
 
 void MainWindow::SaveGeometry(QSettings* settings) {
   if (!initialized_) return;
