@@ -140,7 +140,8 @@ void OSD::ShowMessageNative(const QString& summary, const QString& message,
 
 #ifdef HAVE_DBUS
 void OSD::CallFinished(QDBusPendingCallWatcher* watcher) {
-  std::unique_ptr<QDBusPendingCallWatcher> w(watcher);
+  // Defer deletion: watcher is the signal sender currently on the stack.
+  watcher->deleteLater();
 
   QDBusPendingReply<uint> reply = *watcher;
   if (reply.isError()) {
