@@ -175,6 +175,8 @@ void AlbumCoverFetcherSearch::FetchMoreImages() {
 void AlbumCoverFetcherSearch::ProviderCoverFetchFinished(
     RedirectFollower* reply) {
   reply->deleteLater();
+  // Ignore replies already removed by Cancel() or a duplicate finished signal.
+  if (!pending_image_loads_.contains(reply)) return;
   const QString provider = pending_image_loads_.take(reply);
 
   statistics_.bytes_transferred_ += reply->bytesAvailable();
