@@ -20,6 +20,7 @@
 #include <QBuffer>
 #include <QCoreApplication>
 #include <QDataStream>
+#include <QElapsedTimer>
 #include <QHostInfo>
 #include <QNetworkInterface>
 #include <QNetworkProxy>
@@ -543,7 +544,7 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
 }
 
 NetworkRemote::~NetworkRemote() {
-  StopServer();
+  StopServer(false);
   // Main-thread helpers must be torn down on their own event loop.
   if (bridge_) {
     PostTo(bridge_.data(), &RemoteBridge::Shutdown);
@@ -1062,7 +1063,7 @@ void NetworkRemote::Advertise() {
   }
 }
 
-void NetworkRemote::StopServer() {
+void NetworkRemote::StopServer(bool flush_clients) {
   if (!running_) return;
   running_ = false;
   address_check_->stop();
@@ -1078,8 +1079,29 @@ void NetworkRemote::StopServer() {
   servers_.clear();
   listening_.clear();
   wanted_.clear();
-  qDeleteAll(clients_);
+  // Snapshot and clear clients_ before notifying downstream listeners so
+  // re-entrant callbacks cannot observe deleted clients, and emit
+  // ClientDisconnected explicitly before StopStreaming() disconnects slots.
+  const QList<RemoteClient*> old_clients = clients_;
   clients_.clear();
+  QElapsedTimer flush_timer;
+  if (flush_clients) flush_timer.start();
+  constexpr int kTotalFlushBudgetMsec = 200;
+  for (RemoteClient* client : old_clients) {
+    emit ClientDisconnected(client->id());
+    if (flush_clients) {
+      // Bound total flush wait across all clients so stalled peers cannot
+      // stall the NetworkRemote thread on reload.
+      const int remaining =
+          kTotalFlushBudgetMsec - static_cast<int>(flush_timer.elapsed());
+      if (remaining > 0) {
+        client->FlushBeforeDelete(remaining);
+      }
+    }
+    delete client;
+  }
+  if (media_sync_) PostTo(media_sync_, &MediaSync::ClearClients);
+  if (bridge_) PostTo(bridge_.data(), &RemoteBridge::SetHasClients, false);
   StopStreaming();
   media_http_server_.reset();
   PublishServing(QList<QHostAddress>());
@@ -1128,8 +1150,9 @@ void NetworkRemote::StopStreaming() {
   }
   if (renderer_registry_) {
     // The registry stays, since it offers Cast devices and the like whether
-    // or not the remote's on, but remotes no longer hear about it.
-
+    // or not the remote's on, but remotes no longer hear about it and any
+    // previously connected phone renderers are removed.
+    PostTo(renderer_registry_, &RendererRegistry::ClearRenderers);
     disconnect(renderer_registry_, nullptr, this, nullptr);
     disconnect(this, SIGNAL(ClientDisconnected(int)), renderer_registry_,
                nullptr);
@@ -1145,7 +1168,7 @@ void NetworkRemote::SendToClient(int client_id, const QByteArray& data) {
   if (!msg.ParseFromArray(data.constData(), data.size())) return;
   for (RemoteClient* client : clients_) {
     if (client->id() == client_id) {
-      client->SendData(&msg);
+      if (!client->is_closing()) client->SendData(&msg);
       return;
     }
   }

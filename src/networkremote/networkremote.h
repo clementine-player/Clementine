@@ -259,7 +259,7 @@ class NetworkRemote : public QObject {
   // server, so neither resets the count.
   std::unique_ptr<AuthAttemptLimiter> auth_limiter_;
 
-  void StopServer();
+  void StopServer(bool flush_clients = true);
   void ReadSettings();
   void StartStreaming();
   void StopStreaming();
