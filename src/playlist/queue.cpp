@@ -210,13 +210,15 @@ quint64 Queue::GetTotalLength() const { return total_length_ns_; }
 void Queue::UpdateTotalLength() {
   quint64 total = 0;
 
-  for (QPersistentModelIndex row : source_indexes_) {
+  // Skip persistent indexes invalidated by concurrent playlist edits, and
+  // ignore -1 unknown-length sentinels before adding to quint64.
+  for (const QPersistentModelIndex& row : source_indexes_) {
+    if (!row.isValid()) continue;
     int id = row.row();
+    if (!playlist_->has_item_at(id)) continue;
 
-    Q_ASSERT(playlist_->has_item_at(id));
-
-    quint64 length = playlist_->item_at(id)->Metadata().length_nanosec();
-    if (length > 0) total += length;
+    const qint64 length = playlist_->item_at(id)->Metadata().length_nanosec();
+    if (length > 0) total += static_cast<quint64>(length);
   }
 
   total_length_ns_ = total;
