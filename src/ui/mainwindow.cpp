@@ -2887,9 +2887,15 @@ void MainWindow::Raise() {
 }
 
 #ifdef Q_OS_WIN32
-bool MainWindow::winEvent(MSG* msg, long*) {
-  thumbbar_->HandleWinEvent(msg);
-  return false;
+bool MainWindow::nativeEvent(const QByteArray& eventType, void* message,
+                             qintptr* result) {
+  // Qt 6 replaced QWidget::winEvent() with nativeEvent(); only Win32
+  // message event types pass a MSG* payload in `message`.
+  if (thumbbar_ && (eventType == "windows_generic_MSG" ||
+                    eventType == "windows_dispatcher_MSG")) {
+    thumbbar_->HandleWinEvent(static_cast<MSG*>(message));
+  }
+  return QMainWindow::nativeEvent(eventType, message, result);
 }
 #endif  // Q_OS_WIN32
 
