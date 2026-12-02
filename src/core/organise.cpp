@@ -75,6 +75,8 @@ void Organise::Start() {
   thread_ = new QThread;
   thread_->setObjectName("Organise files");
   connect(thread_, SIGNAL(started()), SLOT(ProcessSomeFiles()));
+  // thread_ has no QObject parent, so delete it once its event loop exits.
+  connect(thread_, &QThread::finished, thread_, &QObject::deleteLater);
   connect(transcoder_, SIGNAL(JobComplete(QUrl, QString, bool)),
           SLOT(FileTranscoded(QUrl, QString, bool)));
 
