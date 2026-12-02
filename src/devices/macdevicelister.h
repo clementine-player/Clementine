@@ -76,6 +76,8 @@ class MacDeviceLister : public DeviceLister {
   CFRunLoopSourceRef stop_source_ = nullptr;
   bool stop_requested_ = false;
 
+  // Guards current_devices_, mtp_devices_, and cd_devices_ across threads.
+  mutable QMutex devices_mutex_;
   QMap<QString, QString> current_devices_;
   QMap<QString, MTPDevice> mtp_devices_;
   QSet<QString> cd_devices_;

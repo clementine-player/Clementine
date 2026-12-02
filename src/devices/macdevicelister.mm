@@ -435,7 +435,10 @@ void MacDeviceLister::DiskAddedCallback(DADiskRef disk, void* context) {
   if (kind && strcmp([kind UTF8String], kIOCDMediaClass) == 0) {
     // CD inserted.
     QString bsd_name = QString::fromLatin1(DADiskGetBSDName(disk));
-    me->cd_devices_ << bsd_name;
+    {
+      QMutexLocker l(&me->devices_mutex_);
+      me->cd_devices_ << bsd_name;
+    }
     emit me->DeviceAdded(bsd_name);
     return;
   }
@@ -460,7 +463,10 @@ void MacDeviceLister::DiskAddedCallback(DADiskRef disk, void* context) {
         if ([[dict objectForKey:@"Removable"] intValue] == 1) {
           QString serial = GetSerialForDevice(device.get());
           if (!serial.isEmpty()) {
-            me->current_devices_[serial] = QString(DADiskGetBSDName(disk));
+            {
+              QMutexLocker l(&me->devices_mutex_);
+              me->current_devices_[serial] = QString(DADiskGetBSDName(disk));
+            }
             emit me->DeviceAdded(serial);
           }
         }
@@ -475,17 +481,25 @@ void MacDeviceLister::DiskRemovedCallback(DADiskRef disk, void* context) {
   // the BSD disk name.
 
   QString bsd_name = QString::fromLatin1(DADiskGetBSDName(disk));
-  if (me->cd_devices_.remove(bsd_name)) {
-    emit me->DeviceRemoved(bsd_name);
-    return;
-  }
+  {
+    QMutexLocker l(&me->devices_mutex_);
+    // Copy key and unlock devices_mutex_ before emitting DeviceRemoved() so
+    // slots querying MacDeviceLister cannot deadlock and iterators stay valid.
+    if (me->cd_devices_.remove(bsd_name)) {
+      l.unlock();
+      emit me->DeviceRemoved(bsd_name);
+      return;
+    }
 
-  for (QMap<QString, QString>::iterator it = me->current_devices_.begin();
-       it != me->current_devices_.end(); ++it) {
-    if (it.value() == bsd_name) {
-      emit me->DeviceRemoved(it.key());
-      me->current_devices_.erase(it);
-      break;
+    for (QMap<QString, QString>::iterator it = me->current_devices_.begin();
+         it != me->current_devices_.end(); ++it) {
+      if (it.value() == bsd_name) {
+        QString serial = it.key();
+        me->current_devices_.erase(it);
+        l.unlock();
+        emit me->DeviceRemoved(serial);
+        break;
+      }
     }
   }
 }
@@ -685,7 +699,11 @@ void MacDeviceLister::USBDeviceRemovedCallback(void* refcon, io_iterator_t it) {
 }
 
 void MacDeviceLister::RemovedMTPDevice(const QString& serial) {
-  int count = mtp_devices_.remove(serial);
+  int count = 0;
+  {
+    QMutexLocker l(&devices_mutex_);
+    count = mtp_devices_.remove(serial);
+  }
   if (count) {
     qLog(Debug) << "MTP device removed:" << serial;
     emit DeviceRemoved(serial);
@@ -694,22 +712,36 @@ void MacDeviceLister::RemovedMTPDevice(const QString& serial) {
 
 void MacDeviceLister::FoundMTPDevice(const MTPDevice& device, const QString& serial) {
   qLog(Debug) << "New MTP device detected!" << device.bus << device.address;
-  mtp_devices_[serial] = device;
+  {
+    QMutexLocker l(&devices_mutex_);
+    mtp_devices_[serial] = device;
+  }
+  // Unlock devices_mutex_ before MakeDeviceUrls() and libmtp USB I/O, then
+  // re-check mtp_devices_.contains() in case it disconnected mid-probe.
   QList<QUrl> urls = MakeDeviceUrls(serial);
-  MTPDevice* d = &mtp_devices_[serial];
-  d->capacity = GetCapacity(urls[0]);
-  d->free_space = GetFreeSpace(urls[0]);
+  if (!urls.isEmpty()) {
+    const quint64 capacity = GetCapacity(urls[0]);
+    const quint64 free_space = GetFreeSpace(urls[0]);
+    QMutexLocker l(&devices_mutex_);
+    if (!mtp_devices_.contains(serial)) return;
+    MTPDevice* d = &mtp_devices_[serial];
+    d->capacity = capacity;
+    d->free_space = free_space;
+  }
   emit DeviceAdded(serial);
 }
 
 bool IsMTPSerial(const QString& serial) { return serial.startsWith("MTP"); }
 
 bool MacDeviceLister::IsCDDevice(const QString& serial) const {
+  QMutexLocker l(&devices_mutex_);
   return cd_devices_.contains(serial);
 }
 
 QString MacDeviceLister::MakeFriendlyName(const QString& serial) {
   if (IsMTPSerial(serial)) {
+    QMutexLocker l(&devices_mutex_);
+    if (!mtp_devices_.contains(serial)) return QString();
     const MTPDevice& device = mtp_devices_[serial];
     if (device.vendor.isEmpty()) {
       return device.product;
@@ -718,12 +750,22 @@ QString MacDeviceLister::MakeFriendlyName(const QString& serial) {
     }
   }
 
-  QString bsd_name = IsCDDevice(serial) ? *cd_devices_.find(serial) : current_devices_[serial];
+  // Snapshot CD vs. disk mapping under one lock so IsCDDevice() and map lookup
+  // cannot race; for CDs, cd_devices_ stores the BSD name directly.
+  bool is_cd = false;
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    is_cd = cd_devices_.contains(serial);
+    bsd_name = is_cd ? serial : current_devices_.value(serial);
+  }
+  if (bsd_name.isEmpty()) return QString();
+
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
 
-  if (IsCDDevice(serial)) {
+  if (is_cd) {
     scoped_nsobject<NSDictionary> properties((NSDictionary*)DADiskCopyDescription(disk.get()));
     NSString* device_name =
         (NSString*)[properties.get() objectForKey:(NSString*)kDADiskDescriptionMediaNameKey];
@@ -744,7 +786,12 @@ QString MacDeviceLister::MakeFriendlyName(const QString& serial) {
 
 QList<QUrl> MacDeviceLister::MakeDeviceUrls(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    const MTPDevice& device = mtp_devices_[serial];
+    MTPDevice device;
+    {
+      QMutexLocker l(&devices_mutex_);
+      if (!mtp_devices_.contains(serial)) return QList<QUrl>();
+      device = mtp_devices_[serial];
+    }
     QString str;
     str = QString::asprintf("gphoto2://usb-%d-%d/", device.bus, device.address);
     QUrlQuery url_query;
@@ -762,7 +809,12 @@ QList<QUrl> MacDeviceLister::MakeDeviceUrls(const QString& serial) {
     return QList<QUrl>() << QUrl(QString("cdda:///dev/r" + serial));
   }
 
-  QString bsd_name = current_devices_[serial];
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    if (!current_devices_.contains(serial)) return QList<QUrl>();
+    bsd_name = current_devices_[serial];
+  }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
@@ -778,6 +830,7 @@ QList<QUrl> MacDeviceLister::MakeDeviceUrls(const QString& serial) {
 }
 
 QStringList MacDeviceLister::DeviceUniqueIDs() {
+  QMutexLocker l(&devices_mutex_);
   return current_devices_.keys() + mtp_devices_.keys();
 }
 
@@ -790,7 +843,12 @@ QVariantList MacDeviceLister::DeviceIcons(const QString& serial) {
     return QVariantList() << "media-optical";
   }
 
-  QString bsd_name = current_devices_[serial];
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    if (!current_devices_.contains(serial)) return QVariantList();
+    bsd_name = current_devices_[serial];
+  }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
@@ -815,24 +873,41 @@ QVariantList MacDeviceLister::DeviceIcons(const QString& serial) {
 
 QString MacDeviceLister::DeviceManufacturer(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    return mtp_devices_[serial].vendor;
+    QMutexLocker l(&devices_mutex_);
+    return mtp_devices_.value(serial).vendor;
   }
-  return FindDeviceProperty(current_devices_[serial], CFSTR(kUSBVendorString));
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    bsd_name = current_devices_.value(serial);
+  }
+  return FindDeviceProperty(bsd_name, CFSTR(kUSBVendorString));
 }
 
 QString MacDeviceLister::DeviceModel(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    return mtp_devices_[serial].product;
+    QMutexLocker l(&devices_mutex_);
+    return mtp_devices_.value(serial).product;
   }
-  return FindDeviceProperty(current_devices_[serial], CFSTR(kUSBProductString));
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    bsd_name = current_devices_.value(serial);
+  }
+  return FindDeviceProperty(bsd_name, CFSTR(kUSBProductString));
 }
 
 quint64 MacDeviceLister::DeviceCapacity(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    QList<QUrl> urls = MakeDeviceUrls(serial);
-    return mtp_devices_[serial].capacity;
+    QMutexLocker l(&devices_mutex_);
+    return mtp_devices_.value(serial).capacity;
   }
-  QString bsd_name = current_devices_[serial];
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    if (!current_devices_.contains(serial)) return 0;
+    bsd_name = current_devices_[serial];
+  }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
@@ -850,10 +925,15 @@ quint64 MacDeviceLister::DeviceCapacity(const QString& serial) {
 
 quint64 MacDeviceLister::DeviceFreeSpace(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    QList<QUrl> urls = MakeDeviceUrls(serial);
-    return mtp_devices_[serial].free_space;
+    QMutexLocker l(&devices_mutex_);
+    return mtp_devices_.value(serial).free_space;
   }
-  QString bsd_name = current_devices_[serial];
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    if (!current_devices_.contains(serial)) return 0;
+    bsd_name = current_devices_[serial];
+  }
   ScopedCFTypeRef<DASessionRef> session(DASessionCreate(kCFAllocatorDefault));
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, session.get(), bsd_name.toLatin1().constData()));
@@ -878,8 +958,15 @@ bool MacDeviceLister::AskForScan(const QString& serial) const { return !IsCDDevi
 void MacDeviceLister::UnmountDevice(const QString& serial) {
   if (IsMTPSerial(serial)) return;
 
-  if (!loop_session_) return;
-  QString bsd_name = current_devices_[serial];
+  QString bsd_name;
+  {
+    QMutexLocker l(&devices_mutex_);
+    if (!current_devices_.contains(serial)) return;
+    bsd_name = current_devices_[serial];
+  }
+  // DADiskUnmount() dispatches DiskUnmountCallback on loop_session_'s run
+  // loop; loop_session_ may be null if Init() failed or hasn't run yet.
+  if (!loop_session_ || bsd_name.isEmpty()) return;
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, loop_session_, bsd_name.toLatin1().constData()));
 
@@ -896,10 +983,21 @@ void MacDeviceLister::DiskUnmountCallback(DADiskRef disk, DADissenterRef dissent
 
 void MacDeviceLister::UpdateDeviceFreeSpace(const QString& serial) {
   if (IsMTPSerial(serial)) {
-    if (mtp_devices_.contains(serial)) {
+    bool exists = false;
+    {
+      QMutexLocker l(&devices_mutex_);
+      exists = mtp_devices_.contains(serial);
+    }
+    if (exists) {
+      // Release devices_mutex_ across libmtp USB I/O and re-verify presence.
       QList<QUrl> urls = MakeDeviceUrls(serial);
-      MTPDevice* d = &mtp_devices_[serial];
-      d->free_space = GetFreeSpace(urls[0]);
+      if (!urls.isEmpty()) {
+        const quint64 free_space = GetFreeSpace(urls[0]);
+        QMutexLocker l(&devices_mutex_);
+        if (mtp_devices_.contains(serial)) {
+          mtp_devices_[serial].free_space = free_space;
+        }
+      }
     }
   }
   emit DeviceChanged(serial);
