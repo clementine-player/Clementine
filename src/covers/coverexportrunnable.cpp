@@ -75,30 +75,18 @@ void CoverExportRunnable::ProcessAndExportCover() {
   // either embedded or disk - the one we'll export for the current album
   QImage cover;
 
-  QImage embedded_cover;
-  QImage disk_cover;
-
-  // load embedded cover if any
-  if (song_.has_embedded_cover()) {
-    embedded_cover = TagReaderClient::Instance()->LoadEmbeddedArtBlocking(
+  // Load from the source selected by GetCoverPath() (manual/auto/embedded)
+  // rather than letting song_.has_embedded_cover() override a chosen file.
+  if (cover_path == Song::kEmbeddedCover) {
+    cover = TagReaderClient::Instance()->LoadEmbeddedArtBlocking(
         song_.url().toLocalFile());
-
-    if (embedded_cover.isNull()) {
-      EmitCoverSkipped();
-      return;
-    }
-    cover = embedded_cover;
+  } else {
+    cover.load(cover_path);
   }
 
-  // load a file cover which iss mandatory if there's no embedded cover
-  disk_cover.load(cover_path);
-
-  if (embedded_cover.isNull()) {
-    if (disk_cover.isNull()) {
-      EmitCoverSkipped();
-      return;
-    }
-    cover = disk_cover;
+  if (cover.isNull()) {
+    EmitCoverSkipped();
+    return;
   }
 
   // rescale if necessary
