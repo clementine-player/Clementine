@@ -1811,7 +1811,7 @@ bool Playlist::stop_after_current() const {
 PlaylistItemPtr Playlist::current_item() const {
   // QList[] runs in constant time, so no need to cache current_item
   if (current_item_index_.isValid() &&
-      current_item_index_.row() <= items_.length())
+      current_item_index_.row() < items_.length())
     return items_[current_item_index_.row()];
   return PlaylistItemPtr();
 }
@@ -1974,6 +1974,7 @@ void Playlist::RemoveItemsNotInQueue() {
 
 void Playlist::ReloadItems(const QList<int>& rows) {
   for (int row : rows) {
+    if (!has_item_at(row)) continue;
     PlaylistItemPtr item = item_at(row);
 
     item->Reload();
@@ -2117,7 +2118,9 @@ void Playlist::ReshuffleIndices() {
       // If the user is currently playing a song, force its album to be first
       // Or if the song was not playing but it was selected, force its album
       // to be first.
-      if (current_virtual_index_ != -1 || current_row() != -1) {
+      // Check current_row() directly rather than current_virtual_index_;
+      // current_row() can still be -1 when nothing is selected/playing.
+      if (has_item_at(current_row())) {
         const QString key = items_[current_row()]->Metadata().AlbumKey();
         const int pos = shuffled_album_keys.indexOf(key);
         if (pos >= 1) {
