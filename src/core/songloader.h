@@ -127,6 +127,7 @@ class SongLoader : public QObject {
 
  private:
   static QSet<QString> sRawUriSchemes;
+  static const int kMaxRemotePlaylistSize;
 
   QUrl url_;
   SongList songs_;
