@@ -215,12 +215,15 @@ const int kDockIconSize = 256;
 QPixmap AddPlaybackBadge(const QPixmap& icon, bool playing, bool dark) {
   QImage image = icon.toImage().convertToFormat(QImage::Format_ARGB32_Premultiplied);
   const CGFloat size = image.width();
+  if (image.isNull() || size <= 0) return icon;
 
   CGColorSpaceRef color_space = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
   CGContextRef context = CGBitmapContextCreate(
       image.bits(), image.width(), image.height(), 8, image.bytesPerLine(), color_space,
       kCGImageAlphaPremultipliedFirst | kCGBitmapByteOrder32Little);
   CGColorSpaceRelease(color_space);
+  // CGBitmapContextCreate returns NULL for empty/unsupported backing buffers.
+  if (!context) return icon;
 
   [NSGraphicsContext saveGraphicsState];
   [NSGraphicsContext setCurrentContext:[NSGraphicsContext graphicsContextWithCGContext:context
@@ -251,11 +254,14 @@ QPixmap AddPlaybackBadge(const QPixmap& icon, bool playing, bool dark) {
                                                configurationWithPaletteColors:@[ glyph_color ]]];
   NSImage* glyph = [[NSImage imageWithSystemSymbolName:playing ? @"play.fill" : @"pause.fill"
                               accessibilityDescription:nil] imageWithSymbolConfiguration:config];
+  // SF Symbols can return nil on older macOS or missing symbol lookups.
   // The play triangle's weight is left of its centre, so nudge it right.
-  const CGFloat nudge = playing ? diameter * 0.025 : 0;
-  [glyph drawInRect:NSMakeRect(NSMidX(badge) - glyph.size.width / 2 + nudge,
-                               NSMidY(badge) - glyph.size.height / 2, glyph.size.width,
-                               glyph.size.height)];
+  if (glyph) {
+    const CGFloat nudge = playing ? diameter * 0.025 : 0;
+    [glyph drawInRect:NSMakeRect(NSMidX(badge) - glyph.size.width / 2 + nudge,
+                                 NSMidY(badge) - glyph.size.height / 2, glyph.size.width,
+                                 glyph.size.height)];
+  }
 
   [NSGraphicsContext restoreGraphicsState];
   CGContextRelease(context);
