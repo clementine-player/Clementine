@@ -347,12 +347,14 @@ void Udisks2Lister::JobCompleted(bool success, const QString& message) {
   if (!success) return;
 
   for (const auto& mounted_object : job_info.mounted_partitions) {
-    auto partition_data = ReadPartitionData(mounted_object);
-    if (partition_data.dbus_path.isEmpty()) continue;
-
-    job_info.is_mount
-        ? HandleFinishedMountJob(partition_data)
-        : HandleFinishedUnmountJob(partition_data, mounted_object);
+    if (job_info.is_mount) {
+      auto partition_data = ReadPartitionData(mounted_object);
+      if (!partition_data.dbus_path.isEmpty()) {
+        HandleFinishedMountJob(partition_data);
+      }
+    } else {
+      HandleFinishedUnmountJob(mounted_object);
+    }
   }
 }
 
@@ -371,26 +373,45 @@ void Udisks2Lister::HandleFinishedMountJob(
 }
 
 void Udisks2Lister::HandleFinishedUnmountJob(
-    const Udisks2Lister::PartitionData& partition_data,
     const QDBusObjectPath& mounted_object) {
-  QWriteLocker locker(&device_data_lock_);
-  QString id;
-  for (auto& data : device_data_) {
-    if (data.mount_paths.contains(mounted_object.path())) {
-      qLog(Debug)
-          << "UDisks2 umount job finished, found corresponding device: Drive = "
-          << data.dbus_drive_path << " | Partition = " << data.dbus_path;
-      data.mount_paths.removeOne(mounted_object.path());
-      if (data.mount_paths.empty()) id = data.unique_id();
-      break;
+  // Query remaining mount points unlocked; mounted_object is the partition's
+  // UDisks2 D-Bus object path (matching data->dbus_path, not mount_paths).
+  QStringList remaining_mounts;
+  OrgFreedesktopUDisks2FilesystemInterface filesystem(
+      udisks2_service_, mounted_object.path(), QDBusConnection::systemBus());
+  if (filesystem.isValid()) {
+    for (const auto& path : filesystem.mountPoints()) {
+      remaining_mounts.push_back(path);
     }
   }
 
-  if (!id.isEmpty()) {
-    qLog(Debug) << "Partition " << partition_data.dbus_path
-                << " has no more mount points, removing it from device list";
-    device_data_.remove(id);
-    emit DeviceRemoved(id);
+  QString removed_id;
+  {
+    QWriteLocker locker(&device_data_lock_);
+    for (auto it = device_data_.begin(); it != device_data_.end(); ++it) {
+      PartitionData* data = &it.value();
+      if (data->dbus_path == mounted_object.path()) {
+        qLog(Debug) << "UDisks2 umount job finished, found corresponding "
+                       "device: Drive = "
+                    << data->dbus_drive_path
+                    << " | Partition = " << data->dbus_path;
+        data->mount_paths = remaining_mounts;
+        if (data->mount_paths.isEmpty()) {
+          removed_id = data->unique_id();
+        }
+        break;
+      }
+    }
+
+    if (!removed_id.isEmpty()) {
+      qLog(Debug) << "Partition " << mounted_object.path()
+                  << " has no more mount points, removing it from device list";
+      device_data_.remove(removed_id);
+    }
+  }
+
+  if (!removed_id.isEmpty()) {
+    emit DeviceRemoved(removed_id);
   }
 }
 
