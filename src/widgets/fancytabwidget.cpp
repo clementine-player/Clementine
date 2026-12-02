@@ -262,10 +262,14 @@ void FancyTabWidget::setBackgroundPixmap(const QPixmap& pixmap) {
 }
 
 void FancyTabWidget::setCurrentIndex(int index) {
+  // currentPage is null on out-of-range index; spacer tabs have no layout.
   QWidget* currentPage = widget(index);
+  if (!currentPage) return;
 
   QLayout* layout = currentPage->layout();
-  if (bottom_widget_ != nullptr) layout->addWidget(bottom_widget_);
+  if (bottom_widget_ != nullptr && layout != nullptr) {
+    layout->addWidget(bottom_widget_);
+  }
 
   QTabWidget::setCurrentIndex(index);
 }
@@ -284,10 +288,14 @@ void FancyTabWidget::setCurrentWidget(QWidget* page) {
 
 // Slot
 void FancyTabWidget::currentTabChanged(int index) {
+  // currentWidget() can be null on empty tab bar; spacers lack a layout.
   QWidget* currentPage = currentWidget();
-
-  QLayout* layout = currentPage->layout();
-  if (bottom_widget_ != nullptr) layout->addWidget(bottom_widget_);
+  if (currentPage) {
+    QLayout* layout = currentPage->layout();
+    if (bottom_widget_ != nullptr && layout != nullptr) {
+      layout->addWidget(bottom_widget_);
+    }
+  }
   emit CurrentChanged(index);
 }
 
