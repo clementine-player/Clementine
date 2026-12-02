@@ -572,7 +572,7 @@ bool GstEngine::Load(const MediaPlaybackRequest& req,
 }
 
 void GstEngine::StartFadeout() {
-  if (is_fading_out_to_pause_) return;
+  if (is_fading_out_to_pause_ || !current_pipeline_) return;
 
   fadeout_pipeline_ = current_pipeline_;
   disconnect(fadeout_pipeline_.get(), 0, 0, 0);
@@ -584,6 +584,8 @@ void GstEngine::StartFadeout() {
 }
 
 void GstEngine::StartFadeoutPause() {
+  if (!current_pipeline_) return;
+
   fadeout_pause_pipeline_ = current_pipeline_;
   disconnect(fadeout_pause_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
 
@@ -663,7 +665,14 @@ void GstEngine::Stop(bool stop_after) {
   // Check if we started a fade out. If it isn't finished yet and the user
   // pressed stop, we cancel the fader and just stop the playback.
   if (is_fading_out_to_pause_) {
-    disconnect(current_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
+    // Disconnect both pipelines because fadeout_pause_pipeline_ may still be
+    // active or distinct when current_pipeline_ has changed or been cleared.
+    if (fadeout_pause_pipeline_) {
+      disconnect(fadeout_pause_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
+    }
+    if (current_pipeline_) {
+      disconnect(current_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
+    }
     is_fading_out_to_pause_ = false;
     has_faded_out_ = true;
 
@@ -684,8 +693,12 @@ void GstEngine::FadeoutFinished() {
 }
 
 void GstEngine::FadeoutPauseFinished() {
-  fadeout_pause_pipeline_->SetState(GST_STATE_PAUSED);
-  current_pipeline_->SetState(GST_STATE_PAUSED);
+  if (fadeout_pause_pipeline_) {
+    fadeout_pause_pipeline_->SetState(GST_STATE_PAUSED);
+  }
+  if (current_pipeline_) {
+    current_pipeline_->SetState(GST_STATE_PAUSED);
+  }
   emit StateChanged(Engine::Paused);
   StopTimers();
 
@@ -703,12 +716,18 @@ void GstEngine::Pause() {
   // Check if we started a fade out. If it isn't finished yet and the user
   // pressed play, we inverse the fader and resume the playback.
   if (is_fading_out_to_pause_) {
+    // Cancel fadeout_pause_pipeline_ too so its FaderFinished() cannot pause
+    // playback after resuming.
+    if (fadeout_pause_pipeline_) {
+      disconnect(fadeout_pause_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
+    }
     disconnect(current_pipeline_.get(), SIGNAL(FaderFinished()), 0, 0);
     current_pipeline_->StartFader(fadeout_pause_duration_nanosec_,
                                   QTimeLine::Forward, QEasingCurve::InOutQuad,
                                   false);
     is_fading_out_to_pause_ = false;
     has_faded_out_ = false;
+    fadeout_pause_pipeline_.reset();
     emit StateChanged(Engine::Playing);
     return;
   }
