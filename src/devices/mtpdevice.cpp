@@ -135,18 +135,22 @@ bool MtpDevice::CopyToStorage(const CopyJob& job) {
   if (!connection_ || !connection_->is_valid()) return false;
 
   // Convert metadata
-  LIBMTP_track_t track;
-  job.metadata_.ToMTP(&track);
+  // ToMTP() populates track string fields with strdup(); LIBMTP_new_track_t()
+  // zero-initializes the struct and LIBMTP_destroy_track_t() frees them all.
+  std::unique_ptr<LIBMTP_track_t, decltype(&LIBMTP_destroy_track_t)> track(
+      LIBMTP_new_track_t(), &LIBMTP_destroy_track_t);
+  if (!track) return false;
+  job.metadata_.ToMTP(track.get());
 
   // Send the file
   int ret = LIBMTP_Send_Track_From_File(connection_->device(),
                                         job.source_.toUtf8().constData(),
-                                        &track, ProgressCallback, &job);
+                                        track.get(), ProgressCallback, &job);
   if (ret != 0) return false;
 
   // Add it to our LibraryModel
   Song metadata_on_device;
-  metadata_on_device.InitFromMTP(&track, url_.host());
+  metadata_on_device.InitFromMTP(track.get(), url_.host());
   metadata_on_device.set_directory_id(1);
   songs_to_add_ << metadata_on_device;
 
