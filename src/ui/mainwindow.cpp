@@ -2468,8 +2468,18 @@ void MainWindow::CheckForUpdates() {
 }
 
 void MainWindow::PlaylistUndoRedoChanged(QAction* undo, QAction* redo) {
-  playlist_menu_->insertAction(playlist_undoredo_, undo);
-  playlist_menu_->insertAction(playlist_undoredo_, redo);
+  // Remove the previous playlist's actions before inserting the new ones so
+  // tab switches don't accumulate stale entries in playlist_menu_.
+  if (playlist_undo_) {
+    playlist_menu_->removeAction(playlist_undo_);
+  }
+  if (playlist_redo_) {
+    playlist_menu_->removeAction(playlist_redo_);
+  }
+  playlist_undo_ = undo;
+  playlist_redo_ = redo;
+  if (undo) playlist_menu_->insertAction(playlist_undoredo_, undo);
+  if (redo) playlist_menu_->insertAction(playlist_undoredo_, redo);
 }
 
 void MainWindow::AddFilesToTranscoder() {
