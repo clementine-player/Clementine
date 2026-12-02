@@ -73,8 +73,6 @@ GstEnginePipeline::GstEnginePipeline(GstEngine* engine)
       engine_(engine),
       valid_(false),
       sink_(GstEngine::kAutoSink),
-      segment_start_(0),
-      segment_start_received_(false),
       emit_track_ended_on_stream_start_(false),
       emit_track_ended_on_time_discontinuity_(false),
       last_buffer_offset_(0),
@@ -122,6 +120,7 @@ GstEnginePipeline::GstEnginePipeline(GstEngine* engine)
     sElementDeleter = new GstElementDeleter;
   }
 
+  gst_segment_init(&current_segment_, GST_FORMAT_UNDEFINED);
   for (int i = 0; i < kEqBandCount; ++i) eq_band_gains_ << 0;
 
   // State changes must apply in the order they're asked for: with more than
@@ -173,8 +172,10 @@ bool GstEnginePipeline::ReplaceDecodeBin(GstElement* new_bin) {
   }
 
   uridecodebin_ = new_bin;
-  segment_start_ = 0;
-  segment_start_received_ = false;
+  {
+    QMutexLocker seg_lock(&segment_mutex_);
+    gst_segment_init(&current_segment_, GST_FORMAT_UNDEFINED);
+  }
   pipeline_is_connected_ = false;
   gst_bin_add(GST_BIN(pipeline_), uridecodebin_);
 
@@ -358,8 +359,9 @@ bool GstEnginePipeline::InitAudioBin() {
   // We do it here because we want pre-equalized and pre-volume samples
   // so that our visualization are not be affected by them.
   pad = gst_element_get_static_pad(event_probe, "src");
-  gst_pad_add_probe(pad, GST_PAD_PROBE_TYPE_EVENT_UPSTREAM,
-                    &EventHandoffCallback, this, NULL);
+  // GST_EVENT_SEGMENT travels downstream; an upstream probe never receives it.
+  gst_pad_add_probe(pad, GST_PAD_PROBE_TYPE_EVENT_DOWNSTREAM,
+                    &EventHandoffCallback, this, nullptr);
   gst_object_unref(pad);
 
   // Configure the fakesink properly
@@ -917,9 +919,14 @@ void GstEnginePipeline::NewPadCallback(GstElement*, GstPad* pad,
   // they line up exactly with the end of the last buffer from the old
   // decodebin.
   // "Running time" is the time since the last flushing seek.
-  GstClockTime running_time = gst_segment_to_running_time(
-      &instance->last_decodebin_segment_, GST_FORMAT_TIME,
-      instance->last_decodebin_segment_.position);
+  GstClockTime running_time = 0;
+  {
+    // Synchronize with DecodebinProbe and RestartAudioSinkNow.
+    QMutexLocker l(&instance->segment_mutex_);
+    running_time = gst_segment_to_running_time(
+        &instance->last_decodebin_segment_, GST_FORMAT_TIME,
+        instance->last_decodebin_segment_.position);
+  }
   gst_pad_set_offset(pad, running_time);
 
   // Add a probe to the pad so we can update last_decodebin_segment_.
@@ -952,6 +959,7 @@ GstPadProbeReturn GstEnginePipeline::DecodebinProbe(GstPad* pad,
 
     GstClockTime timestamp = GST_BUFFER_TIMESTAMP(buffer);
     GstClockTime duration = GST_BUFFER_DURATION(buffer);
+    QMutexLocker l(&instance->segment_mutex_);
     if (timestamp == GST_CLOCK_TIME_NONE) {
       timestamp = instance->last_decodebin_segment_.position;
     }
@@ -968,6 +976,7 @@ GstPadProbeReturn GstEnginePipeline::DecodebinProbe(GstPad* pad,
     if (event_type == GST_EVENT_SEGMENT) {
       // A new segment started, we need to save this to calculate running time
       // offsets later.
+      QMutexLocker l(&instance->segment_mutex_);
       gst_event_copy_segment(event, &instance->last_decodebin_segment_);
     } else if (event_type == GST_EVENT_FLUSH_START) {
       // A flushing seek resets the running time to 0, so remove any offset
@@ -997,34 +1006,64 @@ GstPadProbeReturn GstEnginePipeline::HandoffCallback(GstPad*,
 
   // Calculate the end time of this buffer so we can stop playback if it's
   // after the end time of this song.
-  if (instance->end_offset_nanosec_ > 0) {
-    quint64 start_time = GST_BUFFER_TIMESTAMP(buf) - instance->segment_start_;
-    quint64 duration = GST_BUFFER_DURATION(buf);
-    quint64 end_time = start_time + duration;
+  GstSegment seg;
+  {
+    QMutexLocker seg_lock(&instance->segment_mutex_);
+    seg = instance->current_segment_;
+  }
 
-    if (end_time > instance->end_offset_nanosec_) {
-      if (instance->has_next_valid_url()) {
-        if (instance->next_.url_ == instance->current_.url_ &&
-            instance->next_beginning_offset_nanosec_ ==
-                instance->end_offset_nanosec_) {
-          // The "next" song is actually the next segment of this file - so
-          // cheat and keep on playing, but just tell the Engine we've moved on.
-          instance->end_offset_nanosec_ = instance->next_end_offset_nanosec_;
-          instance->next_ = MediaPlaybackRequest();
-          instance->next_beginning_offset_nanosec_ = 0;
-          instance->next_end_offset_nanosec_ = 0;
-
-          // GstEngine will try to seek to the start of the new section, but
-          // we're already there so ignore it.
-          instance->ignore_next_seek_ = true;
-          emit instance->EndOfStreamReached(instance->id(), true);
-        } else {
-          // We have a next song but we can't cheat, so move to it normally.
-          instance->TransitionToNext();
-        }
+  if (instance->end_offset_nanosec_ > 0 &&
+      GST_CLOCK_TIME_IS_VALID(GST_BUFFER_TIMESTAMP(buf))) {
+    const GstClockTime pts = GST_BUFFER_TIMESTAMP(buf);
+    GstClockTime start_time = pts;
+    bool valid_start_time = true;
+    if (seg.format == GST_FORMAT_TIME) {
+      // Convert PTS to stream time so CUE end-offset checks don't rely on
+      // raw buffer PTS; check pts < seg.start to avoid unsigned underflow.
+      const GstClockTime stream_time =
+          gst_segment_to_stream_time(&seg, GST_FORMAT_TIME, pts);
+      if (GST_CLOCK_TIME_IS_VALID(stream_time)) {
+        start_time = stream_time;
+      } else if (pts < seg.start) {
+        valid_start_time = false;
       } else {
-        // There's no next song
-        emit instance->EndOfStreamReached(instance->id(), false);
+        start_time = seg.time + (pts - seg.start);
+      }
+    }
+    if (valid_start_time) {
+      const quint64 duration =
+          GST_CLOCK_TIME_IS_VALID(GST_BUFFER_DURATION(buf))
+              ? GST_BUFFER_DURATION(buf)
+              : 0;
+      const quint64 end_time = start_time + duration;
+
+      if (end_time > static_cast<quint64>(instance->end_offset_nanosec_)) {
+        if (instance->has_next_valid_url()) {
+          if (instance->next_.url_ == instance->current_.url_ &&
+              instance->next_beginning_offset_nanosec_ ==
+                  instance->end_offset_nanosec_) {
+            // The "next" song is actually the next segment of this file - so
+            // cheat and keep on playing, but just tell the Engine we've moved
+            // on.
+            instance->end_offset_nanosec_ = instance->next_end_offset_nanosec_;
+            instance->next_ = MediaPlaybackRequest();
+            instance->next_beginning_offset_nanosec_ = 0;
+            instance->next_end_offset_nanosec_ = 0;
+
+            // GstEngine will try to seek to the start of the new section, but
+            // we're already there so ignore it.
+            instance->ignore_next_seek_ = true;
+            emit instance->EndOfStreamReached(instance->id(), true);
+          } else {
+            // We have a next song but we can't cheat, so move to it normally.
+            instance->TransitionToNext();
+          }
+        } else {
+          // There's no next song; clear end_offset_nanosec_ so draining
+          // buffers don't emit EndOfStreamReached(..., false) repeatedly.
+          instance->end_offset_nanosec_ = -1;
+          emit instance->EndOfStreamReached(instance->id(), false);
+        }
       }
     }
   }
@@ -1054,16 +1093,13 @@ GstPadProbeReturn GstEnginePipeline::EventHandoffCallback(GstPad*,
       << instance->id() << "event" << GST_EVENT_TYPE_NAME(e);
 
   switch (GST_EVENT_TYPE(e)) {
-    case GST_EVENT_SEGMENT:
-      if (!instance->segment_start_received_) {
-        // The segment start time is used to calculate the proper offset of data
-        // buffers from the start of the stream
-        const GstSegment* segment = nullptr;
-        gst_event_parse_segment(e, &segment);
-        instance->segment_start_ = segment->start;
-        instance->segment_start_received_ = true;
-      }
+    case GST_EVENT_SEGMENT: {
+      // Save the segment so HandoffCallback can compute stream time for CUE
+      // and end-offset checks.
+      QMutexLocker seg_lock(&instance->segment_mutex_);
+      gst_event_copy_segment(e, &instance->current_segment_);
       break;
+    }
 
     default:
       break;
@@ -1253,7 +1289,10 @@ void GstEnginePipeline::RestartAudioSinkNow() {
     // decoder pad mustn't be offset to follow on from the old one, as it is
     // for gapless playback. That would hold its audio back by as long as the
     // stream had been playing.
-    gst_segment_init(&last_decodebin_segment_, GST_FORMAT_TIME);
+    {
+      QMutexLocker l(&segment_mutex_);
+      gst_segment_init(&last_decodebin_segment_, GST_FORMAT_TIME);
+    }
     gst_element_set_state(pipeline_, state);
     return;
   }
