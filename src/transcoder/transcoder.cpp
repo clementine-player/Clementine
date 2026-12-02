@@ -671,7 +671,7 @@ void Transcoder::SetElementProperties(const QString& name, GObject* object) {
   GParamSpec** properties = g_object_class_list_properties(
       G_OBJECT_GET_CLASS(object), &properties_count);
 
-  for (int i = 0; i < properties_count; ++i) {
+  for (guint i = 0; i < properties_count; ++i) {
     GParamSpec* property = properties[i];
 
     const QVariant value = s.value(property->name);
@@ -680,19 +680,48 @@ void Transcoder::SetElementProperties(const QString& name, GObject* object) {
     emit LogLine(QString("Setting %1 property: %2 = %3")
                      .arg(name, property->name, value.toString()));
 
-    switch (property->value_type) {
+    // Dispatch on G_TYPE_FUNDAMENTAL so GEnum/GFlags subtypes match, use
+    // toBool() for INI booleans (toInt() reads "true" as 0), and cast each
+    // value to the exact C varargs width expected by g_object_set().
+    switch (G_TYPE_FUNDAMENTAL(property->value_type)) {
       case G_TYPE_DOUBLE:
+      case G_TYPE_FLOAT:
         g_object_set(object, property->name, value.toDouble(), nullptr);
         break;
-      case G_TYPE_FLOAT:
-        g_object_set(object, property->name, value.toFloat(), nullptr);
-        break;
       case G_TYPE_BOOLEAN:
-        g_object_set(object, property->name, value.toInt(), nullptr);
+        g_object_set(object, property->name, value.toBool() ? TRUE : FALSE,
+                     nullptr);
         break;
+      case G_TYPE_UINT:
+        g_object_set(object, property->name, static_cast<guint>(value.toUInt()),
+                     nullptr);
+        break;
+      case G_TYPE_LONG:
+        g_object_set(object, property->name,
+                     static_cast<glong>(value.toLongLong()), nullptr);
+        break;
+      case G_TYPE_ULONG:
+        g_object_set(object, property->name,
+                     static_cast<gulong>(value.toULongLong()), nullptr);
+        break;
+      case G_TYPE_INT64:
+        g_object_set(object, property->name,
+                     static_cast<gint64>(value.toLongLong()), nullptr);
+        break;
+      case G_TYPE_UINT64:
+        g_object_set(object, property->name,
+                     static_cast<guint64>(value.toULongLong()), nullptr);
+        break;
+      case G_TYPE_STRING:
+        g_object_set(object, property->name,
+                     value.toString().toUtf8().constData(), nullptr);
+        break;
+      case G_TYPE_ENUM:
+      case G_TYPE_FLAGS:
       case G_TYPE_INT:
       default:
-        g_object_set(object, property->name, value.toInt(), nullptr);
+        g_object_set(object, property->name, static_cast<gint>(value.toInt()),
+                     nullptr);
         break;
     }
   }
