@@ -68,8 +68,13 @@ class MacDeviceLister : public DeviceLister {
 
   bool IsCDDevice(const QString& serial) const;
 
-  DASessionRef loop_session_;
-  CFRunLoopRef run_loop_;
+  DASessionRef loop_session_ = nullptr;
+  // Guards run_loop_, stop_source_, and stop_requested_ across Init() and
+  // ShutDown().
+  QMutex run_loop_mutex_;
+  CFRunLoopRef run_loop_ = nullptr;
+  CFRunLoopSourceRef stop_source_ = nullptr;
+  bool stop_requested_ = false;
 
   QMap<QString, QString> current_devices_;
   QMap<QString, MTPDevice> mtp_devices_;

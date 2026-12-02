@@ -101,7 +101,20 @@ uint qHash(const MacDeviceLister::MTPDevice& d) { return qHash(d.vendor_id) ^ qH
 
 MacDeviceLister::MacDeviceLister() {}
 
-MacDeviceLister::~MacDeviceLister() { CFRelease(loop_session_); }
+MacDeviceLister::~MacDeviceLister() {
+  // Stop CFRunLoopRun() and join thread_ before member destructors and
+  // DeviceLister::~DeviceLister() run, as callbacks access this and
+  // loop_session_.
+  ShutDown();
+  if (thread_) {
+    thread_->quit();
+    thread_->wait();
+  }
+  if (loop_session_) {
+    CFRelease(loop_session_);
+    loop_session_ = nullptr;
+  }
+}
 
 void MacDeviceLister::Init() {
   ScopedNSAutoreleasePool pool;
@@ -135,47 +148,127 @@ void MacDeviceLister::Init() {
     sMTPDeviceList << d;
   }
 
-  run_loop_ = CFRunLoopGetCurrent();
+  CFRunLoopRef current_run_loop = CFRunLoopGetCurrent();
 
   // Register for disk mounts/unmounts.
   loop_session_ = DASessionCreate(kCFAllocatorDefault);
-  DARegisterDiskAppearedCallback(loop_session_, kDADiskDescriptionMatchVolumeMountable,
-                                 &DiskAddedCallback, reinterpret_cast<void*>(this));
-  DARegisterDiskDisappearedCallback(loop_session_, nullptr, &DiskRemovedCallback,
-                                    reinterpret_cast<void*>(this));
-  DASessionScheduleWithRunLoop(loop_session_, run_loop_, kCFRunLoopDefaultMode);
+  if (loop_session_) {
+    DARegisterDiskAppearedCallback(loop_session_, kDADiskDescriptionMatchVolumeMountable,
+                                   &DiskAddedCallback, reinterpret_cast<void*>(this));
+    DARegisterDiskDisappearedCallback(loop_session_, nullptr, &DiskRemovedCallback,
+                                      reinterpret_cast<void*>(this));
+    DASessionScheduleWithRunLoop(loop_session_, current_run_loop, kCFRunLoopDefaultMode);
+  } else {
+    qLog(Warning) << "Could not create DASession for MacDeviceLister";
+  }
 
   // Register for USB device connection/disconnection.
   IONotificationPortRef notification_port = IONotificationPortCreate(kIOMasterPortDefault);
   CFMutableDictionaryRef matching_dict = IOServiceMatching(kIOUSBDeviceClassName);
-  // IOServiceAddMatchingNotification decreases reference count.
-  CFRetain(matching_dict);
-  io_iterator_t it;
-  kern_return_t err =
-      IOServiceAddMatchingNotification(notification_port, kIOFirstMatchNotification, matching_dict,
-                                       &USBDeviceAddedCallback, reinterpret_cast<void*>(this), &it);
-  if (err == KERN_SUCCESS) {
-    USBDeviceAddedCallback(this, it);
+  // Keep separate added/removed iterators for the run loop's lifetime; in
+  // IOKit, releasing an armed notification iterator disarms notifications.
+  io_iterator_t added_it = 0;
+  io_iterator_t removed_it = 0;
+  CFRunLoopSourceRef io_source = nullptr;
+
+  if (notification_port && matching_dict) {
+    // IOServiceAddMatchingNotification consumes one reference each time.
+    CFRetain(matching_dict);
+    kern_return_t err = IOServiceAddMatchingNotification(
+        notification_port, kIOFirstMatchNotification, matching_dict, &USBDeviceAddedCallback,
+        reinterpret_cast<void*>(this), &added_it);
+    if (err == KERN_SUCCESS) {
+      USBDeviceAddedCallback(this, added_it);
+    } else {
+      qLog(Warning) << "Could not add notification on USB device connection";
+    }
+
+    err = IOServiceAddMatchingNotification(notification_port, kIOTerminatedNotification,
+                                           matching_dict, &USBDeviceRemovedCallback,
+                                           reinterpret_cast<void*>(this), &removed_it);
+    if (err == KERN_SUCCESS) {
+      USBDeviceRemovedCallback(this, removed_it);
+    } else {
+      qLog(Warning) << "Could not add notification USB device removal";
+    }
+
+    io_source = IONotificationPortGetRunLoopSource(notification_port);
+    if (io_source) {
+      CFRunLoopAddSource(current_run_loop, io_source, kCFRunLoopDefaultMode);
+    }
   } else {
-    qLog(Warning) << "Could not add notification on USB device connection";
+    // Release matching_dict if port creation failed before IOKit consumed it.
+    if (matching_dict) CFRelease(matching_dict);
+    qLog(Warning) << "Could not create USB notification port/matching dict";
   }
 
-  err = IOServiceAddMatchingNotification(notification_port, kIOTerminatedNotification,
-                                         matching_dict, &USBDeviceRemovedCallback,
-                                         reinterpret_cast<void*>(this), &it);
-  if (err == KERN_SUCCESS) {
-    USBDeviceRemovedCallback(this, it);
-  } else {
-    qLog(Warning) << "Could not add notification USB device removal";
+  // Version-0 source lets ShutDown() queue a stop on current_run_loop even if
+  // called before CFRunLoopRunInMode() starts, so CFRunLoopStop() is never lost.
+  CFRunLoopSourceContext stop_source_ctx = {};
+  stop_source_ctx.perform = [](void*) { CFRunLoopStop(CFRunLoopGetCurrent()); };
+  ScopedCFTypeRef<CFRunLoopSourceRef> stop_source(
+      CFRunLoopSourceCreate(kCFAllocatorDefault, 0, &stop_source_ctx));
+  if (stop_source) {
+    CFRunLoopAddSource(current_run_loop, stop_source.get(), kCFRunLoopDefaultMode);
   }
 
-  CFRunLoopSourceRef io_source = IONotificationPortGetRunLoopSource(notification_port);
-  CFRunLoopAddSource(run_loop_, io_source, kCFRunLoopDefaultMode);
+  // Skip running if ShutDown() already ran before Init() reached here, and
+  // clear run_loop_/stop_source_ before teardown so ShutDown() never signals a
+  // dead loop.
+  bool should_run = false;
+  {
+    QMutexLocker l(&run_loop_mutex_);
+    if (!stop_requested_) {
+      run_loop_ = current_run_loop;
+      stop_source_ = stop_source.get();
+      should_run = true;
+    }
+  }
 
-  CFRunLoopRun();
+  while (should_run) {
+    // Bounded iterations ensure a stop requested right before entering
+    // CFRunLoopRunInMode() cannot hang even if stop_source creation failed.
+    const CFRunLoopRunResult result =
+        CFRunLoopRunInMode(kCFRunLoopDefaultMode, 1.0, false);
+    if (result == kCFRunLoopRunFinished) break;
+
+    QMutexLocker l(&run_loop_mutex_);
+    if (stop_requested_) break;
+  }
+
+  {
+    QMutexLocker l(&run_loop_mutex_);
+    run_loop_ = nullptr;
+    stop_source_ = nullptr;
+  }
+
+  // Detach DiskArbitration and IOKit sources from this thread's run loop and
+  // release notification handles before the thread exits.
+  if (stop_source) {
+    CFRunLoopRemoveSource(current_run_loop, stop_source.get(), kCFRunLoopDefaultMode);
+  }
+  if (loop_session_) {
+    DASessionUnscheduleFromRunLoop(loop_session_, current_run_loop, kCFRunLoopDefaultMode);
+  }
+  if (io_source) {
+    CFRunLoopRemoveSource(current_run_loop, io_source, kCFRunLoopDefaultMode);
+  }
+  if (added_it) IOObjectRelease(added_it);
+  if (removed_it) IOObjectRelease(removed_it);
+  if (notification_port) IONotificationPortDestroy(notification_port);
 }
 
-void MacDeviceLister::ShutDown() { CFRunLoopStop(run_loop_); }
+void MacDeviceLister::ShutDown() {
+  QMutexLocker l(&run_loop_mutex_);
+  stop_requested_ = true;
+  if (stop_source_) {
+    CFRunLoopSourceSignal(stop_source_);
+  }
+  if (run_loop_) {
+    CFRunLoopStop(run_loop_);
+    CFRunLoopWakeUp(run_loop_);
+  }
+}
 
 // IOKit helpers.
 namespace {
@@ -785,6 +878,7 @@ bool MacDeviceLister::AskForScan(const QString& serial) const { return !IsCDDevi
 void MacDeviceLister::UnmountDevice(const QString& serial) {
   if (IsMTPSerial(serial)) return;
 
+  if (!loop_session_) return;
   QString bsd_name = current_devices_[serial];
   ScopedCFTypeRef<DADiskRef> disk(
       DADiskCreateFromBSDName(kCFAllocatorDefault, loop_session_, bsd_name.toLatin1().constData()));
