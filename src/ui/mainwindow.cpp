@@ -2618,10 +2618,15 @@ void MainWindow::PlaylistDelete() {
     if (app_->playlist_manager()->current()->rowCount() ==
         selected_songs.length()) {
       app_->player()->Stop();
-    } else {
-      for (Song x : selected_songs) {
-        if (x == app_->player()->GetCurrentItem()->Metadata()) {
+    } else if (PlaylistItemPtr current_item =
+                   app_->player()->GetCurrentItem()) {
+      // Snapshot current_song and break after Next(): advancing past the end
+      // of the playlist can stop playback and make GetCurrentItem() null.
+      const Song current_song = current_item->Metadata();
+      for (const Song& x : selected_songs) {
+        if (x == current_song) {
           app_->player()->Next();
+          break;
         }
       }
     }
