@@ -1078,14 +1078,16 @@ void LibraryBackend::ForceCompilation(const QString& album,
             ":forced_compilation_on) AND NOT :forced_compilation_off) + 0"
             " WHERE album = :album AND unavailable = 0")
             .arg(songs_table_));
-    if (!artist.isEmpty()) sql += " AND artist = :artist";
+    // Use isNull() to match the LibraryQuery above: a non-null empty string
+    // filters for artist='', whereas null means all artists on the album.
+    if (!artist.isNull()) sql += " AND artist = :artist";
 
     QSqlQuery q(db);
     q.prepare(sql);
     q.bindValue(":forced_compilation_on", on ? 1 : 0);
     q.bindValue(":forced_compilation_off", on ? 0 : 1);
     q.bindValue(":album", album);
-    if (!artist.isEmpty()) q.bindValue(":artist", artist);
+    if (!artist.isNull()) q.bindValue(":artist", artist);
 
     q.exec();
     db_->CheckErrors(q);
