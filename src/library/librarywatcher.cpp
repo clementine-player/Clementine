@@ -390,7 +390,7 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
 
     Song matching_song;
     if (FindSongByPath(songs_in_db, file, &matching_song)) {
-      uint matching_cue_mtime = GetMtimeForCue(matching_cue);
+      qint64 matching_cue_mtime = GetMtimeForCue(matching_cue);
 
       // The song is in the database and still on disk.
       // Check the mtime to see if it's been changed since it was added.
@@ -405,7 +405,7 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
 
       // cue sheet's path from library (if any)
       QString song_cue = matching_song.cue_path();
-      uint song_cue_mtime = GetMtimeForCue(song_cue);
+      qint64 song_cue_mtime = GetMtimeForCue(song_cue);
 
       bool cue_deleted = song_cue_mtime == 0 && matching_song.has_cue();
       bool cue_added = matching_cue_mtime != 0 && !matching_song.has_cue();
@@ -414,8 +414,7 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
       // qMax(media_file_mtime, cue_sheet_mtime)
       bool changed =
           (matching_song.mtime() !=
-           qMax(static_cast<uint>(file_info.lastModified().toSecsSinceEpoch()),
-                song_cue_mtime)) ||
+           qMax(file_info.lastModified().toSecsSinceEpoch(), song_cue_mtime)) ||
           cue_deleted || cue_added;
 
       // Also want to look to see whether the album art has changed
@@ -657,7 +656,7 @@ void LibraryWatcher::PreserveUserSetData(const QString& file,
   }
 }
 
-uint LibraryWatcher::GetMtimeForCue(const QString& cue_path) {
+qint64 LibraryWatcher::GetMtimeForCue(const QString& cue_path) {
   // slight optimisation
   if (cue_path.isEmpty()) {
     return 0;

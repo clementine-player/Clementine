@@ -179,7 +179,7 @@ class LibraryWatcher : public QObject {
                        ScanTransaction* t);
   void AddWatch(const Directory& dir, const QString& path);
   void RemoveWatch(const Directory& dir, const Subdirectory& subdir);
-  uint GetMtimeForCue(const QString& cue_path);
+  qint64 GetMtimeForCue(const QString& cue_path);
   void PerformScan(bool incremental, bool ignore_mtimes);
 
   // Updates the sections of a cue associated and altered (according to mtime)
