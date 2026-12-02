@@ -361,29 +361,17 @@ void SongSender::SendUrls(const cpb::remote::RequestDownloadSongs& request) {
 
   // First gather all valid songs
   if (request.has_relative_path()) {
-    // Security checks, cf OutgoingDataCreator::SendListFiles
-    const QString& files_root_folder = client_->files_root_folder();
-    if (files_root_folder.isEmpty()) return;
-    QDir root_dir(files_root_folder);
-    QString relative_path(request.relative_path().c_str());
-    if (!root_dir.exists() || relative_path.startsWith("..") ||
-        relative_path.startsWith("./.."))
-      return;
-    if (relative_path.startsWith("/")) relative_path.remove(0, 1);
+    const RemoteFiles::DirResult dir = RemoteFiles::ResolveDir(
+        client_->files_root_folder(),
+        QString::fromStdString(request.relative_path()));
+    if (!dir.ok()) return;
 
-    QFileInfo fi_folder(root_dir, relative_path);
-    if (!fi_folder.exists() || !fi_folder.isDir() ||
-        root_dir.relativeFilePath(fi_folder.absoluteFilePath())
-            .startsWith("../"))
-      return;
-
-    QDir dir(fi_folder.absoluteFilePath());
     const QStringList& files_music_extensions =
         client_->files_music_extensions();
     for (const std::string& s : request.urls()) {
-      QFileInfo fi(dir, s.c_str());
-      if (fi.exists() && fi.isFile() && RemoteFiles::IsWithin(root_dir, fi) &&
-          files_music_extensions.contains(fi.suffix())) {
+      QFileInfo fi(dir.dir, QString::fromStdString(s));
+      if (fi.exists() && fi.isFile() && RemoteFiles::IsWithin(dir.root, fi) &&
+          files_music_extensions.contains(fi.suffix(), Qt::CaseInsensitive)) {
         Song song;
         song.set_basefilename(fi.fileName());
         song.set_filesize(fi.size());
@@ -394,7 +382,8 @@ void SongSender::SendUrls(const cpb::remote::RequestDownloadSongs& request) {
     }
   } else {
     for (const std::string& s : request.urls()) {
-      QUrl url = QUrl(QStringFromStdString(s));
+      // Preserve percent-encoded URLs (e.g. %23/%3F) from the library.
+      const QUrl url = RemoteFiles::ParseUrl(s);
       Song song = app_->library_backend()->GetSongByUrl(url);
       if (song.is_valid() && song.url().scheme() == "file") {
         song_list.append(song);
