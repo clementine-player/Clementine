@@ -23,6 +23,7 @@
 
 #include <QBasicTimer>
 #include <QGraphicsScene>
+#include <QMutex>
 #include <QSet>
 
 #include "engines/bufferconsumer.h"
@@ -102,6 +103,8 @@ class ProjectMVisualisation : public QGraphicsScene, public BufferConsumer {
   // https://doc.qt.io/qt-5/highdpi.html
   qreal pixel_ratio_;
   VisualisationContainer* container_;
+  // Guards projectm_ lifetime between the GUI thread and ConsumeBuffer().
+  QMutex mutex_;
 };
 
 #endif  // PROJECTMVISUALISATION_H
