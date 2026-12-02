@@ -23,6 +23,7 @@
 #define INTERNET_SUBSONIC_SUBSONICSERVICE_H_
 
 #include <QMutex>
+#include <QPointer>
 #include <QQueue>
 #include <memory>
 
@@ -151,7 +152,7 @@ class SubsonicService : public InternetService {
 
   std::shared_ptr<LibraryBackend> library_backend_;
   LibraryModel* library_model_;
-  LibraryFilterWidget* library_filter_;
+  QPointer<LibraryFilterWidget> library_filter_;
   QSortFilterProxyModel* library_sort_model_;
   int total_song_count_;
 

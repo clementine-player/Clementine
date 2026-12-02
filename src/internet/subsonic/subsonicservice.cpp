@@ -175,9 +175,11 @@ SubsonicService::SubsonicService(Application* app, InternetModel* parent)
 }
 
 SubsonicService::~SubsonicService() {
-  // Unregister the resolver before |this| is destroyed.
+  // Unregister the resolver before |this| is destroyed, and delete
+  // library_filter_ only if InternetViewContainer has not already.
   AlbumCoverLoader::SetCoverUrlResolver(kServiceName,
                                         AlbumCoverLoader::CoverUrlResolver());
+  delete library_filter_.data();
 }
 
 QStandardItem* SubsonicService::CreateRootItem() {
