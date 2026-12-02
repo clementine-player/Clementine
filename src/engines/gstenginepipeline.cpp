@@ -108,6 +108,7 @@ GstEnginePipeline::GstEnginePipeline(GstEngine* engine)
       rgvolume_(nullptr),
       rglimiter_(nullptr),
       audioconvert2_(nullptr),
+      equalizer_preamp_(nullptr),
       equalizer_(nullptr),
       stereo_panorama_(nullptr),
       volume_(nullptr),
@@ -374,18 +375,19 @@ bool GstEnginePipeline::InitAudioBin() {
 
   g_object_set(G_OBJECT(equalizer_), "num-bands", 10 + 2, nullptr);
 
-  // Dummy first band (bandwidth 0, cutting below 20Hz):
+  // Dummy first band (bandwidth 0, cutting below 20Hz). Pass double literals
+  // (and guint64/gboolean below) so variadic g_object_set() matches ABI types.
   GstObject* first_band = GST_OBJECT(
       gst_child_proxy_get_child_by_index(GST_CHILD_PROXY(equalizer_), 0));
-  g_object_set(G_OBJECT(first_band), "freq", 20.0, "bandwidth", 0, "gain", 0.0f,
-               nullptr);
+  g_object_set(G_OBJECT(first_band), "freq", 20.0, "bandwidth", 0.0, "gain",
+               0.0, nullptr);
   g_object_unref(G_OBJECT(first_band));
 
   // Dummy last band (bandwidth 0, cutting over 20KHz):
   GstObject* last_band = GST_OBJECT(gst_child_proxy_get_child_by_index(
       GST_CHILD_PROXY(equalizer_), kEqBandCount + 1));
-  g_object_set(G_OBJECT(last_band), "freq", 20000.0, "bandwidth", 0, "gain",
-               0.0f, nullptr);
+  g_object_set(G_OBJECT(last_band), "freq", 20000.0, "bandwidth", 0.0, "gain",
+               0.0, nullptr);
   g_object_unref(G_OBJECT(last_band));
 
   int last_band_frequency = 0;
@@ -394,12 +396,12 @@ bool GstEnginePipeline::InitAudioBin() {
     GstObject* band = GST_OBJECT(gst_child_proxy_get_child_by_index(
         GST_CHILD_PROXY(equalizer_), index_in_eq));
 
-    const float frequency = kEqBandFrequencies[i];
-    const float bandwidth = frequency - last_band_frequency;
+    const double frequency = kEqBandFrequencies[i];
+    const double bandwidth = frequency - last_band_frequency;
     last_band_frequency = frequency;
 
     g_object_set(G_OBJECT(band), "freq", frequency, "bandwidth", bandwidth,
-                 "gain", 0.0f, nullptr);
+                 "gain", 0.0, nullptr);
     g_object_unref(G_OBJECT(band));
   }
 
@@ -414,17 +416,18 @@ bool GstEnginePipeline::InitAudioBin() {
   // time.
   g_object_set(G_OBJECT(queue_), "max-size-buffers", 0, nullptr);
   g_object_set(G_OBJECT(queue_), "max-size-bytes", 0, nullptr);
-  g_object_set(G_OBJECT(queue_), "max-size-time", buffer_duration_nanosec_,
-               nullptr);
+  g_object_set(G_OBJECT(queue_), "max-size-time",
+               static_cast<guint64>(buffer_duration_nanosec_), nullptr);
   g_object_set(G_OBJECT(queue_), "low-percent", buffer_min_fill_, nullptr);
 
   if (buffer_duration_nanosec_ > 0) {
-    g_object_set(G_OBJECT(queue_), "use-buffering", true, nullptr);
+    g_object_set(G_OBJECT(queue_), "use-buffering", TRUE, nullptr);
   }
 
   g_object_set(G_OBJECT(probe_queue), "max-size-buffers", 0, nullptr);
   g_object_set(G_OBJECT(probe_queue), "max-size-bytes", 0, nullptr);
-  g_object_set(G_OBJECT(probe_queue), "max-size-time", 0, nullptr);
+  g_object_set(G_OBJECT(probe_queue), "max-size-time", static_cast<guint64>(0),
+               nullptr);
 
   gst_element_link(queue_, audioconvert_);
 
@@ -1112,7 +1115,7 @@ void GstEnginePipeline::SourceSetupCallback(GstURIDecodeBin* bin,
 #ifdef Q_OS_DARWIN
     g_object_set(element, "tls-database", instance->engine_->tls_database(),
                  nullptr);
-    g_object_set(element, "ssl-use-system-ca-file", false, nullptr);
+    g_object_set(element, "ssl-use-system-ca-file", FALSE, nullptr);
     g_object_set(element, "ssl-strict", TRUE, nullptr);
 #endif
   }
@@ -1307,9 +1310,14 @@ void GstEnginePipeline::SetStereoBalance(float value) {
 }
 
 void GstEnginePipeline::UpdateEqualizer() {
+  // Guard null elements after partial init and cap to eq_band_gains_.size().
+  if (!equalizer_ || !equalizer_preamp_) return;
+
   // Update band gains
-  for (int i = 0; i < kEqBandCount; ++i) {
-    float gain = eq_enabled_ ? eq_band_gains_[i] : 0.0;
+  const int band_count =
+      qMin(kEqBandCount, static_cast<int>(eq_band_gains_.size()));
+  for (int i = 0; i < band_count; ++i) {
+    double gain = eq_enabled_ ? eq_band_gains_[i] : 0.0;
     if (gain < 0)
       gain *= 0.24;
     else
@@ -1319,14 +1327,16 @@ void GstEnginePipeline::UpdateEqualizer() {
     // Offset because of the first dummy band we created.
     GstObject* band = GST_OBJECT(gst_child_proxy_get_child_by_index(
         GST_CHILD_PROXY(equalizer_), index_in_eq));
-    g_object_set(G_OBJECT(band), "gain", gain, nullptr);
-    g_object_unref(G_OBJECT(band));
+    if (band) {
+      g_object_set(G_OBJECT(band), "gain", gain, nullptr);
+      g_object_unref(G_OBJECT(band));
+    }
   }
 
   // Update preamp
-  float preamp = 1.0;
+  double preamp = 1.0;
   if (eq_enabled_)
-    preamp = float(eq_preamp_ + 100) * 0.01;  // To scale from 0.0 to 2.0
+    preamp = double(eq_preamp_ + 100) * 0.01;  // To scale from 0.0 to 2.0
 
   g_object_set(G_OBJECT(equalizer_preamp_), "volume", preamp, nullptr);
 }
@@ -1349,11 +1359,13 @@ void GstEnginePipeline::SetVolumeModifier(qreal mod) {
 }
 
 void GstEnginePipeline::UpdateVolume() {
-  float vol = double(volume_percent_) * 0.01 * volume_modifier_;
+  if (!volume_) return;
+  double vol = double(volume_percent_) * 0.01 * volume_modifier_;
   g_object_set(G_OBJECT(volume_), "volume", vol, nullptr);
 }
 
 void GstEnginePipeline::SetOutputFormat(const QString& format) {
+  if (!capsfilter_) return;
   qLog(Debug) << "Setting format to" << format;
   GstCaps* new_caps = gst_caps_new_simple(
       "audio/x-raw", "format", G_TYPE_STRING, format.toUtf8().data(), nullptr);
@@ -1365,7 +1377,9 @@ void GstEnginePipeline::StartFader(qint64 duration_nanosec,
                                    QTimeLine::Direction direction,
                                    QEasingCurve::Type shape,
                                    bool use_fudge_timer) {
-  const int duration_msec = duration_nanosec / kNsecPerMsec;
+  // Clamp to >= 1 ms so QTimeLine::duration() cannot divide by zero.
+  const int duration_msec =
+      qMax(1, static_cast<int>(duration_nanosec / kNsecPerMsec));
 
   // If there's already another fader running then start from the same time
   // that one was already at.
