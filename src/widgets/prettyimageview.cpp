@@ -103,6 +103,13 @@ void PrettyImageView::mouseReleaseEvent(QMouseEvent* e) {
 }
 
 void PrettyImageView::ScrollTo(int index, bool smooth) {
+  // Bail when only the 2 spacers exist so qBound(0, index, -1) won't
+  // trigger Q_ASSERT(min <= max).
+  if (layout_->count() <= 2) {
+    current_index_ = -1;
+    return;
+  }
+
   current_index_ = qBound(0, index, layout_->count() - 3);
   const int layout_index = current_index_ + 1;
 
