@@ -53,6 +53,7 @@ class SkydriveService : public CloudFileService {
 
  signals:
   void Connected();
+  void ConnectAttemptFinished();
 
  private:
   friend class SkydriveUrlHandler;
@@ -60,6 +61,7 @@ class SkydriveService : public CloudFileService {
 
  private:
   QString refresh_token() const;
+  bool is_authenticated() const;
   void AddAuthorizationHeader(QNetworkRequest* request);
   void FetchUserInfo();
   void ListFiles();

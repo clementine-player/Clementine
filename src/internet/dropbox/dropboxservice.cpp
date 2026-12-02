@@ -135,6 +135,9 @@ void DropboxService::AccessTokenFinished(OAuthenticator* oauth) {
 
   if (oauth->access_token().isEmpty()) {
     qLog(Error) << "Couldn't get a Dropbox access token";
+    // Clear cached tokens so is_authenticated() turns false on failure.
+    access_token_.clear();
+    expiry_time_ = QDateTime();
     return;
   }
 

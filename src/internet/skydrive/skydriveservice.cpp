@@ -93,9 +93,22 @@ void SkydriveService::Connect() {
 void SkydriveService::ConnectFinished(OAuthenticator* oauth) {
   oauth->deleteLater();
 
+  if (oauth->access_token().isEmpty()) {
+    qLog(Error) << "OneDrive authentication failed";
+    access_token_.clear();
+    expiry_time_ = QDateTime();
+    // Unblock WaitForSignal in EnsureConnected() without signalling success to
+    // settings pages.
+    emit ConnectAttemptFinished();
+    return;
+  }
+
   QSettings s;
   s.beginGroup(kSettingsGroup);
-  s.setValue("refresh_token", oauth->refresh_token());
+  // Refresh responses may omit refresh_token; preserve the stored one.
+  if (!oauth->refresh_token().isEmpty()) {
+    s.setValue("refresh_token", oauth->refresh_token());
+  }
 
   access_token_ = oauth->access_token();
   expiry_time_ = oauth->expiry_time();
@@ -125,7 +138,11 @@ void SkydriveService::FetchUserInfoFinished(QNetworkReply* reply) {
   reply->deleteLater();
 
   QJsonDocument document = ParseJsonReply(reply);
-  if (document.isNull()) return;
+  if (document.isNull()) {
+    // Still unblock EnsureConnected() without signalling login success.
+    emit ConnectAttemptFinished();
+    return;
+  }
 
   QJsonObject json_response = document.object();
 
@@ -137,6 +154,7 @@ void SkydriveService::FetchUserInfoFinished(QNetworkReply* reply) {
   }
 
   emit Connected();
+  emit ConnectAttemptFinished();
 
   ListFiles();
 }
@@ -226,16 +244,31 @@ void SkydriveService::UpdateContextMenu() {
   full_rescan_action_->setEnabled(!is_indexing());
 }
 
+bool SkydriveService::is_authenticated() const {
+  // Check expiry as well as presence so expired tokens trigger refresh.
+  return !access_token_.isEmpty() &&
+         QDateTime::currentDateTime().secsTo(expiry_time_) > 0;
+}
+
 void SkydriveService::EnsureConnected() {
-  if (!access_token_.isEmpty()) {
+  if (is_authenticated()) {
+    return;
+  }
+  // Do not start interactive browser OAuth during unattended playback.
+  if (!has_credentials()) {
+    qLog(Warning) << "OneDrive: cannot ensure connection, not linked yet";
     return;
   }
 
   Connect();
-  WaitForSignal(this, SIGNAL(Connected()));
+  WaitForSignal(this, SIGNAL(ConnectAttemptFinished()));
 }
 
 void SkydriveService::ForgetCredentials() {
+  // Clear in-memory tokens too so is_authenticated() turns false at once.
+  access_token_.clear();
+  expiry_time_ = QDateTime();
+
   QSettings s;
   s.beginGroup(kSettingsGroup);
 
