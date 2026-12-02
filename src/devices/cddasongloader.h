@@ -85,7 +85,7 @@ class CddaSongLoader : public QObject {
   void MusicBrainzDiscIdLoaded(const QString& musicbrainz_discid);
 
  private slots:
-  void LoadAudioCDTags(const QString& musicbrainz_discid) const;
+  void LoadAudioCDTags(const QString& musicbrainz_discid);
   void ProcessMusicBrainzResponse(const QString& artist, const QString& album,
                                   const MusicBrainzClient::ResultList& results);
   void SetDiscTracks(const SongList& songs, bool has_titles);

@@ -348,8 +348,8 @@ void CddaSongLoader::LoadSongsFromCdda() {
   gst_object_unref(pipeline);
 }
 
-void CddaSongLoader::LoadAudioCDTags(const QString& musicbrainz_discid) const {
-  MusicBrainzClient* musicbrainz_client = new MusicBrainzClient;
+void CddaSongLoader::LoadAudioCDTags(const QString& musicbrainz_discid) {
+  MusicBrainzClient* musicbrainz_client = new MusicBrainzClient(this);
   connect(musicbrainz_client,
           SIGNAL(Finished(const QString&, const QString&,
                           MusicBrainzClient::ResultList)),
@@ -364,13 +364,14 @@ void CddaSongLoader::ProcessMusicBrainzResponse(
     const MusicBrainzClient::ResultList& results) {
   MusicBrainzClient* musicbrainz_client =
       qobject_cast<MusicBrainzClient*>(sender());
-  musicbrainz_client->deleteLater();
+  if (musicbrainz_client) musicbrainz_client->deleteLater();
   if (results.empty()) {
     // no real update; signal that no further updates will follow now
     emit Finished();
     return;
   }
 
+  SongList updated_tracks;
   {
     QMutexLocker lock(&disc_mutex_);
 
@@ -378,35 +379,43 @@ void CddaSongLoader::ProcessMusicBrainzResponse(
       qLog(Warning) << "Number of tracks in metadata does not match number of "
                        "songs on disc!";
       // no idea how to recover; signal that no further updates will follow now
+      // Unlock before emitting Finished() so connected slots cannot deadlock on
+      // disc_mutex_.
+      lock.unlock();
       emit Finished();
       return;
     }
 
     for (int i = 0; i < results.length(); ++i) {
       const MusicBrainzClient::Result& new_song_info = results[i];
-      Song& song = disc_.tracks[i];
+      Song* song = &disc_.tracks[i];
 
-      if (!disc_.has_titles) song.set_title(new_song_info.title_);
-      if (song.album().isEmpty()) song.set_album(album);
-      if (song.artist().isEmpty()) song.set_artist(artist);
+      if (!disc_.has_titles) song->set_title(new_song_info.title_);
+      if (song->album().isEmpty()) song->set_album(album);
+      if (song->artist().isEmpty()) song->set_artist(artist);
 
-      if (song.length_nanosec() == -1)
-        song.set_length_nanosec(new_song_info.duration_msec_ * kNsecPerMsec);
-      if (song.track() < 1) song.set_track(new_song_info.track_);
-      if (song.year() == -1) song.set_year(new_song_info.year_);
+      if (song->length_nanosec() == -1)
+        song->set_length_nanosec(new_song_info.duration_msec_ * kNsecPerMsec);
+      if (song->track() < 1) song->set_track(new_song_info.track_);
+      if (song->year() == -1) song->set_year(new_song_info.year_);
     }
     disc_.has_titles = true;
+    // Snapshot tracks under disc_mutex_ so the signal is emitted unlocked.
+    updated_tracks = disc_.tracks;
   }
 
-  emit SongsMetadataLoaded(disc_.tracks);
+  emit SongsMetadataLoaded(updated_tracks);
   emit Finished();  // no further updates will follow
 }
 
 void CddaSongLoader::SetDiscTracks(const SongList& songs, bool has_titles) {
-  QMutexLocker lock(&disc_mutex_);
-  disc_.tracks = songs;
-  disc_.has_titles = has_titles;
-  emit SongsUpdated(disc_.tracks);
+  // Release disc_mutex_ before emitting SongsUpdated() to avoid lock inversion.
+  {
+    QMutexLocker lock(&disc_mutex_);
+    disc_.tracks = songs;
+    disc_.has_titles = has_titles;
+  }
+  emit SongsUpdated(songs);
 }
 
 SongList CddaSongLoader::cached_tracks() const {
