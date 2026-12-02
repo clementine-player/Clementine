@@ -316,6 +316,11 @@ MimeData* GlobalSearch::LoadTracks(const SearchProvider::ResultList& results) {
   }
 
   SearchProvider* first_provider = results[0].provider_;
+  // Guard against a null or already-destroyed provider.
+  if (!first_provider || (!providers_.contains(first_provider) &&
+                          first_provider != url_provider_)) {
+    return nullptr;
+  }
   SearchProvider::ResultList results_copy;
   for (const SearchProvider::Result& result : results) {
     if (result.provider_ == first_provider) {
@@ -323,7 +328,8 @@ MimeData* GlobalSearch::LoadTracks(const SearchProvider::ResultList& results) {
     }
   }
 
-  return first_provider->LoadTracks(results);
+  // Pass only first_provider's items rather than mixed-provider results.
+  return first_provider->LoadTracks(results_copy);
 }
 
 bool GlobalSearch::SetProviderEnabled(const SearchProvider* const_provider,
