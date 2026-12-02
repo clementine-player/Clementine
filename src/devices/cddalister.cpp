@@ -103,8 +103,10 @@ void CddaLister::Init() {
     qLog(Debug) << "No CD devices found";
     return;
   }
-  for (; *devices != nullptr; ++devices) {
-    QString device(*devices);
+  // Keep devices pointing at the list head so cdio_free_device_list() can
+  // free the entire array after iteration.
+  for (char** p = devices; *p != nullptr; ++p) {
+    QString device(*p);
     QFileInfo device_info(device);
     if (device_info.isSymLink()) {
       device = device_info.symLinkTarget();
@@ -122,4 +124,5 @@ void CddaLister::Init() {
       emit DeviceAdded(device);
     }
   }
+  cdio_free_device_list(devices);
 }
