@@ -2167,8 +2167,9 @@ PlaylistItemList Playlist::GetAllItems() const { return items_; }
 quint64 Playlist::GetTotalLength() const {
   quint64 ret = 0;
   for (PlaylistItemPtr item : items_) {
-    quint64 length = item->Metadata().length_nanosec();
-    if (length > 0) ret += length;
+    // Unknown lengths use -1; skip before casting to quint64 (~584 years).
+    const qint64 length = item->Metadata().length_nanosec();
+    if (length > 0) ret += static_cast<quint64>(length);
   }
   return ret;
 }
