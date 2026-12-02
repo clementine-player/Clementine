@@ -303,6 +303,12 @@ void IncomingDataParser::SetRepeatMode(const cpb::remote::Repeat& repeat) {
     case cpb::remote::Repeat_Playlist:
       emit SetRepeatMode(PlaylistSequence::Repeat_Playlist);
       break;
+    case cpb::remote::Repeat_OneByOne:
+      emit SetRepeatMode(PlaylistSequence::Repeat_OneByOne);
+      break;
+    case cpb::remote::Repeat_Intro:
+      emit SetRepeatMode(PlaylistSequence::Repeat_Intro);
+      break;
     default:
       break;
   }
