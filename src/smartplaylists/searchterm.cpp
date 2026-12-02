@@ -170,8 +170,10 @@ QString SearchTerm::ToSql() const {
 }
 
 bool SearchTerm::is_valid() const {
-  // We can accept also a zero value in these cases
-  if (operator_ == SearchTerm::Op_NumericDate) {
+  // We can accept also a zero value in these cases ("in the last" and
+  // "not in the last").
+  if (operator_ == SearchTerm::Op_NumericDate ||
+      operator_ == SearchTerm::Op_NumericDateNot) {
     return value_.toInt() >= 0;
   } else if (operator_ == SearchTerm::Op_RelativeDate) {
     return (value_.toInt() >= 0 && value_.toInt() < second_value_.toInt());
