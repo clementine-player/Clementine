@@ -44,7 +44,8 @@ static const char* kOAuthTokenEndpoint = "https://api.box.com/oauth2/token";
 
 static const char* kUserInfo = "https://api.box.com/2.0/users/me";
 static const char* kFolderItems = "https://api.box.com/2.0/folders/%1/items";
-static const int kRootFolderId = 0;
+// Box folder IDs are JSON strings; "0" is the root folder.
+static const char* kRootFolderId = "0";
 
 static const char* kFileContent = "https://api.box.com/2.0/files/%1/content";
 
@@ -210,7 +211,7 @@ void BoxService::InitialiseEventsFinished(QNetworkReply* reply) {
   }
 }
 
-void BoxService::FetchRecursiveFolderItems(const int folder_id,
+void BoxService::FetchRecursiveFolderItems(const QString& folder_id,
                                            const int offset) {
   QUrl url(QString(kFolderItems).arg(folder_id));
   QStringList fields;
@@ -233,8 +234,13 @@ void BoxService::FetchRecursiveFolderItems(const int folder_id,
 }
 
 void BoxService::FetchFolderItemsFinished(QNetworkReply* reply,
-                                          const int folder_id) {
+                                          const QString& folder_id) {
   reply->deleteLater();
+  if (reply->error() != QNetworkReply::NoError) {
+    qLog(Warning) << "Failed to fetch Box folder" << folder_id
+                  << reply->errorString();
+    return;
+  }
 
   QJsonObject json_response =
       QJsonDocument::fromJson(reply->readAll()).object();
@@ -242,7 +248,9 @@ void BoxService::FetchFolderItemsFinished(QNetworkReply* reply,
   QJsonArray entries = json_response["entries"].toArray();
   const int total_entries = json_response["total_count"].toInt();
   const int offset = json_response["offset"].toInt();
-  if (entries.size() + offset < total_entries) {
+  // Guard !entries.isEmpty() so an empty page with stale total_count
+  // cannot loop forever at the same offset.
+  if (!entries.isEmpty() && entries.size() + offset < total_entries) {
     // Fetch the next page if necessary.
     FetchRecursiveFolderItems(folder_id, offset + entries.size());
   }
@@ -250,7 +258,12 @@ void BoxService::FetchFolderItemsFinished(QNetworkReply* reply,
   for (const QJsonValue& e : entries) {
     QJsonObject entry = e.toObject();
     if (entry["type"].toString() == "folder") {
-      FetchRecursiveFolderItems(entry["id"].toInt());
+      // Folder IDs are JSON strings; .toInt() returned 0 and re-fetched
+      // root infinitely.
+      const QString subfolder_id = entry["id"].toString();
+      if (!subfolder_id.isEmpty()) {
+        FetchRecursiveFolderItems(subfolder_id);
+      }
     } else {
       MaybeAddFileEntry(entry);
     }
@@ -269,7 +282,7 @@ void BoxService::MaybeAddFileEntry(const QJsonObject& entry) {
       QDateTime::fromString(entry["created_at"].toString()).toSecsSinceEpoch());
   song.set_mtime(QDateTime::fromString(entry["modified_at"].toString())
                      .toSecsSinceEpoch());
-  song.set_filesize(entry["size"].toInt());
+  song.set_filesize(entry["size"].toInteger());
   song.set_title(entry["name"].toString());
 
   // This is actually a redirect. Follow it now.
