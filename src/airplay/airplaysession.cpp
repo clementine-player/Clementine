@@ -364,15 +364,24 @@ void AirPlaySession::PairM3(const QByteArray& response) {
 
   const airplay::SrpClient::Result srp =
       airplay::SrpClient().Process(Pin(), salt, b_public);
+  // SrpClient rejects degenerate receiver keys (B mod N == 0) with empty key.
+  if (srp.key.isEmpty()) {
+    Fail(tr("%1 didn't pair as AirPlay receivers do").arg(device_.name));
+    return;
+  }
   const QByteArray m3 = tlv8::Write({
       {tlv8::kSeqNo, QByteArray(1, 3)},
       {tlv8::kPublicKey, srp.public_key},
       {tlv8::kProof, srp.proof},
   });
+  // HAP M4 returns the server proof M2 = H(A || M1 || K); verify it so an
+  // unauthenticated MITM cannot skip proof of the shared SRP key.
+  const QByteArray expected_m2 =
+      airplay::Sha512(srp.public_key + srp.proof + srp.key);
   const QByteArray key = srp.key;
   connection_->Post(
       "/pair-setup", Headers(), m3,
-      [this, key](const AirPlayRtspConnection::Response& r) {
+      [this, key, expected_m2](const AirPlayRtspConnection::Response& r) {
         const tlv8::Items m4 = tlv8::Read(r.body);
         if (r.code == 200 && tlv8::Get(m4, tlv8::kError) == QByteArray(1, 2)) {
           // The PIN or password didn't match.
@@ -385,6 +394,10 @@ void AirPlaySession::PairM3(const QByteArray& response) {
         }
         if (r.code != 200 || !tlv8::Get(m4, tlv8::kError).isNull()) {
           Fail(PairingError(r.code, m4));
+          return;
+        }
+        if (tlv8::Get(m4, tlv8::kProof) != expected_m2) {
+          Fail(tr("%1 didn't prove who it is").arg(device_.name));
           return;
         }
         if (persistent()) {
