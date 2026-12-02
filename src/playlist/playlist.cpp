@@ -829,15 +829,25 @@ bool Playlist::dropMimeData(const QMimeData* data, Qt::DropAction action,
 
     std::stable_sort(source_rows.begin(),
                      source_rows.end());  // Make sure we take them in order
+    // Deduplicate row indices so MoveAction doesn't double-remove or shift
+    // into out-of-bounds positions.
+    source_rows.erase(std::unique(source_rows.begin(), source_rows.end()),
+                      source_rows.end());
 
     if (source_playlist == this) {
       // Dragged from this playlist - rearrange the items
       undo_stack_->push(
           new PlaylistUndoCommands::MoveItems(this, source_rows, row));
-    } else if (pid == own_pid) {
+    } else if (pid == own_pid && source_playlist) {
       // Drag from a different playlist
       PlaylistItemList items;
-      for (int row : source_rows) items << source_playlist->item_at(row);
+      QList<int> valid_rows;
+      for (int source_row : source_rows) {
+        if (source_playlist->has_item_at(source_row)) {
+          items << source_playlist->item_at(source_row);
+          valid_rows << source_row;
+        }
+      }
 
       if (items.count() > kUndoItemLimit) {
         // Too big to keep in the undo stack. Also clear the stack because it
@@ -849,11 +859,13 @@ bool Playlist::dropMimeData(const QMimeData* data, Qt::DropAction action,
             new PlaylistUndoCommands::InsertItems(this, items, row));
       }
 
-      // Remove the items from the source playlist if it was a move event
+      // Remove the items from the source playlist in descending order if it was
+      // a move event so earlier removals do not shift later row indices.
       if (action == Qt::MoveAction) {
-        for (int row : source_rows) {
+        for (int i = valid_rows.size() - 1; i >= 0; --i) {
           source_playlist->undo_stack()->push(
-              new PlaylistUndoCommands::RemoveItems(source_playlist, row, 1));
+              new PlaylistUndoCommands::RemoveItems(source_playlist,
+                                                    valid_rows[i], 1));
         }
       }
     }
