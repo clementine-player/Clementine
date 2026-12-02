@@ -250,5 +250,6 @@ void PrettyImage::SaveAs() {
 
   image_.save(filename);
 
-  s.setValue("last_save_dir", last_save_dir);
+  // Persist the newly selected directory rather than the previous value.
+  s.setValue("last_save_dir", QFileInfo(filename).absolutePath());
 }
