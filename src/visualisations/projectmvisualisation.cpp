@@ -53,7 +53,6 @@ ProjectMVisualisation::ProjectMVisualisation(VisualisationContainer* container)
       preset_model_(nullptr),
       mode_(Random),
       duration_(15),
-      texture_size_(512),
       pixel_ratio_(container->devicePixelRatio()),
       container_(container) {
   connect(this, SIGNAL(sceneRectChanged(QRectF)),
@@ -224,11 +223,6 @@ void ProjectMVisualisation::SceneRectChanged(const QRectF& rect) {
                              static_cast<size_t>(rect.width() * pixel_ratio_),
                              static_cast<size_t>(rect.height() * pixel_ratio_));
   }
-}
-
-void ProjectMVisualisation::SetTextureSize(int size) {
-  texture_size_ = size;
-  // projectM 4.x manages texture sizes internally
 }
 
 void ProjectMVisualisation::SetDuration(int seconds) {
