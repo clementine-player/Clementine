@@ -58,6 +58,8 @@ namespace {
 const int kFirstByteTimeoutMsec = 10000;
 // How often to check whether the chosen networks' addresses have changed.
 const int kAddressCheckMsec = 30000;
+const int kMaxPendingSockets = 32;
+const int kMaxRemoteClients = 32;
 const char* kSniffedProperty = "clementine_sniffed";
 // Set on a connection that isn't from the local network when only those are
 // allowed. It's told why once it's said which protocol it speaks.
@@ -469,15 +471,21 @@ bool NetworkRemote::Bind() {
 
   bool changed = false;
   QList<QHostAddress> bound;
-  for (const std::unique_ptr<QTcpServer>& server : servers_) {
-    if (!server->isListening()) continue;
+  for (auto it = servers_.begin(); it != servers_.end();) {
+    QTcpServer* server = it->get();
+    if (!server->isListening()) {
+      it = servers_.erase(it);
+      continue;
+    }
     if (wanted.contains(server->serverAddress())) {
       bound << server->serverAddress();
+      ++it;
       continue;
     }
     qLog(Info) << "No longer listening on" << server->serverAddress().toString()
                << "port" << port_;
     server->close();
+    it = servers_.erase(it);
     changed = true;
   }
 
@@ -696,33 +704,50 @@ void NetworkRemote::AcceptConnection() {
   }
 
   QTcpServer* server = qobject_cast<QTcpServer*>(sender());
-  QTcpSocket* client_socket = server->nextPendingConnection();
-  // Check if our ip is in private scope
-  if (only_non_public_ip_ &&
-      !IsLocalClient(client_socket->peerAddress(),
-                     client_socket->localAddress(),
-                     listen_on_all_addresses_ ? Listening::OnAllAddresses
-                                              : Listening::OnChosenAddress)) {
-    qLog(Warning) << "Refusing a connection from"
-                  << client_socket->peerAddress().toString() << "to"
-                  << client_socket->localAddress().toString()
-                  << "because only connections from the local network are "
-                     "allowed";
-    client_socket->setProperty(kRefusedProperty, true);
-  }
+  if (!server) return;
 
-  // Drop connections that never say anything. Once the socket has been
-  // handed on, its new owner is responsible for it.
-  QTimer::singleShot(kFirstByteTimeoutMsec, client_socket, [client_socket]() {
-    if (client_socket->property(kSniffedProperty).toBool()) return;
-    qLog(Debug) << "Dropping a silent connection from"
-                << client_socket->peerAddress().toString();
-    client_socket->abort();
-    client_socket->deleteLater();
-  });
-  connect(client_socket, &QTcpSocket::readyRead, this,
-          [this, client_socket]() { SniffProtocol(client_socket); });
-  if (client_socket->bytesAvailable() > 0) SniffProtocol(client_socket);
+  while (QTcpSocket* client_socket = server->nextPendingConnection()) {
+    // Cap pre-sniff sockets to bound FD/memory use from silent peers.
+    const int pending =
+        findChildren<QTcpSocket*>(QString(), Qt::FindDirectChildrenOnly).size();
+    if (pending >= kMaxPendingSockets) {
+      qLog(Warning) << "Too many pending connections; dropping connection from"
+                    << client_socket->peerAddress().toString();
+      client_socket->abort();
+      client_socket->deleteLater();
+      continue;
+    }
+
+    // Reparent immediately from QTcpServer so closed servers can be freed.
+    client_socket->setParent(this);
+
+    // Check if our ip is in private scope
+    if (only_non_public_ip_ &&
+        !IsLocalClient(client_socket->peerAddress(),
+                       client_socket->localAddress(),
+                       listen_on_all_addresses_ ? Listening::OnAllAddresses
+                                                : Listening::OnChosenAddress)) {
+      qLog(Warning) << "Refusing a connection from"
+                    << client_socket->peerAddress().toString() << "to"
+                    << client_socket->localAddress().toString()
+                    << "because only connections from the local network are "
+                       "allowed";
+      client_socket->setProperty(kRefusedProperty, true);
+    }
+
+    // Drop connections that never say anything. Once the socket has been
+    // handed on, its new owner is responsible for it.
+    QTimer::singleShot(kFirstByteTimeoutMsec, client_socket, [client_socket]() {
+      if (client_socket->property(kSniffedProperty).toBool()) return;
+      qLog(Debug) << "Dropping a silent connection from"
+                  << client_socket->peerAddress().toString();
+      client_socket->abort();
+      client_socket->deleteLater();
+    });
+    connect(client_socket, &QTcpSocket::readyRead, this,
+            [this, client_socket]() { SniffProtocol(client_socket); });
+    if (client_socket->bytesAvailable() > 0) SniffProtocol(client_socket);
+  }
 }
 
 void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
@@ -743,6 +768,28 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
 
   switch (protocol) {
     case ProtocolSniffer::Remote: {
+      // Evict the oldest unauthenticated client before rejecting new peers so
+      // idle unauthenticated sockets cannot starve real remotes.
+      if (clients_.size() >= kMaxRemoteClients) {
+        for (int i = 0; i < clients_.size(); ++i) {
+          if (!clients_[i]->is_authenticated()) {
+            RemoteClient* evicted = clients_.takeAt(i);
+            // Disconnect signals first so DisconnectClient() cannot re-enter
+            // OnClientDisconnected() on an already-removed client.
+            evicted->disconnect(this);
+            evicted->DisconnectClient(cpb::remote::Not_Authenticated);
+            evicted->FlushBeforeDelete(50);
+            emit ClientDisconnected(evicted->id());
+            evicted->deleteLater();
+            break;
+          }
+        }
+      }
+      if (clients_.size() >= kMaxRemoteClients) {
+        qLog(Warning) << "Max remote client limit reached; closing"
+                      << socket->peerAddress().toString();
+        break;
+      }
       CreateRemoteClient(socket);
       // The first message is already waiting, and readyRead won't be emitted
       // again for it.

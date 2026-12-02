@@ -124,9 +124,8 @@ class NetworkRemote : public QObject {
   // Lists and plays the library's smart playlists for remotes.
   void SetupSmartPlaylists();
 
-  // One per address listened on since the server started. Ones for
-  // addresses that have gone are closed rather than deleted, since the
-  // sockets they accepted are their children.
+  // One per active listening address. Sockets are reparented on accept so
+  // closed servers can be erased safely.
   std::vector<std::unique_ptr<QTcpServer>> servers_;
   // Whether the server's started, listening on anything or not.
   bool running_;
