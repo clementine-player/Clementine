@@ -22,6 +22,7 @@
 
 #include <QMutex>
 #include <QWaitCondition>
+#include <atomic>
 
 #include "connecteddevice.h"
 #include "core/musicstorage.h"
@@ -77,6 +78,9 @@ class GPodDevice : public ConnectedDevice, public virtual MusicStorage {
   bool load_finished_ = false;
 
   QMutex db_busy_;
+  // Tracks whether this instance currently owns db_busy_ so WriteDatabase()
+  // never double-unlocks if FinishCopy() runs after a failed StartCopy().
+  std::atomic<bool> db_busy_locked_{false};
   SongList songs_to_add_;
   SongList songs_to_remove_;
 };

@@ -111,6 +111,7 @@ bool GPodDevice::StartCopy(QList<Song::FileType>* supported_filetypes) {
 
   // Ensure only one "organise files" can be active at any one time
   db_busy_.lock();
+  db_busy_locked_ = true;
 
   if (supported_filetypes) GetSupportedFiletypes(supported_filetypes);
   return true;
@@ -189,7 +190,10 @@ void GPodDevice::WriteDatabase(bool success) {
 
   songs_to_add_.clear();
   songs_to_remove_.clear();
-  db_busy_.unlock();
+  // Only unlock if db_busy_ is held, avoiding UB if StartCopy() failed.
+  if (db_busy_locked_.exchange(false)) {
+    db_busy_.unlock();
+  }
 }
 
 void GPodDevice::FinishCopy(bool success) {
