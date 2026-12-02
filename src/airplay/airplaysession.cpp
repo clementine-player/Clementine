@@ -625,7 +625,9 @@ void AirPlaySession::EventReadyRead() {
     event_socket_->abort();
     return;
   }
-  while (true) {
+  // HandleEvent() can synchronously trigger Close() (e.g. via RemoteCommand
+  // Stop), resetting event_cipher_ and state_; re-check on every frame.
+  while (event_cipher_ && state_ != State::Closed) {
     const int end = event_buffer_.indexOf("\r\n\r\n");
     if (end < 0) return;
     int length = 0;
@@ -655,6 +657,12 @@ void AirPlaySession::EventReadyRead() {
     if (length > event_buffer_.size() - (end + 4)) return;
     const QByteArray body = event_buffer_.mid(end + 4, length);
     event_buffer_.remove(0, end + 4 + length);
+    // Reply before HandleEvent(), which can synchronously Close() the session
+    // and reset event_cipher_ (e.g. on a remote stop command).
+    event_socket_->write(event_cipher_->Encrypt(
+        QByteArray("RTSP/1.0 200 OK\r\nContent-Length: 0\r\n"
+                   "Audio-Latency: 0\r\nCSeq: ") +
+        cseq + "\r\n\r\n"));
     QVariant plist;
     if (body.startsWith("bplist00") && airplay::bplist::Read(body, &plist)) {
       qLog(Debug) << "AirPlay event:" << lines << plist;
@@ -662,10 +670,6 @@ void AirPlaySession::EventReadyRead() {
     } else {
       qLog(Debug) << "AirPlay event:" << lines << body.left(512);
     }
-    event_socket_->write(event_cipher_->Encrypt(
-        QByteArray("RTSP/1.0 200 OK\r\nContent-Length: 0\r\n"
-                   "Audio-Latency: 0\r\nCSeq: ") +
-        cseq + "\r\n\r\n"));
   }
 }
 
