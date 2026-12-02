@@ -47,7 +47,7 @@ class LibraryWatcher : public QObject {
 
   static const char* kSettingsGroup;
 
-  void set_backend(LibraryBackend* backend) { backend_ = backend; }
+  void set_backend(LibraryBackend* backend);
   void set_task_manager(TaskManager* task_manager) {
     task_manager_ = task_manager;
   }

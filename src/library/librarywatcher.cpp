@@ -87,6 +87,12 @@ LibraryWatcher::LibraryWatcher(QObject* parent)
 
 LibraryWatcher::~LibraryWatcher() {}
 
+void LibraryWatcher::set_backend(LibraryBackend* backend) {
+  backend_ = backend;
+  // Propagate backend_ to cue_parser_, which is constructed before Init().
+  cue_parser_->set_library(backend_);
+}
+
 // Holding a reference to a directory is safe because a ScanTransaction object
 // is only created on a stack and the removal of a directory from the watch
 // list only occurs as a result of a signal and happens on the  watcher's
