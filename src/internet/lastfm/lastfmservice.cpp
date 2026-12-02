@@ -324,7 +324,11 @@ void LastFMService::ScrobbleReplyFinished(QNetworkReply* reply,
 }
 
 void LastFMService::Love() {
-  if (!IsAuthenticated()) ShowConfig();
+  if (!IsAuthenticated()) {
+    ShowConfig();
+    // Avoid sending an unauthenticated request while configuring.
+    return;
+  }
 
   QMap<QString, QString> params;
   params["method"] = "track.love";
@@ -335,7 +339,11 @@ void LastFMService::Love() {
 }
 
 void LastFMService::Ban() {
-  if (!IsAuthenticated()) ShowConfig();
+  if (!IsAuthenticated()) {
+    ShowConfig();
+    // Avoid sending an unauthenticated request while configuring.
+    return;
+  }
 
   QMap<QString, QString> params;
   params["method"] = "track.ban";
