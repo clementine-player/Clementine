@@ -59,20 +59,36 @@ bool GPodDevice::Init() {
   return true;
 }
 
-GPodDevice::~GPodDevice() {}
+GPodDevice::~GPodDevice() {
+  // Stop and join loader_thread_ before ~QObject tears down a running
+  // child QThread, then release the parsed libgpod database.
+  if (loader_thread_) {
+    loader_thread_->quit();
+    loader_thread_->wait();
+  }
+  if (db_) {
+    itdb_free(db_);
+    db_ = nullptr;
+  }
+}
 
 void GPodDevice::LoadFinished(Itdb_iTunesDB* db) {
   QMutexLocker l(&db_mutex_);
   db_ = db;
   db_wait_cond_.wakeAll();
 
-  loader_thread_->quit();
-  loader_thread_->wait(1000);
-  loader_thread_->deleteLater();
-  loader_thread_ = nullptr;
+  if (loader_thread_) {
+    loader_thread_->quit();
+    // Wait without timeout so loader_thread_ has exited before deleteLater().
+    loader_thread_->wait();
+    loader_thread_->deleteLater();
+    loader_thread_ = nullptr;
+  }
 
-  loader_->deleteLater();
-  loader_ = nullptr;
+  if (loader_) {
+    loader_->deleteLater();
+    loader_ = nullptr;
+  }
 }
 
 bool GPodDevice::StartCopy(QList<Song::FileType>* supported_filetypes) {
