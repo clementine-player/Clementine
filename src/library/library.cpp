@@ -146,26 +146,31 @@ Library::Library(Application* app, QObject* parent)
 Library::~Library() { StopWatcher(); }
 
 void Library::StopWatcher() {
-  if (!watcher_) return;
-
-  watcher_->Stop();
-  watcher_->deleteLater();
-  watcher_ = nullptr;
-  watcher_thread_->exit();
-  watcher_thread_->wait(5000 /* five seconds */);
+  // Library() calls ReloadSettings() and may be destroyed before Init() runs.
+  if (watcher_) {
+    watcher_->Stop();
+    watcher_->deleteLater();
+    watcher_ = nullptr;
+  }
+  if (watcher_thread_) {
+    watcher_thread_->exit();
+    watcher_thread_->wait(5000 /* five seconds */);
+  }
 }
 
 void Library::Init() {
   watcher_ = new LibraryWatcher;
+  // Wire dependencies before moving watcher_ to watcher_thread_ and starting
+  // it so watcher slots never observe half-initialized pointers.
+  watcher_->set_backend(backend_.get());
+  watcher_->set_task_manager(app_->task_manager());
+
   watcher_thread_ = new Thread(this);
   watcher_thread_->setObjectName("Library watcher");
   watcher_thread_->SetIoPriority(Utilities::IOPRIO_CLASS_IDLE);
 
   watcher_->moveToThread(watcher_thread_);
   watcher_thread_->start(QThread::IdlePriority);
-
-  watcher_->set_backend(backend_.get());
-  watcher_->set_task_manager(app_->task_manager());
 
   connect(backend_.get(),
           SIGNAL(DirectoryDiscovered(Directory, SubdirectoryList)), watcher_,
@@ -217,6 +222,7 @@ void Library::ResumeWatcher() {
 }
 
 void Library::ReloadSettings() {
+  // Library() invokes ReloadSettings() before Init() creates watcher_.
   if (watcher_) watcher_->ReloadSettingsAsync();
 
   // These don't belong in LibraryBackend's group but it's too late to change
