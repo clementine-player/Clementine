@@ -178,7 +178,9 @@ QString AlbumCoverChoiceController::LoadCoverFromURL(Song* song) {
 
   if (!image.isNull()) {
     QString cover = SaveCoverInCache(song->artist(), song->album(), image);
-    SaveCover(song, cover);
+    if (!cover.isEmpty()) {
+      SaveCover(song, cover);
+    }
 
     return cover;
   } else {
@@ -195,7 +197,9 @@ QString AlbumCoverChoiceController::SearchForCover(Song* song) {
 
   if (!image.isNull()) {
     QString cover = SaveCoverInCache(song->artist(), song->album(), image);
-    SaveCover(song, cover);
+    if (!cover.isEmpty()) {
+      SaveCover(song, cover);
+    }
 
     return cover;
   } else {
@@ -302,7 +306,11 @@ void AlbumCoverChoiceController::AlbumCoverFetched(
 
   if (!image.isNull()) {
     QString cover = SaveCoverInCache(song.artist(), song.album(), image);
-    SaveCover(&song, cover);
+    // Only update the song if caching succeeded; SaveCoverInCache returns empty
+    // on write failure so we don't store a nonexistent path.
+    if (!cover.isEmpty()) {
+      SaveCover(&song, cover);
+    }
   }
 
   emit AutomaticCoverSearchDone();
@@ -327,12 +335,14 @@ QString AlbumCoverChoiceController::SaveCoverInCache(const QString& artist,
   QString filename(Utilities::Sha1CoverHash(artist, album).toHex() + ".jpg");
   QString path(AlbumCoverLoader::ImageCacheDir() + "/" + filename);
 
-  // Make sure this directory exists first
+  // Create any missing parent directories in the cache path.
   QDir dir;
-  dir.mkdir(AlbumCoverLoader::ImageCacheDir());
+  dir.mkpath(AlbumCoverLoader::ImageCacheDir());
 
   // Save the image to disk
-  image.save(path, "JPG");
+  if (!image.save(path, "JPG")) {
+    return QString();
+  }
 
   return path;
 }
@@ -380,7 +390,9 @@ QString AlbumCoverChoiceController::SaveCover(Song* song, const QDropEvent* e) {
     if (!image.isNull()) {
       QString cover_path =
           SaveCoverInCache(song->artist(), song->album(), image);
-      SaveCover(song, cover_path);
+      if (!cover_path.isEmpty()) {
+        SaveCover(song, cover_path);
+      }
       return cover_path;
     }
   }

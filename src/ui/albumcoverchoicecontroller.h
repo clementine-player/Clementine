@@ -108,7 +108,7 @@ class AlbumCoverChoiceController : public QWidget {
   QString SaveCover(Song* song, const QDropEvent* e);
 
   // Saves the given image in cache as a cover for 'artist' - 'album'.
-  // The method returns path of the cached image.
+  // Returns the path of the cached image, or an empty string on failure.
   QString SaveCoverInCache(const QString& artist, const QString& album,
                            const QImage& image);
 

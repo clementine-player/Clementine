@@ -762,6 +762,7 @@ void AlbumCoverManager::SaveAndSetCover(QListWidgetItem* item,
 
   QString path =
       album_cover_choice_controller_->SaveCoverInCache(artist, album, image);
+  if (path.isEmpty()) return;
 
   // Save the image in the database
   library_backend_->UpdateManualAlbumArtAsync(artist, albumartist, album, path);
