@@ -36,7 +36,7 @@ class IncomingDataParser : public QObject {
   void Close(int id);
   void Rename(int id, const QString& new_playlist_name);
   void Favorite(int id, bool favorite);
-  void GetLyrics();
+  void GetLyrics(int client_id);
   void Love();
 
   void Play();

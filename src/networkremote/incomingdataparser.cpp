@@ -185,7 +185,7 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
       emit Love();
       break;
     case cpb::remote::GET_LYRICS:
-      emit GetLyrics();
+      emit GetLyrics(client->id());
       break;
     case cpb::remote::DOWNLOAD_SONGS: {
       // Snapshot current song and playlist state on the main thread first.
