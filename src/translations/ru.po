@@ -131,13 +131,13 @@ msgstr "%1 (не подключено)"
 msgid "%1 albums"
 msgstr "%1 альбомов"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr "%1 не может воспроизвести эту дорожку: %2"
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr "%1 не удалось воспроизвести эту дорожку"
@@ -158,41 +158,37 @@ msgstr "%1 дн."
 msgid "%1 days ago"
 msgstr "%1 дн. назад"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr "%1 не разрешил %2 играть там"
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr "%1 не сопрягся так, как это делают приёмники AirPlay"
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr "%1 не подтвердил себя"
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr "%1 не указал, куда отправлять аудио"
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr "%1 не показал PIN-код для сопряжения (HTTP %2)"
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr "%1 не помнит Clementine, и повторное сопряжение не сработало"
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -203,7 +199,7 @@ msgstr "%1 получает музыку из Clementine через сетево
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -215,7 +211,7 @@ msgstr "%1 получает музыку из Clementine через сетево
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -226,19 +222,19 @@ msgstr "%1 получает музыку из Clementine через сетево
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr "%1 получает музыку из Clementine через сетевой удалённый доступ, который разрешает подключения только из локальной сети, а %1 не находится в ней."
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr "%1 занят сопряжением с другим отправителем AirPlay"
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr "%1 не принимает новых отправителей AirPlay"
@@ -248,7 +244,7 @@ msgstr "%1 не принимает новых отправителей AirPlay"
 msgid "%1 on %2"
 msgstr "%1 на %2"
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr "%1 принимает только шифрованное аудио AirPlay 1, которое Clementine отправить не может"
@@ -258,7 +254,7 @@ msgstr "%1 принимает только шифрованное аудио Air
 msgid "%1 playlists (%2)"
 msgstr "Плейлисты %1 (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr "%1 отклонил %2 (HTTP %3)"
@@ -268,34 +264,34 @@ msgstr "%1 отклонил %2 (HTTP %3)"
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr "%1 отклонил вход. Попробуйте выйти и войти снова."
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr "%1 отклонил сопряжение"
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr "%1 отказался от сопряжения (HTTP %2). Настроен ли он разрешать AirPlay кому угодно в сети?"
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr "%1 отказался от сопряжения (HTTP %2, ошибка %3)"
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr "%1 отказался от сопряжения после слишком многих попыток"
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr "%1 отказался от сопряжения после слишком большого числа попыток. Повторите попытку через %2 секунд."
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr "%1 отказался создавать сеанс (HTTP %2)"
@@ -327,7 +323,7 @@ msgstr "Найдено %1 песен"
 msgid "%1 songs found (showing %2)"
 msgstr "Найдено %1 песен (показано %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 треков"
@@ -351,7 +347,7 @@ msgstr "%1  %2\nЭтот компьютер — %3"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr "%1. Разрешите это там, затем запустите воспроизведение снова."
@@ -362,22 +358,22 @@ msgstr "%1. Разрешите это там, затем запустите во
 msgid "%1: Wiimotedev module"
 msgstr "%1: модуль Wiimotedev"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "Других слушателей: %L1"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr "выбрано %L1 из"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "Всего прослушиваний: %L1"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 треков"
@@ -386,19 +382,19 @@ msgstr "%L1 треков"
 msgid "%filename%"
 msgstr "%имя_файла%"
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "%n с ошибкой"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "%n завершено"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -513,7 +509,7 @@ msgstr "0 пкс"
 msgid "1 day"
 msgstr "1 день"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 трек"
 
@@ -584,7 +580,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr "<html><head/><body><p>Оценки и статистика песен будут записаны в теги всех музыкальных файлов вашей фонотеки.</p><p>Это не требуется, если параметр «Записывать оценки и статистику в теги файла» был включён постоянно.</p></body></html>"
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -626,7 +622,7 @@ msgstr "Композиция будет добавлена в плейлист, 
 msgid "A&utomatic"
 msgstr "А&втоматические"
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "А-Я (A-Z)"
 
@@ -646,7 +642,7 @@ msgstr "AAC 32 кбит/c"
 msgid "AAC 64k"
 msgstr "AAC 64 кбит/c"
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -654,7 +650,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "СЛАВА ГИПНОЖАБЕ"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr "Прервать"
 
@@ -726,7 +722,7 @@ msgstr "Добавить другой поток…"
 msgid "Add directory..."
 msgstr "Добавить каталог…"
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr "Добавить файл"
 
@@ -742,7 +738,7 @@ msgstr "Конвертировать файлы"
 msgid "Add file..."
 msgstr "Добавить файл…"
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Конвертировать файлы"
 
@@ -750,8 +746,8 @@ msgstr "Конвертировать файлы"
 msgid "Add files..."
 msgstr "Добавить файлы…"
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Добавить папку"
 
@@ -775,7 +771,7 @@ msgstr "Добавить папку…"
 msgid "Add podcast"
 msgstr "Добавить подкаст"
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr "Добавить подкаст…"
 
@@ -855,7 +851,7 @@ msgstr "Добавить тег «Год»"
 msgid "Add stream..."
 msgstr "Добавить поток…"
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Добавить в другой плейлист"
 
@@ -868,7 +864,7 @@ msgstr "Добавить в плейлист"
 msgid "Add to the queue"
 msgstr "Добавить в очередь"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr "Добавить в ваши потоки радио"
 
@@ -913,15 +909,15 @@ msgstr "После "
 msgid "After copying..."
 msgstr "После копирования…"
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr "PIN-код AirPlay"
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr "Пароль AirPlay"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -934,7 +930,7 @@ msgstr "Альбом"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Альбом (идеальная громкость всех треков)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -957,7 +953,7 @@ msgstr "Альбомы без обложек"
 msgid "All"
 msgstr "Все"
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Все файлы (*)"
 
@@ -998,7 +994,7 @@ msgstr "Все треки"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr "Разрешите %1 на %2 играть там"
@@ -1011,7 +1007,7 @@ msgstr "Позволяет клиенту скачивать музыку с э�
 msgid "Allow downloads"
 msgstr "Разрешить загрузки"
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1050,12 +1046,12 @@ msgstr "Эмбиент"
 msgid "An error occurred loading the iTunes database"
 msgstr "Произошла ошибка при загрузке данных iTunes"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "Произошла ошибка при записи метаданных в «%1»"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr "Произошла неизвестная ошибка."
 
@@ -1063,7 +1059,7 @@ msgstr "Произошла неизвестная ошибка."
 msgid "And:"
 msgstr "А также:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr "Сердитый"
 
@@ -1091,12 +1087,12 @@ msgstr "Добавить в плейлист"
 msgid "Apply compression to prevent clipping"
 msgstr "Применять сжатие для предотвращения искажений"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Уверены, что хотите удалить предустановку «%1»?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Уверены, что хотите сбросить статистику этой песни?"
 
@@ -1106,7 +1102,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Вы действительно хотите записывать статистику во все файлы вашей фонотеки?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1115,7 +1111,7 @@ msgstr "Вы действительно хотите записывать ста
 msgid "Artist"
 msgstr "Артист"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Артист"
 
@@ -1188,7 +1184,7 @@ msgstr "Средний размер изображений"
 msgid "BBC Podcasts"
 msgstr "Подкасты Би-би-си"
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "Удар/мин"
@@ -1209,7 +1205,7 @@ msgstr "Фоновое изображение"
 msgid "Background opacity"
 msgstr "Непрозрачность фона"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr "Резервное копирование базы данных"
 
@@ -1241,11 +1237,11 @@ msgstr "Поведение"
 msgid "Best"
 msgstr "Лучшее"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr "Биография"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Битрейт"
@@ -1306,11 +1302,11 @@ msgstr "Обзор…"
 msgid "Buffer duration"
 msgstr "Размер буфера"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr "Буферизация"
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr "Построение индекса Seafile…"
 
@@ -1330,7 +1326,7 @@ msgstr "Подкасты Си-би-си"
 msgid "CD Drive"
 msgstr "CD-привод"
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1338,7 +1334,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "Поддержка файлов разметки CUE"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr "Отменить загрузку"
 
@@ -1388,15 +1384,15 @@ msgstr "Каналы"
 msgid "Check for new episodes"
 msgstr "Проверять новые эпизоды"
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr "Проверить обновления"
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Проверить обновления…"
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr "Проверка Google Диска на наличие изменений…"
 
@@ -1408,7 +1404,7 @@ msgstr "Чилаут"
 msgid "Choose a name for your smart playlist"
 msgstr "Выберите название вашего умного плейлиста"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Выбирать автоматически"
 
@@ -1462,7 +1458,7 @@ msgstr "Классика"
 msgid "Cleaning up"
 msgstr "Очистка"
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Очистить"
@@ -1472,7 +1468,7 @@ msgid "Clear playlist"
 msgstr "Очистить плейлист"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1485,8 +1481,8 @@ msgstr "Ошибка Clementine"
 msgid "Clementine Orange"
 msgstr "Оранжевый Clementine"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Визуализация Clementine"
 
@@ -1523,7 +1519,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine может синхронизировать ваши подписки с другими компьютерами и приложениями. <a href=\"https://gpodder.net/register/\">Создать учётную запись</a>."
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1535,11 +1531,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr "Clementine аварийно завершился во время последнего запуска. Отправить отчёт о сбое разработчикам, чтобы они могли исправить проблему?"
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Просмотр изображений в Clementine"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr "Clementine на %1"
@@ -1599,11 +1595,11 @@ msgstr "Закрыть"
 msgid "Close playlist"
 msgstr "Закрыть плейлист"
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Закрыть визуализацию"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Закрытие этого окна отменит загрузку."
 
@@ -1635,7 +1631,7 @@ msgstr "Разделённый запятыми список префиксны�
 msgid "Command"
 msgstr "Команда"
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Комментарий"
@@ -1648,18 +1644,13 @@ msgstr "Автозаполнение тегов"
 msgid "Complete tags automatically..."
 msgstr "Автозаполнение тегов…"
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Композитор"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr "Настроить %1…"
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Настроить Magnatune…"
 
@@ -1671,7 +1662,7 @@ msgstr "Настроить Plex…"
 msgid "Configure Shortcuts"
 msgstr "Горячие клавиши"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr "Настроить Subsonic…"
 
@@ -1679,20 +1670,20 @@ msgstr "Настроить Subsonic…"
 msgid "Configure global search..."
 msgstr "Настроить глобальный поиск…"
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Настроить фонотеку…"
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr "Настроить подкасты…"
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Настроить…"
@@ -1701,7 +1692,7 @@ msgstr "Настроить…"
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Подключать пульт Wii при активации/деактивации"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Подключить носитель"
 
@@ -1715,17 +1706,17 @@ msgstr "Подключение к %1."
 msgid "Connecting to %1..."
 msgstr "Подключение к %1…"
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr "Соединение отвергнуто сервером, проверьте адрес сервера. Например: http://localhost:4040/"
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr "Время соединения истекло"
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr "Время ожидания соединения истекло, проверьте адрес сервера. Наример: http://localhost:4040/"
@@ -1762,12 +1753,12 @@ msgstr "Конвертировать файлы, сжатые без потер�
 msgid "Copy to clipboard"
 msgstr "Скопировать в буфер"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Копировать на носитель"
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Копировать в фонотеку…"
@@ -1776,7 +1767,7 @@ msgstr "Копировать в фонотеку…"
 msgid "Copyright"
 msgstr "Авторское право"
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1789,12 +1780,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "Не удалось создать элемент GStreamer «%1» — убедитесь, что у вас установлены все необходимые модули GStreamer"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr "Не удалось определить поток аудио в течение %1"
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr "Не удалось найти файл Google Диска."
 
@@ -1803,7 +1794,7 @@ msgstr "Не удалось найти файл Google Диска."
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr "Не удалось найти подходящий элемент кодировщика для <b>%1</b>."
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr "Не удалось получить данные"
 
@@ -1811,19 +1802,25 @@ msgstr "Не удалось получить данные"
 msgid "Could not log in to Last.fm. Please try again."
 msgstr "Не удалось войти в Last.fm. Попробуйте ещё раз."
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr "Не удалось открыть плейлист %1"
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr "Не удалось подключиться к каналу событий %1: %2"
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr "Не удалось подключиться к приёмнику AirPlay по адресу %1:%2 за %3 с. Он включён и AirPlay на нём активен?"
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr "Не удалось создать плейлист"
 
@@ -1836,25 +1833,25 @@ msgstr "Не удалось расшифровать данные, отправ�
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr "Не удалось получить ваши серверы Plex: %1"
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Не возможно найти мультиплексор для %1. Убедитесь, что установлены необходимые модули GStreamer"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Невозможно найти кодировщик для %1, проверьте, что установлены все необходимые модули GStreamer"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr "Не удалось начать прослушивание приёмника AirPlay"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Невозможно открыть выходной файл %1"
@@ -1876,31 +1873,31 @@ msgid "Country"
 msgstr "Кантри"
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Менеджер обложек"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Обложка из вложенного изображения"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Обложка загружена автоматически с %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Обложка убрана вручную"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Обложка не задана"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Обложка задана из %1"
@@ -1950,7 +1947,7 @@ msgstr "Настройки сообщения"
 msgid "Custom..."
 msgstr "Пользовательский…"
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr "Путь D-Bus"
 
@@ -1966,7 +1963,7 @@ msgstr "Тёмная"
 msgid "Database"
 msgstr "База данных"
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1977,15 +1974,15 @@ msgstr "Обнаружен сбой в базе данных. Инструкци
 msgid "Date"
 msgstr "Дата"
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Дата создания"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Дата изменения"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "дн."
 
@@ -2009,7 +2006,7 @@ msgstr "Уменьшить громкость"
 msgid "Default background image"
 msgstr "Стандартное фоновое изображение"
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr "Стандартное устройство для %1"
@@ -2027,12 +2024,12 @@ msgstr "Задержка между визуализациями"
 msgid "Delete"
 msgstr "Удалить"
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr "Удалить загруженные данные"
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Удалить файлы"
 
@@ -2040,7 +2037,7 @@ msgstr "Удалить файлы"
 msgid "Delete from device..."
 msgstr "Удалить с носителя"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Удалить с диска…"
@@ -2049,7 +2046,7 @@ msgstr "Удалить с диска…"
 msgid "Delete played episodes"
 msgstr "Удалять прослушанные эпизоды"
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Удалить предустановку"
 
@@ -2073,11 +2070,11 @@ msgstr "Удаление файлов"
 msgid "Depth"
 msgstr "Глубина"
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Убрать выбранные треки из очереди"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Убрать трек из очереди"
 
@@ -2094,7 +2091,7 @@ msgstr "Подробнее…"
 msgid "Detect"
 msgstr "Определять"
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Носитель"
 
@@ -2110,7 +2107,7 @@ msgstr "Имя носителя"
 msgid "Device properties..."
 msgstr "Свойства носителя…"
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Носители"
 
@@ -2161,7 +2158,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Отключено"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2173,8 +2170,7 @@ msgid "Discontinuous transmission"
 msgstr "Непрерывная передача"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Настройки вида"
 
@@ -2186,13 +2182,13 @@ msgstr "Показывать экранное уведомление"
 msgid "Do a full library rescan"
 msgstr "Полное пересканирование фонотеки"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr "Пересканировать полностью"
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr "Пересканировать полностью…"
 
@@ -2204,7 +2200,7 @@ msgstr "Не конвертировать какую-либо музыку"
 msgid "Do not overwrite"
 msgstr "Не перезаписывать"
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2232,7 +2228,7 @@ msgstr "Не показывать прослушанные эпизоды"
 msgid "Don't shuffle"
 msgstr "Не перемешивать"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Не останавливать!"
@@ -2254,7 +2250,7 @@ msgstr "Двойной щелчок по плейлисту…"
 msgid "Double clicking a song will..."
 msgstr "Двойной щелчок по песне…"
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2264,7 +2260,7 @@ msgstr "Загрузить %n эпизодов"
 msgid "Download Clementine Remote for Android"
 msgstr "Скачать Clementine Remote для Android"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Каталог загрузок"
 
@@ -2280,8 +2276,8 @@ msgstr "Подписка для загрузки"
 msgid "Download new episodes automatically"
 msgstr "Загружать новые эпизоды автоматически"
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr "Загрузка добавлена в очередь"
 
@@ -2289,25 +2285,25 @@ msgstr "Загрузка добавлена в очередь"
 msgid "Download settings"
 msgstr "Настройки загрузки"
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Загрузить этот альбом"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Загрузить этот эпизод"
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr "Загружается (%1%)…"
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Загружается директория Icecast"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Загружается каталог Magnatune"
 
@@ -2327,7 +2323,7 @@ msgstr "Dropbox"
 msgid "Dubstep"
 msgstr "Дабстеп"
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr "График выгрузки"
 
@@ -2363,7 +2359,7 @@ msgstr "Динамичный случайный микс"
 msgid "Edit smart playlist..."
 msgstr "Править умный плейлист…"
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Править тег «%1»…"
@@ -2443,7 +2439,7 @@ msgstr "Качество кодирования"
 msgid "Encoding mode"
 msgstr "Режим кодирования"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr "Введите пароль AirPlay для %1:"
@@ -2493,7 +2489,7 @@ msgstr "Введите ключевые слова для поиска в gpodde
 msgid "Enter search terms here"
 msgstr "Введите критерии поиска"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr "Введите PIN-код, показанный %1:"
@@ -2510,7 +2506,7 @@ msgstr "Введите имя папки"
 msgid "Entire collection"
 msgstr "Вся фонотека"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr "Информация об эпизоде"
 
@@ -2526,9 +2522,9 @@ msgstr "Аналогично --log-levels *:1"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Аналогично --log-levels *:3"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Ошибка"
 
@@ -2544,27 +2540,27 @@ msgstr "Ошибка копирования композиций"
 msgid "Error deleting songs"
 msgstr "Ошибка удаления композиций"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr "Обнаружена ошибка %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Ошибка загрузки %1"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Ошибка при загрузке плейлиста di.fm"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Ошибка при обработке %1: %2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Ошибка при загрузке аудио-CD"
 
@@ -2633,11 +2629,11 @@ msgstr "Экспорт загруженных обложек"
 msgid "Export embedded covers"
 msgstr "Экспорт вложенных обложек"
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr "Экспорт завершён"
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr "Экспортировано %1 обложек из %2 (%3 пропущено)"
@@ -2650,7 +2646,7 @@ msgstr "F32LE (32 бита)"
 msgid "F9"
 msgstr "F9"
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2674,9 +2670,13 @@ msgstr "Затухание звука"
 msgid "Fading duration"
 msgstr "Длительность затухания"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr "Не удалось прочесть CD-привод"
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
+msgstr "Не удалось обнаружить поток"
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -2714,14 +2714,19 @@ msgstr "Не удалось обработать ответ %1:\n%2"
 msgid "Failed to parse the XML for this RSS feed"
 msgstr "Ошибка разбора XML в этой RSS подписке"
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr "Не удалось начать обнаружение %1"
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr "Не удалось обновить каталог Icecast:\n%1"
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr "Запись новых авто-тегов в «%1» не удалась"
@@ -2751,11 +2756,11 @@ msgstr "Получать автоматически"
 msgid "Fetch completed"
 msgstr "Получение завершено"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr "Получение фонотеки Plex"
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr "Получение фонотеки Subsonic"
 
@@ -2763,8 +2768,8 @@ msgstr "Получение фонотеки Subsonic"
 msgid "Fetching cover error"
 msgstr "Ошибка получения обложки"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr "Получение объектов плейлиста"
 
@@ -2776,11 +2781,11 @@ msgstr "Расширение файла"
 msgid "File formats"
 msgstr "Форматы файлов"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Полное имя файла"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Имя файла"
 
@@ -2788,11 +2793,11 @@ msgstr "Имя файла"
 msgid "File paths"
 msgstr "Пути файлов"
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Размер файла"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2806,7 +2811,7 @@ msgstr "Имя файла"
 msgid "Filename Preview"
 msgstr "Предпросмотр имени файла"
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Файлы"
 
@@ -2859,7 +2864,7 @@ msgstr "Принудительно кодировать в моно"
 msgid "Forget device"
 msgstr "«Забыть» носитель"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr "Забыть сопряжение с %1"
@@ -2873,7 +2878,7 @@ msgstr "Команда «Забыть носитель», удалит носи�
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2905,7 +2910,7 @@ msgid "Format"
 msgstr "Формат"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Частота кадров"
 
@@ -2913,11 +2918,11 @@ msgstr "Частота кадров"
 msgid "Frames per buffer"
 msgstr "Фреймов на буфер"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr "Часто прослушиваемые альбомы"
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr "Холодный"
 
@@ -2949,7 +2954,7 @@ msgstr "Общие"
 msgid "General settings"
 msgstr "Общие настройки"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2962,14 +2967,14 @@ msgstr "Жанры"
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Получение каналов"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr "Получение станции"
 
@@ -3043,7 +3048,7 @@ msgstr "Группировать по жанру/альбому"
 msgid "Group by Genre/Artist/Album"
 msgstr "Группировать по жанру/артисту/альбому"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3061,7 +3066,7 @@ msgstr "Имя группы:"
 msgid "HTML page did not contain any RSS feeds"
 msgstr "HTML-страница не содержит RSS-лент"
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr "Код состояния HTTP 3xx получен без URL, проверьте настройку сервера."
@@ -3070,7 +3075,7 @@ msgstr "Код состояния HTTP 3xx получен без URL, прове
 msgid "HTTP proxy"
 msgstr "HTTP-прокси"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr "Радостный"
 
@@ -3091,14 +3096,10 @@ msgid "High"
 msgstr "Высокое"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Высокая (%1 к/с)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Высокое (1024x1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3108,15 +3109,15 @@ msgstr "Хип-хоп"
 msgid "Hip-hop"
 msgstr "Хип-хоп"
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr "Сервер не найден, проверьте адрес сервера. Наример: http://localhost:4040/"
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "Часа(ов)"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Гипножаба"
 
@@ -3132,7 +3133,7 @@ msgstr "Я вошёл в систему"
 msgid "Icon"
 msgstr "Значок"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Значки сверху"
 
@@ -3153,7 +3154,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Если включено, исходные файлы будут удалены. Если перекодированные файлы имеют то же расширение и место назначения, что и исходные, то последние заменятся."
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3204,15 +3205,15 @@ msgstr "Показывать обложку альбома в уведомлен
 msgid "Include all songs"
 msgstr "Включить все песни"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr "Несовместимая версия протокола Subsonic REST. Требуется обновление клиента."
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr "Несовместимая версия протокола Subsonic REST. Требуется обновление сервера."
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Неполная конфигурация, пожалуйста, убедитесь, что все поля заполнены."
 
@@ -3228,7 +3229,7 @@ msgstr "Увеличить громкость на <value> процентов"
 msgid "Increase volume"
 msgstr "Увеличить громкость"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr "Индексация %1"
@@ -3245,16 +3246,16 @@ msgstr "Настройки ввода"
 msgid "Insert..."
 msgstr "Вставить…"
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Инструментальная"
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr "Проверка целостности"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Интернет"
 
@@ -3267,13 +3268,17 @@ msgstr "Сетевые службы"
 msgid "Intro tracks"
 msgstr "Вступительные треки"
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr "Недопустимый адрес"
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Неверный формат"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr "Недопустимый ответ от приёмника AirPlay"
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3283,7 +3288,7 @@ msgstr "Обратить выбор"
 msgid "It was stopped from somewhere else"
 msgstr "Это было остановлено из другого места"
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3373,7 +3378,7 @@ msgstr "Крупная обложка (данные снизу)"
 msgid "Large album cover (no details)"
 msgstr "Крупная обложка (без данных)"
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Широкая боковая панель"
 
@@ -3381,7 +3386,7 @@ msgstr "Широкая боковая панель"
 msgid "Last played"
 msgstr "Последний раз"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Последний раз"
@@ -3394,15 +3399,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr "Аутентификация в Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Счётчики Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Теги Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Вики Last.fm"
 
@@ -3418,7 +3423,7 @@ msgstr "Нелюбимые треки"
 msgid "Left"
 msgstr "Левый канал"
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Длина"
@@ -3433,7 +3438,7 @@ msgid ""
 " audio to the device."
 msgstr "Позвольте телефону или планшету с Clementine Remote работать в качестве динамика и выберите, где воспроизводит Clementine: Clementine хранит плейлист и передаёт аудио на устройство потоком."
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Фонотека"
@@ -3442,7 +3447,7 @@ msgstr "Фонотека"
 msgid "Library advanced grouping"
 msgstr "Расширенная группировка фонотеки"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Уведомление о сканировании фонотеки"
 
@@ -3532,16 +3537,16 @@ msgstr "Загружаются песни"
 msgid "Loading stream"
 msgstr "Загружается поток"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Загружаются композиции"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Загружаются сведения о композициях"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3553,7 +3558,7 @@ msgstr "Загрузка файлов или ссылок с заменой те
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3587,14 +3592,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr "В любимые (скорбблер Last.fm)"
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Низкая (%1 к/с)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Низкое (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3618,11 +3619,11 @@ msgstr "Текст песни из LRCLIB"
 msgid "Lyrics from the file's tags"
 msgstr "Текст песни из тегов файла"
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3635,11 +3636,11 @@ msgstr "MP3 256 кбит/c"
 msgid "MP3 96k"
 msgstr "MP3 96 кбит/c"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3660,7 +3661,7 @@ msgstr "Загрузка Magnatune окончена"
 msgid "Main profile (MAIN)"
 msgstr "Основной профиль (MAIN)"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr "Да будет так!"
 
@@ -3686,12 +3687,12 @@ msgstr "Вручную"
 msgid "Manufacturer"
 msgstr "Производитель"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr "Пометить как прослушанное"
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr "Пометить как новое"
 
@@ -3712,14 +3713,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Максимум дочерних процессов для обработки тегов (требует перезапуск)"
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Средняя (%1 к/с)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Среднее (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3737,11 +3734,11 @@ msgstr "Минимальный битрейт"
 msgid "Minimum buffer fill"
 msgstr "Мин. уровень буфера"
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr "Отсутствуют модули"
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "Предустановки projectM не найдены"
 
@@ -3753,7 +3750,7 @@ msgstr "Модель"
 msgid "Monitor the library for changes"
 msgstr "Следить за изменениями фонотеки"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr "Monkey's Audio"
 
@@ -3761,15 +3758,15 @@ msgstr "Monkey's Audio"
 msgid "Mono playback"
 msgstr "Режим моно"
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "Месяцев"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr "Тон"
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr "Стиль индикатора тона"
@@ -3786,11 +3783,11 @@ msgstr "Наиболее прослушиваемые"
 msgid "Most popular of all time"
 msgstr "Самые популярные за всё время"
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Точка монтирования"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Точки монтирования"
 
@@ -3799,7 +3796,7 @@ msgstr "Точки монтирования"
 msgid "Move down"
 msgstr "Вниз"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Перенести в фонотеку…"
 
@@ -3808,7 +3805,7 @@ msgstr "Перенести в фонотеку…"
 msgid "Move up"
 msgstr "Вверх"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr "Музыка"
 
@@ -3825,7 +3822,7 @@ msgstr "Расширения музыки, видимые удалённо"
 msgid "Mute"
 msgstr "Приглушить звук"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Имя"
@@ -3855,7 +3852,7 @@ msgstr "Удалённый доступ"
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr "Настройки удалённого доступа…"
 
@@ -3866,7 +3863,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Сеть или адрес для прослушивания, например 192.168.1.0/24 или 192.168.1.23:"
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Никогда"
 
@@ -3879,6 +3876,10 @@ msgstr "Никогда не прослушивались"
 msgid "Never start playing"
 msgstr "Никогда не начинать проигрывание"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr "Новый плейлист"
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Новые альбомы"
@@ -3889,7 +3890,7 @@ msgstr "Новые альбомы"
 msgid "New folder"
 msgstr "Новая папка"
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Новый плейлист"
 
@@ -3905,7 +3906,7 @@ msgstr "Новые дорожки"
 msgid "New tracks will be added automatically."
 msgstr "Новые треки добавляются автоматически."
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr "Новые альбомы"
 
@@ -3942,7 +3943,7 @@ msgstr "Без анализатора"
 msgid "No background image"
 msgstr "Без фонового изображения"
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr "Нет обложек для экспорта."
 
@@ -3975,11 +3976,11 @@ msgstr "Без коротких блоков"
 msgid "None"
 msgstr "Нет"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Ни одна из выбранных песен не подошла для копирования на носитель"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr "Спокойный"
 
@@ -4016,7 +4017,7 @@ msgstr "Тип уведомления"
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Сейчас проигрывается"
 
@@ -4040,23 +4041,23 @@ msgstr "Откл."
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr "Предлагать отправить отчёт о сбое после аварийного завершения Clementine"
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr "Ogg FLAC"
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg Flac"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr "Ogg Opus"
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4100,13 +4101,13 @@ msgstr "Показывать только первый"
 msgid "Opacity"
 msgstr "Непрозрачность"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Открыть «%1» в браузере"
@@ -4123,7 +4124,7 @@ msgstr "Открыть файл OPML"
 msgid "Open OPML file..."
 msgstr "Открыть файл OPML…"
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr "Открыть каталог для импорта музыки"
 
@@ -4135,7 +4136,7 @@ msgstr "Открыть устройство"
 msgid "Open file..."
 msgstr "Открыть файл…"
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr "Открыть в Google Диске"
 
@@ -4150,11 +4151,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr "Открыть в новом плейлисте"
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr "Открыть в браузере"
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr "Открыть в Jamendo"
 
@@ -4186,7 +4187,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Организовать файлы"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Организовать файлы…"
 
@@ -4194,7 +4195,7 @@ msgstr "Организовать файлы…"
 msgid "Organising files"
 msgstr "Организация файлов"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Исходные теги"
 
@@ -4257,12 +4258,12 @@ msgstr "Владелец"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr "Сопряжение с %1…"
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Метка раздела"
 
@@ -4271,15 +4272,15 @@ msgid "Party"
 msgstr "Вечеринка"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Пароль"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Пауза"
 
@@ -4291,7 +4292,7 @@ msgstr "Приостановить воспроизведение"
 msgid "Paused"
 msgstr "Приостановлен"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4310,13 +4311,13 @@ msgstr "Каналы обработки"
 msgid "Pixel"
 msgstr "Пиксель"
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Обычная боковая панель"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Играть"
@@ -4329,7 +4330,7 @@ msgstr "Запустите воспроизведение песни, чтобы
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Запустите воспроизведение песни, чтобы здесь увидеть изображения артиста и его биографию."
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Разы"
 
@@ -4346,23 +4347,23 @@ msgstr "Играть если остановлено, пауза если вос
 msgid "Play if there is nothing already playing"
 msgstr "Проиграть, если ничего не играет"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr "Играть следующий"
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr "Играть на %1"
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr "Играть на другом устройстве"
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr "Проиграть выбранные треки следующими"
 
@@ -4396,14 +4397,14 @@ msgstr "Играет музыку"
 msgid "Playing music on another device"
 msgstr "Играет музыку на другом устройстве"
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr "Играет на %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Плейлист"
 
@@ -4420,7 +4421,7 @@ msgstr "Настройки плейлиста"
 msgid "Playlist type"
 msgstr "Тип плейлиста"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr "Списки"
 
@@ -4451,13 +4452,13 @@ msgstr "Plex ещё не подтвердил вход. Одобрите Clement
 msgid "Podcast Information"
 msgstr "Информация о подкасте"
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr "Информация о подкасте"
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr "Подкасты"
@@ -4533,7 +4534,7 @@ msgstr "Нажмите сочетание кнопок для"
 msgid "Press a key"
 msgstr "Нажмите клавиши"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Нажмите сочетание клавиш для: «%1»…"
@@ -4616,11 +4617,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr "Качество"
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr "Качество"
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Производится опрос носителя…"
@@ -4629,12 +4625,12 @@ msgstr "Производится опрос носителя…"
 msgid "Queue Manager"
 msgstr "Управление очередью"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Выбранные треки в очередь"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Добавить трек в очередь"
 
@@ -4650,7 +4646,7 @@ msgstr "Радио (равная громкость для всех треков
 msgid "RadioBrowser"
 msgstr "Обозреватель радио"
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Дождь"
 
@@ -4659,11 +4655,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr "Дождь"
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr "Случайные альбомы"
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr "Случайные песни"
 
@@ -4695,43 +4691,43 @@ msgstr "Оценить текущую песню на 4 звезды"
 msgid "Rate the current song 5 stars"
 msgstr "Оценить текущую песню на 5 звёзд"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Оценка"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Действительно отменить?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr "Недавние прослушанные альбомы"
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr "Превышен предел перенаправлений, проверьте настройки сервера."
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr "Обновить"
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Обновить каталог"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Обновить каналы"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Обновить список станций"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Обновить потоки"
 
@@ -4862,7 +4858,7 @@ msgstr "Требовать код аутентификации"
 msgid "Reset"
 msgstr "Сброс"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Сбросить счётчики прослушивания"
 
@@ -4899,7 +4895,7 @@ msgstr "Правый канал"
 msgid "Rip"
 msgstr "Извлечь данные"
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr "Извлечь данные с CD"
 
@@ -4923,7 +4919,7 @@ msgstr "Выполнить"
 msgid "S16LE (16-bit)"
 msgstr "S16LE (16 бит)"
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr "SNES SPC700"
 
@@ -4931,11 +4927,9 @@ msgstr "SNES SPC700"
 msgid "SOCKS proxy"
 msgstr "SOCKS прокси"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
-msgstr "Ошибка установки SSL-соединения, проверьте настройки соединения. В некоторых случаях может помочь включение SSLv3."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
+msgstr "Ошибка рукопожатия SSL. Проверьте конфигурацию сервера."
 
 #: devices/deviceview.cpp:200
 msgid "Safely remove device"
@@ -4945,7 +4939,7 @@ msgstr "Безопасно извлечь устройство"
 msgid "Safely remove the device after copying"
 msgstr "Безопасно извлечь устройство после копирования"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4971,7 +4965,7 @@ msgstr "Сохранить обложку на диск…"
 msgid "Save current grouping"
 msgstr "Сохранить текущую группу"
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Сохранить изображение"
 
@@ -4980,7 +4974,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Сохранить плейлист"
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Сохранить плейлист"
@@ -4989,7 +4983,7 @@ msgstr "Сохранить плейлист"
 msgid "Save playlist..."
 msgstr "Сохранить плейлист…"
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Сохранить предустановку"
 
@@ -5009,15 +5003,15 @@ msgstr "Сохранить этот поток во вкладке Интерн�
 msgid "Saved Grouping Manager"
 msgstr "Менеджер сохранённых групп"
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr "Сохранение файлов CUE пока не поддерживается."
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr "Сохранение статистики композиций в файлы"
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Сохраняются треки"
 
@@ -5029,7 +5023,7 @@ msgstr "Профиль Scalable sampling rate (SSR)"
 msgid "Scale size"
 msgstr "Размер масштабирования"
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Балл"
 
@@ -5045,13 +5039,13 @@ msgstr "Переключать трек по прокрутке колеса н�
 msgid "Seafile"
 msgstr "Seafile"
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Поиск"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Поиск"
@@ -5068,7 +5062,7 @@ msgstr "Поиск станций Icecast"
 msgid "Search Jamendo"
 msgstr "Поиск в Jamendo"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Поиск в Magnatune"
 
@@ -5076,7 +5070,7 @@ msgstr "Поиск в Magnatune"
 msgid "Search Plex"
 msgstr "Поиск в Plex"
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr "Поиск в Subsonic"
 
@@ -5084,7 +5078,7 @@ msgstr "Поиск в Subsonic"
 msgid "Search automatically"
 msgstr "Искать автоматически"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr "Поиск альбома"
 
@@ -5097,7 +5091,7 @@ msgstr "Поиск обложек альбомов…"
 msgid "Search for anything"
 msgstr "Произвольный поиск"
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr "Поиск артиста"
 
@@ -5117,7 +5111,7 @@ msgstr "Режим поиска"
 msgid "Search options"
 msgstr "Параметры поиска"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr "Результаты поиска для «%1»"
@@ -5191,7 +5185,7 @@ msgstr "Выбрать основной цвет:"
 msgid "Select visualizations"
 msgstr "Выбрать визуализации"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Выбрать визуализации…"
 
@@ -5211,7 +5205,7 @@ msgstr "Отправить отчёт"
 msgid "Sending songs to a remote"
 msgstr "Отправка песен на удалённое устройство"
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Серийный номер"
 
@@ -5220,17 +5214,17 @@ msgstr "Серийный номер"
 msgid "Server"
 msgstr "Сервер"
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr "Адрес сервера"
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr "Данные сервера"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Установить %1 в «%2»…"
@@ -5269,7 +5263,7 @@ msgstr "Короткая длительность (хотя бы 1 минута 
 msgid "Shortcut"
 msgstr "Сочетание клавиш"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5324,7 +5318,7 @@ msgstr "Показывать модное экранное меню"
 msgid "Show above status bar"
 msgstr "Показать над строкой состояния"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Показывать все композиции"
 
@@ -5340,16 +5334,16 @@ msgstr "Показывать обложки в фонотеке"
 msgid "Show dividers"
 msgstr "Показывать разделители"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Открыть в полный размер…"
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Открыть в менеджере файлов…"
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr "Показать в фонотеке…"
 
@@ -5357,15 +5351,15 @@ msgstr "Показать в фонотеке…"
 msgid "Show in various artists"
 msgstr "Показывать в «Различных артистах»"
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr "Показывать индикатор тона"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Показывать только повторяющиеся"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Показывать только без тегов"
 
@@ -5460,7 +5454,7 @@ msgstr "Ска"
 msgid "Skip backwards in playlist"
 msgstr "Перейти назад в плейлисте"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Пропуски"
 
@@ -5472,7 +5466,7 @@ msgstr "Пропускать файлы с этими расширениями (
 msgid "Skip forwards in playlist"
 msgstr "Перейти вперёд в плейлисте"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr "Пропустить выбранные треки"
 
@@ -5480,7 +5474,7 @@ msgstr "Пропустить выбранные треки"
 msgid "Skip to the next album"
 msgstr "Перейти к следующему альбому"
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr "Пропустить трек"
 
@@ -5488,7 +5482,7 @@ msgstr "Пропустить трек"
 msgid "Small album cover"
 msgstr "Маленькая обложка альбома"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Узкая боковая панель"
 
@@ -5520,7 +5514,7 @@ msgstr "Текст песни"
 msgid "Song Metadata"
 msgstr "Метаданные песен"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Песня"
 
@@ -5556,7 +5550,7 @@ msgstr "Сортировка"
 msgid "Soundtrack"
 msgstr "Саундтрек"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr "Источник"
 
@@ -5573,11 +5567,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Стандартное"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr "Оценённые альбомы"
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr "Начать извлечение"
 
@@ -5585,16 +5579,16 @@ msgstr "Начать извлечение"
 msgid "Start the playlist currently playing"
 msgstr "Запустить проигрываемый сейчас плейлист"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Конвертировать"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Запуск %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Запуск…"
 
@@ -5615,7 +5609,7 @@ msgstr "Стоп после каждого трека"
 msgid "Stop after every track"
 msgstr "Стоп после каждого трека"
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Стоп после этого трека"
 
@@ -5644,7 +5638,7 @@ msgstr "Остановить воспроизведение после трек�
 msgid "Stopped"
 msgstr "Остановлено"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Поток"
 
@@ -5652,7 +5646,11 @@ msgstr "Поток"
 msgid "Stream Details"
 msgstr "Данные потока"
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr "Не удалось инициализировать средство обнаружения потоков"
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5666,8 +5664,8 @@ msgstr "Подписка для прослушивания"
 msgid "Subscribers"
 msgstr "Подписчики"
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr "Subsonic"
 
@@ -5675,16 +5673,16 @@ msgstr "Subsonic"
 msgid "Success!"
 msgstr "Успешно завершено!"
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "Успешно записано %1"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Предлагаемые теги"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr "Подходящий объект не найден"
 
@@ -5694,14 +5692,10 @@ msgid "Summary"
 msgstr "Сводка"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Очень высокая (%1 к/с)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr "Очень высокое (2048x2048)"
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5711,11 +5705,11 @@ msgstr "Поддерживаемые форматы"
 msgid "Synchronize statistics to files now"
 msgstr "Синхронизировать статистику в файлы"
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr "Системные цвета"
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "Вкладки сверху"
 
@@ -5739,37 +5733,37 @@ msgstr "Свойства текста"
 msgid "Thanks to"
 msgstr "Благодарности"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr "Этот PIN-код неверен. Введите PIN-код, который сейчас показывает %1:"
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr "Неверный пароль. Введите пароль AirPlay для %1:"
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "Команда «%1» не может быть выполнена"
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr "Приёмник AirPlay не ответил за %1 с"
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr "Устройство Cast не смогло воспроизвести дорожку (%1)"
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr "Устройство Cast не смогло начать воспроизведение: %1"
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr "Устройство Cast остановило воспроизведение из-за ошибки"
 
@@ -5777,12 +5771,12 @@ msgstr "Устройство Cast остановило воспроизведе�
 msgid "The album cover of the currently playing song"
 msgstr "Обложка альбома активной композиции"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Каталог %1 неправильный"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr "Искатель занят"
 
@@ -5832,13 +5826,13 @@ msgstr "Запрошенный сайт не существует!"
 msgid "The site you requested is not an image!"
 msgstr "Запрошенная ссылка не является изображением!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr "Пробный период для сервера Subsonic закончен. Пожалуйста, внесите пожертвование, чтобы получить лицензионный ключ. Посетите subsonic.org для подробностей."
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5858,7 +5852,7 @@ msgstr "В альбоме присутствуют другие композиц
 msgid "There was a problem communicating with gpodder.net"
 msgstr "Произошла ошибка связи с gpodder.net"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Проблема получения метаданных с Magnatune"
 
@@ -5884,7 +5878,7 @@ msgid ""
 "continue?"
 msgstr "Эти файлы будут удалены с устройства. Хотите продолжить?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5908,7 +5902,7 @@ msgstr "Третий уровень"
 msgid "Third level"
 msgstr "Третий уровень"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Этот альбом не доступен в требуемом формате"
 
@@ -5916,7 +5910,7 @@ msgstr "Этот альбом не доступен в требуемом фор
 msgid "This can be changed later through the preferences"
 msgstr "В дальнейшем это можно изменить в настройках"
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "Этот компьютер"
 
@@ -5930,20 +5924,20 @@ msgstr "Устройство должно быть подключено и от�
 msgid "This device supports the following file formats:"
 msgstr "Это устройство поддерживает следующие форматы:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "Это устройство не будет работать правильно"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Это устройство MTP, а ваша версия Clementine собрана без поддержки libmtp."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Это iPod, а ваша версия Clementine собрана без поддержки libgpod."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5953,12 +5947,17 @@ msgstr "Это устройство подключено впервые. Clement
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Этот параметр можно изменить в настройках на вкладке «Поведение»"
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr "Эта синхронизация превышает ограничение Clementine в %1 песню на одно удалённое устройство."
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Не поддерживаемый тип устройства: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr "Эта версия Clementine пока не умеет синхронизировать это."
 
@@ -5966,7 +5965,7 @@ msgstr "Эта версия Clementine пока не умеет синхрони
 msgid "Time step"
 msgstr "Шаг времени"
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5980,11 +5979,11 @@ msgstr "Сегодня"
 msgid "Toggle Pretty OSD"
 msgstr "Показать/скрыть модное экранное меню"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Развернуть на весь экран"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Переключить состояние очереди"
 
@@ -6004,7 +6003,7 @@ msgstr "Завтра"
 msgid "Too many redirects"
 msgstr "Слишком много перенаправлений"
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr "Высоко оценённые альбомы"
 
@@ -6024,7 +6023,7 @@ msgstr "Всего выполнено сетевых запросов"
 msgid "Trac&k"
 msgstr "&Трек"
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Трек"
@@ -6041,7 +6040,7 @@ msgstr "Подробности перекодирования"
 msgid "Transcoding"
 msgstr "Конвертер"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Конвертировано %1 файлов в %2 потока"
@@ -6055,7 +6054,7 @@ msgstr "Настройки конвертации"
 msgid "Transcoding options - %1"
 msgstr "Настройки конвертации — %1"
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6073,7 +6072,7 @@ msgstr "Турбина"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr "Включить"
 
@@ -6085,7 +6084,7 @@ msgstr "Отключить"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6095,7 +6094,7 @@ msgstr "Включение сетевого удалённого доступа 
 msgid "Two loop searching method"
 msgstr "Способ поиска по двум циклам"
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "URI"
 
@@ -6111,7 +6110,7 @@ msgstr "Адрес логотипа:"
 msgid "URL(s)"
 msgstr "Ссылки"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr "UUID"
 
@@ -6124,17 +6123,17 @@ msgstr "Сверхширокая полоса пропускания (UWB)"
 msgid "Unable to connect"
 msgstr "Невозможно подключиться"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Невозможно загрузить %1 (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Неизвестный"
 
@@ -6151,7 +6150,7 @@ msgid "Unknown error"
 msgstr "Неизвестная ошибка"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr "Неизвестный тип файла: %1"
@@ -6160,20 +6159,20 @@ msgstr "Неизвестный тип файла: %1"
 msgid "Unset cover"
 msgstr "Убрать обложку"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr "Не пропускать выбранные треки"
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr "Не пропускать трек"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr "Отписаться"
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Обновить все подкасты"
 
@@ -6185,7 +6184,7 @@ msgstr "Обновить изменения папок фонотеки"
 msgid "Update the library when Clementine starts"
 msgstr "Обновлять фонотеку при запуске Clementine"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Обновить этот подкаст"
 
@@ -6193,7 +6192,7 @@ msgstr "Обновить этот подкаст"
 msgid "Updating"
 msgstr "Обновление"
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Идёт обновление %1"
@@ -6203,7 +6202,7 @@ msgstr "Идёт обновление %1"
 msgid "Updating %1%..."
 msgstr "Обновление %1%…"
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Обновление фонотеки"
 
@@ -6226,10 +6225,6 @@ msgstr "Психоделические цвета"
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Использовать метаданные нормализации по возможности"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr "Использовать SSLv3"
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6296,7 +6291,7 @@ msgid "User interface"
 msgstr "Интерфейс"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6311,7 +6306,7 @@ msgstr "После добавления песни через меню…"
 msgid "VBR MP3"
 msgstr "VBR MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr "VGM"
 
@@ -6320,11 +6315,11 @@ msgid "Variable bit rate"
 msgstr "Переменный битрейт"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Различные артисты"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr "Проверить сертификат сервера"
 
@@ -6390,11 +6385,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr "Предупреждение: Этот уровень сжатия не относится к потоковому подмножеству. Вероятно, декодер не сможет начать воспроизведение в середине потока. Это также может заметно повлиять на производительность аппаратных декодеров."
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "Wav"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr "WavPack"
 
@@ -6402,7 +6397,7 @@ msgstr "WavPack"
 msgid "Website"
 msgstr "Веб-сайт"
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "Недель"
 
@@ -6516,7 +6511,7 @@ msgstr "Windows Media 40 кбит/c"
 msgid "Windows Media 64k"
 msgstr "Windows Media 64 кбит/c"
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "Windows Media"
 
@@ -6534,7 +6529,7 @@ msgid ""
 "well?"
 msgstr "Хотите ли вы переместить и другие песни из этого альбома в «Различные артисты»?"
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Желаете запустить полное пересканирование сейчас?"
 
@@ -6546,11 +6541,11 @@ msgstr "Записать все статистические данные в ф�
 msgid "Write metadata"
 msgstr "Записывать метаданные"
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr "Неверное имя или пароль."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6562,11 +6557,11 @@ msgstr "Год"
 msgid "Year - Album"
 msgstr "Год - Альбом"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr "Год оригинала"
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "Годы"
 
@@ -6628,7 +6623,7 @@ msgstr "Для дистанционного управления Clementine мо
 msgid "You do not have an active subscription"
 msgstr "У вас нет активной подписки"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Вам нравится этот трек"
 
@@ -6643,7 +6638,7 @@ msgstr "Вы должны запустить «Параметры системы
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Для применения языка потребуется перезапуск Clementine."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr "Срок действия вашего входа в Dropbox истёк. Войдите снова в настройках Dropbox."
 
@@ -6684,16 +6679,16 @@ msgstr "Ваша фонотека пуста!"
 msgid "Your radio streams"
 msgstr "Ваши потоки радио"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Ваши скробблы: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr "Отсутствует поддержка OpenGL в системе, визуализации недоступны."
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Я-А (Z-A)"
 
@@ -6707,7 +6702,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "добавку %n песен"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "после"
 
@@ -6723,19 +6718,19 @@ msgstr "и"
 msgid "automatic"
 msgstr "авто"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "до"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "между"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "наибольшие сначала"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "bpm"
 
@@ -6745,7 +6740,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr "разделённый запятыми список разрешённых расширений, который будет доступен через удалённый доступ по сети (напр.: m3u,mp3,flac,ogg,wav) "
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "содержит"
 
@@ -6760,7 +6755,7 @@ msgstr "отключён"
 msgid "disc %1"
 msgstr "диск %1"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "не содержит"
 
@@ -6768,15 +6763,15 @@ msgstr "не содержит"
 msgid "dump"
 msgstr "выгрузка"
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr "пусто"
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "оканчивается на"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "совпадает с"
 
@@ -6788,7 +6783,7 @@ msgstr "gpodder.net"
 msgid "gpodder.net directory"
 msgstr "Каталог gpodder.net"
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "больше чем"
 
@@ -6796,19 +6791,19 @@ msgstr "больше чем"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr "Носители типа iPod и USB временно не поддерживаются в Windows. Извините!"
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "в последние"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "кбит/с"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "меньше чем"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "сначала самые длинные"
 
@@ -6818,31 +6813,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr "перемещение %n песен"
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "сначала самые новые"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr "не пусто"
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "не совпадает с"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "не в последние"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "не на"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "сначала самые старые"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "на"
 
@@ -6868,7 +6863,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "удаление %n песен"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "сначала короткий"
 
@@ -6876,7 +6871,7 @@ msgstr "сначала короткий"
 msgid "shuffle songs"
 msgstr "перемешивание песен"
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "сначала наименьший"
 
@@ -6884,7 +6879,7 @@ msgstr "сначала наименьший"
 msgid "sort songs"
 msgstr "сортировку песен"
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "начинается с"
 

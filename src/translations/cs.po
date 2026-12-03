@@ -116,13 +116,13 @@ msgstr "%1 (nepřipojeno)"
 msgid "%1 albums"
 msgstr "%1 alb"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr "%1 se nepodařilo přehrát tuto skladbu: %2"
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr "%1 se nepodařilo přehrát tuto skladbu"
@@ -143,41 +143,37 @@ msgstr "%1 dnů"
 msgid "%1 days ago"
 msgstr "před %1 dny"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr "%1 nedovolil %2, aby tam hrál"
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr "%1 se nepřipojilo tak, jak to dělají přijímače AirPlay"
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr "%1 neprokázal, o koho jde"
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr "%1 neuvedl, kam má být zvuk odeslán"
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr "%1 nezobrazil PIN pro spárování (HTTP %2)"
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr "%1 si Clementine nepamatuje a ani další pokus o spárování nevyšel"
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -188,7 +184,7 @@ msgstr "%1 získává hudbu z aplikace Clementine prostřednictvím síťového 
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -200,7 +196,7 @@ msgstr "%1 získává hudbu z Clementine prostřednictvím síťového dálkové
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -211,19 +207,19 @@ msgstr "%1 získává hudbu z Clementine prostřednictvím síťového dálkové
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr "%1 získává hudbu z Clementine prostřednictvím síťového dálkového ovládání, které povoluje pouze připojení z místní sítě, a %1 v ní není."
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr "%1 je právě zaneprázdněn párováním s jiným vysílačem AirPlay"
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr "%1 nepřijímá nové vysílače AirPlay"
@@ -233,7 +229,7 @@ msgstr "%1 nepřijímá nové vysílače AirPlay"
 msgid "%1 on %2"
 msgstr "%1 na %2"
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr "%1 přijímá pouze šifrovaný zvuk přes AirPlay 1, který aplikace Clementine nedokáže odesílat"
@@ -243,7 +239,7 @@ msgstr "%1 přijímá pouze šifrovaný zvuk přes AirPlay 1, který aplikace Cl
 msgid "%1 playlists (%2)"
 msgstr "%1 seznamů skladeb (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr "%1 odmítlo %2 (HTTP %3)"
@@ -253,34 +249,34 @@ msgstr "%1 odmítlo %2 (HTTP %3)"
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr "%1 odmítl přihlášení. Zkuste se odhlásit a znovu přihlásit."
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr "%1 odmítlo navázat spojení"
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr "%1 odmítlo navázat spojení (HTTP %2). Je nastaveno, aby povolovalo AirPlay od kohokoli v síti?"
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr "%1 odmítlo navázat spojení (HTTP %2, chyba %3)"
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr "%1 odmítl navázat spojení po příliš mnoha pokusech"
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr "%1 odmítlo navázat spojení po příliš mnoha pokusech. Zkuste to znovu za %2 sekund."
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr "%1 odmítl navázat sezení (HTTP %2)"
@@ -312,7 +308,7 @@ msgstr "Bylo nalezeno %1 písní"
 msgid "%1 songs found (showing %2)"
 msgstr "Bylo nalezeno %1 písní (zobrazeno %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 skladeb"
@@ -336,7 +332,7 @@ msgstr "%1  %2\nTento počítač je %3"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr "%1. Povolit to tam, pak přehrát znovu."
@@ -347,22 +343,22 @@ msgstr "%1. Povolit to tam, pak přehrát znovu."
 msgid "%1: Wiimotedev module"
 msgstr "%1: modul Wiimotedev"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "%L1 jiných posluchačů"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr "Vybráno %L1 z"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "%L1 celkových přehrání"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 skladeb"
@@ -371,19 +367,19 @@ msgstr "%L1 skladeb"
 msgid "%filename%"
 msgstr "%filename%"
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "nepodařilo se %n"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "dokončeno %n"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -498,7 +494,7 @@ msgstr "0 px"
 msgid "1 day"
 msgstr "1 den"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 stopa"
 
@@ -569,7 +565,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr "<html><head/><body><p>Toto bude zapisovat hodnocení písní a statistiky do značek písní u všech písní ve vaší sbírce.</p><p>Není to potřeba, pokud byla volba &quot;Ukládat  hodnocení písní a statistiky do značek písní&quot;vždy zapnuta.</p></body></html>"
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -611,7 +607,7 @@ msgstr "Píseň bude zařazena do seznamu skladeb, pokud bude odpovídat těmto 
 msgid "A&utomatic"
 msgstr "A&utomaticky"
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "A-Z"
 
@@ -631,7 +627,7 @@ msgstr "AAC 32k"
 msgid "AAC 64k"
 msgstr "AAC 64k"
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -639,7 +635,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "VŠECHNU SLÁVU HYPNOŽÁBĚ"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr "Přerušit"
 
@@ -711,7 +707,7 @@ msgstr "Přidat další proud..."
 msgid "Add directory..."
 msgstr "Přidat složku..."
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr "Přidat soubor"
 
@@ -727,7 +723,7 @@ msgstr "Přidat soubor(y) k překódování"
 msgid "Add file..."
 msgstr "Přidat soubor..."
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Přidat soubory pro překódování"
 
@@ -735,8 +731,8 @@ msgstr "Přidat soubory pro překódování"
 msgid "Add files..."
 msgstr "Přidat soubory..."
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Přidat složku"
 
@@ -760,7 +756,7 @@ msgstr "Přidat novou složku..."
 msgid "Add podcast"
 msgstr "Přidat pořad"
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr "Přidat pořad..."
 
@@ -840,7 +836,7 @@ msgstr "Přidat značku rok písně"
 msgid "Add stream..."
 msgstr "Přidat proud..."
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Přidat do jiného seznamu skladeb"
 
@@ -853,7 +849,7 @@ msgstr "Přidat do seznamu skladeb"
 msgid "Add to the queue"
 msgstr "Přidat do řady"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr "Přidat k rozhlasovým proudům"
 
@@ -898,15 +894,15 @@ msgstr "Po "
 msgid "After copying..."
 msgstr "Po zkopírování..."
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr "PIN kódu AirPlay"
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr "Heslo pro AirPlay"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -919,7 +915,7 @@ msgstr "Album"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Album (ideální hlasitost pro všechny skladby)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -942,7 +938,7 @@ msgstr "Alba bez obalů"
 msgid "All"
 msgstr "Vše"
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Všechny soubory (*)"
 
@@ -983,7 +979,7 @@ msgstr "Všechny skladby"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr "Povolit %1 na %2, aby tam mohlo hrát"
@@ -996,7 +992,7 @@ msgstr "Povolit klientu stahování hudby z tohoto počítače."
 msgid "Allow downloads"
 msgstr "Povolit stahování"
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1035,12 +1031,12 @@ msgstr "Ambient (klidná hudba)"
 msgid "An error occurred loading the iTunes database"
 msgstr "Při nahrávání databáze iTunes nastala chyba"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "Při zápisu údajů do '%1' se vyskytla chyba"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr "Vyskytla se neznámá chyba."
 
@@ -1048,7 +1044,7 @@ msgstr "Vyskytla se neznámá chyba."
 msgid "And:"
 msgstr "A:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr "Rozlobený"
 
@@ -1076,12 +1072,12 @@ msgstr "Přidat do seznamu skladeb"
 msgid "Apply compression to prevent clipping"
 msgstr "Použít kompresi, aby se zabránilo ořezávání zvuku (clippingu)"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Opravdu chcete smazat přednastavení \"%1\"?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Opravdu chcete vynulovat statistiku této písně?"
 
@@ -1091,7 +1087,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Opravdu chcete ukládat statistiky písní do souboru písně u všech písní ve vaší sbírce?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1100,7 +1096,7 @@ msgstr "Opravdu chcete ukládat statistiky písní do souboru písně u všech p
 msgid "Artist"
 msgstr "Umělec"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Umělec"
 
@@ -1173,7 +1169,7 @@ msgstr "Průměrná velikost obrázku"
 msgid "BBC Podcasts"
 msgstr "Pořady BBC"
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "ÚZM"
@@ -1194,7 +1190,7 @@ msgstr "Obrázek na pozadí"
 msgid "Background opacity"
 msgstr "Neprůhlednost pozadí"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr "Zálohuje se databáze"
 
@@ -1226,11 +1222,11 @@ msgstr "Chování"
 msgid "Best"
 msgstr "Nejlepší"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr "Životopis"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Datový tok"
@@ -1291,11 +1287,11 @@ msgstr "Procházet…"
 msgid "Buffer duration"
 msgstr "Délka vyrovnávací paměti"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr "Ukládá se do vyrovnávací paměti"
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr "Sestavuje se index Seafile..."
 
@@ -1315,7 +1311,7 @@ msgstr "Pořady CBC"
 msgid "CD Drive"
 msgstr "Mechanika CD"
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1323,7 +1319,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "Podpora pro list CUE"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr "Zrušit stahování"
 
@@ -1373,15 +1369,15 @@ msgstr "Kanály"
 msgid "Check for new episodes"
 msgstr "Podívat se po nových dílech"
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr "Podívat se po aktualizacích"
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Zkontrolovat aktualizace"
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr "Kontrolují se změny na Disku Google..."
 
@@ -1393,7 +1389,7 @@ msgstr "Chill-out (jemná hudba)"
 msgid "Choose a name for your smart playlist"
 msgstr "Vyberte název pro svůj chytrý seznam skladeb"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Vybrat automaticky"
 
@@ -1447,7 +1443,7 @@ msgstr "Klasická"
 msgid "Cleaning up"
 msgstr "Úklid"
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Smazat"
@@ -1457,7 +1453,7 @@ msgid "Clear playlist"
 msgstr "Vyprázdnit seznam skladeb"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1470,8 +1466,8 @@ msgstr "Chyba Clemetine"
 msgid "Clementine Orange"
 msgstr "Mandarinka klementina"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Vizualizace Clementine"
 
@@ -1508,7 +1504,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine může seřídit váš seznam s odběry s vašimi dalšími počítači a programy na přehrávání pořadů sestávajících z předem nahraných zvukových záznamů.  <a href=\"https://gpodder.net/register/\">Vytvořit účet</a>."
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1520,11 +1516,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr "Aplikace Clementine při posledním spuštění spadla. Odeslat zprávu o chybě vývojářům, aby mohli problém vyřešit?"
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Prohlížeč obrázků pro Clementine"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr "Clementine na %1"
@@ -1584,11 +1580,11 @@ msgstr "Zavřít"
 msgid "Close playlist"
 msgstr "Zavřít seznam skladeb"
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Zavřít vizualizaci"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Zavření tohoto okna zruší stahování."
 
@@ -1620,7 +1616,7 @@ msgstr "Seznam slov-předpon oddělených čárkou, která se při řazení maj�
 msgid "Command"
 msgstr "Příkaz"
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Poznámka"
@@ -1633,18 +1629,13 @@ msgstr "Doplnit značky automaticky"
 msgid "Complete tags automatically..."
 msgstr "Doplnit značky automaticky..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Skladatel"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr "Nastavit %1..."
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Nastavit Magnatune..."
 
@@ -1656,7 +1647,7 @@ msgstr "Nastavit Plex..."
 msgid "Configure Shortcuts"
 msgstr "Zkratky"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr "Nastavit Subsonic..."
 
@@ -1664,20 +1655,20 @@ msgstr "Nastavit Subsonic..."
 msgid "Configure global search..."
 msgstr "Nastavit celkové hledání..."
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Nastavit sbírku..."
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr "Nastavit pořady..."
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Nastavit..."
@@ -1686,7 +1677,7 @@ msgstr "Nastavit..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Připojit dálkový ovladač Wii pomocí činnosti zapnout/vypnout"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Připojit zařízení"
 
@@ -1700,17 +1691,17 @@ msgstr "Připojeno k %1."
 msgid "Connecting to %1..."
 msgstr "Připojuje se k %1..."
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr "Spojení odmítnuto serverem, prověřte adresu serveru (URL). Příklad: http://localhost:4040/"
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr "Spojení vypršelo"
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr "Spojení vypršelo, prověřte adresu serveru (URL). Příklad: http://localhost:4040/"
@@ -1747,12 +1738,12 @@ msgstr "Převést soubory v bezztrátovém formátu"
 msgid "Copy to clipboard"
 msgstr "Kopírovat do schránky"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Zkopírovat do zařízení..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Zkopírovat do sbírky..."
@@ -1761,7 +1752,7 @@ msgstr "Zkopírovat do sbírky..."
 msgid "Copyright"
 msgstr "Autorské právo"
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1774,12 +1765,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "Nepodařilo se vytvořit prvek GStreamer \"%1\" - ujistěte se, že máte nainstalovány všechny požadované přídavné moduly GStreamer"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr "Nepodařilo se zjistit zvukový proud v %1"
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr "Nepodařilo se najít soubor Google Drive."
 
@@ -1788,7 +1779,7 @@ msgstr "Nepodařilo se najít soubor Google Drive."
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr "Nepodařilo se najít vhodný prvek kodéru pro <b>%1</b>."
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr "Nepodařilo se získat podrobnosti"
 
@@ -1796,19 +1787,25 @@ msgstr "Nepodařilo se získat podrobnosti"
 msgid "Could not log in to Last.fm. Please try again."
 msgstr "Nepodařilo se přihlásit se k Last.fm. Zkuste to, prosím, znovu.."
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr "Nepodařilo se otevřít seznam skladeb %1"
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr "Nepodařilo se navázat spojení s kanálem událostí %1: %2"
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr "V %1:%2 se nepodařilo navázat spojení s přijímačem AirPlay za %3 s. Je zařízení zapnuté a má zapnutou funkci AirPlay?"
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr "Nepodařilo se vytvořit seznam skladeb"
 
@@ -1821,25 +1818,25 @@ msgstr "Nepodařilo se dešifrovat data odeslaná přijímačem AirPlay"
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr "Nepodařilo se natáhnout vaše servery Plex: %1"
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Nepodařilo se najít multiplexer pro \"%1\" - ujistěte se, že máte nainstalovány správné přídavné moduly GStreamer"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Nepodařilo se najít kodér \"%1\" - ujistěte se, že máte nainstalovány správné přídavné moduly GStreamer"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr "Nepodařilo se zjistit přijímač AirPlay"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Nepodařilo se otevřít výstupní soubor %1"
@@ -1861,31 +1858,31 @@ msgid "Country"
 msgstr "Country"
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Správce obalů"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Obal z vloženého obrázku"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Obal nahraný automaticky z %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Obal zrušený ručně"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Obal nenastaven"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Obal nastaven z %1"
@@ -1935,7 +1932,7 @@ msgstr "Nastavení vlastní zprávy"
 msgid "Custom..."
 msgstr "Vlastní..."
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr "Cesta k D-Bus"
 
@@ -1951,7 +1948,7 @@ msgstr "Tmavý"
 msgid "Database"
 msgstr "Databáze"
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1962,15 +1959,15 @@ msgstr "Zjištěno poškození databáze. Přečtěte si, prosím,  https://gith
 msgid "Date"
 msgstr "Datum"
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Datum vytvoření"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Datum změny"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "Dny"
 
@@ -1994,7 +1991,7 @@ msgstr "Snížit hlasitost"
 msgid "Default background image"
 msgstr "Výchozí obrázek na pozadí"
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr "Výchozí zařízení na %1"
@@ -2012,12 +2009,12 @@ msgstr "Prodleva mezi vizualizacemi"
 msgid "Delete"
 msgstr "Smazat"
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr "Smazat stažená data"
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Smazat soubory"
 
@@ -2025,7 +2022,7 @@ msgstr "Smazat soubory"
 msgid "Delete from device..."
 msgstr "Smazat ze zařízení..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Smazat z disku..."
@@ -2034,7 +2031,7 @@ msgstr "Smazat z disku..."
 msgid "Delete played episodes"
 msgstr "Smazat přehrané díly"
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Smazat přednastavení"
 
@@ -2058,11 +2055,11 @@ msgstr "Probíhá mazání souborů"
 msgid "Depth"
 msgstr "Hloubka"
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Odstranit vybrané skladby z řady"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Odstranit skladbu z řady"
 
@@ -2079,7 +2076,7 @@ msgstr "Podrobnosti..."
 msgid "Detect"
 msgstr "Zjistit"
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Zařízení"
 
@@ -2095,7 +2092,7 @@ msgstr "Název zařízení"
 msgid "Device properties..."
 msgstr "Vlastnosti zařízení..."
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Zařízení"
 
@@ -2146,7 +2143,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Zakázáno"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2158,8 +2155,7 @@ msgid "Discontinuous transmission"
 msgstr "Nesouvislý přenos"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Volby zobrazení"
 
@@ -2171,13 +2167,13 @@ msgstr "Zobrazovat informace na obrazovce (OSD)"
 msgid "Do a full library rescan"
 msgstr "Znovu kompletně prohledat sbírku"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr "Znovu úplně prohledat"
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr "Znovu úplně prohledat..."
 
@@ -2189,7 +2185,7 @@ msgstr "Nepřevádět žádnou hudbu"
 msgid "Do not overwrite"
 msgstr "Nepřepisovat"
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2217,7 +2213,7 @@ msgstr "Nezobrazovat poslechnuté díly"
 msgid "Don't shuffle"
 msgstr "Nemíchat"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Nezastavovat!"
@@ -2239,7 +2235,7 @@ msgstr "Dvojité klepnutí na píseň v seznamu skladeb způsobí..."
 msgid "Double clicking a song will..."
 msgstr "Dvojité klepnutí na píseň..."
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2249,7 +2245,7 @@ msgstr "Stáhnout %n dílů"
 msgid "Download Clementine Remote for Android"
 msgstr "Stáhnout Clementine Remote pro Android"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Stáhnout složku"
 
@@ -2265,8 +2261,8 @@ msgstr "Stáhnout členství"
 msgid "Download new episodes automatically"
 msgstr "Stáhnout nové díly automaticky"
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr "Stáhnout zařazené"
 
@@ -2274,25 +2270,25 @@ msgstr "Stáhnout zařazené"
 msgid "Download settings"
 msgstr "Nastavení stahování"
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Stáhnout toto album"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Stáhnout tento díl"
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr "Stahuje se (%1%)..."
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Stahuje se adresář Icecast"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Stahuje se katalog Magnatune"
 
@@ -2312,7 +2308,7 @@ msgstr "Dropbox"
 msgid "Dubstep"
 msgstr "Dubstep"
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr "Udělat graf"
 
@@ -2348,7 +2344,7 @@ msgstr "Dynamický náhodný výběr"
 msgid "Edit smart playlist..."
 msgstr "Upravit chytrý seznam skladeb..."
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Upravit značku \"%1\"..."
@@ -2428,7 +2424,7 @@ msgstr "Kvalita kódovacího stroje"
 msgid "Encoding mode"
 msgstr "Režim kódování"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr "Zadejte heslo pro AirPlay pro %1:"
@@ -2478,7 +2474,7 @@ msgstr "Zadejte hledané výrazy pro nalezení pořadů na gpodder.net"
 msgid "Enter search terms here"
 msgstr "Zde zadejte hledané výrazy"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr "Zadejte PIN, který se zobrazí jako %1:"
@@ -2495,7 +2491,7 @@ msgstr "Zadejte název složky"
 msgid "Entire collection"
 msgstr "Celá sbírka"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr "Informace o dílu"
 
@@ -2511,9 +2507,9 @@ msgstr "Rovnocenné s --log-levels *:1"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Rovnocenné s --log-levels *:3"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Chyba"
 
@@ -2529,27 +2525,27 @@ msgstr "Chyba při kopírování písní"
 msgid "Error deleting songs"
 msgstr "Chyba při mazání písní"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr "Chyba při objevování %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Chyba při nahrávání %1"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Chyba při nahrávání seznamu skladeb di.fm"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Chyba při zpracovávání %1: %2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Chyba  při nahrávání zvukového CD"
 
@@ -2618,11 +2614,11 @@ msgstr "Uložit stažené obaly"
 msgid "Export embedded covers"
 msgstr "Uložit vložené obaly"
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr "Uložení dokončeno"
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr "Uloženo %1 obalů z %2 (%3 přeskočeno)"
@@ -2635,7 +2631,7 @@ msgstr "F32LE (32-bit)"
 msgid "F9"
 msgstr "F9"
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2659,9 +2655,13 @@ msgstr "Prolínání"
 msgid "Fading duration"
 msgstr "Doba prolínání"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr "Nepodařilo se číst z CD v mechanice"
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
+msgstr "Nepodařilo se najít datový proud"
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -2699,14 +2699,19 @@ msgstr "Nepodařilo se zpracovat %1 odpověď:\n%2"
 msgid "Failed to parse the XML for this RSS feed"
 msgstr "Nepodařilo se zpracovat XML pro tento kanál RSS"
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr "Nepodařilo se zahájit vyhledávání %1"
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr "Nepodařilo se aktualizovat adresář icecast:\n%1"
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr "Nepodařilo se zapsat nové automatické značky do '%1'"
@@ -2736,11 +2741,11 @@ msgstr "Stáhnout automaticky"
 msgid "Fetch completed"
 msgstr "Stahování dokončeno"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr "Natahuje se knihovna Plex"
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr "Natahuje se knihovna Subsonic"
 
@@ -2748,8 +2753,8 @@ msgstr "Natahuje se knihovna Subsonic"
 msgid "Fetching cover error"
 msgstr "Chyba při stahování obalu"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr "Natahují se položky seznamu skladeb"
 
@@ -2761,11 +2766,11 @@ msgstr "Přípona souboru"
 msgid "File formats"
 msgstr "Formáty souborů"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Název souboru"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Název souboru bez cesty"
 
@@ -2773,11 +2778,11 @@ msgstr "Název souboru bez cesty"
 msgid "File paths"
 msgstr "Souborové cesty"
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Velikost souboru"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2791,7 +2796,7 @@ msgstr "Název souboru"
 msgid "Filename Preview"
 msgstr "Náhled názvu souboru"
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Soubory"
 
@@ -2844,7 +2849,7 @@ msgstr "Vynutit jednokanálové kódování"
 msgid "Forget device"
 msgstr "Zapomenout zařízení"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr "Zapomenout na párování s %1"
@@ -2858,7 +2863,7 @@ msgstr "Zařízení bude odstraněno z tohoto seznamu. Po opětovném připojen�
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2890,7 +2895,7 @@ msgid "Format"
 msgstr "Formát"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Počet snímků"
 
@@ -2898,11 +2903,11 @@ msgstr "Počet snímků"
 msgid "Frames per buffer"
 msgstr "Snímků na vyrovnávací paměť"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr "Často hraná alba"
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr "Zmrzlý"
 
@@ -2934,7 +2939,7 @@ msgstr "Obecné"
 msgid "General settings"
 msgstr "Obecná nastavení"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2947,14 +2952,14 @@ msgstr "Žánry"
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Získávají se kanály"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr "Získává se stanice"
 
@@ -3028,7 +3033,7 @@ msgstr "Seskupovat podle žánru/alba"
 msgid "Group by Genre/Artist/Album"
 msgstr "Seskupovat podle žánru/umělce/alba"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3046,7 +3051,7 @@ msgstr "Název seskupení:"
 msgid "HTML page did not contain any RSS feeds"
 msgstr "Stránka HTML neobsahuje žádný kanál RSS"
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr "Stavový kód HTTP 3xx přijat bez URL, ověřte nastavení serveru."
@@ -3055,7 +3060,7 @@ msgstr "Stavový kód HTTP 3xx přijat bez URL, ověřte nastavení serveru."
 msgid "HTTP proxy"
 msgstr "Proxy HTTP"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr "Šťastný"
 
@@ -3076,14 +3081,10 @@ msgid "High"
 msgstr "Vysoká"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Vysoký (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Vysoké (1024 x 1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3093,15 +3094,15 @@ msgstr "Hip Hop"
 msgid "Hip-hop"
 msgstr "Hip hop"
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr "Hostitel nenalezen, prověřte adresu serveru (URL). Příklad: http://localhost:4040/"
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "Hodiny"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Hypnožába"
 
@@ -3117,7 +3118,7 @@ msgstr "Přihlásil jsem se"
 msgid "Icon"
 msgstr "Ikona"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Ikony nahoře"
 
@@ -3138,7 +3139,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Pokud je povoleno, původní soubory budou odstraněny. Pokud mají překódované soubory stejnou souborovou příponu a cílem je stejný adresář, v němž jsou původní soubory, původní soubory budou nahrazeny."
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3189,15 +3190,15 @@ msgstr "Zahrnout obal alba do oznámení"
 msgid "Include all songs"
 msgstr "Zahrnout všechny písně"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr "Nevhodná verze protokolu Subsonic REST. Klient se musí zaktualizovat."
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr "Nevhodná verze protokolu Subsonic REST. Server se musí zaktualizovat."
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Neúplné nastavení. Zajistěte, prosím, že jsou všechna pole vyplněna."
 
@@ -3213,7 +3214,7 @@ msgstr "Zvýšit hlasitost o <value> procent"
 msgid "Increase volume"
 msgstr "Zvýšit hlasitost"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr "Rejstříkování %1"
@@ -3230,16 +3231,16 @@ msgstr "Vstupní volby"
 msgid "Insert..."
 msgstr "Vložit..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumentální hudba"
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr "Ověření celistvosti"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Internet"
 
@@ -3252,13 +3253,17 @@ msgstr "Internetové služby"
 msgid "Intro tracks"
 msgstr "Úvodní skladby"
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr "Neplatná adresa (URL)"
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Neplatný formát"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr "Neplatná odpověď od přijímače AirPlay"
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3268,7 +3273,7 @@ msgstr "Obrátit výběr"
 msgid "It was stopped from somewhere else"
 msgstr "Bylo to zastaveno odjinud"
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3358,7 +3363,7 @@ msgstr "Velký obal alba (podrobnosti níže)"
 msgid "Large album cover (no details)"
 msgstr "Velký obal alba (žádné podrobnosti)"
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Velký postranní panel"
 
@@ -3366,7 +3371,7 @@ msgstr "Velký postranní panel"
 msgid "Last played"
 msgstr "Naposledy hrané"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Naposledy hráno"
@@ -3379,15 +3384,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr "Ověření u Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Počty přehrání na Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Značky Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Wiki pro Last.fm"
 
@@ -3403,7 +3408,7 @@ msgstr "Nejméně oblíbené skladby"
 msgid "Left"
 msgstr "Vlevo"
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Délka"
@@ -3418,7 +3423,7 @@ msgid ""
 " audio to the device."
 msgstr "Nechte telefon nebo tablet s aplikací Clementine Remote pracovat jako reproduktor a vyberte, kde má Clementine přehrávat: Clementine zachová seznam skladeb a přenáší zvuk do daného zařízení."
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Sbírka"
@@ -3427,7 +3432,7 @@ msgstr "Sbírka"
 msgid "Library advanced grouping"
 msgstr "Pokročilé seskupování sbírky"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Zpráva o prohledání sbírky"
 
@@ -3517,16 +3522,16 @@ msgstr "Nahrávají se písně"
 msgid "Loading stream"
 msgstr "Nahrává se proud"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Nahrávají se skladby"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Nahrávají se informace o skladbě"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3538,7 +3543,7 @@ msgstr "Nahraje soubory/adresy (URL), nahradí nynější seznam skladeb"
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3572,14 +3577,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr "Líbí se mi (odesílání informací o přehrávání na Last.fm)"
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Nízký (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Nízké (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3603,11 +3604,11 @@ msgstr "Text písně z LRCLIB"
 msgid "Lyrics from the file's tags"
 msgstr "Text písně ze značek soubou"
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr "M4A AAC"
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3620,11 +3621,11 @@ msgstr "MP3 256k"
 msgid "MP3 96k"
 msgstr "MP3 96k"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3645,7 +3646,7 @@ msgstr "Stahování z Magnatune bylo dokončeno"
 msgid "Main profile (MAIN)"
 msgstr "Hlavní profil"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr "Proveďte!"
 
@@ -3671,12 +3672,12 @@ msgstr "Ručně"
 msgid "Manufacturer"
 msgstr "Výrobce"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr "Označit jako poslechnuté"
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr "Označit jako nové"
 
@@ -3697,14 +3698,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Největší počet podprocesů pro zacházení se značkami (vyžaduje opětovné spuštění)"
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Střední (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Střední (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3722,11 +3719,11 @@ msgstr "Nejnižší datový tok"
 msgid "Minimum buffer fill"
 msgstr "Nejmenší naplnění vyrovnávací paměti"
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr "Chybějící přídavné moduly"
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "Chybí přednastavení projectM"
 
@@ -3738,7 +3735,7 @@ msgstr "Model"
 msgid "Monitor the library for changes"
 msgstr "Sledovat změny ve sbírce"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr "Monkey's Audio"
 
@@ -3746,15 +3743,15 @@ msgstr "Monkey's Audio"
 msgid "Mono playback"
 msgstr "Jednokanálové přehrávání"
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "Měsíce"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr "Nálada"
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr "Styl ukazatele nálady"
@@ -3771,11 +3768,11 @@ msgstr "Nejvíce hráno"
 msgid "Most popular of all time"
 msgstr "Nejoblíbenější všech dob"
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Přípojný bod"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Přípojné body"
 
@@ -3784,7 +3781,7 @@ msgstr "Přípojné body"
 msgid "Move down"
 msgstr "Posunout dolů"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Přesunout do sbírky..."
 
@@ -3793,7 +3790,7 @@ msgstr "Přesunout do sbírky..."
 msgid "Move up"
 msgstr "Posunout nahoru"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr "Hudba"
 
@@ -3810,7 +3807,7 @@ msgstr "Na dálku viditelné hudební přípony"
 msgid "Mute"
 msgstr "Ztlumit"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Název"
@@ -3840,7 +3837,7 @@ msgstr "Ovládání"
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr "Nastavení síťového dálkového ovládání..."
 
@@ -3851,7 +3848,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Síť nebo adresa, na které se má naslouchat, například 192.168.1.0/24 nebo 192.168.1.23:"
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Nikdy"
 
@@ -3864,6 +3861,10 @@ msgstr "Nikdy nehráno"
 msgid "Never start playing"
 msgstr "Nikdy nezačít přehrávání"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr "Nový seznam skladeb"
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Nová alba"
@@ -3874,7 +3875,7 @@ msgstr "Nová alba"
 msgid "New folder"
 msgstr "Nová složka"
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Nový seznam skladeb"
 
@@ -3890,7 +3891,7 @@ msgstr "Nové písně"
 msgid "New tracks will be added automatically."
 msgstr "Nové písně budou přidány automaticky."
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr "Nejnovější alba"
 
@@ -3927,7 +3928,7 @@ msgstr "Žádný analyzátor"
 msgid "No background image"
 msgstr "Žádný obrázek na pozadí"
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr "Žádné obaly k uložení."
 
@@ -3960,11 +3961,11 @@ msgstr "Žádné krátké bloky"
 msgid "None"
 msgstr "Žádná"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Žádná z vybraných písní nebyla vhodná ke zkopírování do zařízení"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr "Normální"
 
@@ -4001,7 +4002,7 @@ msgstr "Druh oznámení"
 msgid "Notifications"
 msgstr "Oznámení"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Právě se přehrává"
 
@@ -4025,23 +4026,23 @@ msgstr "Vypnuto"
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr "Nabídnout odeslání zprávy o chybě po pádu Clementine"
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr "Ogg FLAC"
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg FLAC"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr "Ogg Opus"
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4085,13 +4086,13 @@ msgstr "Ukázat pouze první"
 msgid "Opacity"
 msgstr "Neprůhlednost"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Otevřít %1 v prohlížeči"
@@ -4108,7 +4109,7 @@ msgstr "Otevřít soubor OPML"
 msgid "Open OPML file..."
 msgstr "Otevřít soubor OPML..."
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr "Otevřít adresář a zavést hudbu v něm"
 
@@ -4120,7 +4121,7 @@ msgstr "Otevřít zařízení"
 msgid "Open file..."
 msgstr "Otevřít soubor"
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr "Otevřít v Google Drive"
 
@@ -4135,11 +4136,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr "Otevřít v novém seznamu skladeb"
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr "Otevřít v prohlížeči"
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr "Otevřít v Jamendu"
 
@@ -4171,7 +4172,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Uspořádat soubory"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Uspořádat soubory..."
 
@@ -4179,7 +4180,7 @@ msgstr "Uspořádat soubory..."
 msgid "Organising files"
 msgstr "Uspořádávají se soubory"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Původní značky"
 
@@ -4242,12 +4243,12 @@ msgstr "Vlastník"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr "Párovat s %1..."
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Štítek oddílu"
 
@@ -4256,15 +4257,15 @@ msgid "Party"
 msgstr "Oslava"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Heslo"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Pozastavit"
 
@@ -4276,7 +4277,7 @@ msgstr "Pozastavit přehrávání"
 msgid "Paused"
 msgstr "Pozastaveno"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4295,13 +4296,13 @@ msgstr "Roury"
 msgid "Pixel"
 msgstr "Pixel"
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Prostý postranní panel"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Přehrát"
@@ -4314,7 +4315,7 @@ msgstr "Přehrávejte píseň a podívejte se zde na její slova a podrobnosti k
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Přehrávejte píseň a podívejte se zde na obrázky zpěváka a jeho životopis."
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Počet přehrání"
 
@@ -4331,23 +4332,23 @@ msgstr "Přehrát, pokud je zastaveno, pozastavit, pokud je přehráváno"
 msgid "Play if there is nothing already playing"
 msgstr "Hrát, pokud se již něco nepřehrává"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr "Přehrát další"
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr "Přehrává na %1"
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr "Přehrát na jiném zařízení"
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr "Přehrát vybrané skladby jako další"
 
@@ -4381,14 +4382,14 @@ msgstr "Přehrávání hudby"
 msgid "Playing music on another device"
 msgstr "Přehrávání hudby na jiném zařízení"
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr "Přehrává se na %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Seznam skladeb"
 
@@ -4405,7 +4406,7 @@ msgstr "Nastavení seznamu skladeb"
 msgid "Playlist type"
 msgstr "Typ seznamu skladeb"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr "Seznamy"
 
@@ -4436,13 +4437,13 @@ msgstr "Služba Plex zatím přihlášení nepotvrdila. Schvalte Clementine ve s
 msgid "Podcast Information"
 msgstr "Informace o pořadu"
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr "Informace o pořadu"
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr "Pořady"
@@ -4518,7 +4519,7 @@ msgstr "Stiskněte klávesovou zkratku, která se použije pro"
 msgid "Press a key"
 msgstr "Stiskněte klávesu"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Stiskněte klávesovou zkratku, která se použije pro %1..."
@@ -4601,11 +4602,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr "Kvalita"
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr "Kvalita"
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Dotazování se zařízení..."
@@ -4614,12 +4610,12 @@ msgstr "Dotazování se zařízení..."
 msgid "Queue Manager"
 msgstr "Správce řady"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Přidat vybrané skladby do řady"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Přidat skladbu do řady"
 
@@ -4635,7 +4631,7 @@ msgstr "Rádio (shodná hlasitost pro všechny skladby)"
 msgid "RadioBrowser"
 msgstr "Prohlížeč rádií"
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Déšť"
 
@@ -4644,11 +4640,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr "Déšť"
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr "Náhodná alba"
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr "Náhodné písně"
 
@@ -4680,43 +4676,43 @@ msgstr "Ohodnotit nynější píseň čtyřmi hvězdičkami"
 msgid "Rate the current song 5 stars"
 msgstr "Ohodnotit nynější píseň pěti hvězdičkami"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Hodnocení"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Opravdu zrušit?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr "Nedávno hraná alba"
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr "Krajní mez na přesměrování překročena, ověřte nastavení serveru."
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr "Obnovit"
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Obnovit katalog"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Obnovit kanály"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Obnovit seznam stanic"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Obnovit proudy"
 
@@ -4847,7 +4843,7 @@ msgstr "Vyžadovat ověřovací kód"
 msgid "Reset"
 msgstr "Obnovit výchozí"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Vynulovat počty přehrání"
 
@@ -4884,7 +4880,7 @@ msgstr "Vpravo"
 msgid "Rip"
 msgstr "Vytáhnout"
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr "Vytáhnout skladby z CD"
 
@@ -4908,7 +4904,7 @@ msgstr "Spustit"
 msgid "S16LE (16-bit)"
 msgstr "S16LE (16-bit)"
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr "SNES SPC700"
 
@@ -4916,11 +4912,9 @@ msgstr "SNES SPC700"
 msgid "SOCKS proxy"
 msgstr "Proxy SOCKS"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
-msgstr "Chyba inicializace SSL, ověřte nastavení serveru. Volba SSLv3 níže může některé potíže dočasně vyřešit."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
+msgstr "Chyba při navázání SSL spojení, prověřte nastavení serveru."
 
 #: devices/deviceview.cpp:200
 msgid "Safely remove device"
@@ -4930,7 +4924,7 @@ msgstr "Bezpečně odebrat zařízení"
 msgid "Safely remove the device after copying"
 msgstr "Po dokončení kopírování bezpečně odebrat zařízení"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4956,7 +4950,7 @@ msgstr "Uložit obal na disk..."
 msgid "Save current grouping"
 msgstr "Uložit nynější seskupení"
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Uložit obrázek"
 
@@ -4965,7 +4959,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Uložit seznam skladeb"
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Uložit seznam skladeb"
@@ -4974,7 +4968,7 @@ msgstr "Uložit seznam skladeb"
 msgid "Save playlist..."
 msgstr "Uložit seznam skladeb..."
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Uložit přednastavení"
 
@@ -4994,15 +4988,15 @@ msgstr "Uložit tento proud na kartě Internet"
 msgid "Saved Grouping Manager"
 msgstr "Spravce uložených seskupení"
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr "Ukládání souborů CUE není podporováno."
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr "Ukládání statistiky písní do souborů písní"
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Ukládají se skladby"
 
@@ -5014,7 +5008,7 @@ msgstr "Profil škálovatelného vzorkovacího kmitočtu"
 msgid "Scale size"
 msgstr "Velikost měřítka"
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Výsledek"
 
@@ -5030,13 +5024,13 @@ msgstr "Přejít ukazovátkem myši nad ikonu a změnit skladbu"
 msgid "Seafile"
 msgstr "Seafile"
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Hledání"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Hledání"
@@ -5053,7 +5047,7 @@ msgstr "Hledat stanice s Icecastem"
 msgid "Search Jamendo"
 msgstr "Hledat na Jamendu"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Hledat na Magnatune"
 
@@ -5061,7 +5055,7 @@ msgstr "Hledat na Magnatune"
 msgid "Search Plex"
 msgstr "Vyhledat v Plexu"
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr "Hledat v Subsonic"
 
@@ -5069,7 +5063,7 @@ msgstr "Hledat v Subsonic"
 msgid "Search automatically"
 msgstr "Hledat automaticky"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr "Hledat album"
 
@@ -5082,7 +5076,7 @@ msgstr "Hledat obaly alb..."
 msgid "Search for anything"
 msgstr "Hledat vše"
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr "Hledat umělce"
 
@@ -5102,7 +5096,7 @@ msgstr "Režim vyhledávání"
 msgid "Search options"
 msgstr "Možnosti vyhledávání"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr "Výsledky vyhledávání pro „%1“"
@@ -5176,7 +5170,7 @@ msgstr "Vybrat barvu popředí:"
 msgid "Select visualizations"
 msgstr "Vybrat vizualizace"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Vybrat vizualizace..."
 
@@ -5196,7 +5190,7 @@ msgstr "Odeslat zprávu"
 msgid "Sending songs to a remote"
 msgstr "Odesílání písní do vzdáleného zařízení"
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Sériové číslo"
 
@@ -5205,17 +5199,17 @@ msgstr "Sériové číslo"
 msgid "Server"
 msgstr "Server"
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr "Adresa serveru (URL)"
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr "Podrobnosti o serveru"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Nastavit %1 na \"%2\"..."
@@ -5254,7 +5248,7 @@ msgstr "Krátká doba trvání (alespoň 1 minuta nebo polovina délky skladby)"
 msgid "Shortcut"
 msgstr "Klávesová zkratka"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5309,7 +5303,7 @@ msgstr "Ukázat hezké OSD"
 msgid "Show above status bar"
 msgstr "Ukazovat nad stavovým řádkem"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Ukázat všechny písně"
 
@@ -5325,16 +5319,16 @@ msgstr "Ukazovat obal ve sbírce"
 msgid "Show dividers"
 msgstr "Ukazovat oddělovače"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Ukázat v plné velikosti..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Ukázat v prohlížeči souborů..."
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr "Ukázat ve sbírce..."
 
@@ -5342,15 +5336,15 @@ msgstr "Ukázat ve sbírce..."
 msgid "Show in various artists"
 msgstr "Ukázat pod různými umělci"
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr "Zobrazit ukazatel nálady"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Ukázat pouze opakovaně zařazené"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Ukázat pouze neoznačené"
 
@@ -5445,7 +5439,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Předchozí skladba v seznamu skladeb"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Počet přeskočení"
 
@@ -5457,7 +5451,7 @@ msgstr "Přeskočit soubory s těmito příponami (odděleny čárkou, rozlišuj
 msgid "Skip forwards in playlist"
 msgstr "Další skladba v seznamu skladeb"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr "Přeskočit vybrané skladby"
 
@@ -5465,7 +5459,7 @@ msgstr "Přeskočit vybrané skladby"
 msgid "Skip to the next album"
 msgstr "Skočit na další album"
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr "Přeskočit skladbu"
 
@@ -5473,7 +5467,7 @@ msgstr "Přeskočit skladbu"
 msgid "Small album cover"
 msgstr "Malý obal alba"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Malý postranní panel"
 
@@ -5505,7 +5499,7 @@ msgstr "Píseň"
 msgid "Song Metadata"
 msgstr "Popis"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Píseň"
 
@@ -5541,7 +5535,7 @@ msgstr "Řazení"
 msgid "Soundtrack"
 msgstr "Hudební doprovod"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr "Zdroj"
 
@@ -5558,11 +5552,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Obvyklý"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr "Alba s hvězdičkami"
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr "Začít vytahovat"
 
@@ -5570,16 +5564,16 @@ msgstr "Začít vytahovat"
 msgid "Start the playlist currently playing"
 msgstr "Přehrát nynější skladbu v seznamu skladeb"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Převést"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Spouští se %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Spouští se..."
 
@@ -5600,7 +5594,7 @@ msgstr "Zastavit po každé skladbě"
 msgid "Stop after every track"
 msgstr "Zastavit po každé skladbě"
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Zastavit po této skladbě"
 
@@ -5629,7 +5623,7 @@ msgstr "Zastavit přehrávání po skladbě: %1"
 msgid "Stopped"
 msgstr "Zastaveno"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Proud"
 
@@ -5637,7 +5631,11 @@ msgstr "Proud"
 msgid "Stream Details"
 msgstr "Podrobnosti o proudu"
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr "Nedošlo k inicializaci nástroje pro vyhledávání proudů"
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5651,8 +5649,8 @@ msgstr "bez stahování (pouze přehrávání)"
 msgid "Subscribers"
 msgstr "Odběratelé"
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr "Subsonic"
 
@@ -5660,16 +5658,16 @@ msgstr "Subsonic"
 msgid "Success!"
 msgstr "Úspěch"
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "%1 úspěšně zapsán"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Navrhované značky"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr "Vhodný prvek nenalezen"
 
@@ -5679,14 +5677,10 @@ msgid "Summary"
 msgstr "Shrnutí"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Nadmíru vysoké (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr "Hodně velké (2048x2048)"
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5696,11 +5690,11 @@ msgstr "Podporované formáty"
 msgid "Synchronize statistics to files now"
 msgstr "Seřídit statistiky se soubory nyní"
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr "Systémové barvy"
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "Karty nahoře"
 
@@ -5724,37 +5718,37 @@ msgstr "Volby pro text"
 msgid "Thanks to"
 msgstr "Poděkování"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr "Tento PIN byl nesprávný. Zadejte PIN, který se nyní zobrazuje jako %1:"
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr "Toto heslo bylo nesprávné. Zadejte heslo pro AirPlay pro %1:"
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "Příkaz \"%1\" se nepodařilo provést."
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr "Přijímač AirPlay neodpověděl za %1 s"
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr "Zařízení Cast nedokázalo přehrát skladbu (%1)"
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr "Zařízení Cast se nepodařilo spustit přehrávání: %1"
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr "Přehrávání na zařízení Cast se zastavilo kvůli chybě"
 
@@ -5762,12 +5756,12 @@ msgstr "Přehrávání na zařízení Cast se zastavilo kvůli chybě"
 msgid "The album cover of the currently playing song"
 msgstr "Obal alba nyní přehrávané písně"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Adresář \"%1\" je neplatný"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr "Objevitel je zaneprázdněn"
 
@@ -5817,13 +5811,13 @@ msgstr "Požadovaná stránka neexistuje!"
 msgid "The site you requested is not an image!"
 msgstr "Požadovaná stránka není obrázek!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr "Lhůta na vyzkoušení serveru Subsonic uplynula. Dejte, prosím, dar, abyste dostali licenční klíč. Navštivte subsonic.org kvůli podrobnostem."
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5843,7 +5837,7 @@ msgstr "Na tomto albu jsou další písně"
 msgid "There was a problem communicating with gpodder.net"
 msgstr "Nastaly potíže se spojením s gpodder.net"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Při stahování popisných dat z Magnatune se vyskytly potíže."
 
@@ -5869,7 +5863,7 @@ msgid ""
 "continue?"
 msgstr "Tyto soubory budou smazány ze zařízení. Opravdu chcete pokračovat?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5893,7 +5887,7 @@ msgstr "Třetí úroveň"
 msgid "Third level"
 msgstr "Třetí úroveň"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Album není v požadovaném formátu dostupné"
 
@@ -5901,7 +5895,7 @@ msgstr "Album není v požadovaném formátu dostupné"
 msgid "This can be changed later through the preferences"
 msgstr "Toto lze změnit později v nastavení"
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "Tento počítač"
 
@@ -5915,20 +5909,20 @@ msgstr "Pro zjištění podporovaných formátů souborů je zařízení nejdř�
 msgid "This device supports the following file formats:"
 msgstr "Toto zařízení podporuje následující formáty souborů:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "Toto zařízení nebude pracovat správně"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Toto je zařízení MTP, ale Clementine byl sestaven bez podpory pro libmtp."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Toto je zařízení iPod, ale Clementine byl sestaven bez podpory pro libgpod."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5938,12 +5932,17 @@ msgstr "Toto zařízení bylo připojeno poprvé. Clementine na něm nyní hled�
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Tuto volbu lze změnit v nastavení Chování"
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr "Tato synchronizace překračuje mez 1 % skladeb, kterou Clementine nabízí na jedno dálkové ovládání."
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Tento typ zařízení není podporován: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr "Tato verze aplikace Clementine tuto funkci zatím neumí synchronizovat."
 
@@ -5951,7 +5950,7 @@ msgstr "Tato verze aplikace Clementine tuto funkci zatím neumí synchronizovat.
 msgid "Time step"
 msgstr "Časový krok"
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5965,11 +5964,11 @@ msgstr "Dnes"
 msgid "Toggle Pretty OSD"
 msgstr "Přepnout OSD"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Zapnout/Vypnout zobrazení na celou obrazovku"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Přepnout stav řady"
 
@@ -5989,7 +5988,7 @@ msgstr "Zítra"
 msgid "Too many redirects"
 msgstr "Příliš mnoho přesměrování"
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr "Nejoceňovanější alba"
 
@@ -6009,7 +6008,7 @@ msgstr "Celkem uskutečněno síťových požadavků"
 msgid "Trac&k"
 msgstr "Skla&dby"
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Skladba"
@@ -6026,7 +6025,7 @@ msgstr "Podrobnosti převodu"
 msgid "Transcoding"
 msgstr "Překódování"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Převádí se %1 souborů s %2 procesy"
@@ -6040,7 +6039,7 @@ msgstr "Volby překódování"
 msgid "Transcoding options - %1"
 msgstr "Volby překódování - %1"
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6058,7 +6057,7 @@ msgstr "Turbína"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr "Zapnout"
 
@@ -6070,7 +6069,7 @@ msgstr "Vypnout"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6080,7 +6079,7 @@ msgstr "Zapnutím síťového dálkového ovládání umožníte také aplikaci 
 msgid "Two loop searching method"
 msgstr "Způsob hledání se dvěma smyčkami"
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "URI"
 
@@ -6096,7 +6095,7 @@ msgstr "Adresa (URL) jeho značky:"
 msgid "URL(s)"
 msgstr "Adresa (URL)"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr "UUID"
 
@@ -6109,17 +6108,17 @@ msgstr "Ultra široké pásmo"
 msgid "Unable to connect"
 msgstr "Nelze se připojit"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Nepodařilo se stáhnout %1 (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Neznámý"
 
@@ -6136,7 +6135,7 @@ msgid "Unknown error"
 msgstr "Neznámá chyba"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr "Neznámý typ souboru: %1"
@@ -6145,20 +6144,20 @@ msgstr "Neznámý typ souboru: %1"
 msgid "Unset cover"
 msgstr "Odebrat obal"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr "Zrušit přeskočení vybraných skladeb"
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr "Zrušit přeskočení skladby"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr "Zrušit odběr"
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Obnovit všechny pořady"
 
@@ -6170,7 +6169,7 @@ msgstr "Obnovit změněné složky sbírky"
 msgid "Update the library when Clementine starts"
 msgstr "Při spuštění Clementine obnovit hudební sbírku"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Obnovit tento pořad"
 
@@ -6178,7 +6177,7 @@ msgstr "Obnovit tento pořad"
 msgid "Updating"
 msgstr "Obnovení"
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Obnovuje se %1"
@@ -6188,7 +6187,7 @@ msgstr "Obnovuje se %1"
 msgid "Updating %1%..."
 msgstr "Obnovuje se %1%..."
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Obnovuje se hudební sbírka"
 
@@ -6211,10 +6210,6 @@ msgstr "Použít křiklavé barvy"
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Používat popisná data pro zesílení přehrávaných skladeb, jsou-li dostupná"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr "Použít SSLv3"
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6281,7 +6276,7 @@ msgid "User interface"
 msgstr "Uživatelské rozhraní"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6296,7 +6291,7 @@ msgstr "Použití nabídky pro přidání písně..."
 msgid "VBR MP3"
 msgstr "Proměnlivý datový tok MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr "VGM"
 
@@ -6305,11 +6300,11 @@ msgid "Variable bit rate"
 msgstr "Proměnlivý datový tok"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Různí umělci"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr "Ověřit certifikát serveru"
 
@@ -6375,11 +6370,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr "Varování: Tato úroveň komprese je mimo vysílatelnou podmnožinu. To znamená, že dekodér nemusí být schopen začít přehrávat uprostřed proudu. Může to také ovlivnit výkon hardwarových dekodérů."
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "WAV"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr "WavPack"
 
@@ -6387,7 +6382,7 @@ msgstr "WavPack"
 msgid "Website"
 msgstr "Stránky"
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "Týdny"
 
@@ -6501,7 +6496,7 @@ msgstr "Windows Media 40k"
 msgid "Windows Media 64k"
 msgstr "Windows Media 64k"
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "Windows Media Audio"
 
@@ -6519,7 +6514,7 @@ msgid ""
 "well?"
 msgstr "Chcete další písně na tomto albu přesunout do Různí umělci?"
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Chcete spustit toto úplné nové prohledání hned teď?"
 
@@ -6531,11 +6526,11 @@ msgstr "Zapsat všechny statistiky písní do souborů písní"
 msgid "Write metadata"
 msgstr "Zapsat popisná data"
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr "Nesprávné uživatelské jméno nebo heslo."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6547,11 +6542,11 @@ msgstr "Rok"
 msgid "Year - Album"
 msgstr "Rok - Album"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr "Rok - původní"
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "Roky"
 
@@ -6613,7 +6608,7 @@ msgstr "Clementine lze ovládat dálkovým ovladačem od Wii. Pro více informac
 msgid "You do not have an active subscription"
 msgstr "Nemáte aktivní odběr"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Tato skladba patří mezi vaše oblíbené"
 
@@ -6628,7 +6623,7 @@ msgstr "Aby bylo možné v Clementine používat globální klávesové zkratky,
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Pokud změníte jazyk, budete muset Clementine spustit znovu."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr "Platnost vašeho přihlášení do Dropboxu vypršela. Přihlaste se znovu v nastaveních Dropboxu."
 
@@ -6669,16 +6664,16 @@ msgstr "Vaše hudební sbírka je prázdná!"
 msgid "Your radio streams"
 msgstr "Vaše rozhlasové proudy"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Váš počet přehrání: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr "Ve vašem systém chybí podpora pro OpenGL. Vizualizace jsou nedostupné."
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Z-A"
 
@@ -6692,7 +6687,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "přidat %n písní"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "po"
 
@@ -6708,19 +6703,19 @@ msgstr "a"
 msgid "automatic"
 msgstr "automaticky"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "před"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "mezi"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "nejprve největší"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "úzm"
 
@@ -6730,7 +6725,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr "seznam čárkou oddělených povolených přípon, které budou viditelné ze síťového dálkového ovladače (např .: m3u, mp3, flac, ogg, wav)"
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "obsahuje"
 
@@ -6745,7 +6740,7 @@ msgstr "zakázáno"
 msgid "disc %1"
 msgstr "disk %1"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "neobsahuje"
 
@@ -6753,15 +6748,15 @@ msgstr "neobsahuje"
 msgid "dump"
 msgstr "vypsat"
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr "prázdný"
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "končí na"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "rovná se"
 
@@ -6773,7 +6768,7 @@ msgstr "gpodder.net"
 msgid "gpodder.net directory"
 msgstr "Adresář pro gpodder.net"
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "větší než"
 
@@ -6781,19 +6776,19 @@ msgstr "větší než"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr "Zařízení iPods a USB nyní na Windows nepracují.  Promiňte!"
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "za posledních"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "kb/s"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "méně než"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "nejprve nejdelší"
 
@@ -6803,31 +6798,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr "Přesunout %n písní"
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "nejprve nejnovější"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr "není prázdný"
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "nerovná se"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "ne za posledních"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "ne na"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "nejprve nejstarší"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "Na"
 
@@ -6853,7 +6848,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "odstranit %n písní"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "nejprve nejkratší"
 
@@ -6861,7 +6856,7 @@ msgstr "nejprve nejkratší"
 msgid "shuffle songs"
 msgstr "Zamíchat písně"
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "nejprve nejmenší"
 
@@ -6869,7 +6864,7 @@ msgstr "nejprve nejmenší"
 msgid "sort songs"
 msgstr "Řadit písně"
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "začíná na"
 

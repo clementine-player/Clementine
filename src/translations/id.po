@@ -124,13 +124,13 @@ msgstr ""
 msgid "%1 albums"
 msgstr "%1 album"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr ""
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr ""
@@ -151,41 +151,37 @@ msgstr "%1 hari"
 msgid "%1 days ago"
 msgstr "%1 hari yang lalu"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr ""
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr ""
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr ""
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr ""
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr ""
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr ""
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -196,7 +192,7 @@ msgstr ""
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -208,7 +204,7 @@ msgstr ""
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -219,19 +215,19 @@ msgstr ""
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr ""
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr ""
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr ""
@@ -241,7 +237,7 @@ msgstr ""
 msgid "%1 on %2"
 msgstr ""
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr ""
@@ -251,7 +247,7 @@ msgstr ""
 msgid "%1 playlists (%2)"
 msgstr "%1 daftar-putar (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr ""
@@ -261,34 +257,34 @@ msgstr ""
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr ""
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr ""
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr ""
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr ""
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr ""
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr ""
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr ""
@@ -320,7 +316,7 @@ msgstr "%1 lagu ditemukan"
 msgid "%1 songs found (showing %2)"
 msgstr "%1 lagu ditemukan (menampilkan %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 trek"
@@ -344,7 +340,7 @@ msgstr ""
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr ""
@@ -355,22 +351,22 @@ msgstr ""
 msgid "%1: Wiimotedev module"
 msgstr "%1: modul Wiimotedev"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "%L1 pendengar lainnya"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr ""
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "%L1 total pemutaran"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr ""
@@ -379,19 +375,19 @@ msgstr ""
 msgid "%filename%"
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "%n gagal"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "%n telah selesai"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -506,7 +502,7 @@ msgstr ""
 msgid "1 day"
 msgstr "1 hari"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 trek"
 
@@ -577,7 +573,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr ""
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -619,7 +615,7 @@ msgstr "Lagu akan dimasukkan ke dalam daftar-putar jika memenuhi syarat berikut.
 msgid "A&utomatic"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "A-Z"
 
@@ -639,7 +635,7 @@ msgstr "AAC 32k"
 msgid "AAC 64k"
 msgstr ""
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -647,7 +643,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "KEMENANGAN UNTUK SANG HYPNOTOAD"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr ""
 
@@ -719,7 +715,7 @@ msgstr "Tambah strim lainnya..."
 msgid "Add directory..."
 msgstr "Tambah direktori..."
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr ""
 
@@ -735,7 +731,7 @@ msgstr ""
 msgid "Add file..."
 msgstr "Tambah berkas..."
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Tambah berkas untuk ditranskode"
 
@@ -743,8 +739,8 @@ msgstr "Tambah berkas untuk ditranskode"
 msgid "Add files..."
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Tambah folder"
 
@@ -768,7 +764,7 @@ msgstr "Tambah folder baru..."
 msgid "Add podcast"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr ""
 
@@ -848,7 +844,7 @@ msgstr "Tambahkan tahun rilis"
 msgid "Add stream..."
 msgstr "Tambah strim..."
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Tambahkan ke daftar-putar lainnya"
 
@@ -861,7 +857,7 @@ msgstr "Tambahkan ke daftar-putar"
 msgid "Add to the queue"
 msgstr "Tambahkan ke antrean"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr ""
 
@@ -906,15 +902,15 @@ msgstr ""
 msgid "After copying..."
 msgstr "Setelah menyalin..."
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr ""
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -927,7 +923,7 @@ msgstr "Album"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Album (kenyaringan ideal untuk semua trek)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -950,7 +946,7 @@ msgstr "Album tanpa sampul"
 msgid "All"
 msgstr ""
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Semua Berkas (*)"
 
@@ -991,7 +987,7 @@ msgstr "Semua trek"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr ""
@@ -1004,7 +1000,7 @@ msgstr ""
 msgid "Allow downloads"
 msgstr ""
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1043,12 +1039,12 @@ msgstr ""
 msgid "An error occurred loading the iTunes database"
 msgstr "Sebuah galat terjadi saat memuat basis data iTunes"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "Sebuah galat terjadi saat menulis metadata ke '%1'"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr ""
 
@@ -1056,7 +1052,7 @@ msgstr ""
 msgid "And:"
 msgstr "Dan:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr ""
 
@@ -1084,12 +1080,12 @@ msgstr "Tambahkan ke daftar-putar"
 msgid "Apply compression to prevent clipping"
 msgstr "Terapkan kompresi untuk mencegah clipping"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Apakah Anda yakin ingin menghapus prasetel \"%1\"?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Apakah Anda yakin ingin mengeset-ulang statistik lagu ini?"
 
@@ -1099,7 +1095,7 @@ msgid ""
 "the songs of your library?"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1108,7 +1104,7 @@ msgstr ""
 msgid "Artist"
 msgstr "Artis"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Info artis"
 
@@ -1181,7 +1177,7 @@ msgstr "Ukuran gambar rerata"
 msgid "BBC Podcasts"
 msgstr ""
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1202,7 +1198,7 @@ msgstr ""
 msgid "Background opacity"
 msgstr "Kelegapan latar belakang"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr ""
 
@@ -1234,11 +1230,11 @@ msgstr "Perilaku"
 msgid "Best"
 msgstr "Terbaik"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr ""
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Laju bit"
@@ -1299,11 +1295,11 @@ msgstr "Ramban..."
 msgid "Buffer duration"
 msgstr "Durasi Bufer"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr ""
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr ""
 
@@ -1323,7 +1319,7 @@ msgstr ""
 msgid "CD Drive"
 msgstr ""
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1331,7 +1327,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "Dukungan lembar CUE"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr ""
 
@@ -1381,15 +1377,15 @@ msgstr ""
 msgid "Check for new episodes"
 msgstr ""
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr ""
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Periksa pembaruan..."
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr ""
 
@@ -1401,7 +1397,7 @@ msgstr ""
 msgid "Choose a name for your smart playlist"
 msgstr "Pilih sebuah nama untuk daftar-putar cerdas Anda"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Pilih secara otomatis"
 
@@ -1455,7 +1451,7 @@ msgstr "Klasik"
 msgid "Cleaning up"
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Bersihkan"
@@ -1465,7 +1461,7 @@ msgid "Clear playlist"
 msgstr "Bersihkan daftar-putar"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1478,8 +1474,8 @@ msgstr "Galat Clementine"
 msgid "Clementine Orange"
 msgstr "Oranye Clementine"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Visualisasi Clementine"
 
@@ -1516,7 +1512,7 @@ msgid ""
 "an account</a>."
 msgstr ""
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1528,11 +1524,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr ""
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Penampil gambar Clementine"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr ""
@@ -1592,11 +1588,11 @@ msgstr "Tutup"
 msgid "Close playlist"
 msgstr ""
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Tutup visualisasi"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Menutup jendela ini akan membatalkan pengunduhan."
 
@@ -1628,7 +1624,7 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Komentar"
@@ -1641,18 +1637,13 @@ msgstr "Lengkapi tag secara otomatis"
 msgid "Complete tags automatically..."
 msgstr "Lengkapi tag secara otomatis..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Komposer"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr ""
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Konfigurasi Magnature..."
 
@@ -1664,7 +1655,7 @@ msgstr ""
 msgid "Configure Shortcuts"
 msgstr "Konfigurasi Pintasan"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr ""
 
@@ -1672,20 +1663,20 @@ msgstr ""
 msgid "Configure global search..."
 msgstr ""
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Konfigurasi pustaka..."
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr ""
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Konfigurasi..."
@@ -1694,7 +1685,7 @@ msgstr "Konfigurasi..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Sambungkan Wii Remote menggunakan tindakan aktif/nonaktif"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Sambungkan perangkat"
 
@@ -1708,17 +1699,17 @@ msgstr ""
 msgid "Connecting to %1..."
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr ""
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr ""
@@ -1755,12 +1746,12 @@ msgstr ""
 msgid "Copy to clipboard"
 msgstr ""
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Salin ke perangkat..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Salin ke pustaka..."
@@ -1769,7 +1760,7 @@ msgstr "Salin ke pustaka..."
 msgid "Copyright"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1782,12 +1773,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "Tidak dapat membuat elemen GStreamer \"%1\" - pastikan Anda memiliki semua plugin GStreamer yang dibutuhkan terpasang"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr ""
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr ""
 
@@ -1796,7 +1787,7 @@ msgstr ""
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr ""
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr ""
 
@@ -1804,19 +1795,25 @@ msgstr ""
 msgid "Could not log in to Last.fm. Please try again."
 msgstr ""
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr ""
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr ""
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr ""
 
@@ -1829,25 +1826,25 @@ msgstr ""
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr ""
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Tidak dapat menemukan muxer untuk %1, periksa apakah Anda memiliki plugin GStreamer yang benar terpasang"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Tidak dapat menemukan enkoder untuk %1, periksa apakah Anda memiliki plugin GStreamer yang benar terpasang"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Tidak dapat membuka berkas keluaran %1"
@@ -1869,31 +1866,31 @@ msgid "Country"
 msgstr ""
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Pengelola Sampul"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Sampul dari gambar tertanam"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Sampul dimuat secara otomatis dari %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Sampul tidak diset secara manual"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Sampul tidak diset"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Sampul diset dari %1"
@@ -1943,7 +1940,7 @@ msgstr "Setelan pesan ubahsuai"
 msgid "Custom..."
 msgstr "Ubahsuai..."
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr ""
 
@@ -1959,7 +1956,7 @@ msgstr ""
 msgid "Database"
 msgstr ""
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1970,15 +1967,15 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Tanggal dibuat"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Tanggal diubah"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "Hari"
 
@@ -2002,7 +1999,7 @@ msgstr "Kurangi volume"
 msgid "Default background image"
 msgstr ""
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr ""
@@ -2020,12 +2017,12 @@ msgstr "Tundaan diantara visualisasi"
 msgid "Delete"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr ""
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Hapus berkas"
 
@@ -2033,7 +2030,7 @@ msgstr "Hapus berkas"
 msgid "Delete from device..."
 msgstr "Hapus dari perangkat..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Hapus dari diska..."
@@ -2042,7 +2039,7 @@ msgstr "Hapus dari diska..."
 msgid "Delete played episodes"
 msgstr ""
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Hapus prasetel"
 
@@ -2066,11 +2063,11 @@ msgstr "Menghapus berkas"
 msgid "Depth"
 msgstr ""
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Buang antrean trek terpilih"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Buang antrean trek"
 
@@ -2087,7 +2084,7 @@ msgstr "Detail..."
 msgid "Detect"
 msgstr ""
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Perangkat"
 
@@ -2103,7 +2100,7 @@ msgstr "Nama perangkat"
 msgid "Device properties..."
 msgstr "Properti perangkat..."
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Perangkat"
 
@@ -2154,7 +2151,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2166,8 +2163,7 @@ msgid "Discontinuous transmission"
 msgstr "Transmisi putus-putus"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Opsi tampilan"
 
@@ -2179,13 +2175,13 @@ msgstr "Tampilkan tampilan-pada-layar"
 msgid "Do a full library rescan"
 msgstr "Lakukan pemindaian ulang pustaka menyeluruh"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr ""
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr ""
 
@@ -2197,7 +2193,7 @@ msgstr "Jangan konversi musik apapun"
 msgid "Do not overwrite"
 msgstr ""
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2225,7 +2221,7 @@ msgstr ""
 msgid "Don't shuffle"
 msgstr "Jangan karau"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Jangan berhenti!"
@@ -2247,7 +2243,7 @@ msgstr ""
 msgid "Double clicking a song will..."
 msgstr "Klik ganda pada lagu akan..."
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2257,7 +2253,7 @@ msgstr ""
 msgid "Download Clementine Remote for Android"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Direktori unduh"
 
@@ -2273,8 +2269,8 @@ msgstr "Anggota unduh"
 msgid "Download new episodes automatically"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr ""
 
@@ -2282,25 +2278,25 @@ msgstr ""
 msgid "Download settings"
 msgstr ""
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Unduh album ini"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr ""
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Mengunduh direktori Icecast"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Mengunduh katalog Magnatune"
 
@@ -2320,7 +2316,7 @@ msgstr ""
 msgid "Dubstep"
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr ""
 
@@ -2356,7 +2352,7 @@ msgstr "Miks acak dinamis"
 msgid "Edit smart playlist..."
 msgstr "Sunting daftar-putar cerdas..."
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Sunting tag \"%1\"..."
@@ -2436,7 +2432,7 @@ msgstr "Kualitas mesin enkode"
 msgid "Encoding mode"
 msgstr "Mode enkode"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr ""
@@ -2486,7 +2482,7 @@ msgstr ""
 msgid "Enter search terms here"
 msgstr "Masukkan lema pencarian di sini"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr ""
@@ -2503,7 +2499,7 @@ msgstr ""
 msgid "Entire collection"
 msgstr "Semua koleksi"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr ""
 
@@ -2519,9 +2515,9 @@ msgstr "Setara dengan --log-level *: 1"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Setara dengan --log-level *: 3"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Galat"
 
@@ -2537,27 +2533,27 @@ msgstr "Galat menyalin lagu"
 msgid "Error deleting songs"
 msgstr "Galat menghapus lagu"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr ""
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Galat memuat %1"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Galat memuat daftar-putar di.fm"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Galat memroses %1: %2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Galat saat memuat CD audio"
 
@@ -2626,11 +2622,11 @@ msgstr ""
 msgid "Export embedded covers"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr ""
@@ -2643,7 +2639,7 @@ msgstr ""
 msgid "F9"
 msgstr ""
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2667,8 +2663,12 @@ msgstr "Melesap"
 msgid "Fading duration"
 msgstr "Durasi lesap"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
+msgstr ""
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
 msgstr ""
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
@@ -2707,14 +2707,19 @@ msgstr ""
 msgid "Failed to parse the XML for this RSS feed"
 msgstr ""
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr ""
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr ""
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr ""
@@ -2744,11 +2749,11 @@ msgstr "Ambil secara otomatis"
 msgid "Fetch completed"
 msgstr "Pengambilan selesai"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr ""
 
@@ -2756,8 +2761,8 @@ msgstr ""
 msgid "Fetching cover error"
 msgstr "Galat pengambilan sampul"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr ""
 
@@ -2769,11 +2774,11 @@ msgstr "Ekstensi berkas"
 msgid "File formats"
 msgstr "Format berkas"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Nama berkas"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Nama berkas (tanpa jalur)"
 
@@ -2781,11 +2786,11 @@ msgstr "Nama berkas (tanpa jalur)"
 msgid "File paths"
 msgstr ""
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Ukuran berkas"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2799,7 +2804,7 @@ msgstr "Nama berkas"
 msgid "Filename Preview"
 msgstr ""
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Berkas"
 
@@ -2852,7 +2857,7 @@ msgstr "Paksa enkode mono"
 msgid "Forget device"
 msgstr "Lupakan perangkat"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr ""
@@ -2866,7 +2871,7 @@ msgstr "Melupakan perangkat akan membuangnya dari daftar ini dan Clementine haru
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2898,7 +2903,7 @@ msgid "Format"
 msgstr "Format"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Lajubingkai"
 
@@ -2906,11 +2911,11 @@ msgstr "Lajubingkai"
 msgid "Frames per buffer"
 msgstr "Bingkai per bufer"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr ""
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr ""
 
@@ -2942,7 +2947,7 @@ msgstr ""
 msgid "General settings"
 msgstr "Setelan umum"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2955,14 +2960,14 @@ msgstr ""
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Mendapatkan saluran"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr ""
 
@@ -3036,7 +3041,7 @@ msgstr "Grup berdasarkan Genre/Album"
 msgid "Group by Genre/Artist/Album"
 msgstr "Grup berdasarkan Genre/Artis/Album"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3054,7 +3059,7 @@ msgstr ""
 msgid "HTML page did not contain any RSS feeds"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr ""
@@ -3063,7 +3068,7 @@ msgstr ""
 msgid "HTTP proxy"
 msgstr "Proxy HTTP"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr ""
 
@@ -3084,14 +3089,10 @@ msgid "High"
 msgstr "Tinggi"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Tinggi (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Tinggi (1024x1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3101,15 +3102,15 @@ msgstr ""
 msgid "Hip-hop"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "Jam"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Hypnotoad"
 
@@ -3125,7 +3126,7 @@ msgstr ""
 msgid "Icon"
 msgstr "Ikon"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Ikon di atas"
 
@@ -3146,7 +3147,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3197,15 +3198,15 @@ msgstr "Sertakan sampul album di dalam pemberitahuan"
 msgid "Include all songs"
 msgstr "Sertakan semua lagu"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr ""
 
@@ -3221,7 +3222,7 @@ msgstr ""
 msgid "Increase volume"
 msgstr "Naikkan volume"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr ""
@@ -3238,16 +3239,16 @@ msgstr ""
 msgid "Insert..."
 msgstr "Sisipkan..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr ""
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr ""
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Internet"
 
@@ -3260,13 +3261,17 @@ msgstr ""
 msgid "Intro tracks"
 msgstr ""
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr ""
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Format tidak valid"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3276,7 +3281,7 @@ msgstr ""
 msgid "It was stopped from somewhere else"
 msgstr ""
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3366,7 +3371,7 @@ msgstr ""
 msgid "Large album cover (no details)"
 msgstr ""
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Bilah sisi besar"
 
@@ -3374,7 +3379,7 @@ msgstr "Bilah sisi besar"
 msgid "Last played"
 msgstr "Terakhir diputar"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr ""
@@ -3387,15 +3392,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr ""
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Jumlah pemutaran Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Tag Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Wiki Last.fm"
 
@@ -3411,7 +3416,7 @@ msgstr "Trek favorit tersedikit"
 msgid "Left"
 msgstr ""
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Durasi"
@@ -3426,7 +3431,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Pustaka"
@@ -3435,7 +3440,7 @@ msgstr "Pustaka"
 msgid "Library advanced grouping"
 msgstr "Pengelompokan pustaka lanjutan"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Pemberitahuan pemindaian ulang pustaka"
 
@@ -3525,16 +3530,16 @@ msgstr "Memuat lagu"
 msgid "Loading stream"
 msgstr "Memuat strim"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Memuat trek"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Memuat info trek"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3546,7 +3551,7 @@ msgstr "Muat berkas/URL, menggantikan daftar-putar saat ini"
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3580,14 +3585,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr ""
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Rendah (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Rendah (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3611,11 +3612,11 @@ msgstr ""
 msgid "Lyrics from the file's tags"
 msgstr ""
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr ""
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3628,11 +3629,11 @@ msgstr ""
 msgid "MP3 96k"
 msgstr "MP3 96k"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3653,7 +3654,7 @@ msgstr "Pengunduhan Magnatune telah selesai"
 msgid "Main profile (MAIN)"
 msgstr "Profil utama (MAIN)"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr ""
 
@@ -3679,12 +3680,12 @@ msgstr ""
 msgid "Manufacturer"
 msgstr "Produsen"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr ""
 
@@ -3705,14 +3706,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr ""
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Sedang (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Sedang (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3730,11 +3727,11 @@ msgstr "Lajubit minimum"
 msgid "Minimum buffer fill"
 msgstr ""
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr ""
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "Kehilangan prasetel projectM"
 
@@ -3746,7 +3743,7 @@ msgstr "Model"
 msgid "Monitor the library for changes"
 msgstr "Monitor perubahan pustaka"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr ""
 
@@ -3754,15 +3751,15 @@ msgstr ""
 msgid "Mono playback"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "Bulan"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr ""
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr ""
@@ -3779,11 +3776,11 @@ msgstr "Paling sering diputar"
 msgid "Most popular of all time"
 msgstr ""
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Titik kait"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Titik kait"
 
@@ -3792,7 +3789,7 @@ msgstr "Titik kait"
 msgid "Move down"
 msgstr "Pindah turun"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Pindah ke pustaka..."
 
@@ -3801,7 +3798,7 @@ msgstr "Pindah ke pustaka..."
 msgid "Move up"
 msgstr "Pindah naik"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr ""
 
@@ -3818,7 +3815,7 @@ msgstr ""
 msgid "Mute"
 msgstr "Bisu"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Nama"
@@ -3848,7 +3845,7 @@ msgstr ""
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr ""
 
@@ -3859,7 +3856,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr ""
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Tidak Pernah"
 
@@ -3872,6 +3869,10 @@ msgstr "Tidak pernah diputar"
 msgid "Never start playing"
 msgstr "Jangan mulai memutar"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr ""
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr ""
@@ -3882,7 +3883,7 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Daftar-putar baru"
 
@@ -3898,7 +3899,7 @@ msgstr "Lagu baru"
 msgid "New tracks will be added automatically."
 msgstr "Trek baru akan ditambahkan secara otomatis."
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr ""
 
@@ -3935,7 +3936,7 @@ msgstr "Tidak ada penganalisis"
 msgid "No background image"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr ""
 
@@ -3968,11 +3969,11 @@ msgstr "Tanpa blok pendek"
 msgid "None"
 msgstr "Nihil"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Tidak satu pun dari lagu yang dipilih cocok untuk disalin ke perangkat"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr ""
 
@@ -4009,7 +4010,7 @@ msgstr "Tipe notifikasi"
 msgid "Notifications"
 msgstr "Notifikasi"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Sekarang Diputar"
 
@@ -4033,23 +4034,23 @@ msgstr ""
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr ""
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr ""
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg Flac"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr ""
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4093,13 +4094,13 @@ msgstr "Hanya tampilkan yang pertama"
 msgid "Opacity"
 msgstr ""
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Buka %1 di peramban"
@@ -4116,7 +4117,7 @@ msgstr ""
 msgid "Open OPML file..."
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr ""
 
@@ -4128,7 +4129,7 @@ msgstr "Buka perangkat"
 msgid "Open file..."
 msgstr ""
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr ""
 
@@ -4143,11 +4144,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr ""
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr ""
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr ""
 
@@ -4179,7 +4180,7 @@ msgstr ""
 msgid "Organise Files"
 msgstr "Atur Berkas"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Atur berkas..."
 
@@ -4187,7 +4188,7 @@ msgstr "Atur berkas..."
 msgid "Organising files"
 msgstr "Mengatur berkas"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Tag asli"
 
@@ -4250,12 +4251,12 @@ msgstr ""
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr ""
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr ""
 
@@ -4264,15 +4265,15 @@ msgid "Party"
 msgstr "Pesta"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Sandi"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Jeda"
 
@@ -4284,7 +4285,7 @@ msgstr "Jeda pemutaran"
 msgid "Paused"
 msgstr "Jeda"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4303,13 +4304,13 @@ msgstr ""
 msgid "Pixel"
 msgstr ""
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Bilah sisi polos"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Putar"
@@ -4322,7 +4323,7 @@ msgstr ""
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr ""
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Jumlah putar"
 
@@ -4339,23 +4340,23 @@ msgstr "Putar jika berhenti, jeda jika berputar"
 msgid "Play if there is nothing already playing"
 msgstr "Putar jika tidak ada yang sedang diputar"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr ""
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr ""
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr ""
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr ""
 
@@ -4389,14 +4390,14 @@ msgstr ""
 msgid "Playing music on another device"
 msgstr ""
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr ""
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr ""
 
@@ -4413,7 +4414,7 @@ msgstr "Opsi daftar-putar"
 msgid "Playlist type"
 msgstr "Tipe daftar-putar"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr ""
 
@@ -4444,13 +4445,13 @@ msgstr ""
 msgid "Podcast Information"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr ""
@@ -4526,7 +4527,7 @@ msgstr "Tekan kombinasi tombol untuk menggunakan"
 msgid "Press a key"
 msgstr "Tekan tombol"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Tekan kombinasi tombol untuk menggunakan %1..."
@@ -4609,11 +4610,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr ""
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr ""
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Meminta perangkat..."
@@ -4622,12 +4618,12 @@ msgstr "Meminta perangkat..."
 msgid "Queue Manager"
 msgstr "Pengelola antrean"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Antre trek terpilih"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Antre trek"
 
@@ -4643,7 +4639,7 @@ msgstr "Radio (kenyaringan sama untuk semua trek)"
 msgid "RadioBrowser"
 msgstr ""
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Hujan"
 
@@ -4652,11 +4648,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr ""
 
@@ -4688,43 +4684,43 @@ msgstr "Nilai lagu saat ini 4 bintang"
 msgid "Rate the current song 5 stars"
 msgstr "Nilai lagu saat ini 5 bintang"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Peringkat"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Benar-benar membatalkan?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr ""
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr ""
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Segarkan katalog"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Segarkan saluran"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Segarkan daftar stasiun"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Segarkan strim"
 
@@ -4855,7 +4851,7 @@ msgstr ""
 msgid "Reset"
 msgstr "Setel-ulang"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Setel-ulang jumlah putar"
 
@@ -4892,7 +4888,7 @@ msgstr ""
 msgid "Rip"
 msgstr ""
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr ""
 
@@ -4916,7 +4912,7 @@ msgstr ""
 msgid "S16LE (16-bit)"
 msgstr ""
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr ""
 
@@ -4924,10 +4920,8 @@ msgstr ""
 msgid "SOCKS proxy"
 msgstr "Proxy SOCKS"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
 #: devices/deviceview.cpp:200
@@ -4938,7 +4932,7 @@ msgstr "Secara aman melepas perangkat"
 msgid "Safely remove the device after copying"
 msgstr "Secara aman melepas perangkat setelah menyalin"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4964,7 +4958,7 @@ msgstr "Simpan sampul ke diska..."
 msgid "Save current grouping"
 msgstr ""
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Simpan gambar"
 
@@ -4973,7 +4967,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr ""
@@ -4982,7 +4976,7 @@ msgstr ""
 msgid "Save playlist..."
 msgstr "Simpan daftar-putar..."
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Simpan prasetel"
 
@@ -5002,15 +4996,15 @@ msgstr "Simpan strim ini di tab Internet"
 msgid "Saved Grouping Manager"
 msgstr ""
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr ""
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr ""
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Menyimpan trek"
 
@@ -5022,7 +5016,7 @@ msgstr "Profil laju sampel terukur (LST)"
 msgid "Scale size"
 msgstr ""
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Nilai"
 
@@ -5038,13 +5032,13 @@ msgstr ""
 msgid "Seafile"
 msgstr ""
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Cari"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr ""
@@ -5061,7 +5055,7 @@ msgstr "Cari stasiun Icecast"
 msgid "Search Jamendo"
 msgstr "Cari Jamendo"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Cari Magnatune"
 
@@ -5069,7 +5063,7 @@ msgstr "Cari Magnatune"
 msgid "Search Plex"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr ""
 
@@ -5077,7 +5071,7 @@ msgstr ""
 msgid "Search automatically"
 msgstr ""
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr ""
 
@@ -5090,7 +5084,7 @@ msgstr "Cari sampul album..."
 msgid "Search for anything"
 msgstr ""
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr ""
 
@@ -5110,7 +5104,7 @@ msgstr "Mode pencarian"
 msgid "Search options"
 msgstr "Opsi pencarian"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr ""
@@ -5184,7 +5178,7 @@ msgstr ""
 msgid "Select visualizations"
 msgstr "Pilih visualisasi"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Pilih visualisasi..."
 
@@ -5204,7 +5198,7 @@ msgstr ""
 msgid "Sending songs to a remote"
 msgstr ""
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Nomor seri"
 
@@ -5213,17 +5207,17 @@ msgstr "Nomor seri"
 msgid "Server"
 msgstr ""
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr ""
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr ""
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Tetapkan %1 ke \"%2\"..."
@@ -5262,7 +5256,7 @@ msgstr ""
 msgid "Shortcut"
 msgstr "Pintasan"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5317,7 +5311,7 @@ msgstr "Tampilkan OSD cantik"
 msgid "Show above status bar"
 msgstr "Tampilkan di atas bilah status"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Tampilkan semua lagu"
 
@@ -5333,16 +5327,16 @@ msgstr "Tampilkan sampul di pustaka"
 msgid "Show dividers"
 msgstr "Tampilkan pembagi"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Tampilkan ukuran penuh..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Tampilkan di peramban berkas..."
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr ""
 
@@ -5350,15 +5344,15 @@ msgstr ""
 msgid "Show in various artists"
 msgstr "Tampilkan di artis beragam"
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr ""
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Tampilkan hanya duplikat"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Tampilkan hanya tidak bertag"
 
@@ -5453,7 +5447,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Lewati mundur di dalam daftar-putar"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Lewati hitungan"
 
@@ -5465,7 +5459,7 @@ msgstr ""
 msgid "Skip forwards in playlist"
 msgstr "Lewati maju di dalam daftar-putar"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr ""
 
@@ -5473,7 +5467,7 @@ msgstr ""
 msgid "Skip to the next album"
 msgstr ""
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr ""
 
@@ -5481,7 +5475,7 @@ msgstr ""
 msgid "Small album cover"
 msgstr "Sampul album kecil"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Bilah sisi kecil"
 
@@ -5513,7 +5507,7 @@ msgstr "Informasi Lagu"
 msgid "Song Metadata"
 msgstr ""
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Info lagu"
 
@@ -5549,7 +5543,7 @@ msgstr "Mengurutkan"
 msgid "Soundtrack"
 msgstr ""
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr ""
 
@@ -5566,11 +5560,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Standar"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr ""
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr ""
 
@@ -5578,16 +5572,16 @@ msgstr ""
 msgid "Start the playlist currently playing"
 msgstr "Mulai daftar-putar yang diputar saat ini"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Mulai transkode"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Memulai %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Memulai..."
 
@@ -5608,7 +5602,7 @@ msgstr ""
 msgid "Stop after every track"
 msgstr ""
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Berhenti setelah trek ini"
 
@@ -5637,7 +5631,7 @@ msgstr ""
 msgid "Stopped"
 msgstr "Berhenti"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Strim"
 
@@ -5645,7 +5639,11 @@ msgstr "Strim"
 msgid "Stream Details"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr ""
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5659,8 +5657,8 @@ msgstr "Anggota strim"
 msgid "Subscribers"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr ""
 
@@ -5668,16 +5666,16 @@ msgstr ""
 msgid "Success!"
 msgstr ""
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "Berhasil menulis %1"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Tag yang disarankan"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr ""
 
@@ -5687,14 +5685,10 @@ msgid "Summary"
 msgstr "Ringkasan"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Sangat tinggi (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr ""
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5704,11 +5698,11 @@ msgstr "Format yang didukung"
 msgid "Synchronize statistics to files now"
 msgstr ""
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr ""
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "Tab di puncak"
 
@@ -5732,37 +5726,37 @@ msgstr "Opsi teks"
 msgid "Thanks to"
 msgstr "Terima kasih kepada"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr ""
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr ""
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "Perintah \"%1\" tidak dapat dimulai."
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr ""
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr ""
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr ""
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr ""
 
@@ -5770,12 +5764,12 @@ msgstr ""
 msgid "The album cover of the currently playing song"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Direktori %1 tidak valid"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr ""
 
@@ -5825,13 +5819,13 @@ msgstr "Situs yang Anda minta tidak ada!"
 msgid "The site you requested is not an image!"
 msgstr "Situs yang Anda minta bukan sebuah gambar!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr ""
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5851,7 +5845,7 @@ msgstr ""
 msgid "There was a problem communicating with gpodder.net"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Ada masalah pengambilan metadata dari Magnatune"
 
@@ -5877,7 +5871,7 @@ msgid ""
 "continue?"
 msgstr "Berkas-berkas ini akan dihapus dari perangkat, apakah Anda yakin ingin melanjutkan?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5901,7 +5895,7 @@ msgstr ""
 msgid "Third level"
 msgstr "Level ketiga"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Album ini tidak tersedia dalam format yang diminta"
 
@@ -5909,7 +5903,7 @@ msgstr "Album ini tidak tersedia dalam format yang diminta"
 msgid "This can be changed later through the preferences"
 msgstr ""
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr ""
 
@@ -5923,20 +5917,20 @@ msgstr "Perangkat ini harus tersambung dan dibuka sebelum Clementine dapat melih
 msgid "This device supports the following file formats:"
 msgstr "Perangkat ini mendukung format berkas berikut:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "Perangkat ini tidak akan bekerja dengan baik"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Ini adalah perangkat MTP, tetapi Anda mengompilasi Clementine tanpa dukungan libmtp."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Ini adalah iPod, tetapi Anda mengompilasi Clementine tanpa dukungan libgpod."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5946,12 +5940,17 @@ msgstr "Ini adalah pertama kalinya Anda menyambungkan perangkat ini.  Clementine
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr ""
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr ""
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Tipe perangkat ini tidak didukung: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr ""
 
@@ -5959,7 +5958,7 @@ msgstr ""
 msgid "Time step"
 msgstr ""
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5973,11 +5972,11 @@ msgstr "Hari Ini"
 msgid "Toggle Pretty OSD"
 msgstr "Jungkit Pretty OSD"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Jungkit layar penuh"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Jungkit status antrean"
 
@@ -5997,7 +5996,7 @@ msgstr ""
 msgid "Too many redirects"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr ""
 
@@ -6017,7 +6016,7 @@ msgstr "Total permintaan jaringan yang dibuat"
 msgid "Trac&k"
 msgstr ""
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Trek"
@@ -6034,7 +6033,7 @@ msgstr ""
 msgid "Transcoding"
 msgstr "Transkode"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Transkode berkas %1 menggunakan %2 thread"
@@ -6048,7 +6047,7 @@ msgstr "Opsi transkode"
 msgid "Transcoding options - %1"
 msgstr ""
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6066,7 +6065,7 @@ msgstr "Turbin"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr ""
 
@@ -6078,7 +6077,7 @@ msgstr "Matikan"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6088,7 +6087,7 @@ msgstr ""
 msgid "Two loop searching method"
 msgstr ""
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "URI"
 
@@ -6104,7 +6103,7 @@ msgstr ""
 msgid "URL(s)"
 msgstr "URL"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr ""
 
@@ -6117,17 +6116,17 @@ msgstr "Pita ultra lebar (UWB)"
 msgid "Unable to connect"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Tidak dapat mengunduh %1 (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Tidak diketahui"
 
@@ -6144,7 +6143,7 @@ msgid "Unknown error"
 msgstr "Galat tidak diketahui"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr ""
@@ -6153,20 +6152,20 @@ msgstr ""
 msgid "Unset cover"
 msgstr "Tak set sampul"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr ""
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr ""
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr ""
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr ""
 
@@ -6178,7 +6177,7 @@ msgstr "Perbarui perubahan folder pustaka "
 msgid "Update the library when Clementine starts"
 msgstr "Perbarui pustaka ketika memulai Clementine"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr ""
 
@@ -6186,7 +6185,7 @@ msgstr ""
 msgid "Updating"
 msgstr ""
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Memperbarui %1"
@@ -6196,7 +6195,7 @@ msgstr "Memperbarui %1"
 msgid "Updating %1%..."
 msgstr "Memperbarui %1%..."
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Memperbarui pustaka"
 
@@ -6219,10 +6218,6 @@ msgstr ""
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Gunakan metadata Replay Gain jika tersedia"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr ""
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6289,7 +6284,7 @@ msgid "User interface"
 msgstr ""
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6304,7 +6299,7 @@ msgstr "Menggunakan menu untuk menambah lagu akan..."
 msgid "VBR MP3"
 msgstr "VBR MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr ""
 
@@ -6313,11 +6308,11 @@ msgid "Variable bit rate"
 msgstr "Laju bit beragam"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Artis beraga"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr ""
 
@@ -6383,11 +6378,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr ""
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "Wav"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr ""
 
@@ -6395,7 +6390,7 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "Mingguan"
 
@@ -6509,7 +6504,7 @@ msgstr "Windows Media 40k"
 msgid "Windows Media 64k"
 msgstr ""
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "Windows Media audio"
 
@@ -6527,7 +6522,7 @@ msgid ""
 "well?"
 msgstr ""
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Apakah Anda ingin menjalankan pemindaian ulang menyeluruh sekarang?"
 
@@ -6539,11 +6534,11 @@ msgstr ""
 msgid "Write metadata"
 msgstr ""
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6555,11 +6550,11 @@ msgstr "Tahun"
 msgid "Year - Album"
 msgstr "Tahun - Album"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "Tahun"
 
@@ -6621,7 +6616,7 @@ msgstr "Anda dapat menggunakan Wii Remote sebagai pengendali rajuh untuk Clement
 msgid "You do not have an active subscription"
 msgstr ""
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Anda menyukai trek ini"
 
@@ -6636,7 +6631,7 @@ msgstr ""
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Anda perlu memulai ulang Clementine jika Anda mengubah bahasa."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr ""
 
@@ -6677,16 +6672,16 @@ msgstr "Pustaka Anda kosong!"
 msgid "Your radio streams"
 msgstr "Strim radio Anda"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Scrobble Anda: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Z-A"
 
@@ -6700,7 +6695,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "tambahkan %n lagu"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "setelah"
 
@@ -6716,19 +6711,19 @@ msgstr "dan"
 msgid "automatic"
 msgstr "otomatis"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "sebelum"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "antara"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "terbesar dulu"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "bpm"
 
@@ -6738,7 +6733,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "mengandung"
 
@@ -6753,7 +6748,7 @@ msgstr "nonfungsi"
 msgid "disc %1"
 msgstr "cakram %1"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "tidak mengandung"
 
@@ -6761,15 +6756,15 @@ msgstr "tidak mengandung"
 msgid "dump"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "berakhir dengan"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "sama"
 
@@ -6781,7 +6776,7 @@ msgstr ""
 msgid "gpodder.net directory"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "lebih besar dari"
 
@@ -6789,19 +6784,19 @@ msgstr "lebih besar dari"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "di yang terakhir"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "kbps"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "kurang dari"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "terpanjang dulu"
 
@@ -6811,31 +6806,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "terbaru dulu"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "tidak sama"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "tidak di yang terakhir"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "tidak pada"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "terlama dulu"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "pada"
 
@@ -6861,7 +6856,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "buang %n lagu"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "terpendek dulu"
 
@@ -6869,7 +6864,7 @@ msgstr "terpendek dulu"
 msgid "shuffle songs"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "terkecil dulu"
 
@@ -6877,7 +6872,7 @@ msgstr "terkecil dulu"
 msgid "sort songs"
 msgstr ""
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "dimulai dengan"
 

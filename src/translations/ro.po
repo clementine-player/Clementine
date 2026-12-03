@@ -117,13 +117,13 @@ msgstr "%1 (neconectat)"
 msgid "%1 albums"
 msgstr "%1 albume"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr "%1 nu poate reda această piesă: %2"
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr "%1 nu a putut reda această piesă"
@@ -144,41 +144,37 @@ msgstr "%1 zile"
 msgid "%1 days ago"
 msgstr "%1 zile în urmă"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr "%1 nu a permis redarea de către %2"
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr "%1 nu s-a asociat așa cum o fac receptoarele AirPlay"
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr "%1 nu și-a putut dovedi identitate"
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr "%1 nu a specificat unde să se trimită fișierul audio"
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr "%1 nu a afișat un cod PIN pentru asociere cu (HTTP %2)"
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr "%1 nu mai recunoaște Clementine, iar reasocierea a eșuat"
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -189,7 +185,7 @@ msgstr "%1 primește muzica de la Clementine prin controlul la distanță de re�
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -201,7 +197,7 @@ msgstr "%1 primește muzica de la Clementine prin controlul la distanță de re�
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -212,19 +208,19 @@ msgstr "%1 primește muzica de la Clementine prin controlul la distanță de re�
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr "%1 primește muzica de la Clementine prin controlul la distanță de rețea, care permite conexiuni doar din rețeaua locală, iar %1 nu se află în aceasta."
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr "%1 este ocupat cu asocierea cu un alt emițător AirPlay"
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr "%1 nu acceptă emițători AirPlay noi"
@@ -234,7 +230,7 @@ msgstr "%1 nu acceptă emițători AirPlay noi"
 msgid "%1 on %2"
 msgstr "%1 în %2"
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr "%1 nu acceptă decât fluxuri audio criptate AirPlay 1, pe care Clementine nu le poate trimite"
@@ -244,7 +240,7 @@ msgstr "%1 nu acceptă decât fluxuri audio criptate AirPlay 1, pe care Clementi
 msgid "%1 playlists (%2)"
 msgstr "%1 liste de redare (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr "%1 a refuzat %2 (HTTP %3)"
@@ -254,34 +250,34 @@ msgstr "%1 a refuzat %2 (HTTP %3)"
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr "%1 a refuzat autentificarea. Încercați să vă deconectați și să vă autentificați din nou."
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr "%1 a refuzat asocierea"
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr "%1 a refuzat asocierea (HTTP %2). Este configurat să permită AirPlay de la oricine din rețea?"
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr "%1 a refuzat asocierea (HTTP %2, eroarea %3)"
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr "%1 a refuzat asocierea după prea multe încercări"
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr "%1 a refuzat asocierea după prea multe încercări. Încercați din nou în %2 secunde."
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr "%1 a refuzat inițierea unei sesiuni (HTTP %2)"
@@ -313,7 +309,7 @@ msgstr "%1 melodii găsite"
 msgid "%1 songs found (showing %2)"
 msgstr "%1 melodii găsite (se afișează %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 piese"
@@ -337,7 +333,7 @@ msgstr "%1  %2\nAcest calculator este %3"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr "%1. Permiteți-i accesul, apoi redați din nou."
@@ -348,22 +344,22 @@ msgstr "%1. Permiteți-i accesul, apoi redați din nou."
 msgid "%1: Wiimotedev module"
 msgstr "%1: modul Wiimotedev"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "%L1 alți ascultători"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr "%L1 selectată din"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "%L1 redări în total"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 piese"
@@ -372,19 +368,19 @@ msgstr "%L1 piese"
 msgid "%filename%"
 msgstr "%filename%"
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "%n eșuat"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "%n finalizat"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -499,7 +495,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 zi"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 piesă"
 
@@ -570,7 +566,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr "<html><head/><body><p>Această opțiune va scrie evaluările și statisticile melodiilor în etichetele fișierelor pentru toate melodiile din biblioteca ta.</p><p>Această opțiune nu este necesară dacă opțiunea „Salvează evaluările și statisticile în etichetele fișierelor” a fost activată în permanență.</p></body></html>"
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -612,7 +608,7 @@ msgstr "O melodie va fi inclusă în lista de redare dacă îndeplinește aceste
 msgid "A&utomatic"
 msgstr "A&utomat"
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "A-Z"
 
@@ -632,7 +628,7 @@ msgstr "AAC 32k"
 msgid "AAC 64k"
 msgstr "AAC 64k"
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -640,7 +636,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "GLORIE HYPNOTOADULUI"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr "Renunță"
 
@@ -712,7 +708,7 @@ msgstr "Adaugă alt flux..."
 msgid "Add directory..."
 msgstr "Adăugare director..."
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr "Adaugă fișier"
 
@@ -728,7 +724,7 @@ msgstr "Adaugă fișiere în transcodificator"
 msgid "Add file..."
 msgstr "Adaugă fișier..."
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Adaugă fișiere pentru transcodificare"
 
@@ -736,8 +732,8 @@ msgstr "Adaugă fișiere pentru transcodificare"
 msgid "Add files..."
 msgstr "Adaugă fișiere…"
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Adăugare dosar"
 
@@ -761,7 +757,7 @@ msgstr "Adaugă dosar nou..."
 msgid "Add podcast"
 msgstr "Adaugă podcast"
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr "Adaugă podcast..."
 
@@ -841,7 +837,7 @@ msgstr "Adaugă eticheta anului melodiei"
 msgid "Add stream..."
 msgstr "Adaugă flux..."
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Adaugă la altă listă de redare"
 
@@ -854,7 +850,7 @@ msgstr "Adaugă în lista de redare"
 msgid "Add to the queue"
 msgstr "Adaugă la coadă"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr "Adaugă la posturile tale de radio"
 
@@ -899,15 +895,15 @@ msgstr "După "
 msgid "After copying..."
 msgstr "După copiere..."
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr "Codul PIN AirPlay"
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr "Parola AirPlay"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -920,7 +916,7 @@ msgstr "Album"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Album (intensitate sunet ideală pentru toate piesele)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -943,7 +939,7 @@ msgstr "Albume fără coperți"
 msgid "All"
 msgstr "Toate"
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Toate fișierele (*)"
 
@@ -984,7 +980,7 @@ msgstr "Toate pistele"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr "Permiteți ca %1 de pe %2 să redea acolo"
@@ -997,7 +993,7 @@ msgstr "Permite unui client să descarce muzică de la acest calculator."
 msgid "Allow downloads"
 msgstr "Permite descărcările"
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1036,12 +1032,12 @@ msgstr "Ambient"
 msgid "An error occurred loading the iTunes database"
 msgstr "A apărut o eroare la încărcarea bazei de date iTunes"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "A apărut o eroare la scrierea metadatelor în „%1”"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr "A apărut o eroare neașteptată."
 
@@ -1049,7 +1045,7 @@ msgstr "A apărut o eroare neașteptată."
 msgid "And:"
 msgstr "Și:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr "Furios"
 
@@ -1077,12 +1073,12 @@ msgstr "Adăuga în lista de redare"
 msgid "Apply compression to prevent clipping"
 msgstr "Aplică comprimarea pentru a preveni tăierea"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Sunteți sigur că doriți să ștergeți preconfigurarea „%1”?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Sigur doriți să reinițializați statisticile acestei melodii?"
 
@@ -1092,7 +1088,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Sunteți sigur că doriți să scrieți statisticile melodiilor în fișierele acestora pentru toate melodiile din biblioteca dvs.?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1101,7 +1097,7 @@ msgstr "Sunteți sigur că doriți să scrieți statisticile melodiilor în fiș
 msgid "Artist"
 msgstr "Artist"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Informații artist"
 
@@ -1174,7 +1170,7 @@ msgstr "Dimensiunea medie a imaginii"
 msgid "BBC Podcasts"
 msgstr "Podcasturi BBC"
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1195,7 +1191,7 @@ msgstr "Imagine de fundal"
 msgid "Background opacity"
 msgstr "Opacitate fundal"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr "Efectuează copierea de rezervă a bazei de date"
 
@@ -1227,11 +1223,11 @@ msgstr "Comportament"
 msgid "Best"
 msgstr "Optim"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr "Biografie"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Rată de biți"
@@ -1292,11 +1288,11 @@ msgstr "Navighează..."
 msgid "Buffer duration"
 msgstr "Durată memorie tampon"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr "Se preîncarcă"
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr "Se creează indexul Seafile..."
 
@@ -1316,7 +1312,7 @@ msgstr "Podcasturi CBC"
 msgid "CD Drive"
 msgstr "Unitate CD"
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1324,7 +1320,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "Suport fișă CUE"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr "Anulează descărcarea"
 
@@ -1374,15 +1370,15 @@ msgstr "Canale"
 msgid "Check for new episodes"
 msgstr "Verifică dacă au apărut episoade noi"
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr "Verifică dacă sunt disponibile actualizări"
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Verifică după actualizări..."
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr "Se verifică modificările din Google Drive..."
 
@@ -1394,7 +1390,7 @@ msgstr "Chillout"
 msgid "Choose a name for your smart playlist"
 msgstr "Alegeți un nume pentru lista de redare inteligentă"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Alege automat"
 
@@ -1448,7 +1444,7 @@ msgstr "Clasic"
 msgid "Cleaning up"
 msgstr "Se curăță"
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Curăță"
@@ -1458,7 +1454,7 @@ msgid "Clear playlist"
 msgstr "Curăță lista de redare"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1471,8 +1467,8 @@ msgstr "Eroare Clementine"
 msgid "Clementine Orange"
 msgstr "Clementine portocaliu"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Vizualizare Clementine"
 
@@ -1509,7 +1505,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine poate sincroniza lista ta de abonamente cu celelalte calculatoare și aplicații de podcasturi pe care le ai.  <a href=\"https://gpodder.net/register/\">Creează un cont</a>."
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1521,11 +1517,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr "Clementine s-a blocat sau s-a închis brusc ultima dată când a fost pornită. Trimiteți un raport de eroare dezvoltatorilor, pentru ca aceștia să poată remedia problema?"
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Vizualizator de imagini Clementine"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr "Clementine pe %1"
@@ -1585,11 +1581,11 @@ msgstr "Închide"
 msgid "Close playlist"
 msgstr "Închide lista de redare"
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Închide vizualizarea"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Închiderea acestei ferestre va anula descărcarea."
 
@@ -1621,7 +1617,7 @@ msgstr "Listă de cuvinte prefix care trebuie ignorate la sortare, separate prin
 msgid "Command"
 msgstr "Comandă"
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Comentariu"
@@ -1634,18 +1630,13 @@ msgstr "Completează etichetele automat"
 msgid "Complete tags automatically..."
 msgstr "Completează etichetele automat..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Compozitor"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr "Configurați %1..."
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Configurați Magnatune..."
 
@@ -1657,7 +1648,7 @@ msgstr "Configurați Plex..."
 msgid "Configure Shortcuts"
 msgstr "Configurare scurtături"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr "Configurați Subsonic..."
 
@@ -1665,20 +1656,20 @@ msgstr "Configurați Subsonic..."
 msgid "Configure global search..."
 msgstr "Configurați căutarea globală..."
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Configurați colecția..."
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr "Configurați podcasturile..."
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Configurați..."
@@ -1687,7 +1678,7 @@ msgstr "Configurați..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Conectează Wii Remote folosind acțiunea activ/inactiv"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Conectează dispozitiv"
 
@@ -1701,17 +1692,17 @@ msgstr "Conectat la domeniul %1."
 msgid "Connecting to %1..."
 msgstr "Se conectează la %1..."
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr "Conexiunea a fost refuzată de server; verificați adresa URL a serverului. Exemplu: http://localhost:4040/"
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr "Timpul de conectare a expirat"
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr "Timpul de așteptare pentru conexiune a expirat; verificați adresa URL a serverului. Exemplu: http://localhost:4040/"
@@ -1748,12 +1739,12 @@ msgstr "Convertește fișierele în audio fără pierderi"
 msgid "Copy to clipboard"
 msgstr "Copiază în clipboard"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Copiază pe dispozitiv..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Copiază în colecție..."
@@ -1762,7 +1753,7 @@ msgstr "Copiază în colecție..."
 msgid "Copyright"
 msgstr "Drepturi de autor"
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1775,12 +1766,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "Nu se poate crea elementul GStreamer \"%1\" - asigurați-vă că aveți toate modulele GStreamer necesare instalate"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr "Nu s-a putut detecta un flux audio în %1"
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr "Nu s-a găsit fișierul din Google Drive."
 
@@ -1789,7 +1780,7 @@ msgstr "Nu s-a găsit fișierul din Google Drive."
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr "Nu s-a găsit un element de codificare adecvat pentru <b>%1</b>."
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr "Nu s-au putut obține detalii"
 
@@ -1797,19 +1788,25 @@ msgstr "Nu s-au putut obține detalii"
 msgid "Could not log in to Last.fm. Please try again."
 msgstr "Nu s-a putut efectua autentificarea pe Last.fm. Vă rugăm să încercați din nou."
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr ""
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr "Nu s-a putut realiza conexiunea la canalul de evenimente al lui %1: %2"
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr "Nu s-a putut realiza conexiunea cu receptorul AirPlay de la %1:%2 în %3 s. Este acesta activ și are funcția AirPlay activată?"
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr "Nu s-a putut crea lista de redare"
 
@@ -1822,25 +1819,25 @@ msgstr "Nu s-a putut decripta ceea ce a transmis receptorul AirPlay"
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr "Nu s-a putut obține lista serverelor Plex: %1"
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Nu s-a putut găsi un mixer pentru %1, verificați dacă aveți instalate modulele corecte GStreamer"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Nu s-a putut găsi un codificator pentru %1, verificați dacă aveți instalate modulele GStreamer corecte"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr "Nu s-a putut detecta receptorul AirPlay"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Nu s-a putut deschide fișierul de ieșire %1"
@@ -1862,31 +1859,31 @@ msgid "Country"
 msgstr "Country"
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Administrator coperți"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Coperta din imaginea încorporată"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Coperta încărcată automat de la %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Copertă deselectată manual"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Coperta nu este selectată"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Copertă selectată de la %1"
@@ -1936,7 +1933,7 @@ msgstr "Confgurări mesaj personalizat"
 msgid "Custom..."
 msgstr "Personalizat..."
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr "Ruta D-Bus"
 
@@ -1952,7 +1949,7 @@ msgstr "Întunecată"
 msgid "Database"
 msgstr "Baza de date"
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1963,15 +1960,15 @@ msgstr "S-a detectat o corupție a bazei de date. Vă rugăm să consultați htt
 msgid "Date"
 msgstr "Data"
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Data creării"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Data modificării"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "Zile"
 
@@ -1995,7 +1992,7 @@ msgstr "Scade volumul"
 msgid "Default background image"
 msgstr "Imagine de fundal implicită"
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr "Dispozitivul implicit pe %1"
@@ -2013,12 +2010,12 @@ msgstr "Întârziere între vizualizări"
 msgid "Delete"
 msgstr "Șterge"
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr "Șterge datele descărcate"
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Șterge fișiere"
 
@@ -2026,7 +2023,7 @@ msgstr "Șterge fișiere"
 msgid "Delete from device..."
 msgstr "Șterge de pe dispozitiv..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Șterge de pe disc..."
@@ -2035,7 +2032,7 @@ msgstr "Șterge de pe disc..."
 msgid "Delete played episodes"
 msgstr "Șterge episoadele redate"
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Șterge preconfigurarea"
 
@@ -2059,11 +2056,11 @@ msgstr "Se șterg fișierele"
 msgid "Depth"
 msgstr "Adâncime"
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Elimină din coadă piesele selectate"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Elimină din coadă piesa"
 
@@ -2080,7 +2077,7 @@ msgstr "Detalii..."
 msgid "Detect"
 msgstr "Detectează"
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Dispozitiv"
 
@@ -2096,7 +2093,7 @@ msgstr "Nume dispozitiv"
 msgid "Device properties..."
 msgstr "Proprietăți dispozitiv..."
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Dispozitive"
 
@@ -2147,7 +2144,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Dezactivată"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2159,8 +2156,7 @@ msgid "Discontinuous transmission"
 msgstr "Transmisie discontinuă"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Opțiuni de afișare"
 
@@ -2172,13 +2168,13 @@ msgstr "Afișează mesajele pe ecran (OSD)"
 msgid "Do a full library rescan"
 msgstr "Efectuează o scanare completă a colecției"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr "Efectuează o scanare completă"
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr "Efectuează o scanare completă..."
 
@@ -2190,7 +2186,7 @@ msgstr "Nu converti nici o muzică"
 msgid "Do not overwrite"
 msgstr "Nu suprascrie"
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2218,7 +2214,7 @@ msgstr "Nu afișa episoadele ascultate"
 msgid "Don't shuffle"
 msgstr "Nu amesteca"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Nu opri!"
@@ -2240,7 +2236,7 @@ msgstr "Un dublu‑clic pe o melodie din lista de redare va…"
 msgid "Double clicking a song will..."
 msgstr "Clicul dublu pe o melodie va..."
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2250,7 +2246,7 @@ msgstr "Descarcă %n episoade"
 msgid "Download Clementine Remote for Android"
 msgstr "Descarcă aplicația de control la distanță a Clementine pentru Android"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Descarcă directorul"
 
@@ -2266,8 +2262,8 @@ msgstr "Descarcă abonamentul"
 msgid "Download new episodes automatically"
 msgstr "Descărcă automat noile episoade"
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr "Descarcă elementele puse în coada de descărcare"
 
@@ -2275,25 +2271,25 @@ msgstr "Descarcă elementele puse în coada de descărcare"
 msgid "Download settings"
 msgstr "Opțiuni pentru descărcare"
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Descarcă acest album"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Descarcă acest episod"
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr "Se descarcă (%1%)..."
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Se descarcă directorul Icecast"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Se descarcă catalogul Magnatune"
 
@@ -2313,7 +2309,7 @@ msgstr "Dropbox"
 msgid "Dubstep"
 msgstr "Dubstep"
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr "Afișează graful"
 
@@ -2349,7 +2345,7 @@ msgstr "Mixare aleatoare dinamică"
 msgid "Edit smart playlist..."
 msgstr "Editare listă de redare inteligentă..."
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Editare eticheta \"%1\"..."
@@ -2429,7 +2425,7 @@ msgstr "Calitate motor de codificare"
 msgid "Encoding mode"
 msgstr "Mod codificare"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr "Introdu parola AirPlay pentru %1:"
@@ -2479,7 +2475,7 @@ msgstr "Introduceți termenii de căutare mai jos pentru a găsi podcasturi în 
 msgid "Enter search terms here"
 msgstr "Introduceți aici termenii de căutare"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr "Introduceți codul PIN afișat de %1:"
@@ -2496,7 +2492,7 @@ msgstr "Introduceți numele dosarului"
 msgid "Entire collection"
 msgstr "Toată colecția"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr "Informații despre episod"
 
@@ -2512,9 +2508,9 @@ msgstr "Echivalent cu „--log-levels *:1”"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Echivalent cu „--log-levels *:3”"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Eroare"
 
@@ -2530,27 +2526,27 @@ msgstr "Eroare la copierea melodiilor"
 msgid "Error deleting songs"
 msgstr "Eroare la ștergerea melodiilor"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr "Eroare la detectarea %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Eroare la încărcarea %1"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Eroare la încărcarea listei de redare di.fm"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Eroare la procesarea %1: %2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Eroare la încărcarea CD-ului audio"
 
@@ -2619,11 +2615,11 @@ msgstr "Exportă coperțile descărcate"
 msgid "Export embedded covers"
 msgstr "Exportă coperțile încorporate în fișiere"
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr "Exportă coperțile finalizate"
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr "S-au exportat %1 coperți din %2 (%3 au fost omise)"
@@ -2636,7 +2632,7 @@ msgstr "F32LE (32-biți)"
 msgid "F9"
 msgstr "F9"
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2660,9 +2656,13 @@ msgstr "Se estompează"
 msgid "Fading duration"
 msgstr "Durata estompării/intensificării"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr "Citirea unității CD a eșuat"
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
+msgstr ""
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -2700,14 +2700,19 @@ msgstr "Analizarea răspunsului %1 a eșuat:\n%2"
 msgid "Failed to parse the XML for this RSS feed"
 msgstr "Analizarea XML‑ului pentru acest flux RSS a eșuat"
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr ""
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr "Actualizarea directorului Icecast a eșuat:\n%1"
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr "Scrierea noilor etichete automate în „%1” a eșuat"
@@ -2737,11 +2742,11 @@ msgstr "Preluare automată"
 msgid "Fetch completed"
 msgstr "Preluare finalizată"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr "Se preia biblioteca Plex"
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr "Se preia biblioteca Subsonic"
 
@@ -2749,8 +2754,8 @@ msgstr "Se preia biblioteca Subsonic"
 msgid "Fetching cover error"
 msgstr "Eroare la preluarea copertei"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr "Se preiau elementele din lista de redare"
 
@@ -2762,11 +2767,11 @@ msgstr "Extensie fișier"
 msgid "File formats"
 msgstr "Formate fișier"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Nume fișier"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Nume fișier (fără rută)"
 
@@ -2774,11 +2779,11 @@ msgstr "Nume fișier (fără rută)"
 msgid "File paths"
 msgstr "Rutele fișierelor"
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Dimensiune fișier"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2792,7 +2797,7 @@ msgstr "Nume fișier"
 msgid "Filename Preview"
 msgstr "Previzualizare nume fișier"
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Fișiere"
 
@@ -2845,7 +2850,7 @@ msgstr "Forțează codificarea monofonică"
 msgid "Forget device"
 msgstr "Uită dispozitivul"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr "Uită de asocierea cu %1"
@@ -2859,7 +2864,7 @@ msgstr "Omiterea unui dispozitiv va determina eliminarea lui din aceasta listă,
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2891,7 +2896,7 @@ msgid "Format"
 msgstr "Format"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Rată de cadre"
 
@@ -2899,11 +2904,11 @@ msgstr "Rată de cadre"
 msgid "Frames per buffer"
 msgstr "Cadre pe memoria tampon"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr "Albume ascultate frecvent"
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr "Înghețat"
 
@@ -2935,7 +2940,7 @@ msgstr "Generale"
 msgid "General settings"
 msgstr "Configurări generale"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2948,14 +2953,14 @@ msgstr "Genuri"
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Se obțin canalele"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr "Se obține stația"
 
@@ -3029,7 +3034,7 @@ msgstr "Grupează după gen/album"
 msgid "Group by Genre/Artist/Album"
 msgstr "Grupează după gen/artist/album"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3047,7 +3052,7 @@ msgstr "Numele grupării:"
 msgid "HTML page did not contain any RSS feeds"
 msgstr "Pagina HTML nu conține niciun flux RSS"
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr "S-a primit un cod de stare HTTP 3xx fără o adresă URL; verificați configurația serverului."
@@ -3056,7 +3061,7 @@ msgstr "S-a primit un cod de stare HTTP 3xx fără o adresă URL; verificați co
 msgid "HTTP proxy"
 msgstr "Proxy HTTP"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr "Fericit"
 
@@ -3077,14 +3082,10 @@ msgid "High"
 msgstr "Înaltă"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Înaltă (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Înaltă (1024x1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3094,15 +3095,15 @@ msgstr "Hip Hop"
 msgid "Hip-hop"
 msgstr "Hip-hop"
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr "Gazda nu a fost găsită; verificați adresa URL a serverului. Exemplu: http://localhost:4040/"
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "Ore"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Hypnotoad"
 
@@ -3118,7 +3119,7 @@ msgstr "M-am autentificat"
 msgid "Icon"
 msgstr "Pictogramă"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Pictograme sus"
 
@@ -3139,7 +3140,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Dacă această opțiune este activată, fișierele originale vor fi șterse. Dacă fișierele transcodificate au aceeași extensie și destinația este același director ca și fișierele originale, fișierele originale vor fi înlocuite."
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3190,15 +3191,15 @@ msgstr "Include grafica albumului în notificare"
 msgid "Include all songs"
 msgstr "Include toate melodiile"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr "Versiune incompatibilă a protocolului REST Subsonic. Clientul trebuie actualizat."
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr "Versiune incompatibilă a protocolului REST Subsonic. Serverul trebuie actualizat."
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Configurație incompletă; asigurați-vă că toate câmpurile sunt completate."
 
@@ -3214,7 +3215,7 @@ msgstr "Crește volumul cu <value>%"
 msgid "Increase volume"
 msgstr "Crește volumul"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr "Se indexează %1"
@@ -3231,16 +3232,16 @@ msgstr "Opțiuni de intrare"
 msgid "Insert..."
 msgstr "Inserați..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumentală"
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr "Verificare integritate"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Internet"
 
@@ -3253,13 +3254,17 @@ msgstr "Servicii din Internet"
 msgid "Intro tracks"
 msgstr "Piese introductive"
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr "Adresă URL nevalidă"
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Format nevalid"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3269,7 +3274,7 @@ msgstr "Inversează selecția"
 msgid "It was stopped from somewhere else"
 msgstr "A fost oprit din altă parte"
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3359,7 +3364,7 @@ msgstr "Copertă de album mare (detalii mai jos)"
 msgid "Large album cover (no details)"
 msgstr "Copertă de album mare (fără detalii)"
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Bară laterală mare"
 
@@ -3367,7 +3372,7 @@ msgstr "Bară laterală mare"
 msgid "Last played"
 msgstr "Ultima redată"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Ultima redată"
@@ -3380,15 +3385,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr "Autentificare Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Număr de redări Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Etichete Last.fm"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Wiki Last.fm"
 
@@ -3404,7 +3409,7 @@ msgstr "Piesele cel mai puțin preferate"
 msgid "Left"
 msgstr "Stânga"
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Lungime"
@@ -3419,7 +3424,7 @@ msgid ""
 " audio to the device."
 msgstr "Permiteți unui telefon sau unei tablete pe care rulează Clementine Remote să funcționeze ca difuzor și alegeți unde redă Clementine: Clementine păstrează lista de redare și transmite fluxul audio către dispozitiv."
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Colecție"
@@ -3428,7 +3433,7 @@ msgstr "Colecție"
 msgid "Library advanced grouping"
 msgstr "Grupare avansată colecție"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Notificare privind scanarea din nou a colecției"
 
@@ -3518,16 +3523,16 @@ msgstr "Se încarcă melodiile"
 msgid "Loading stream"
 msgstr "Se încarcă fluxul"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Se încarcă piesele"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Se încarcă informațiile pieselor"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3539,7 +3544,7 @@ msgstr "Încarcă fișiere/URL-uri, înlocuind lista de redare curentă"
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3573,14 +3578,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr "Îmi place (scrobbling Last.fm)"
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Scăzută (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Scăzută (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3604,11 +3605,11 @@ msgstr "Versuri de la LRCLIB"
 msgid "Lyrics from the file's tags"
 msgstr "Versuri din etichetele fișierului"
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr "M4A AAC"
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3621,11 +3622,11 @@ msgstr "MP3 256k"
 msgid "MP3 96k"
 msgstr "MP3 96k"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3646,7 +3647,7 @@ msgstr "Descărcarea Magnatune finalizată"
 msgid "Main profile (MAIN)"
 msgstr "Profil principal (MAIN)"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr "Pune în aplicare!"
 
@@ -3672,12 +3673,12 @@ msgstr "Manual"
 msgid "Manufacturer"
 msgstr "Fabricant"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr "Marchează ca ascultat"
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr "Marchează ca nou"
 
@@ -3698,14 +3699,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Numărul maxim de procese-copil pentru gestionarea etichetelor (necesită repornirea)"
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Medie (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Medie (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3723,11 +3720,11 @@ msgstr "Rata de biți minimă"
 msgid "Minimum buffer fill"
 msgstr "Nivelul minim de umplere a memoriei tampon"
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr "Module lipsă"
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "Lipsesc preconfigurările proiectM"
 
@@ -3739,7 +3736,7 @@ msgstr "Model"
 msgid "Monitor the library for changes"
 msgstr "Monitorizează colecția pentru schimbări"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr "Audio Monkey's"
 
@@ -3747,15 +3744,15 @@ msgstr "Audio Monkey's"
 msgid "Mono playback"
 msgstr "Redare mono"
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "Luni"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr "Redare vizuală a dispoziției"
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr "Stilul barei de redare vizuală a dispoziției"
@@ -3772,11 +3769,11 @@ msgstr "Cele mai redate"
 msgid "Most popular of all time"
 msgstr "Cele mai populare din toate timpurile"
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Punct de montare"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Puncte de montare"
 
@@ -3785,7 +3782,7 @@ msgstr "Puncte de montare"
 msgid "Move down"
 msgstr "Mută în jos"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Mută în colecție..."
 
@@ -3794,7 +3791,7 @@ msgstr "Mută în colecție..."
 msgid "Move up"
 msgstr "Mută în sus"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr "Muzică"
 
@@ -3811,7 +3808,7 @@ msgstr "Extensii muzicale vizibile de la distanță"
 msgid "Mute"
 msgstr "Dezactivare sunet"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Nume"
@@ -3841,7 +3838,7 @@ msgstr "Control la distanță prin rețea"
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr "Configurări pentru controlul la distanță de rețea..."
 
@@ -3852,7 +3849,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Rețeaua sau adresa pe care se va asculta, de exemplu 192.168.1.0/24 sau 192.168.1.23:"
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Niciodată"
 
@@ -3865,6 +3862,10 @@ msgstr "Niciodată redate"
 msgid "Never start playing"
 msgstr "Nu va începe redarea niciodată"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr ""
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Albume noi"
@@ -3875,7 +3876,7 @@ msgstr "Albume noi"
 msgid "New folder"
 msgstr "Dosar nou"
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Listă de redare nouă"
 
@@ -3891,7 +3892,7 @@ msgstr "Melodii noi"
 msgid "New tracks will be added automatically."
 msgstr "Pistele noi vor fi adăugate automat."
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr "Cele mai noi albume"
 
@@ -3928,7 +3929,7 @@ msgstr "Fără analizor"
 msgid "No background image"
 msgstr "Fără imagine de fundal"
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr "Nu există coperți de exportat."
 
@@ -3961,11 +3962,11 @@ msgstr "Fără blocuri scurte"
 msgid "None"
 msgstr "Nimic"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Niciuna dintre melodiile selectate nu este potrivită pentru copierea pe un dispozitiv"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr "Normal"
 
@@ -4002,7 +4003,7 @@ msgstr "Tip notificare"
 msgid "Notifications"
 msgstr "Notificări"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Se redă acum"
 
@@ -4026,23 +4027,23 @@ msgstr "Dezactivată"
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr "Oferă posibilitatea de a trimite un raport de eroare după ce Clementine se blochează sau se închide brusc"
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr "Ogg FLAC"
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg Flac"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr "Ogg Opus"
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4086,13 +4087,13 @@ msgstr "Afișează numai prima"
 msgid "Opacity"
 msgstr "Opacitate"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Deschide %1 în navigator"
@@ -4109,7 +4110,7 @@ msgstr "Deschide fișierul OPML"
 msgid "Open OPML file..."
 msgstr "Deschide fișierul OPML..."
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr "Deschide un director din care să imporți muzică"
 
@@ -4121,7 +4122,7 @@ msgstr "Deschide dispozitiv"
 msgid "Open file..."
 msgstr "Deschide fișierul…"
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr "Deschide în Google Drive"
 
@@ -4136,11 +4137,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr "Deschide într-o listă de redare nouă"
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr "Deschide în navigatorul web"
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr "Deschide pe Jamendo"
 
@@ -4172,7 +4173,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Organizează fișierele"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Organizează fișierele..."
 
@@ -4180,7 +4181,7 @@ msgstr "Organizează fișierele..."
 msgid "Organising files"
 msgstr "Se organizează fișierele"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Etichete originale"
 
@@ -4243,12 +4244,12 @@ msgstr "Proprietar"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr "Se asociază cu %1..."
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Eticheta partiției"
 
@@ -4257,15 +4258,15 @@ msgid "Party"
 msgstr "Petrecere"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Parolă"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Pauză"
 
@@ -4277,7 +4278,7 @@ msgstr "Pauză redare"
 msgid "Paused"
 msgstr "În pauză"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4296,13 +4297,13 @@ msgstr "Lanțuri de procesare"
 msgid "Pixel"
 msgstr "Pixel"
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Bară laterală simplă"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Redare"
@@ -4315,7 +4316,7 @@ msgstr "Redă o melodie pentru a vedea versurile și informațiile despre ea aic
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Redă o melodie pentru a vedea aici fotografii ale artistului și biografia acestuia."
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Număr redări"
 
@@ -4332,23 +4333,23 @@ msgstr "Redă dacă este oprit, pune în pauză dacă este în curs de redare"
 msgid "Play if there is nothing already playing"
 msgstr "Redă dacă nu există nimic deja în curs de redare"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr "Redă următoarea"
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr "Redare pe %1"
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr "Redă pe un alt dispozitiv"
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr "Redă următoarele piese selectate"
 
@@ -4382,14 +4383,14 @@ msgstr "Se reproduce muzică"
 msgid "Playing music on another device"
 msgstr "Se reproduce muzică pe un alt dispozitiv"
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr "Redare pe %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Listă de redare"
 
@@ -4406,7 +4407,7 @@ msgstr "Opțiuni listă de redare"
 msgid "Playlist type"
 msgstr "Tipul listei de redare"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr "Liste de redare"
 
@@ -4437,13 +4438,13 @@ msgstr "Plex nu a confirmat încă autentificarea. Aprobați Clementine în navi
 msgid "Podcast Information"
 msgstr "Informații despre podcast"
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr "Informații despre podcast"
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr "Podcasturi"
@@ -4519,7 +4520,7 @@ msgstr "Apăsați o combinație de butoane pentru a o utiliza pentru"
 msgid "Press a key"
 msgstr "Apăsați o tastă"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Apăsați o combinație de taste pentru a fi utilizată la %1..."
@@ -4602,11 +4603,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr "Calitate"
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr "Calitate"
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Se interoghează dispozitivul..."
@@ -4615,12 +4611,12 @@ msgstr "Se interoghează dispozitivul..."
 msgid "Queue Manager"
 msgstr "Administrator coadă"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Adaugă în coadă piesele selectate"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Adaugă în coadă piesa"
 
@@ -4636,7 +4632,7 @@ msgstr "Radio (intensitate sonoră egală pentru toate piesele)"
 msgid "RadioBrowser"
 msgstr "RadioBrowser"
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Ploaie"
 
@@ -4645,11 +4641,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr "Ploaie"
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr "Redare aleatorie de albume"
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr "Redare aleatorie de melodii"
 
@@ -4681,43 +4677,43 @@ msgstr "Evaluează melodia curentă cu 4 stele"
 msgid "Rate the current song 5 stars"
 msgstr "Evaluează melodia curentă cu 5 stele"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Evaluare"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Sigur anulați?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr "Albume ascultate recent"
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr "Limita de redirecționări a fost depășită; verificați configurația serverului."
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr "Reîmprospătare"
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Reîmprospătare catalog"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Reîmprospătare canale"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Reîmprospătare listă stații"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Reîmprospătare fluxuri"
 
@@ -4848,7 +4844,7 @@ msgstr "Solicită codul de autentificare"
 msgid "Reset"
 msgstr "Reinițializează"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Rinițializează numărul de ascultări"
 
@@ -4885,7 +4881,7 @@ msgstr "Dreapta"
 msgid "Rip"
 msgstr "Extragere"
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr "Extragere date CD"
 
@@ -4909,7 +4905,7 @@ msgstr "Rulează"
 msgid "S16LE (16-bit)"
 msgstr "S16LE (16-bit)"
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr "SNES SPC700"
 
@@ -4917,11 +4913,9 @@ msgstr "SNES SPC700"
 msgid "SOCKS proxy"
 msgstr "Proxy SOCKS"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
-msgstr "Eroare la negocierea SSL, verificați configurația serverului. Opțiunea SSLv3 de mai jos poate rezolva unele probleme."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
+msgstr ""
 
 #: devices/deviceview.cpp:200
 msgid "Safely remove device"
@@ -4931,7 +4925,7 @@ msgstr "Scoate în siguranță dispozitivul"
 msgid "Safely remove the device after copying"
 msgstr "Scoate în siguranță dispozitivul după copiere"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4957,7 +4951,7 @@ msgstr "Salvează coperta pe disc..."
 msgid "Save current grouping"
 msgstr "Salvează gruparea curentă"
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Salvează imaginea"
 
@@ -4966,7 +4960,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Salvează lista de redare"
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Salvează lista de redare"
@@ -4975,7 +4969,7 @@ msgstr "Salvează lista de redare"
 msgid "Save playlist..."
 msgstr "Salvează lista de redare..."
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Salvează preconfigurarea"
 
@@ -4995,15 +4989,15 @@ msgstr "Salvează acest flux în fila Internet"
 msgid "Saved Grouping Manager"
 msgstr "Gestionarul grupărilor salvate"
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr "Salvarea fișierelor cue nu este încă disponibilă."
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr "Se salvează statisticile melodiilor în fișierele acestora"
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Se salvează piesele"
 
@@ -5015,7 +5009,7 @@ msgstr "Profil frecvență de eșantionare scalabilă (SSR)"
 msgid "Scale size"
 msgstr "Dimensiunea scalării"
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Punctuație"
 
@@ -5031,13 +5025,13 @@ msgstr "Deplasați cursorul peste pictogramă pentru a schimba melodia"
 msgid "Seafile"
 msgstr "Seafile"
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Căutare"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Caută"
@@ -5054,7 +5048,7 @@ msgstr "Caută stații Icecast"
 msgid "Search Jamendo"
 msgstr "Caută în Jamendo"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Caută în Magnatune"
 
@@ -5062,7 +5056,7 @@ msgstr "Caută în Magnatune"
 msgid "Search Plex"
 msgstr "Caută în Plex"
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr "Caută în Subsonic"
 
@@ -5070,7 +5064,7 @@ msgstr "Caută în Subsonic"
 msgid "Search automatically"
 msgstr "Căutare automată"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr "Căutare album"
 
@@ -5083,7 +5077,7 @@ msgstr "Caută coperți pentru album..."
 msgid "Search for anything"
 msgstr "Caută orice"
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr "Căutare artist"
 
@@ -5103,7 +5097,7 @@ msgstr "Mod căutare"
 msgid "Search options"
 msgstr "Opțiuni căutare"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr "Rezultatele căutării pentru „%1”"
@@ -5177,7 +5171,7 @@ msgstr "Selectează culoarea de prim-plan:"
 msgid "Select visualizations"
 msgstr "Selectați vizualizările"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Selectați vizualizările..."
 
@@ -5197,7 +5191,7 @@ msgstr "Trimite raportul"
 msgid "Sending songs to a remote"
 msgstr "Se trimit melodii către un dispozitiv la distanță"
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Numărul de serie"
 
@@ -5206,17 +5200,17 @@ msgstr "Numărul de serie"
 msgid "Server"
 msgstr "Server"
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr "Adresa URL a serverului"
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr "Detalii despre server"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Stabilește %1 la „%2”..."
@@ -5255,7 +5249,7 @@ msgstr "Durată scurtă (cel puțin 1 minut sau jumătate din durata piesei)"
 msgid "Shortcut"
 msgstr "Scurtătură"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5310,7 +5304,7 @@ msgstr "Afișează un OSD cu un aspect elegant"
 msgid "Show above status bar"
 msgstr "Afișează deasupra barei de stare"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Afișează toate melodiile"
 
@@ -5326,16 +5320,16 @@ msgstr "Afișează coperțile albumelor din colecție"
 msgid "Show dividers"
 msgstr "Afișează separatorii"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Afișează dimensiunea completă..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Afișează în exploratorul de fișiere..."
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr "Afișează în colecție..."
 
@@ -5343,15 +5337,15 @@ msgstr "Afișează în colecție..."
 msgid "Show in various artists"
 msgstr "Afișează din artiști diferiți"
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr "Afișează bara de redare vizuală a dispoziției"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Afișează numai duplicatele"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Afișează numai pe cele neetichetate"
 
@@ -5446,7 +5440,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Sari înapoi în lista de redare"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Omite numărul de piesă dat"
 
@@ -5458,7 +5452,7 @@ msgstr "Omite fișierele cu aceste extensii (separate prin virgule, fără difer
 msgid "Skip forwards in playlist"
 msgstr "Sare înainte în lista de redare"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr "Sare peste piesele selectate"
 
@@ -5466,7 +5460,7 @@ msgstr "Sare peste piesele selectate"
 msgid "Skip to the next album"
 msgstr "Trece la următorul album"
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr "Sare peste piesă"
 
@@ -5474,7 +5468,7 @@ msgstr "Sare peste piesă"
 msgid "Small album cover"
 msgstr "Copertă mică album"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Bară laterală mică"
 
@@ -5506,7 +5500,7 @@ msgstr "Informații melodie"
 msgid "Song Metadata"
 msgstr "Metadate melodie"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Informație melodie"
 
@@ -5542,7 +5536,7 @@ msgstr "Se sortează"
 msgid "Soundtrack"
 msgstr "Coloană sonoră"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr "Sursa"
 
@@ -5559,11 +5553,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Standard"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr "Albume marcate cu steluță"
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr "Pornește extragerea"
 
@@ -5571,16 +5565,16 @@ msgstr "Pornește extragerea"
 msgid "Start the playlist currently playing"
 msgstr "Pornește lista de redare curent redată"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Începe transcodificarea"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Se pornește %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Se pornește..."
 
@@ -5601,7 +5595,7 @@ msgstr "Oprește redarea după fiecare piesă"
 msgid "Stop after every track"
 msgstr "Oprește redarea după fiecare piesă"
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Oprește după această piesă"
 
@@ -5630,7 +5624,7 @@ msgstr "Oprește redarea după piesa: %1"
 msgid "Stopped"
 msgstr "Oprit"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Flux"
 
@@ -5638,7 +5632,11 @@ msgstr "Flux"
 msgid "Stream Details"
 msgstr "Detalii flux/post"
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr ""
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5652,8 +5650,8 @@ msgstr "Abonare la redarea de fluxuri"
 msgid "Subscribers"
 msgstr "Abonați"
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr "Subsonic"
 
@@ -5661,16 +5659,16 @@ msgstr "Subsonic"
 msgid "Success!"
 msgstr "Succes!"
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "S-a scris cu succes %1"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Etichete sugerate"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr "Nu s-a găsit niciun element adecvat"
 
@@ -5680,14 +5678,10 @@ msgid "Summary"
 msgstr "Sumar"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Foarte înaltă (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr "Foarte înaltă (2048×2048)"
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5697,11 +5691,11 @@ msgstr "Formate acceptate"
 msgid "Synchronize statistics to files now"
 msgstr "Sincronizează statisticile în fișiere acum"
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr "Culorile sistemului"
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "File în partea de sus"
 
@@ -5725,37 +5719,37 @@ msgstr "Opțiuni text"
 msgid "Thanks to"
 msgstr "Mulțumiri către"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr "Codul PIN introdus este greșit. Introduceți codul PIN afișat acum de %1:"
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr "Această parolă este incorectă. Introduceți parola AirPlay a lui %1:"
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "Comanda „%1” nu poate fi pornită."
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr "Receptorul AirPlay nu a răspuns în %1 s"
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr "Dispozitivul Cast nu a putut reda piesa (%1)."
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr "Dispozitivul Cast nu a putut iniția redarea: %1."
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr "Dispozitivul Cast a oprit redarea din cauza unei erori"
 
@@ -5763,12 +5757,12 @@ msgstr "Dispozitivul Cast a oprit redarea din cauza unei erori"
 msgid "The album cover of the currently playing song"
 msgstr "Coperta albumului piesei care se redă în acest moment"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Directorul %1 nu este valid"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr "Procesul de detectare este ocupat"
 
@@ -5818,13 +5812,13 @@ msgstr "Situl pe care l-ați solicitat nu există!"
 msgid "The site you requested is not an image!"
 msgstr "Situl solicitat nu este o imagine!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr "Perioada de probă pentru serverul Subsonic s‑a încheiat. Vă rugăm să donați pentru a obține o cheie de licență. Vizitați subsonic.org pentru detalii."
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5844,7 +5838,7 @@ msgstr "Există și alte melodii în acest album"
 msgid "There was a problem communicating with gpodder.net"
 msgstr "A apărut o problemă la comunicarea cu gpodder.net"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "A apărut o problemă la obținerea metadatelor de la Magnatune"
 
@@ -5870,7 +5864,7 @@ msgid ""
 "continue?"
 msgstr "Aceste fișiere vor fi șterse de pe dispozitiv, sigur doriți să continuați?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5894,7 +5888,7 @@ msgstr "Al treilea nivel"
 msgid "Third level"
 msgstr "Al treilea nivel"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Acest album nu este disponibil în formatul cerut"
 
@@ -5902,7 +5896,7 @@ msgstr "Acest album nu este disponibil în formatul cerut"
 msgid "This can be changed later through the preferences"
 msgstr "Această opțiune poate fi modificată ulterior în fereastra de preferințe"
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "Acest calculator"
 
@@ -5916,20 +5910,20 @@ msgstr "Dispozitivul trebuie conectat și deschis înainte ca Clementine să poa
 msgid "This device supports the following file formats:"
 msgstr "Dispozitivul acceptă următoarele formate de fișiere:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "Acest dispozitiv nu funcționează corespunzător"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Acesta este un dispozitiv MTP, dar ați compilat Clementine fără suportul bibliotecii „libmtp”."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Acesta este un iPod, dar ați compilat Clementine fără suportul bibliotecii „libgpod”."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5939,12 +5933,17 @@ msgstr "Aceasta este prima dată când ați conectat acest dispozitiv. Clementin
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Această opțiune poate fi modificată în secțiunea „Comportament” a ferestrei de preferințe."
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr ""
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Acest tip de dispozitiv nu este acceptat: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr "Această versiune a aplicației Clementine nu permite încă sincronizarea acestuia."
 
@@ -5952,7 +5951,7 @@ msgstr "Această versiune a aplicației Clementine nu permite încă sincronizar
 msgid "Time step"
 msgstr "Pasul de timp"
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5966,11 +5965,11 @@ msgstr "Astăzi"
 msgid "Toggle Pretty OSD"
 msgstr "Activează/dezactivează OSD-ul cu un aspect elegant"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Activează/dezactivează modul de ecran complet"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Comută stare coadă"
 
@@ -5990,7 +5989,7 @@ msgstr "Mâine"
 msgid "Too many redirects"
 msgstr "Prea multe redirecționări"
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr "Cele mai apreciate albume"
 
@@ -6010,7 +6009,7 @@ msgstr "Total cereri rețea făcute"
 msgid "Trac&k"
 msgstr "P&istă"
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Pistă"
@@ -6027,7 +6026,7 @@ msgstr "Detalii despre transcodificator"
 msgid "Transcoding"
 msgstr "Se transcodifică"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Se transcodifică %1 utilizând %2 fire de execuție"
@@ -6041,7 +6040,7 @@ msgstr "Opțiuni transcodificare"
 msgid "Transcoding options - %1"
 msgstr "Opțiuni transcodificare - %1"
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6059,7 +6058,7 @@ msgstr "Turbină"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr "Pornește"
 
@@ -6071,7 +6070,7 @@ msgstr "Oprește"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6081,7 +6080,7 @@ msgstr "Pornirea controlului la distanță de rețea permite de asemenea aplica�
 msgid "Two loop searching method"
 msgstr "Metoda de căutare cu două bucle"
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "Adresa URI"
 
@@ -6097,7 +6096,7 @@ msgstr "Adresa URL a logo-ului:"
 msgid "URL(s)"
 msgstr "URL(-uri)"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr "UUID"
 
@@ -6110,17 +6109,17 @@ msgstr "Bandă ultra-larga (BUL)"
 msgid "Unable to connect"
 msgstr "Nu se poate conecta"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Nu se poate descărca %1 (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Necunoscut"
 
@@ -6137,7 +6136,7 @@ msgid "Unknown error"
 msgstr "Eroare necunoscută"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr "Tip de fișier necunoscut: %1"
@@ -6146,20 +6145,20 @@ msgstr "Tip de fișier necunoscut: %1"
 msgid "Unset cover"
 msgstr "Deselectează coperta"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr "Nu sare peste piesele selectate"
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr "Nu sare peste piesă"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr "Dezabonați-vă"
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Actualizează toate podcasturile"
 
@@ -6171,7 +6170,7 @@ msgstr "Actualizează dosarele modificate ale colecției"
 msgid "Update the library when Clementine starts"
 msgstr "Actualizează colecția atunci când pornește Clementine"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Actualizează acest podcast"
 
@@ -6179,7 +6178,7 @@ msgstr "Actualizează acest podcast"
 msgid "Updating"
 msgstr "Se actualizează"
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Se actualizează %1"
@@ -6189,7 +6188,7 @@ msgstr "Se actualizează %1"
 msgid "Updating %1%..."
 msgstr "Se actualizează %1%..."
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Se actualizează colecția"
 
@@ -6212,10 +6211,6 @@ msgstr "Folosește culori psihedelice"
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Utilizează metadatele de egalizare a volumului de redare când sunt disponibile"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr "Utilizează SSLv3"
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6282,7 +6277,7 @@ msgid "User interface"
 msgstr "Interfața cu utilizatorul"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6297,7 +6292,7 @@ msgstr "Utilizarea meniului pentru a adăuga o melodie va..."
 msgid "VBR MP3"
 msgstr "VBR MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr "VGM"
 
@@ -6306,11 +6301,11 @@ msgid "Variable bit rate"
 msgstr "Rată de biți variabilă"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Artiști diferiți"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr "Verifică certificatul serverului"
 
@@ -6376,11 +6371,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr "Avertisment: Acest nivel de compresie nu face parte din subsetul care poate fi redat în flux. Aceasta înseamnă că este posibil ca un decodor să nu poată începe redarea în mijlocul fluxului. De asemenea, acest lucru poate afecta performanța decodoarelor hardware."
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "Wav"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr "WavPack"
 
@@ -6388,7 +6383,7 @@ msgstr "WavPack"
 msgid "Website"
 msgstr "Pagina web"
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "Săptămâni"
 
@@ -6502,7 +6497,7 @@ msgstr "Windows Media 40k"
 msgid "Windows Media 64k"
 msgstr "Windows Media 64k"
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "audio Windows Media"
 
@@ -6520,7 +6515,7 @@ msgid ""
 "well?"
 msgstr "Doriți să mutați și celelalte melodii din acest album în categoria „Diverși artiști”?"
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Doriți să rulați o scanare completă în acest moment?"
 
@@ -6532,11 +6527,11 @@ msgstr "Scrie toate statisticile referitoare la melodii în fișierele acestora"
 msgid "Write metadata"
 msgstr "Scrie metadatele"
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr "Numele de utilizator sau parola sunt incorecte."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6548,11 +6543,11 @@ msgstr "An"
 msgid "Year - Album"
 msgstr "An - Album"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr "An – original"
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "Ani"
 
@@ -6614,7 +6609,7 @@ msgstr "Puteți utiliza Wii Remote ca telecomandă pentru Clementine.  <a href=\
 msgid "You do not have an active subscription"
 msgstr "Nu aveți un abonament activ"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Apreciați această piesă"
 
@@ -6629,7 +6624,7 @@ msgstr "Pentru a putea utiliza comenzile rapide globale (scurtăturile) în Clem
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Va trebui să reporniți Clementine dacă schimbați limba."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr "Acreditările dvs. de autentificare la Dropbox au expirat. Autentificați‑vă din nou în preferințele Dropbox din Clementine."
 
@@ -6670,16 +6665,16 @@ msgstr "Colecția dumneavoastră este goală!"
 msgid "Your radio streams"
 msgstr "Fluxuri radio proprii"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Scrobble-urile dumneavoastră: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr "Sistemul dumneavoastră nu are suport pentru OpenGL, astfel încât vizualizările nu sunt disponibile."
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Z-A"
 
@@ -6693,7 +6688,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "adaugă %n melodii"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "după"
 
@@ -6709,19 +6704,19 @@ msgstr "și"
 msgid "automatic"
 msgstr "automat"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "înainte"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "între"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "întâi cele mai mari"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "bpm"
 
@@ -6731,7 +6726,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr "listă separată prin virgule a extensiilor permise care vor fi vizibile de la distanță prin rețea (ex.: m3u, mp3, flac, ogg, wav)"
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "conține"
 
@@ -6746,7 +6741,7 @@ msgstr "dezactivat"
 msgid "disc %1"
 msgstr "disc %1"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "nu conține"
 
@@ -6754,15 +6749,15 @@ msgstr "nu conține"
 msgid "dump"
 msgstr "afișare"
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr "gol"
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "se termină cu"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "egale"
 
@@ -6774,7 +6769,7 @@ msgstr "gpodder.net"
 msgid "gpodder.net directory"
 msgstr "directorul gpodder.net"
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "mai mare decât"
 
@@ -6782,19 +6777,19 @@ msgstr "mai mare decât"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr "În prezent, dispozitivele iPod și cele USB nu funcționează pe Windows. Ne pare rău!"
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "in ultimele"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "kbps"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "mai puțin decât"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "întâi cele mai lungi"
 
@@ -6804,31 +6799,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr "mută %n melodii"
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "întâi cele mai noi"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr "nu este gol"
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "nu sunt egale"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "nu se afla in ultimele"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "nu este în"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "întâi cele mai vechi"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "pornire"
 
@@ -6854,7 +6849,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "elimină %n melodii"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "cele mai scurte primele"
 
@@ -6862,7 +6857,7 @@ msgstr "cele mai scurte primele"
 msgid "shuffle songs"
 msgstr "amestecă melodiile"
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "întâi cele mai scurte"
 
@@ -6870,7 +6865,7 @@ msgstr "întâi cele mai scurte"
 msgid "sort songs"
 msgstr "sortează melodiile"
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "începând cu"
 

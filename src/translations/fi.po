@@ -108,13 +108,13 @@ msgstr ""
 msgid "%1 albums"
 msgstr "%1 äänilevyä"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr "%1 ei voi soittaa tätä kappaletta: %2"
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr "%1 ei voi soittaa kappaletta"
@@ -135,41 +135,37 @@ msgstr "%1 päivää"
 msgid "%1 days ago"
 msgstr "%1 päivää sitten"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr ""
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr ""
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr ""
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr ""
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr ""
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr ""
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -180,7 +176,7 @@ msgstr ""
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -192,7 +188,7 @@ msgstr ""
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -203,19 +199,19 @@ msgstr ""
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr ""
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr ""
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr ""
@@ -225,7 +221,7 @@ msgstr ""
 msgid "%1 on %2"
 msgstr "%1 / %2"
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr ""
@@ -235,7 +231,7 @@ msgstr ""
 msgid "%1 playlists (%2)"
 msgstr "%1-soittolistaa (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr ""
@@ -245,34 +241,34 @@ msgstr ""
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr "%1 hylkäsi kirjautumisen. Kokeile kirjautua ulos ja uudelleen sisään."
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr ""
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr ""
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr ""
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr ""
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr ""
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr ""
@@ -304,7 +300,7 @@ msgstr "%1 kappaletta löydetty"
 msgid "%1 songs found (showing %2)"
 msgstr "%1 kappaletta löydetty (näytetään %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 kappaletta"
@@ -328,7 +324,7 @@ msgstr ""
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr ""
@@ -339,22 +335,22 @@ msgstr ""
 msgid "%1: Wiimotedev module"
 msgstr "%1: Wiimotedev-moduuli"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "%L1 muuta kuuntelijaa"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr "Valittuna %L1 /"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "%L1 soittokertaa"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 kappaletta"
@@ -363,19 +359,19 @@ msgstr "%L1 kappaletta"
 msgid "%filename%"
 msgstr "%filename%"
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "%n epäonnistui"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "%n valmistui"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -490,7 +486,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 päivä"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 kappale"
 
@@ -561,7 +557,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr "<html><head/><body><p>Tämä kirjoittaa kappaleiden arvosanat ja tilastot suoraan tiedostoon.</p><p>Ei tarvita jos &quot;Tallenna arvostelut ja tilastot tiedostojen tageihin&quot; on valittu.</p></body></html>"
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -603,7 +599,7 @@ msgstr "Kappale sisällyy soittolistaan, jos se vastaa näitä ehtoja."
 msgid "A&utomatic"
 msgstr "A&utomaattinen"
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "A-Ö"
 
@@ -623,7 +619,7 @@ msgstr "AAC 32k"
 msgid "AAC 64k"
 msgstr "AAC 64k"
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -631,7 +627,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "KAIKKI KUNNIA HYPNOTOADILLE"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr "Keskeytä"
 
@@ -703,7 +699,7 @@ msgstr "Lisää toinen suoratoisto..."
 msgid "Add directory..."
 msgstr "Lisää kansio..."
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr "Lisää tiedosto"
 
@@ -719,7 +715,7 @@ msgstr "Lisää tiedosto(ja) muuntajaan"
 msgid "Add file..."
 msgstr "Lisää tiedosto..."
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Lisää tiedostoja muunnettavaksi"
 
@@ -727,8 +723,8 @@ msgstr "Lisää tiedostoja muunnettavaksi"
 msgid "Add files..."
 msgstr "Lisää tiedostoja..."
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Lisää kansio"
 
@@ -752,7 +748,7 @@ msgstr "Lisää uusi kansio..."
 msgid "Add podcast"
 msgstr "Lisää podcasti"
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr "Lisää podcasti..."
 
@@ -832,7 +828,7 @@ msgstr "Lisää kappaleen vuositunniste"
 msgid "Add stream..."
 msgstr "Lisää suoratoisto..."
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Lisää toiseen soittolistaan"
 
@@ -845,7 +841,7 @@ msgstr "Lisää soittolistaan"
 msgid "Add to the queue"
 msgstr "Lisää jonoon"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr "Lisää sinun radioasemiin"
 
@@ -890,15 +886,15 @@ msgstr "Jälkeen"
 msgid "After copying..."
 msgstr "Kopioinnin jälkeen..."
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr ""
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -911,7 +907,7 @@ msgstr "Äänilevy"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Äänilevy (ihannevoimakkuus kaikille kappaleille)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -934,7 +930,7 @@ msgstr "Levyt ilman kansikuvia"
 msgid "All"
 msgstr "Kaikki"
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Kaikki tiedostot (*)"
 
@@ -975,7 +971,7 @@ msgstr "Kaikki kappaleet"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr ""
@@ -988,7 +984,7 @@ msgstr "Salli ohjelman ladata musiikkia tältä tietokoneelta."
 msgid "Allow downloads"
 msgstr "Salli lataukset"
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1027,12 +1023,12 @@ msgstr "Taustaäänet"
 msgid "An error occurred loading the iTunes database"
 msgstr "iTunes-tietokantaa ladatessa tapahtui virhe"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "Virhe kirjoittaessa metatietoja kohteeseen '%1'"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr "Määrittämätön virhe."
 
@@ -1040,7 +1036,7 @@ msgstr "Määrittämätön virhe."
 msgid "And:"
 msgstr "Ja:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr "Vihainen"
 
@@ -1068,12 +1064,12 @@ msgstr "Lisää soittolistalle"
 msgid "Apply compression to prevent clipping"
 msgstr "Lisää vaimennusta äänisignaalin leikkautumisen estämiseksi"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Haluatko varmasti poistaa asetuksen \"%1\"?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Haluatko varmasti nollata tämän kappaleen tilastotiedot?"
 
@@ -1083,7 +1079,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Haluatko kirjoittaa kaikki kappaletilastot suoraan kirjastosi tiedostoihin?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1092,7 +1088,7 @@ msgstr "Haluatko kirjoittaa kaikki kappaletilastot suoraan kirjastosi tiedostoih
 msgid "Artist"
 msgstr "Esittäjä"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Artisti"
 
@@ -1165,7 +1161,7 @@ msgstr "Kuvatiedoston koko keskimäärin"
 msgid "BBC Podcasts"
 msgstr "BBC Podcasts"
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1186,7 +1182,7 @@ msgstr "Taustakuva"
 msgid "Background opacity"
 msgstr "Taustan läpinäkyvyys"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr "Tietokannan varmuuskopiointi"
 
@@ -1218,11 +1214,11 @@ msgstr "Toiminta"
 msgid "Best"
 msgstr "Paras"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr "Elämänkerta"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "bittinopeus"
@@ -1283,11 +1279,11 @@ msgstr "Selaa..."
 msgid "Buffer duration"
 msgstr "Puskurin kesto"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr "Puskurointi"
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr "Puskuroidaan Seafile-index..."
 
@@ -1307,7 +1303,7 @@ msgstr "CBC Podcasts"
 msgid "CD Drive"
 msgstr "CD-asema"
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1315,7 +1311,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "CUE-tiedostojen tuki"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr "Peru lataaminen"
 
@@ -1365,15 +1361,15 @@ msgstr "Kanavat"
 msgid "Check for new episodes"
 msgstr "Tarkista uudet jaksot"
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr "Tarkista päivitykset"
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Tarkistaa päivitykset..."
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr "Tarkistaa Google Drivea muutosten varalta..."
 
@@ -1385,7 +1381,7 @@ msgstr "Chillout"
 msgid "Choose a name for your smart playlist"
 msgstr "Anna soittolistalle nimi"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Valitse automaattisesti"
 
@@ -1439,7 +1435,7 @@ msgstr "Klassinen"
 msgid "Cleaning up"
 msgstr "Siivotaan"
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Tyhjennä"
@@ -1449,7 +1445,7 @@ msgid "Clear playlist"
 msgstr "Tyhjennä soittolista"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1462,8 +1458,8 @@ msgstr "Clementine-virhe"
 msgid "Clementine Orange"
 msgstr "Clementine oranssi"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Clementine visualisointi"
 
@@ -1500,7 +1496,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine pystyy synkronoimaan tilauslistat ja podcastit sinun tietokoneiden välillä.  <a href=\"https://gpodder.net/register/\">Luo tili</a>."
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1512,11 +1508,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr ""
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Clementine-kuvakatselin"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr ""
@@ -1576,11 +1572,11 @@ msgstr "Sulje"
 msgid "Close playlist"
 msgstr "Sulje soittolista"
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Sulje visualisointi"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Ikkunan sulkeminen peruu latauksen."
 
@@ -1612,7 +1608,7 @@ msgstr "Pilkuilla erotettu luettelo etuliitteistä, jotka ohitetaan lajittelussa
 msgid "Command"
 msgstr "Komento"
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Kommentti"
@@ -1625,18 +1621,13 @@ msgstr "Täydennä tunnisteet automaattisesti"
 msgid "Complete tags automatically..."
 msgstr "Täydennä tunnisteet automaattisesti..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Säveltäjä"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr "%1 - asetukset..."
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Magnatune-asetukset..."
 
@@ -1648,7 +1639,7 @@ msgstr "Plex-asetukset..."
 msgid "Configure Shortcuts"
 msgstr "Pikanäppäimet"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr "Subsonic asetukset..."
 
@@ -1656,20 +1647,20 @@ msgstr "Subsonic asetukset..."
 msgid "Configure global search..."
 msgstr "Hakuasetukset..."
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Kirjaston asetukset..."
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr "Podcast asetukset..."
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Asetukset..."
@@ -1678,7 +1669,7 @@ msgstr "Asetukset..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Yhdistä Wii-ohjain käyttämällä aktivoi/deaktivoi toimintoa"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Yhdistä laite"
 
@@ -1692,17 +1683,17 @@ msgstr "Yhdistetty %1."
 msgid "Connecting to %1..."
 msgstr "Yhdistetään %1..."
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr "Palvelin hylkäsi yhteyden, tarkista osoite esim. http://localhost:4040/"
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr "Aikakatkaistiin"
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr "Yhteys aikakatkaistiin, tarkista palvelimen osoite esim. http://localhost:4040/"
@@ -1739,12 +1730,12 @@ msgstr "Muunna häviöttömät tiedostot"
 msgid "Copy to clipboard"
 msgstr "Kopioi leikepöydälle"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Kopioi laitteelle..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Kopioi kirjastoon..."
@@ -1753,7 +1744,7 @@ msgstr "Kopioi kirjastoon..."
 msgid "Copyright"
 msgstr "Tekijänoikeus"
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1766,12 +1757,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "GStreamer \"%1\" luominen epäonnistui. Tarkista, että kaikki vaaditut GStreamer laajennukset on asennettu"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr "Äänivirtaa ei havaittu kohteessa %1"
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr "Google Drive -tiedostoa ei löytynyt."
 
@@ -1780,7 +1771,7 @@ msgstr "Google Drive -tiedostoa ei löytynyt."
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr "Sopivaa kooderia ei löytynyt <b>%1</b>."
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr "Tietoja ei saatu haettua"
 
@@ -1788,19 +1779,25 @@ msgstr "Tietoja ei saatu haettua"
 msgid "Could not log in to Last.fm. Please try again."
 msgstr "Last.fm kirjautuminen ei onnistunut. Yritä uudelleen."
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr ""
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr ""
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr "Soittolistan luominen epäonnistui"
 
@@ -1813,25 +1810,25 @@ msgstr ""
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr "Plex-palvelimia ei voitu hakea: %1"
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Ei löydetty %1 -multiplekseriä, tarkista että sinulla on oikeat GStreamer laajennukset asennettuna"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Ei löydetty %1 -enkooderia, tarkista että sinulla on oikeat GStreamer laajennukset asennettuna"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr ""
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Ei voitu avata kohdetiedostoa %1"
@@ -1853,31 +1850,31 @@ msgid "Country"
 msgstr "Maa"
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Kansikuvahaku"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Kansikuva sulautetusta kuvasta"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Kansikuva ladattu automaattisesti kohteesta %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Levynkansi poistettu"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Kansikuvaa ei ole asetettu"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Kansikuva asetettu kohteesta %1"
@@ -1927,7 +1924,7 @@ msgstr "Omavalintaisen viestin asetukset"
 msgid "Custom..."
 msgstr "Mukautettu..."
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr "D-Bus-polku"
 
@@ -1943,7 +1940,7 @@ msgstr "Tumma"
 msgid "Database"
 msgstr "Tietokanta"
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1954,15 +1951,15 @@ msgstr "Tietokanta on korruptoitunut. Katso ohjeet tietokannan palauttamiseen ht
 msgid "Date"
 msgstr "Päivämäärä"
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Luotu"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Muokattu"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "Päivää"
 
@@ -1986,7 +1983,7 @@ msgstr "Vähennä voimakkuutta"
 msgid "Default background image"
 msgstr "Oletustaustakuva"
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr "Oletuslaite %1"
@@ -2004,12 +2001,12 @@ msgstr "Viive visualisointien välillä"
 msgid "Delete"
 msgstr "Poista"
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr "Poista ladattu data"
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Poista tiedostot"
 
@@ -2017,7 +2014,7 @@ msgstr "Poista tiedostot"
 msgid "Delete from device..."
 msgstr "Poista laitteelta..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Poista levyltä..."
@@ -2026,7 +2023,7 @@ msgstr "Poista levyltä..."
 msgid "Delete played episodes"
 msgstr "Poista soitetut jaksot"
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Poista asetus"
 
@@ -2050,11 +2047,11 @@ msgstr "Poistetaan tiedostoja"
 msgid "Depth"
 msgstr "Tilaäänen syvyys"
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Poista valitut kappaleet jonosta"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Poista kappale jonosta"
 
@@ -2071,7 +2068,7 @@ msgstr "Tiedot..."
 msgid "Detect"
 msgstr "Tunnista"
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Laite"
 
@@ -2087,7 +2084,7 @@ msgstr "Laitteen nimi"
 msgid "Device properties..."
 msgstr "Laitteen lisäasetukset..."
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Laitteet"
 
@@ -2138,7 +2135,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Poistettu"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2150,8 +2147,7 @@ msgid "Discontinuous transmission"
 msgstr "Tiedonsiirron säännöstely"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Näkymän asetukset"
 
@@ -2163,13 +2159,13 @@ msgstr "Näytä ilmoituslaatikko"
 msgid "Do a full library rescan"
 msgstr "Päivitä koko musiikkikirjasto"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr "Käy läpi kaikki musiikkikansiot"
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr "Kaikki musiikkikansiot luetaan..."
 
@@ -2181,7 +2177,7 @@ msgstr "Älä muunna musiikkia"
 msgid "Do not overwrite"
 msgstr "Älä korvaa"
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2209,7 +2205,7 @@ msgstr "Älä näytä jo kuunneltuja jaksoja"
 msgid "Don't shuffle"
 msgstr "Älä sekoita"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Älä lopeta!"
@@ -2231,7 +2227,7 @@ msgstr "Napauttamalla kappaletta soittolistassa..."
 msgid "Double clicking a song will..."
 msgstr "Kappaleen napauttaminen tekee..."
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2241,7 +2237,7 @@ msgstr "Lataa %n jaksoa"
 msgid "Download Clementine Remote for Android"
 msgstr "Lataa Clementine Remote Androidille"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Latauskansio"
 
@@ -2257,8 +2253,8 @@ msgstr "Lataa jäsenyys"
 msgid "Download new episodes automatically"
 msgstr "Lataa uudet jaksot automaattisesti"
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr "Lataus jonossa"
 
@@ -2266,25 +2262,25 @@ msgstr "Lataus jonossa"
 msgid "Download settings"
 msgstr "Lataamisen asetukset"
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Lataa tämä levy"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Lataa tämä jakso"
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr "Ladataan (%1%)..."
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Ladataan Icecast-hakemistoa"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Ladataan Magnatune-luetteloa"
 
@@ -2304,7 +2300,7 @@ msgstr "Dropbox"
 msgid "Dubstep"
 msgstr "Dubstep"
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr "Tallenna kaavio"
 
@@ -2340,7 +2336,7 @@ msgstr "Lennosta sekoitus"
 msgid "Edit smart playlist..."
 msgstr "Muokkaa älykästä soittolistaa..."
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Muokkaa tunnistetta \"%1\"..."
@@ -2420,7 +2416,7 @@ msgstr "Koodausmoottorin laatu"
 msgid "Encoding mode"
 msgstr "Koodaustila"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr ""
@@ -2470,7 +2466,7 @@ msgstr "Anna hakusanat alle ja löydä podcastit gpodder.net"
 msgid "Enter search terms here"
 msgstr "Anna hakusanat tähän"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr ""
@@ -2487,7 +2483,7 @@ msgstr "Anna kansion nimi"
 msgid "Entire collection"
 msgstr "Koko kokoelma"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr "Jakson tiedot"
 
@@ -2503,9 +2499,9 @@ msgstr "Vastaa --log-levels *:1"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Vastaa --log-levels *:3"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Virhe"
 
@@ -2521,27 +2517,27 @@ msgstr "Virhe kappaleita kopioidessa"
 msgid "Error deleting songs"
 msgstr "Virhe kappaleita poistaessa"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr "Hakuvirhe %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Virhe ladattaessa %1"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Virhe ladattaessa di.fm soittolistaa"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Virhe käsitellessä %1:%2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Virhe Audio-CD:n lataamisessa"
 
@@ -2610,11 +2606,11 @@ msgstr "Vie ladatut kansikuvat"
 msgid "Export embedded covers"
 msgstr "Vie upotetut kansikuvat"
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr "Vienti valmistui"
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr "Vietiin %1/%2 kansikuvaa (%3 ohitettu)"
@@ -2627,7 +2623,7 @@ msgstr "F32LE (32-bit)"
 msgid "F9"
 msgstr "F9"
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2651,9 +2647,13 @@ msgstr "Häivyttäminen"
 msgid "Fading duration"
 msgstr "Häivytyksen kesto"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr "CD-aseman luku epäonnistui"
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
+msgstr ""
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -2691,14 +2691,19 @@ msgstr "Vastauksen %1 tulkinta epäonnistui:\n%2"
 msgid "Failed to parse the XML for this RSS feed"
 msgstr "RSS-syötteen XML-tulkinta epäonnistui"
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr ""
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr "Icecast päivittäminen epäonnistui:\n%1"
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr "Uusien autom. tunnisteiden kirjoittaminen ”%1” epäonnistui"
@@ -2728,11 +2733,11 @@ msgstr "Nouda automaattisesti"
 msgid "Fetch completed"
 msgstr "Nouto suoritettu"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr "Noudetaan Plex-kirjastoa"
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr "Noudetaan Subsonic-kirjastoa"
 
@@ -2740,8 +2745,8 @@ msgstr "Noudetaan Subsonic-kirjastoa"
 msgid "Fetching cover error"
 msgstr "Kansikuvan noutovirhe"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr "Noudetaan soittolistan kohteita"
 
@@ -2753,11 +2758,11 @@ msgstr "Tiedostopääte"
 msgid "File formats"
 msgstr "Tiedostomuodot"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Tiedoston nimi (ja polku)"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Tiedoston nimi (ilman polkua)"
 
@@ -2765,11 +2770,11 @@ msgstr "Tiedoston nimi (ilman polkua)"
 msgid "File paths"
 msgstr "Tiedostopolut"
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Tiedostokoko"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2783,7 +2788,7 @@ msgstr "Tiedostonimi"
 msgid "Filename Preview"
 msgstr "Tiedostonimen esikatselu"
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Tiedostot"
 
@@ -2836,7 +2841,7 @@ msgstr "Pakota monokoodaus"
 msgid "Forget device"
 msgstr "Unohda laite"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr ""
@@ -2850,7 +2855,7 @@ msgstr "Laitteen unohtaminen poistaa sen listalta. Clementine joutuu käydä lai
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2882,7 +2887,7 @@ msgid "Format"
 msgstr "Muoto"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Kuvanopeus"
 
@@ -2890,11 +2895,11 @@ msgstr "Kuvanopeus"
 msgid "Frames per buffer"
 msgstr "Kehyksiä per puskuri"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr "Usein toistetut levyt"
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr "Jäätynyt"
 
@@ -2926,7 +2931,7 @@ msgstr "Yleiset"
 msgid "General settings"
 msgstr "Perusasetukset"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2939,14 +2944,14 @@ msgstr "Tyylilajit"
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Haetaan kanavia"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr "Asemaa haetaan"
 
@@ -3020,7 +3025,7 @@ msgstr "Järjestä tyylin/levyn mukaan"
 msgid "Group by Genre/Artist/Album"
 msgstr "Järjestä tyylin/esittäjän/levyn mukaan"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3038,7 +3043,7 @@ msgstr "Ryhmän nimi:"
 msgid "HTML page did not contain any RSS feeds"
 msgstr "HTML-sivu ei sisältänyt RSS-syötteitä"
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr "Saatiin HTTP 3xx-tilakoodi ilman osoitetta. Tarkista palvelimen asetukset."
@@ -3047,7 +3052,7 @@ msgstr "Saatiin HTTP 3xx-tilakoodi ilman osoitetta. Tarkista palvelimen asetukse
 msgid "HTTP proxy"
 msgstr "HTTP-välityspalvelin"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr "Iloinen"
 
@@ -3068,14 +3073,10 @@ msgid "High"
 msgstr "Korkea"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Nopea (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Korkea (1024x1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3085,15 +3086,15 @@ msgstr "Hip Hop"
 msgid "Hip-hop"
 msgstr "Hip-hop"
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr "Palvelinta ei löydy, tarkista palvelimen osoite esim. http://localhost:4040/"
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "Tuntia"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Hypnotoad"
 
@@ -3109,7 +3110,7 @@ msgstr "Kirjautunut sisään."
 msgid "Icon"
 msgstr "Kuvake"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Kuvakkeet ylhäällä"
 
@@ -3130,7 +3131,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Kun käytössä, alkuperäiset tiedostot poistetaan. Jos on koodatuilla tiedostoilla on sama tiedostopääte ja hakemisto kuin alkuperäisillä, alkuperäiset tiedostot korvataan."
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3181,15 +3182,15 @@ msgstr "Näytä kansikuva ilmoituslaatikossa"
 msgid "Include all songs"
 msgstr "Sisällytä kaikki kappaleet"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr "Ei yhteensopiva Subsonic REST-protokollaversio. Ohjelma on päivitettävä."
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr "Ei yhteensopiva Subsonic REST-protokollaversio. Palvelin on päivitettävä."
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Puutteelliset asetukset, varmista että kaikki kentät on täytetty."
 
@@ -3205,7 +3206,7 @@ msgstr "Lisää voimakkuutta <value> prosentilla"
 msgid "Increase volume"
 msgstr "Lisää voimakkuutta"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr "Indeksoidaan %1"
@@ -3222,16 +3223,16 @@ msgstr "Sisääntulon valinnat"
 msgid "Insert..."
 msgstr "Lisää..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumental"
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr "Eheystarkistus"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Internet"
 
@@ -3244,13 +3245,17 @@ msgstr "Internet palveluita"
 msgid "Intro tracks"
 msgstr "Intro-kappaleita"
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr "Osoite virheellinen"
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Formaatti virheellinen"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3260,7 +3265,7 @@ msgstr "Käänteinen valinta"
 msgid "It was stopped from somewhere else"
 msgstr ""
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3350,7 +3355,7 @@ msgstr "Suuri kansikuva (tiedot alla)"
 msgid "Large album cover (no details)"
 msgstr "Suuri kansikuva (ei tietoja)"
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Suuri sivupalkki"
 
@@ -3358,7 +3363,7 @@ msgstr "Suuri sivupalkki"
 msgid "Last played"
 msgstr "Viimeksi soitettu"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Viimeksi soitettu"
@@ -3371,15 +3376,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr "Last.fm-tunnistautuminen"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Last.fm-soittolaskuri"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Last.fm-tunnisteet"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Last.fm-wiki"
 
@@ -3395,7 +3400,7 @@ msgstr "Vähiten tykätyt"
 msgid "Left"
 msgstr "Vasen"
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Kesto"
@@ -3410,7 +3415,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Kirjasto"
@@ -3419,7 +3424,7 @@ msgstr "Kirjasto"
 msgid "Library advanced grouping"
 msgstr "Kirjaston tarkennettu ryhmittely"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Ilmoitus kirjaston läpikäynnistä"
 
@@ -3509,16 +3514,16 @@ msgstr "Ladataan kappaleita"
 msgid "Loading stream"
 msgstr "Ladataan suoratoistoa"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Ladataan kappaleita"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Kappaletietoja ladataan"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3530,7 +3535,7 @@ msgstr "Lataa tiedostoja tai osoitteita, korvaten samalla nykyisen soittolistan"
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3564,14 +3569,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr "Tykkää (Last.fm scrobbling)"
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Hidas (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Matala (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3595,11 +3596,11 @@ msgstr "Sanoitukset tarjoaa LRCLIB"
 msgid "Lyrics from the file's tags"
 msgstr "Sanoitukset tiedostotunnisteesta"
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr "M4A AAC"
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3612,11 +3613,11 @@ msgstr "MP3 256k"
 msgid "MP3 96k"
 msgstr "MP3 96k"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3637,7 +3638,7 @@ msgstr "Magnatune-lataus valmistui"
 msgid "Main profile (MAIN)"
 msgstr "Oletusprofiili (MAIN)"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr "Toteuta!"
 
@@ -3663,12 +3664,12 @@ msgstr "Käsin"
 msgid "Manufacturer"
 msgstr "Valmistaja"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr "Merkitse kuunnelluksi"
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr "Merkitse uudeksi"
 
@@ -3689,14 +3690,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Suurin prosessien määrä tunnisteiden käsittelyssä (vaatii käynnistyksen uudelleen)"
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Keskitaso (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Keskitaso (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3714,11 +3711,11 @@ msgstr "Pienin bittinopeus"
 msgid "Minimum buffer fill"
 msgstr "Vähin puskurin täyttöaste"
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr "Puuttuvat liitännäiset"
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "Puuttuvat projectM-asetukset"
 
@@ -3730,7 +3727,7 @@ msgstr "Malli"
 msgid "Monitor the library for changes"
 msgstr "Tarkkaile kirjastoa muutosten varalta"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr "Monkey's Audio"
 
@@ -3738,15 +3735,15 @@ msgstr "Monkey's Audio"
 msgid "Mono playback"
 msgstr "Mono-toisto"
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "Kuukautta"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr "Mieliala"
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr "Mielialapalkin tyyli"
@@ -3763,11 +3760,11 @@ msgstr "Eniten soitetut"
 msgid "Most popular of all time"
 msgstr "Kaikkien aikojen suosituinta"
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Liitoskohta"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Liitoskohdat"
 
@@ -3776,7 +3773,7 @@ msgstr "Liitoskohdat"
 msgid "Move down"
 msgstr "Siirrä alas"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Siirrä kirjastoon..."
 
@@ -3785,7 +3782,7 @@ msgstr "Siirrä kirjastoon..."
 msgid "Move up"
 msgstr "Siirrä ylös"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr "Musiikki"
 
@@ -3802,7 +3799,7 @@ msgstr "Musiikki nähtävissä etänä"
 msgid "Mute"
 msgstr "Vaimenna"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Nimi"
@@ -3832,7 +3829,7 @@ msgstr "Kauko-ohjaus"
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr ""
 
@@ -3843,7 +3840,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr ""
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Ei koskaan"
 
@@ -3856,6 +3853,10 @@ msgstr "Ei soitettu"
 msgid "Never start playing"
 msgstr "Älä aloita soittamista"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr ""
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Uusia levyjä"
@@ -3866,7 +3867,7 @@ msgstr "Uusia levyjä"
 msgid "New folder"
 msgstr "Uusi kansio"
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Uusi soittolista"
 
@@ -3882,7 +3883,7 @@ msgstr "Uudet kappaleet"
 msgid "New tracks will be added automatically."
 msgstr "Uudet kappaleet lisätään automaattisesti."
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr "Uusimmat äänilevyt"
 
@@ -3919,7 +3920,7 @@ msgstr "Ei visualisointia"
 msgid "No background image"
 msgstr "Ei taustakuvaa"
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr "Ei vietäviä kansikuvia."
 
@@ -3952,11 +3953,11 @@ msgstr "Ei lyhyitä lohkoja"
 msgid "None"
 msgstr "Ei mitään"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Yksikään valitusta ei sovellu kopioitavaksi laitteelle"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr "Normaali"
 
@@ -3993,7 +3994,7 @@ msgstr "Ilmoituksen tyyppi"
 msgid "Notifications"
 msgstr "Ilmoitukset"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Toistetaan"
 
@@ -4017,23 +4018,23 @@ msgstr "Pois"
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr ""
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr "Ogg FLAC"
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg Flac"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr "Ogg Opus"
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4077,13 +4078,13 @@ msgstr "Näytä vain ensimmäinen"
 msgid "Opacity"
 msgstr "Läpinäkyvyys"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Avaa %1 selaimessa"
@@ -4100,7 +4101,7 @@ msgstr "Avaa OPML-tiedosto"
 msgid "Open OPML file..."
 msgstr "Avaa OPML-tiedosto..."
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr "Avaa kansio, josta musiikki tuodaan"
 
@@ -4112,7 +4113,7 @@ msgstr "Avaa laite"
 msgid "Open file..."
 msgstr "Avaa tiedosto..."
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr "Avaa Google Drive"
 
@@ -4127,11 +4128,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr "Avaa uudessa soittolistassa"
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr "Avaa selaimessa"
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr "Avaa Jamendossa"
 
@@ -4163,7 +4164,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Hallitse tiedostoja"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Hallitse tiedostoja..."
 
@@ -4171,7 +4172,7 @@ msgstr "Hallitse tiedostoja..."
 msgid "Organising files"
 msgstr "Hallinnoidaan tiedostoja"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Alkuperäiset tunnisteet"
 
@@ -4234,12 +4235,12 @@ msgstr "Omistaja"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr ""
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Osion nimi"
 
@@ -4248,15 +4249,15 @@ msgid "Party"
 msgstr "Party"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Salasana"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Keskeytä"
 
@@ -4268,7 +4269,7 @@ msgstr "Keskeytä soitto"
 msgid "Paused"
 msgstr "Keskeytetty"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4287,13 +4288,13 @@ msgstr "Pipelines"
 msgid "Pixel"
 msgstr "Pikseliä"
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Pelkistetty sivupalkki"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Soita"
@@ -4306,7 +4307,7 @@ msgstr "Soita kappaletta ja näe sanoitukset ja tiedot täällä."
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Soita kappaletta ja näe esittäjän kuvia ja elämänkertaa täällä."
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Soittolaskuri"
 
@@ -4323,23 +4324,23 @@ msgstr "Soita jos pysäytetty, pysäytä jos soi"
 msgid "Play if there is nothing already playing"
 msgstr "Aloita soittaminen, jos mitään ei soi parhaillaan"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr "Soita seuraava"
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr ""
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr "Soita toisessa laitteessa"
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr "Soita seuraavaksi valitut kappaleet"
 
@@ -4373,14 +4374,14 @@ msgstr ""
 msgid "Playing music on another device"
 msgstr ""
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr "Soitetaan %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Soittolista"
 
@@ -4397,7 +4398,7 @@ msgstr "Soittolistan valinnat"
 msgid "Playlist type"
 msgstr "Soittolistan tyyppi"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr "Soittolistat"
 
@@ -4428,13 +4429,13 @@ msgstr "Plex ei ole vielä vahvistanut kirjautumista. Hyväksy Clementine selaim
 msgid "Podcast Information"
 msgstr "Podcastin tiedot"
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr "Lähetyksen tiedot"
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr "Podcastit"
@@ -4510,7 +4511,7 @@ msgstr "Paina näppäinyhdistelmää käyttääksesi"
 msgid "Press a key"
 msgstr "Paina näppäintä"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Paina näppäinyhdistelmää käyttääksesi %1 ..."
@@ -4593,11 +4594,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr "Laatu"
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr "Laatu"
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Kysytään tietoja laitteelta..."
@@ -4606,12 +4602,12 @@ msgstr "Kysytään tietoja laitteelta..."
 msgid "Queue Manager"
 msgstr "Soittojono"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Aseta valitut jonoon"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Aseta kappale jonoon"
 
@@ -4627,7 +4623,7 @@ msgstr "Radio (sama voimakkuus kaikille)"
 msgid "RadioBrowser"
 msgstr "RadioBrowser"
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Sadetta"
 
@@ -4636,11 +4632,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr "Sadetta"
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr "Satunnainen levy"
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr "Satunnainen musiikki"
 
@@ -4672,43 +4668,43 @@ msgstr "Arvostele kappale 4-tähteä"
 msgid "Rate the current song 5 stars"
 msgstr "Arvostele kappale 5-tähteä"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Arvostelu"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Haluatko perua?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr "Äskettäin soitetut levyt"
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr "Ohjausten enimmäismäärä ylittyi, tarkista palvelimen määritykset."
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr "Virkistä"
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Päivitä luettelo"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Päivitä kanavat"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Päivitä asemalista"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Päivitä suoratoistokanavat"
 
@@ -4839,7 +4835,7 @@ msgstr "Vaadi todennuskoodin"
 msgid "Reset"
 msgstr "Oletukset"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Nollaa soittolaskuri"
 
@@ -4876,7 +4872,7 @@ msgstr "Oikea"
 msgid "Rip"
 msgstr "Kopioi levy"
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr "Kopioi CD:n sisältö"
 
@@ -4900,7 +4896,7 @@ msgstr "Suorita"
 msgid "S16LE (16-bit)"
 msgstr "S16LE (16-bit)"
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr "SNES SPC700"
 
@@ -4908,11 +4904,9 @@ msgstr "SNES SPC700"
 msgid "SOCKS proxy"
 msgstr "SOCKS proxy"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
-msgstr "SSL-käsittelyvirhe, tarkista palvelimen asetukset. SSLv3-valinta alla saattaa auttaa joissain tapauksissa."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
+msgstr ""
 
 #: devices/deviceview.cpp:200
 msgid "Safely remove device"
@@ -4922,7 +4916,7 @@ msgstr "Poista laite turvallisesti"
 msgid "Safely remove the device after copying"
 msgstr "Poista laite turvallisesti kopioinnin jälkeen"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4948,7 +4942,7 @@ msgstr "Tallenna levyn kansikuva kiintolevylle..."
 msgid "Save current grouping"
 msgstr "Tallenna näkymän ryhmittely"
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Tallenna kuva"
 
@@ -4957,7 +4951,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Tallenna soittolista"
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Tallenna soittolista"
@@ -4966,7 +4960,7 @@ msgstr "Tallenna soittolista"
 msgid "Save playlist..."
 msgstr "Tallenna soittolista..."
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Tallenna asetus"
 
@@ -4986,15 +4980,15 @@ msgstr "Tallenna tämä suoratoisto Internet-välilehteen"
 msgid "Saved Grouping Manager"
 msgstr "Ryhmittely tallennettu"
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr "Ei vielä tueta cue-tiedostojen tallentamista."
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr "Tallennetaan kappaletilastot kappaleen tiedostoihin"
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Tallennetaan kappaleita"
 
@@ -5006,7 +5000,7 @@ msgstr "Skaalautuva näytteenottotaajuusprofiili (SSR)"
 msgid "Scale size"
 msgstr "Skaalaa koko"
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Pisteet"
 
@@ -5022,13 +5016,13 @@ msgstr "Vieritä kuvakkeen päällä ja kappale vaihtuu"
 msgid "Seafile"
 msgstr "Seafile"
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Haku"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Haku"
@@ -5045,7 +5039,7 @@ msgstr "Icecast haku"
 msgid "Search Jamendo"
 msgstr "Jamendo haku"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Magnatune haku"
 
@@ -5053,7 +5047,7 @@ msgstr "Magnatune haku"
 msgid "Search Plex"
 msgstr "Plex haku"
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr "Subsonic haku"
 
@@ -5061,7 +5055,7 @@ msgstr "Subsonic haku"
 msgid "Search automatically"
 msgstr "Hae automaattisesti"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr "Hae äänilevyä"
 
@@ -5074,7 +5068,7 @@ msgstr "Hae kansikuvia..."
 msgid "Search for anything"
 msgstr "Etsi mitä tahansa"
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr "Hae esittäjää"
 
@@ -5094,7 +5088,7 @@ msgstr "Hakutapa"
 msgid "Search options"
 msgstr "Hakuasetukset"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr "Hakutulokset \"%1\""
@@ -5168,7 +5162,7 @@ msgstr "Valitse edustaväri:"
 msgid "Select visualizations"
 msgstr "Valitse visualisoinnit"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Valitse visualisoinnit..."
 
@@ -5188,7 +5182,7 @@ msgstr ""
 msgid "Sending songs to a remote"
 msgstr ""
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Sarjanumero"
 
@@ -5197,17 +5191,17 @@ msgstr "Sarjanumero"
 msgid "Server"
 msgstr "Palvelin"
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr "Palvelimen osoite"
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr "Palvelimen tiedot"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Aseta %1 - %2"
@@ -5246,7 +5240,7 @@ msgstr "Lyhyt kesto (vähintään 1 minuutti tai puolet pituudesta)"
 msgid "Shortcut"
 msgstr "Pikanäppäin"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5301,7 +5295,7 @@ msgstr "Näytä tyylikäs Ilmoituslaatikko"
 msgid "Show above status bar"
 msgstr "Näytä tilapalkin yläpuolella"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Näytä kaikki kappaleet"
 
@@ -5317,16 +5311,16 @@ msgstr "Näytä kansikuva kirjastossa"
 msgid "Show dividers"
 msgstr "Näytä erottimet"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Näytä oikeassa koossa..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Näytä tiedostoselaimessa..."
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr "Näytä kirjastossa..."
 
@@ -5334,15 +5328,15 @@ msgstr "Näytä kirjastossa..."
 msgid "Show in various artists"
 msgstr "Näytä kohdassa \"Useita esittäjiä\""
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr "Näytä mielialapalkki"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Näytä kaksoiskappaleet"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Näytä ilman tunnistetta olevat"
 
@@ -5437,7 +5431,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Siirry soittolistan edelliseen"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Ohituskerrat"
 
@@ -5449,7 +5443,7 @@ msgstr "Ohita tiedostot, joilla on nämä tiedostopäätteet (pilkuilla erotettu
 msgid "Skip forwards in playlist"
 msgstr "Siirry soittolistan seuraavaan"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr "Ohita valitut kappaleet"
 
@@ -5457,7 +5451,7 @@ msgstr "Ohita valitut kappaleet"
 msgid "Skip to the next album"
 msgstr "Siirry seuraavaan levyyn"
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr "Ohita kappale"
 
@@ -5465,7 +5459,7 @@ msgstr "Ohita kappale"
 msgid "Small album cover"
 msgstr "Pieni kansikuva"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Pieni sivupalkki"
 
@@ -5497,7 +5491,7 @@ msgstr "Kappaleen tiedot"
 msgid "Song Metadata"
 msgstr "Kappaleen metatiedot"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Kappaleen tiedot"
 
@@ -5533,7 +5527,7 @@ msgstr "Järjestys"
 msgid "Soundtrack"
 msgstr "Ääniraita"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr "Lähde"
 
@@ -5550,11 +5544,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Normaali"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr "Tähdelliset levyt"
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr "Aloita kopiointi"
 
@@ -5562,16 +5556,16 @@ msgstr "Aloita kopiointi"
 msgid "Start the playlist currently playing"
 msgstr "Aloita soittolista alusta"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Aloita muuntaminen"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Aloittaa %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Aloittaa ..."
 
@@ -5592,7 +5586,7 @@ msgstr "Pysäytä jokaisen kappaleen jälkeen"
 msgid "Stop after every track"
 msgstr "Pysäytä jokaisen kappaleen jälkeen"
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Lopeta kappaleen jälkeen"
 
@@ -5621,7 +5615,7 @@ msgstr "Lopeta toisto kappaleeseen: %1"
 msgid "Stopped"
 msgstr "Pysäytetty"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Suoratoisto"
 
@@ -5629,7 +5623,11 @@ msgstr "Suoratoisto"
 msgid "Stream Details"
 msgstr "Suoratoiston tiedot"
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr ""
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5643,8 +5641,8 @@ msgstr "Suoratoistotilaus"
 msgid "Subscribers"
 msgstr "Tilaajat"
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr "Subsonic"
 
@@ -5652,16 +5650,16 @@ msgstr "Subsonic"
 msgid "Success!"
 msgstr "Onnistui!"
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "Onnistuneesti kirjoitettu %1"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Ehdotetut tunnisteet"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr "Tarvittavaa osaa ei löytynyt"
 
@@ -5671,14 +5669,10 @@ msgid "Summary"
 msgstr "Yhteenveto"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Erittäin korkea (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr "Erittäin korkea (2048x2048)"
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5688,11 +5682,11 @@ msgstr "Tuetut formaatit"
 msgid "Synchronize statistics to files now"
 msgstr "Synkronoi heti tilastot tiedostoihin"
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr "Järjestelmän väripaletti"
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "Välilehdet ylhäällä"
 
@@ -5716,37 +5710,37 @@ msgstr "Tekstivalinnat"
 msgid "Thanks to"
 msgstr "Kiitokset"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr ""
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr ""
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "\"%1\"-komentoa ei voitu suorittaa."
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr ""
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr "Chromecast tai vastaava ei voinut soittaa kappaletta (%1)"
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr "Chromecast tai vastaava ei voinut aloittaa: %1"
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr "Chromecast tai vastaava lopetti soittamisen virheen vuoksi"
 
@@ -5754,12 +5748,12 @@ msgstr "Chromecast tai vastaava lopetti soittamisen virheen vuoksi"
 msgid "The album cover of the currently playing song"
 msgstr "Soivan kappaleen kansikuva"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Kansio %1 ei ole kelvollinen"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr "Haku on varattu"
 
@@ -5809,13 +5803,13 @@ msgstr "Hakemaasi sivua ei ole olemassa!"
 msgid "The site you requested is not an image!"
 msgstr "Valitsemasi osoite ei sisällä kuvatiedostoa!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr "Subsonic-palvelimen kokeilujakso on päättynyt. Tee lahjoitus saadaksesi lisenssiavaimen. Lisätietoja subsonic.org sivustolla."
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5835,7 +5829,7 @@ msgstr "Levyllä on muitakin kappaleita"
 msgid "There was a problem communicating with gpodder.net"
 msgstr "Yhteydessä gpodder.net-palveluun ilmeni ongelma."
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Metatietojen hakemisessa Magnatunesta ilmeni ongelma"
 
@@ -5861,7 +5855,7 @@ msgid ""
 "continue?"
 msgstr "Nämä tiedostot poistetaan laitteelta, haluatko varmasti jatkaa?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5885,7 +5879,7 @@ msgstr "Kolmas taso"
 msgid "Third level"
 msgstr "Kolmas taso"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Äänilevy ei ole saatavilla halutussa muodossa"
 
@@ -5893,7 +5887,7 @@ msgstr "Äänilevy ei ole saatavilla halutussa muodossa"
 msgid "This can be changed later through the preferences"
 msgstr "Tämän voi muuttaa myöhemmin asetuksissa"
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "Tämä tietokone"
 
@@ -5907,20 +5901,20 @@ msgstr "Laitteen tulee olla yhdistettynä ja avattuna, jotta Clementine voi tark
 msgid "This device supports the following file formats:"
 msgstr "Laite tukee seuraavia tiedostomuotoja:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "Laite ei tule toimimaan kunnolla"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Kyseessä on MTP-laite, mutta Clementine on käännetty ilman libmtp-tukea."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Kyseessä on iPod, mutta Clementine on käännetty ilman libgpod-tukea."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5930,12 +5924,17 @@ msgstr "Kytkit tämän laitteen tietokoneeseen ensimmäistä kertaa. Clementine 
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Tätä asetusta voi muuttaa ”Toiminta”-asetuksissa"
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr ""
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Laite ei ole tuettu: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr ""
 
@@ -5943,7 +5942,7 @@ msgstr ""
 msgid "Time step"
 msgstr "Kelausväli"
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5957,11 +5956,11 @@ msgstr "Tänään"
 msgid "Toggle Pretty OSD"
 msgstr "Vaihda tyylikäs Ilmoituslaatikko päälle tai pois"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Vaihda kokonäyttöön"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Vaihda jonon tila"
 
@@ -5981,7 +5980,7 @@ msgstr "Huomenna"
 msgid "Too many redirects"
 msgstr "Liian monta uudelleenohjausta"
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr "Suositut levyt"
 
@@ -6001,7 +6000,7 @@ msgstr "Tehtyjen verkkopyyntöjen määrä"
 msgid "Trac&k"
 msgstr "&Kappale"
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Kappale"
@@ -6018,7 +6017,7 @@ msgstr "Muuntimen tiedot"
 msgid "Transcoding"
 msgstr "Muuntaminen"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Muunnetaan %1 tiedostoa käyttäen %2 säiettä"
@@ -6032,7 +6031,7 @@ msgstr "Muutamisen valinnat"
 msgid "Transcoding options - %1"
 msgstr "Muutamisen valinnat - %1"
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6050,7 +6049,7 @@ msgstr "Turbine"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr ""
 
@@ -6062,7 +6061,7 @@ msgstr "Sammuta"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6072,7 +6071,7 @@ msgstr ""
 msgid "Two loop searching method"
 msgstr "Kahden silmukan hakutapa"
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "URI"
 
@@ -6088,7 +6087,7 @@ msgstr "Logon osoite:"
 msgid "URL(s)"
 msgstr "Osoitteet"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr "UUID"
 
@@ -6101,17 +6100,17 @@ msgstr "Ultra wide band (UWB)"
 msgid "Unable to connect"
 msgstr "Yhdistäminen epäonnistui"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Kohteen %1 lataus epäonnistui (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Tuntematon"
 
@@ -6128,7 +6127,7 @@ msgid "Unknown error"
 msgstr "Tuntematon virhe"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr "Tuntematon tiedostotyyppi: %1"
@@ -6137,20 +6136,20 @@ msgstr "Tuntematon tiedostotyyppi: %1"
 msgid "Unset cover"
 msgstr "Poista kansi"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr "Peru valittujen ohittaminen"
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr "Peru ohittaminen"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr "Peru tilaus"
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Päivitä kaikki podcastit"
 
@@ -6162,7 +6161,7 @@ msgstr "Päivitä muuttuneet kirjastokansiot"
 msgid "Update the library when Clementine starts"
 msgstr "Päivitä kirjasto kun Clementinen käynnistyy"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Päivitä tämä podcasti"
 
@@ -6170,7 +6169,7 @@ msgstr "Päivitä tämä podcasti"
 msgid "Updating"
 msgstr "Päivitetään"
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Päivitetään %1"
@@ -6180,7 +6179,7 @@ msgstr "Päivitetään %1"
 msgid "Updating %1%..."
 msgstr "Päivitetään %1 %..."
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Päivitetään kirjastoa"
 
@@ -6203,10 +6202,6 @@ msgstr "Käytä psykedeelisiä värejä"
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Käytä voimakkuuden tasaamiseen metatietoja, jos saatavilla"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr "Käytä SSLv3"
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6273,7 +6268,7 @@ msgid "User interface"
 msgstr "Käyttöliittymä"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6288,7 +6283,7 @@ msgstr "Kappaleen lisääminen valikon kautta..."
 msgid "VBR MP3"
 msgstr "VBR MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr "VGM"
 
@@ -6297,11 +6292,11 @@ msgid "Variable bit rate"
 msgstr "Vaihteleva bittivirta"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Useita esittäjiä"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr "Vahvista palvelimen varmenne"
 
@@ -6367,11 +6362,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr "Varoitus: Tämä pakkaustaso on suoratoiston ulkopuolella. Purkukoodaus ei välttämättä pysty aloittamaan toistoa keskeltä virtaa. Vaikuttaa myös laittekiihdytyksen suorituskykyyn."
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "Wav"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr "WavPack"
 
@@ -6379,7 +6374,7 @@ msgstr "WavPack"
 msgid "Website"
 msgstr "Verkkosivu"
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "Viikkoa"
 
@@ -6493,7 +6488,7 @@ msgstr "Windows Media 40k"
 msgid "Windows Media 64k"
 msgstr "Windows Media 64k"
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "Windows Media"
 
@@ -6511,7 +6506,7 @@ msgid ""
 "well?"
 msgstr "Haluatko siirtää levyn muut kappaleet luokkaan \"Useita esittäjiä\"?"
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Haluatko suorittaa heti kirjaston läpikäynnin?"
 
@@ -6523,11 +6518,11 @@ msgstr "Kirjoita kaikki kappaletilastot kappaletiedostoihin"
 msgid "Write metadata"
 msgstr "Kirjoita metatiedot"
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr "Väärä käyttäjänimi tai salasana."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6539,11 +6534,11 @@ msgstr "Vuosi"
 msgid "Year - Album"
 msgstr "Vuosi - Levy"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr "Vuosi - julkaisu"
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "Vuotta"
 
@@ -6605,7 +6600,7 @@ msgstr "Voit käyttää Wii-ohjainta kauko-ohjaimena ja hallita Clementinen toim
 msgid "You do not have an active subscription"
 msgstr "Sinulla ei ole aktiivista tilausta"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Tykkäät tästä kappaleesta"
 
@@ -6620,7 +6615,7 @@ msgstr "Avaa tietokoneen asetukset ja salli Clementinen \"<span style=\"font-sty
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Jos vaihdat kieltä, käynnistä Clementine uudelleen."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr "Dropbox-kirjautuminen on vanhentunut. Kirjaudu uudelleen Dropboxin asetuksissa."
 
@@ -6661,16 +6656,16 @@ msgstr "Kirjasto on tyhjä!"
 msgid "Your radio streams"
 msgstr "Omat radioasemat"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Lähetyksesi: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr "OpenGL-tuki puuttuu, joten visualisointi ei ole käytettävissä."
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Ö-A"
 
@@ -6684,7 +6679,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "lisää %n kappaletta"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "jälkeen"
 
@@ -6700,19 +6695,19 @@ msgstr "ja"
 msgid "automatic"
 msgstr "automaattinen"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "ennen"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "välillä"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "suurin ensin"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "bpm"
 
@@ -6722,7 +6717,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr "pilkuin erotettu luettelo sallituista tiedostopäätteistä, jotka näkyy kauko-ohjaimella verkon yli (esim. m3u,mp3,flac,ogg,wav)"
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "sisältää"
 
@@ -6737,7 +6732,7 @@ msgstr "poistettu"
 msgid "disc %1"
 msgstr "levy %1"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "ei sisällä"
 
@@ -6745,15 +6740,15 @@ msgstr "ei sisällä"
 msgid "dump"
 msgstr "vedos"
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr "tyhjä"
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "päättyy"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "yhtä suuri kuin"
 
@@ -6765,7 +6760,7 @@ msgstr "gpodder.net"
 msgid "gpodder.net directory"
 msgstr "gpodder.net -kansio"
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "enemmän kuin"
 
@@ -6773,19 +6768,19 @@ msgstr "enemmän kuin"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr "iPodit ja USB-laitteet ei tällä hetkellä toimi Windowsissa. Pahoittelut!"
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "viimeisenä"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "kb/s"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "vähemmän kuin"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "pisin ensin"
 
@@ -6795,31 +6790,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr "siirrä %n kappaletta"
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "uusin ensin"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr "ei tyhjä"
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "ei yhtä kuin"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "ei viimeisenä"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "ei päällä"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "vanhin ensin"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "päällä"
 
@@ -6845,7 +6840,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "poista %n kappaletta"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "lyhin ensin"
 
@@ -6853,7 +6848,7 @@ msgstr "lyhin ensin"
 msgid "shuffle songs"
 msgstr "sekoita kappaleet"
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "pienin ensin"
 
@@ -6861,7 +6856,7 @@ msgstr "pienin ensin"
 msgid "sort songs"
 msgstr "järjestä kappaleet"
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "alkaa"
 

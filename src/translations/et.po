@@ -107,13 +107,13 @@ msgstr "%1 (pole ühendatud)"
 msgid "%1 albums"
 msgstr "%1 albumit"
 
-#: chromecast/chromecastengine.cpp:261
-#: networkremote/streaming/remoteengine.cpp:242 upnp/upnpengine.cpp:297
+#: chromecast/chromecastengine.cpp:270
+#: networkremote/streaming/remoteengine.cpp:268 upnp/upnpengine.cpp:301
 #, qt-format
 msgid "%1 can't play this track: %2"
 msgstr "%1 ei saa seda lugu esitada: %2"
 
-#: networkremote/streaming/remoteengine.cpp:449
+#: networkremote/streaming/remoteengine.cpp:513
 #, qt-format
 msgid "%1 couldn't play this track"
 msgstr "%1 ei saanud seda lugu esitada"
@@ -134,41 +134,37 @@ msgstr "%1 päeva"
 msgid "%1 days ago"
 msgstr "%1 päeva tagasi"
 
-#: airplay/airplaysession.cpp:574
+#: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
 msgstr "„%1“ ei lubanud siin „%2“ seadme meediumiesitust"
 
-#: airplay/airplaysession.cpp:361
+#: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr "%1 ei paardunud nii, nagu AirPlay vastuvõtjad tavaliselt teevad"
 
-#: airplay/airplaysession.cpp:1132
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr "%1 ei tõestanud, kellega on tegemist"
 
-#: airplay/airplaysession.cpp:708 airplay/airplaysession.cpp:1038
+#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr "%1 ei öeldud kuhu peaks heli voogedastuse saatma"
 
-#: airplay/airplaysession.cpp:308
+#: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
 msgstr "%1 ei näidanud PIN-koodi, mille alusel saaks paarduda (HTTP %2)"
 
-#: airplay/airplayengine.cpp:550
+#: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr "%1 ei mäleta Clementine'i ja paardumne uuesti ei toiminud"
 
-#. TRANSLATORS: Shown when a Chromecast or other device the user picks
-#. can't get its music from Clementine's network remote: the remote is
-#. on, but couldn't open its port, usually because another program has
-#. it. %1 is the device's name; %2 is the port number, such as 5500.
-#: networkremote/streaming/rendererregistry.cpp:571
+#: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
@@ -179,7 +175,7 @@ msgstr "%1 saab oma muusika Clementine’ist võrgu kaugjuhtimise kaudu, kuid ta
 #. can't get its music from Clementine's network remote: the remote only
 #. listens on addresses the user chose (Settings, Network Remote), and
 #. none is on the device's network. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:582
+#: networkremote/streaming/rendererregistry.cpp:601
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
@@ -191,7 +187,7 @@ msgstr "%1 saab oma muusika Clementine’ist võrgu kaugjuhtimise kaudu, kuid ta
 #. audio from Clementine through the network remote, the server the
 #. phone remote apps also connect to (Settings, Network Remote). %1 is
 #. the device's name, such as "Living Room TV".
-#: networkremote/streaming/rendererregistry.cpp:563
+#: networkremote/streaming/rendererregistry.cpp:576
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
@@ -202,19 +198,19 @@ msgstr "%1 saab oma muusika Clementine’ist võrgu kaugjuhtimise kaudu, kuid ta
 #. can't get its music from Clementine's network remote: the remote's
 #. "Only allow connections from the local network" setting refuses it,
 #. since its address isn't a private one. %1 is the device's name.
-#: networkremote/streaming/rendererregistry.cpp:590
+#: networkremote/streaming/rendererregistry.cpp:609
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
 msgstr "%1 saab oma muusika Clementine’ist võrgu kaugjuhtimise kaudu, mis lubab ühendusi vaid kohtvõrgust, kuid %1 ei asu selles võrgus."
 
-#: airplay/airplaysession.cpp:437
+#: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr "%1 on hõivatud teise AirPlay saatja paartdumisega"
 
-#: airplay/airplaysession.cpp:435
+#: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr "%1 ei võta vastu uusi AirPlay saatjaid"
@@ -224,7 +220,7 @@ msgstr "%1 ei võta vastu uusi AirPlay saatjaid"
 msgid "%1 on %2"
 msgstr "%1 arvutis %2"
 
-#: airplay/airplaysession.cpp:190
+#: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr "%1 oskab vastu võtta vaid AirPlay 1 krüptitud heli voogedastust, mida aga Clementine saata ei oska"
@@ -234,7 +230,7 @@ msgstr "%1 oskab vastu võtta vaid AirPlay 1 krüptitud heli voogedastust, mida 
 msgid "%1 playlists (%2)"
 msgstr "%1 lugude nimekirja (%2)"
 
-#: airplay/airplaysession.cpp:580
+#: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
 msgstr "%1 keeldus, %2 (HTTP %3)"
@@ -244,34 +240,34 @@ msgstr "%1 keeldus, %2 (HTTP %3)"
 msgid "%1 refused the sign-in. Try signing out and in again."
 msgstr "%1 keeldus sisselogimisest. Proovi logida välja ja siis uuesti sisse."
 
-#: airplay/airplaysession.cpp:423
+#: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
 msgstr "%1 keeldus paardumisest"
 
-#: airplay/airplaysession.cpp:341
+#: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
 msgstr "%1 keeldus paardumisest (HTTP olek %2). Kas ta on seadistatud lubama AirPlay kasutamist kõikjalt võrgust?"
 
-#: airplay/airplaysession.cpp:440
+#: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
 msgstr "%1 keeldus paardumisest (HTTP olek %2, viga %3)"
 
-#: airplay/airplaysession.cpp:433
+#: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
 msgstr "%1 keeldus liiga paljude katsete järel paardumisest"
 
-#: airplay/airplaysession.cpp:426
+#: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
 msgstr "%1 keeldus liiga paljude katsete järel paardumisest. Proovi %2 sekundi pärast uuesti."
 
-#: airplay/airplaysession.cpp:497
+#: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
 msgstr "%1 keeldus sessiooni seadistamisest, (HTTP olek %2)"
@@ -303,7 +299,7 @@ msgstr "Leidsime %1 lugu"
 msgid "%1 songs found (showing %2)"
 msgstr "Leidsime %1 lugu (näitasime %2)"
 
-#: playlist/queue.cpp:233
+#: playlist/queue.cpp:235
 #, qt-format
 msgid "%1 tracks"
 msgstr "%1 pala"
@@ -327,7 +323,7 @@ msgstr "%1  %2\nSee arvuti on %3"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
-#: airplay/airplayengine.cpp:405
+#: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
 msgstr "%1. Luba ta seal ja siis esita uuesti."
@@ -338,22 +334,22 @@ msgstr "%1. Luba ta seal ja siis esita uuesti."
 msgid "%1: Wiimotedev module"
 msgstr "%1: moodul Wiimotedev"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:98
+#: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
 msgstr "%L1 muud kuulajat"
 
-#: playlist/playlistmanager.cpp:472
+#: playlist/playlistmanager.cpp:482
 #, qt-format
 msgid "%L1 selected of"
 msgstr "Valitud %L1  / "
 
-#: songinfo/lastfmtrackinfoprovider.cpp:95
+#: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
 msgid "%L1 total plays"
 msgstr "Kokku %L1 esituskorda"
 
-#: playlist/playlistmanager.cpp:478
+#: playlist/playlistmanager.cpp:488
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 lugu"
@@ -362,19 +358,19 @@ msgstr "%L1 lugu"
 msgid "%filename%"
 msgstr "%failinimi%"
 
-#: transcoder/transcodedialog.cpp:258
+#: transcoder/transcodedialog.cpp:275
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n failed"
 msgstr "%n ei õnnestunud"
 
-#: transcoder/transcodedialog.cpp:253
+#: transcoder/transcodedialog.cpp:270
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n finished"
 msgstr "%n lõpetatud"
 
-#: transcoder/transcodedialog.cpp:247
+#: transcoder/transcodedialog.cpp:264
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%n remaining"
@@ -489,7 +485,7 @@ msgstr "0px"
 msgid "1 day"
 msgstr "1 päev"
 
-#: playlist/playlistmanager.cpp:478 playlist/queue.cpp:233
+#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 lugu"
 
@@ -560,7 +556,7 @@ msgid ""
 "activated.</p></body></html>"
 msgstr "<html><head/><body><p>Sellele nupule vajutades kirjutatakse hinnangud ja statistika kõikide sinu muusikakogu failide andmeväljadesse.</p><p>Selle nupu klõpsimine ei  ole vajalik, kui &quot;Kui võimalik, siis salvesta statistika faili siltidena&quot; valik on pidevalt aktiivne.</p></body></html>"
 
-#: songinfo/artistbiography.cpp:286
+#: songinfo/artistbiography.cpp:292
 #, qt-format
 msgid ""
 "<p>This article uses material from the Wikipedia article <a "
@@ -602,7 +598,7 @@ msgstr "Lugu lisatakse sellesse nimekirja kui ta vastab nendele tingimustele."
 msgid "A&utomatic"
 msgstr "A&utomaatne"
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
 msgstr "A-Z"
 
@@ -622,7 +618,7 @@ msgstr "AAC 32k"
 msgid "AAC 64k"
 msgstr "AAC 64k"
 
-#: core/song.cpp:436
+#: core/song.cpp:438
 msgid "AIFF"
 msgstr "AIFF"
 
@@ -630,7 +626,7 @@ msgstr "AIFF"
 msgid "ALL GLORY TO THE HYPNOTOAD"
 msgstr "KOGU AU UNISELE KÄRNKONNALE"
 
-#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:160
+#: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
 msgstr "Katkesta"
 
@@ -702,7 +698,7 @@ msgstr "Lisa veel üks voogedastus..."
 msgid "Add directory..."
 msgstr "Lisa kaust..."
 
-#: ui/mainwindow.cpp:2164
+#: ui/mainwindow.cpp:2209
 msgid "Add file"
 msgstr "Lisa fail"
 
@@ -718,7 +714,7 @@ msgstr "Lisa fail(id) kodeeringu muutmiseks"
 msgid "Add file..."
 msgstr "Lisa fail..."
 
-#: transcoder/transcodedialog.cpp:268
+#: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
 msgstr "Lisa failid kodeeringu muutmiseks"
 
@@ -726,8 +722,8 @@ msgstr "Lisa failid kodeeringu muutmiseks"
 msgid "Add files..."
 msgstr "Lisa failid..."
 
-#: transcoder/transcodedialog.cpp:349 ui/mainwindow.cpp:2191
-#: ripper/ripcddialog.cpp:279
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Lisa kaust"
 
@@ -751,7 +747,7 @@ msgstr "Lisa uus kaust..."
 msgid "Add podcast"
 msgstr "Lisa taskuhääling"
 
-#: internet/podcasts/podcastservice.cpp:434 ../bin/src/ui_mainwindow.h:771
+#: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
 msgstr "Lisa taskuhääling..."
 
@@ -831,7 +827,7 @@ msgstr "Lisa loole aasta silt"
 msgid "Add stream..."
 msgstr "Lisa voogedastus..."
 
-#: ui/mainwindow.cpp:1965
+#: ui/mainwindow.cpp:1998
 msgid "Add to another playlist"
 msgstr "Lisa teise esitusloendisse"
 
@@ -844,7 +840,7 @@ msgstr "Lisa esitusloendisse"
 msgid "Add to the queue"
 msgstr "Lisa esitusjärjekorda"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:309
+#: internet/radiobrowser/radiobrowserservice.cpp:324
 msgid "Add to your radio streams"
 msgstr "Lisa oma veebiraadiote sekka"
 
@@ -889,15 +885,15 @@ msgstr "Pärast"
 msgid "After copying..."
 msgstr "Pärast kopeerimist..."
 
-#: airplay/airplayengine.cpp:493
+#: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
 msgstr "AirPlay PIN-kood"
 
-#: airplay/airplayengine.cpp:470
+#: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
 msgstr "AirPlay salasõna"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1381
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -910,7 +906,7 @@ msgstr "Album"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Album (kõigil radadel ideaalne valjus)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1396
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -933,7 +929,7 @@ msgstr "Kaanepildita albumid"
 msgid "All"
 msgstr "Kõik"
 
-#: ui/mainwindow.cpp:159
+#: ui/mainwindow.cpp:161
 msgid "All Files (*)"
 msgstr "Kõik failid (*)"
 
@@ -974,7 +970,7 @@ msgstr "Kõik lood"
 #. TRANSLATORS: Shown while an AirPlay receiver, such as a Mac, asks its
 #. user whether to let Clementine play on it. %1 is what Clementine calls
 #. itself there, such as "Clementine on Laptop"; %2 is the receiver's name.
-#: airplay/airplayengine.cpp:233
+#: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
 msgstr "Luba „%2“ seadmes „%1“ voogedastatud meediumi esitamist"
@@ -987,7 +983,7 @@ msgstr "Luba kliendil laadida muusikat siit arvutist."
 msgid "Allow downloads"
 msgstr "Luba allalaadimine"
 
-#: networkremote/sync/mediasync.cpp:110
+#: networkremote/sync/mediasync.cpp:129
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
@@ -1026,12 +1022,12 @@ msgstr "Ambient"
 msgid "An error occurred loading the iTunes database"
 msgstr "iTunes'i andmebaasi laadimisel tekkis viga"
 
-#: playlist/playlist.cpp:454 ui/edittagdialog.cpp:705
+#: playlist/playlist.cpp:455 ui/edittagdialog.cpp:710
 #, qt-format
 msgid "An error occurred writing metadata to '%1'"
 msgstr "Tekkis viga metaandmete salvestamisel siia '%1'"
 
-#: internet/subsonic/subsonicsettingspage.cpp:127
+#: internet/subsonic/subsonicsettingspage.cpp:124
 msgid "An unspecified error occurred."
 msgstr "Tekkis määratlemata viga."
 
@@ -1039,7 +1035,7 @@ msgstr "Tekkis määratlemata viga."
 msgid "And:"
 msgstr "Ja:"
 
-#: moodbar/moodbarrenderer.cpp:172
+#: moodbar/moodbarrenderer.cpp:176
 msgid "Angry"
 msgstr "Vihane"
 
@@ -1067,12 +1063,12 @@ msgstr "Lisa esitusloendisse"
 msgid "Apply compression to prevent clipping"
 msgstr "Ülevõimenduse vältimiseks kasuta kompressorit"
 
-#: ui/equalizer.cpp:223
+#: ui/equalizer.cpp:227
 #, qt-format
 msgid "Are you sure you want to delete the \"%1\" preset?"
 msgstr "Kas sa kindlasti soovid kustutada \"%1\" eelseadistust?"
 
-#: ui/edittagdialog.cpp:805
+#: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
 msgstr "Kas sa kindlasti soovid nullida selle loo statistika?"
 
@@ -1082,7 +1078,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Kas sa oled kindel, et soovid kõikidesse muusikakogu lugude failidesse salvestada lugude statistikat?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1379
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1091,7 +1087,7 @@ msgstr "Kas sa oled kindel, et soovid kõikidesse muusikakogu lugude failidesse 
 msgid "Artist"
 msgstr "Esitaja"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:309
 msgid "Artist info"
 msgstr "Esitaja info"
 
@@ -1164,7 +1160,7 @@ msgstr "Keskmine pildisuurus"
 msgid "BBC Podcasts"
 msgstr "BBC taskuhäälingud"
 
-#: playlist/playlist.cpp:1416 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1185,7 +1181,7 @@ msgstr "Taustapilt"
 msgid "Background opacity"
 msgstr "Tausta läbipaistvus"
 
-#: core/database.cpp:652
+#: core/database.cpp:674
 msgid "Backing up database"
 msgstr "Varundan andmebaasi"
 
@@ -1217,11 +1213,11 @@ msgstr "Käitumine"
 msgid "Best"
 msgstr "Parim"
 
-#: songinfo/artistbiography.cpp:97 songinfo/artistbiography.cpp:275
+#: songinfo/artistbiography.cpp:105 songinfo/artistbiography.cpp:281
 msgid "Biography"
 msgstr "Elulugu"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Bitikiirus"
@@ -1282,11 +1278,11 @@ msgstr "Sirvi..."
 msgid "Buffer duration"
 msgstr "Puhvri kestus"
 
-#: engines/gstengine.cpp:1043
+#: engines/gstengine.cpp:1125
 msgid "Buffering"
 msgstr "Puhvedan"
 
-#: internet/seafile/seafileservice.cpp:232
+#: internet/seafile/seafileservice.cpp:233
 msgid "Building Seafile index..."
 msgstr "Loon indeksit Seafile'i lugudest..."
 
@@ -1306,7 +1302,7 @@ msgstr "CBC taskuhäälingud"
 msgid "CD Drive"
 msgstr "CD-mängija"
 
-#: core/song.cpp:444
+#: core/song.cpp:446
 msgid "CDDA"
 msgstr "CDDA"
 
@@ -1314,7 +1310,7 @@ msgstr "CDDA"
 msgid "CUE sheet support"
 msgstr "Asukohatabeli tugi"
 
-#: internet/podcasts/podcastservice.cpp:459
+#: internet/podcasts/podcastservice.cpp:477
 msgid "Cancel download"
 msgstr "Tühista allalaadimine"
 
@@ -1364,15 +1360,15 @@ msgstr "Kanalid"
 msgid "Check for new episodes"
 msgstr "Kontrolli kas on uusi osi"
 
-#: internet/googledrive/googledriveservice.cpp:434
+#: internet/googledrive/googledriveservice.cpp:455
 msgid "Check for updates"
 msgstr "Kontrolli uuenduste olemasolu"
 
-#: ui/mainwindow.cpp:864
+#: ui/mainwindow.cpp:866
 msgid "Check for updates..."
 msgstr "Kontrolli uuendusi..."
 
-#: internet/googledrive/googledriveservice.cpp:289
+#: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
 msgstr "Kontrollin, kas Google Drive'is leidub muudatusi..."
 
@@ -1384,7 +1380,7 @@ msgstr "Chillout"
 msgid "Choose a name for your smart playlist"
 msgstr "Vali nimi oma nutika esitusloendi jaoks"
 
-#: engines/gstengine.cpp:1064
+#: engines/gstengine.cpp:1156
 msgid "Choose automatically"
 msgstr "Vali automaatselt"
 
@@ -1438,7 +1434,7 @@ msgstr "Klassikaline"
 msgid "Cleaning up"
 msgstr "Tühjendan ja puhastan"
 
-#: transcoder/transcodedialog.cpp:66 widgets/lineedit.cpp:42
+#: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
 msgid "Clear"
 msgstr "Tühjenda"
@@ -1448,7 +1444,7 @@ msgid "Clear playlist"
 msgstr "Tühjenda esitusloend"
 
 #: smartplaylists/searchtermwidget.cpp:374
-#: visualisations/visualisationcontainer.cpp:239
+#: visualisations/visualisationcontainer.cpp:226
 #: ../bin/src/ui_mainwindow.h:722 ../bin/src/ui_visualisationoverlay.h:179
 msgid "Clementine"
 msgstr "Clementine"
@@ -1461,8 +1457,8 @@ msgstr "Clementine viga"
 msgid "Clementine Orange"
 msgstr "Clementine'i oranž"
 
-#: visualisations/visualisationcontainer.cpp:81
-#: visualisations/visualisationcontainer.cpp:171
+#: visualisations/visualisationcontainer.cpp:85
+#: visualisations/visualisationcontainer.cpp:158
 msgid "Clementine Visualization"
 msgstr "Clementine visualiseeringud"
 
@@ -1499,7 +1495,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine võib sünkroonida sinu tellimuste loendit sinu teiste arvutitega ja taskuhäälingu rakendustega. <a href=\"https://gpodder.net/register/\">Loo oma konto siin</a>."
 
-#: visualisations/projectmvisualisation.cpp:160
+#: visualisations/projectmvisualisation.cpp:168
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1511,11 +1507,11 @@ msgid ""
 "developers so they can fix the problem?"
 msgstr "Clementine jooksis viimati kokku. Kas tahaksid saata selle kohta arendajatele aruande, et nad saaksid vea parandada?"
 
-#: widgets/prettyimage.cpp:202
+#: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
 msgstr "Clementine pildivaatur"
 
-#: airplay/airplaysession.cpp:168
+#: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
 msgstr "Clementine seadmes „%1“"
@@ -1575,11 +1571,11 @@ msgstr "Sulge"
 msgid "Close playlist"
 msgstr "Sulge esitusloend"
 
-#: visualisations/visualisationcontainer.cpp:134
+#: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
 msgstr "Sulge visualiseerimine"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:316
+#: internet/magnatune/magnatunedownloaddialog.cpp:345
 msgid "Closing this window will cancel the download."
 msgstr "Selle akna sulgemine tühistab allalaadimise."
 
@@ -1611,7 +1607,7 @@ msgstr "Komadega eraldatud loend sõnadest, mida ei kasutata sortimisel"
 msgid "Command"
 msgstr "Käsk"
 
-#: playlist/playlist.cpp:1435 smartplaylists/searchterm.cpp:396
+#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Märkus"
@@ -1624,18 +1620,13 @@ msgstr "Täida sildid automaatselt"
 msgid "Complete tags automatically..."
 msgstr "Täida sildid automaatselt..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1398
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
 msgstr "Helilooja"
 
-#: internet/core/searchboxwidget.cpp:45
-#, qt-format
-msgid "Configure %1..."
-msgstr "Seadista %1..."
-
-#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/magnatune/magnatuneservice.cpp:296
 msgid "Configure Magnatune..."
 msgstr "Seadista Magnatune..."
 
@@ -1647,7 +1638,7 @@ msgstr "Seadista Plexi..."
 msgid "Configure Shortcuts"
 msgstr "Kiirklahvid"
 
-#: internet/subsonic/subsonicservice.cpp:147
+#: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
 msgstr "Seadista Subsonicut..."
 
@@ -1655,20 +1646,20 @@ msgstr "Seadista Subsonicut..."
 msgid "Configure global search..."
 msgstr "Seadista üldotsingut..."
 
-#: ui/mainwindow.cpp:697
+#: ui/mainwindow.cpp:699
 msgid "Configure library..."
 msgstr "Seadista muusikakogu..."
 
 #: internet/podcasts/addpodcastdialog.cpp:78
-#: internet/podcasts/podcastservice.cpp:473
+#: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
 msgstr "Seadista taskuhäälinguid..."
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:184
-#: internet/radiobrowser/radiobrowserservice.cpp:298
-#: internet/googledrive/googledriveservice.cpp:442
-#: internet/skydrive/skydriveservice.cpp:222
+#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/radiobrowser/radiobrowserservice.cpp:313
+#: internet/googledrive/googledriveservice.cpp:463
+#: internet/skydrive/skydriveservice.cpp:240
 #: ../bin/src/ui_globalsearchsettingspage.h:144
 msgid "Configure..."
 msgstr "Seadista..."
@@ -1677,7 +1668,7 @@ msgstr "Seadista..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Ühenda Wii pult kasutades aktiveeri/deaktiveeri tegevust"
 
-#: devices/devicemanager.cpp:263 devices/devicemanager.cpp:268
+#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
 msgid "Connect device"
 msgstr "Ühenda seade"
 
@@ -1691,17 +1682,17 @@ msgstr "Ühendatud teenusega %1."
 msgid "Connecting to %1..."
 msgstr "Ühendamisel teenusega %1..."
 
-#: internet/subsonic/subsonicsettingspage.cpp:132
+#: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
 "http://localhost:4040/"
 msgstr "Server keelus ühendusest, kontrolli serveri võrguaadressi. Näiteks: http://localhost:4040/"
 
-#: songinfo/streamdiscoverer.cpp:117
+#: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
 msgstr "Ühendus aegus"
 
-#: internet/subsonic/subsonicsettingspage.cpp:144
+#: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
 msgstr "Ühendus aegus, kontrolli serveri võrguaadressi. Näiteks: http://localhost:4040/"
@@ -1738,12 +1729,12 @@ msgstr "Teisenda kadudeta helifailid"
 msgid "Copy to clipboard"
 msgstr "Kopeeri lõikelauale"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:457
-#: ui/mainwindow.cpp:757 widgets/fileviewlist.cpp:46
+#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Kopeeri seadmesse..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:747
+#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Kopeeri kogusse..."
@@ -1752,7 +1743,7 @@ msgstr "Kopeeri kogusse..."
 msgid "Copyright"
 msgstr "Autoriõigused"
 
-#: internet/subsonic/subsonicsettingspage.cpp:100
+#: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
@@ -1765,12 +1756,12 @@ msgid ""
 "required GStreamer plugins installed"
 msgstr "Ei suutnud luua GStreamer'i elementi \"%1\" - palun kontrolli, et arvutis oleks paigaldatud kõik vajalikud GStreamer'i pistikprogrammid"
 
-#: songinfo/streamdiscoverer.cpp:98
+#: songinfo/streamdiscoverer.cpp:115
 #, qt-format
 msgid "Could not detect an audio stream in %1"
 msgstr "Ei suutnud tuvastada helivoogu %1's"
 
-#: internet/googledrive/googledriveservice.cpp:419
+#: internet/googledrive/googledriveservice.cpp:440
 msgid "Could not find Google Drive file."
 msgstr "Ei leidnud Google Drive'st faili."
 
@@ -1779,7 +1770,7 @@ msgstr "Ei leidnud Google Drive'st faili."
 msgid "Could not find a suitable encoder element for <b>%1</b>."
 msgstr "Ei leidnud sobilikku kodeerija komponenti <b>%1</b> jaoks."
 
-#: songinfo/streamdiscoverer.cpp:124
+#: songinfo/streamdiscoverer.cpp:143
 msgid "Could not get details"
 msgstr "Ei õnnestunud leida üksikasjalikku teavet"
 
@@ -1787,19 +1778,25 @@ msgstr "Ei õnnestunud leida üksikasjalikku teavet"
 msgid "Could not log in to Last.fm. Please try again."
 msgstr "Last.fm teenusesse sisselogimine ei õnnestunud. Palun proovi uuesti."
 
-#: airplay/airplaysession.cpp:597
+#: playlistparsers/playlistparser.cpp:145
+#: playlistparsers/playlistparser.cpp:180
+#, qt-format
+msgid "Could not open playlist %1"
+msgstr ""
+
+#: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr "„%1“ seadme sündmuste kanaliga ühendamine ei õnnestunud: %2"
 
-#: airplay/airplayrtspconnection.cpp:333
+#: airplay/airplayrtspconnection.cpp:351
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
 msgstr "AirPlay vastuvõtjaga (aadressil %1:%2) ühendamine ei õnnestunud %3 sekundi jooksul.  On ta ikka töös ja AirPlay on lülitatud sisse?"
 
-#: playlist/playlistmanager.cpp:199
+#: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
 msgstr "Esitusloendi loomine ei õnnestunud"
 
@@ -1812,25 +1809,25 @@ msgstr "AirPlay voogedastuse dekrüptimine ei õnnestunud"
 msgid "Couldn't fetch your Plex servers: %1"
 msgstr "Sinu Plexi serverite laadimine ei õnnestunud: %1"
 
-#: transcoder/transcoder.cpp:489
+#: transcoder/transcoder.cpp:509
 #, qt-format
 msgid ""
 "Couldn't find a muxer for %1, check you have the correct GStreamer plugins "
 "installed"
 msgstr "Ei leidnud mukserit %1 jaoks, palun kontrolli et arvutis oleks paigaldatud õiged GStreamer'i pistikprogrammid"
 
-#: transcoder/transcoder.cpp:482
+#: transcoder/transcoder.cpp:502
 #, qt-format
 msgid ""
 "Couldn't find an encoder for %1, check you have the correct GStreamer "
 "plugins installed"
 msgstr "Ei leidnud kodeerijat %1 jaoks, palun kontrolli et arvutis oleks paigaldatud õiged GStreamer'i pistikprogrammid"
 
-#: airplay/airplaysession.cpp:235
+#: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
 msgstr "AirPlay vastuvõtja kuulamine ei õnnestunud"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:230
+#: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "Ei suuda avada väljund faili %1"
@@ -1852,31 +1849,31 @@ msgid "Country"
 msgstr "Kantri"
 
 #: internet/core/cloudfileservice.cpp:103
-#: internet/googledrive/googledriveservice.cpp:440
-#: internet/skydrive/skydriveservice.cpp:219
+#: internet/googledrive/googledriveservice.cpp:461
+#: internet/skydrive/skydriveservice.cpp:237
 #: ../bin/src/ui_albumcovermanager.h:219
 #: ../bin/src/ui_albumcoversearcher.h:102 ../bin/src/ui_mainwindow.h:745
 msgid "Cover Manager"
 msgstr "Kaanepiltide haldur"
 
-#: ui/edittagdialog.cpp:485
+#: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
 msgstr "Kaanepilt põimitud pildi alusel"
 
-#: ui/edittagdialog.cpp:487
+#: ui/edittagdialog.cpp:492
 #, qt-format
 msgid "Cover art loaded automatically from %1"
 msgstr "Kaanepilt on automaatselt laaditud asukohast %1"
 
-#: ui/edittagdialog.cpp:479
+#: ui/edittagdialog.cpp:484
 msgid "Cover art manually unset"
 msgstr "Kaanepilt on käsitsi eemaldatud"
 
-#: ui/edittagdialog.cpp:491
+#: ui/edittagdialog.cpp:496
 msgid "Cover art not set"
 msgstr "Kaanepilt on määramata"
 
-#: ui/edittagdialog.cpp:483
+#: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
 msgstr "Kaanepilt on määratud %1'st"
@@ -1926,7 +1923,7 @@ msgstr "Kohandatud teadete seaded"
 msgid "Custom..."
 msgstr "Kohandatud..."
 
-#: devices/udisks2lister.cpp:81
+#: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
 msgstr "DBus'i asukoht"
 
@@ -1942,7 +1939,7 @@ msgstr "Tume"
 msgid "Database"
 msgstr "Andmebaas"
 
-#: core/database.cpp:605
+#: core/database.cpp:627
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -1953,15 +1950,15 @@ msgstr "Tuvastasime et andmebaas on vigane. Meie juhend andmebaasi parandamiseks
 msgid "Date"
 msgstr "Kuupäev"
 
-#: playlist/playlist.cpp:1432 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Loomise aeg"
 
-#: playlist/playlist.cpp:1430 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Muutmise aeg"
 
-#: smartplaylists/searchterm.cpp:431
+#: smartplaylists/searchterm.cpp:454
 msgid "Days"
 msgstr "päeva"
 
@@ -1985,7 +1982,7 @@ msgstr "Heli vaiksemaks"
 msgid "Default background image"
 msgstr "Vaikimisi taustapilt"
 
-#: engines/gstengine.cpp:1090
+#: engines/gstengine.cpp:1182
 #, qt-format
 msgid "Default device on %1"
 msgstr "Vaikimisi seade asukohas %1"
@@ -2003,12 +2000,12 @@ msgstr "Viivitus visualiseerimiste vahel"
 msgid "Delete"
 msgstr "Kustuta"
 
-#: internet/podcasts/podcastservice.cpp:454
+#: internet/podcasts/podcastservice.cpp:472
 msgid "Delete downloaded data"
 msgstr "Kustuta allalaaditud andmed"
 
 #: devices/deviceview.cpp:396 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2540 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Kustuta failid"
 
@@ -2016,7 +2013,7 @@ msgstr "Kustuta failid"
 msgid "Delete from device..."
 msgstr "Kustuta seadmest..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:760
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Kustuta kettalt..."
@@ -2025,7 +2022,7 @@ msgstr "Kustuta kettalt..."
 msgid "Delete played episodes"
 msgstr "Kustuta esitatud osad"
 
-#: ui/equalizer.cpp:222 ../bin/src/ui_equalizer.h:166
+#: ui/equalizer.cpp:226 ../bin/src/ui_equalizer.h:166
 msgid "Delete preset"
 msgstr "Kustuta valmisseadistus."
 
@@ -2049,11 +2046,11 @@ msgstr "Failide kustutamine"
 msgid "Depth"
 msgstr "Sügavus"
 
-#: ui/mainwindow.cpp:1878
+#: ui/mainwindow.cpp:1907
 msgid "Dequeue selected tracks"
 msgstr "Eemalda valitud lood järjekorrast"
 
-#: ui/mainwindow.cpp:1876
+#: ui/mainwindow.cpp:1905
 msgid "Dequeue track"
 msgstr "Eemalda järjekorrast"
 
@@ -2070,7 +2067,7 @@ msgstr "Üksikasjad..."
 msgid "Detect"
 msgstr "Tuvasta"
 
-#: devices/giolister.cpp:183
+#: devices/giolister.cpp:186
 msgid "Device"
 msgstr "Seade"
 
@@ -2086,7 +2083,7 @@ msgstr "Seadme nimi"
 msgid "Device properties..."
 msgstr "Seadme omadused..."
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Devices"
 msgstr "Seadmed"
 
@@ -2137,7 +2134,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Välja lülitatud"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1387
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2149,8 +2146,7 @@ msgid "Discontinuous transmission"
 msgstr "Katkestustega edastamine"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
-#: internet/core/searchboxwidget.cpp:34 library/libraryfilterwidget.cpp:96
-#: ../bin/src/ui_librarysettingspage.h:216
+#: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
 msgstr "Kuvamise valikud"
 
@@ -2162,13 +2158,13 @@ msgstr "Luba ekraanimenüü"
 msgid "Do a full library rescan"
 msgstr "Tee uus helikogu täisanalüüs"
 
-#: internet/core/cloudfileservice.cpp:245
-#: internet/core/cloudfileservice.cpp:252
+#: internet/core/cloudfileservice.cpp:255
+#: internet/core/cloudfileservice.cpp:262
 msgid "Do a full rescan"
 msgstr "Tee täisanalüüs"
 
-#: internet/googledrive/googledriveservice.cpp:437
-#: internet/skydrive/skydriveservice.cpp:216
+#: internet/googledrive/googledriveservice.cpp:458
+#: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
 msgstr "Tee täisanalüüs..."
 
@@ -2180,7 +2176,7 @@ msgstr "Ära konverteeri mitte midagi"
 msgid "Do not overwrite"
 msgstr "Ära kirjuta üle"
 
-#: internet/core/cloudfileservice.cpp:246
+#: internet/core/cloudfileservice.cpp:256
 #, qt-format
 msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
@@ -2208,7 +2204,7 @@ msgstr "Ära näita kuulatud osi"
 msgid "Don't shuffle"
 msgstr "Ära sega"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:318
+#: internet/magnatune/magnatunedownloaddialog.cpp:347
 #: ui/albumcovermanager.cpp:217
 msgid "Don't stop!"
 msgstr "Ära peata!"
@@ -2230,7 +2226,7 @@ msgstr "Topeltklõps esitusloendis loo peal..."
 msgid "Double clicking a song will..."
 msgstr "Topeltklõps loo peal..."
 
-#: internet/podcasts/podcastservice.cpp:563
+#: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Download %n episodes"
@@ -2240,7 +2236,7 @@ msgstr "Laadi %n osa alla"
 msgid "Download Clementine Remote for Android"
 msgstr "Laadi alla Clementine'i kaugjuhtimispult Androidile"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:278
+#: internet/magnatune/magnatunedownloaddialog.cpp:307
 msgid "Download directory"
 msgstr "Laadi kaust alla"
 
@@ -2256,8 +2252,8 @@ msgstr "Laadi liikmelisuse andmed"
 msgid "Download new episodes automatically"
 msgstr "Laadi uued osad automaatselt alla"
 
-#: internet/podcasts/podcastservice.cpp:294
-#: internet/podcasts/podcastservice.cpp:333
+#: internet/podcasts/podcastservice.cpp:305
+#: internet/podcasts/podcastservice.cpp:344
 msgid "Download queued"
 msgstr "Laadi alla esitusjärjekorras olevad lood"
 
@@ -2265,25 +2261,25 @@ msgstr "Laadi alla esitusjärjekorras olevad lood"
 msgid "Download settings"
 msgstr "Allalaadimise seadistused"
 
-#: internet/magnatune/magnatuneservice.cpp:281
+#: internet/magnatune/magnatuneservice.cpp:285
 msgid "Download this album"
 msgstr "Laadi see album alla"
 
-#: internet/podcasts/podcastservice.cpp:565
+#: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Laadi see osa alla"
 
-#: internet/podcasts/podcastservice.cpp:302
-#: internet/podcasts/podcastservice.cpp:342
+#: internet/podcasts/podcastservice.cpp:313
+#: internet/podcasts/podcastservice.cpp:353
 #, qt-format
 msgid "Downloading (%1%)..."
 msgstr "Laadin alla (%1%)..."
 
-#: internet/icecast/icecastservice.cpp:99
+#: internet/icecast/icecastservice.cpp:101
 msgid "Downloading Icecast directory"
 msgstr "Laadin alla Icecasti kataloogi"
 
-#: internet/magnatune/magnatuneservice.cpp:160
+#: internet/magnatune/magnatuneservice.cpp:162
 msgid "Downloading Magnatune catalogue"
 msgstr "Laadin alla Magnatune kataloogi"
 
@@ -2303,7 +2299,7 @@ msgstr "Dropbox"
 msgid "Dubstep"
 msgstr "Dubstep"
 
-#: transcoder/transcodedialog.cpp:70
+#: transcoder/transcodedialog.cpp:71
 msgid "Dump Graph"
 msgstr "Salvesta andmed"
 
@@ -2339,7 +2335,7 @@ msgstr "Dünaamiline juhuslik valik"
 msgid "Edit smart playlist..."
 msgstr "Muuda nutikat esitusloendit..."
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1957
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Muuda silti \"%1\"..."
@@ -2419,7 +2415,7 @@ msgstr "Kodeerimismootori kvaliteet"
 msgid "Encoding mode"
 msgstr "Kodeerimisrežiim"
 
-#: airplay/airplayengine.cpp:474
+#: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
 msgstr "Sisesta AirPlay salasõna (%1):"
@@ -2469,7 +2465,7 @@ msgstr "Taskuhäälingute otsimiseks gpodder.net'ist sisesta otsingusõnad"
 msgid "Enter search terms here"
 msgstr "Sisesta siia otsingusõnad"
 
-#: airplay/airplayengine.cpp:497
+#: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
 msgstr "Sisesta PIN-kood, mida %1 kuvab:"
@@ -2486,7 +2482,7 @@ msgstr "Sisesta kausta nimi"
 msgid "Entire collection"
 msgstr "Terve helikogu"
 
-#: internet/podcasts/podcastservice.cpp:545
+#: internet/podcasts/podcastservice.cpp:563
 msgid "Episode information"
 msgstr "Andmed osa kohta"
 
@@ -2502,9 +2498,9 @@ msgstr "Võrdne käivitusvõtmega --log-levels *:1"
 msgid "Equivalent to --log-levels *:3"
 msgstr "Võrdne käivitusvõtmega --log-levels *:3"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:252
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2493 ui/mainwindow.cpp:2671
-#: ripper/ripcddialog.cpp:340
+#: internet/magnatune/magnatunedownloaddialog.cpp:281
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Viga"
 
@@ -2520,27 +2516,27 @@ msgstr "Viga lugude kopeerimisel"
 msgid "Error deleting songs"
 msgstr "Viga lugude kustutamisel"
 
-#: songinfo/streamdiscoverer.cpp:57
+#: songinfo/streamdiscoverer.cpp:74
 #, qt-format
 msgid "Error discovering %1: %2"
 msgstr "Viga tuvastamisel %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:148
+#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
 #, qt-format
 msgid "Error loading %1"
 msgstr "Viga %1 laadimisel"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:201
+#: internet/digitally/digitallyimportedservicebase.cpp:220
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "Viga di.fm esitusloendi laadimisel"
 
-#: transcoder/transcoder.cpp:454
+#: transcoder/transcoder.cpp:474
 #, qt-format
 msgid "Error processing %1: %2"
 msgstr "Viga %1 töötlemisel: %2"
 
-#: playlist/songloaderinserter.cpp:100
+#: playlist/songloaderinserter.cpp:105
 msgid "Error while loading audio CD"
 msgstr "Viga audio CD laadimisel"
 
@@ -2609,11 +2605,11 @@ msgstr "Ekspordi allalaaditud kaanepildid"
 msgid "Export embedded covers"
 msgstr "Ekspordi lõimitud kaanepildid"
 
-#: ui/albumcovermanager.cpp:806 ui/albumcovermanager.cpp:830
+#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
 msgid "Export finished"
 msgstr "Eksport on valmis"
 
-#: ui/albumcovermanager.cpp:815
+#: ui/albumcovermanager.cpp:816
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr "Eksportisin %1 kaanepilti %2'st (%3 jäi vahele)"
@@ -2626,7 +2622,7 @@ msgstr "F32LE (32-bitine)"
 msgid "F9"
 msgstr "F9"
 
-#: core/song.cpp:420 transcoder/transcoder.cpp:286
+#: core/song.cpp:422 transcoder/transcoder.cpp:296
 #: transcoder/transcodersettingspage.cpp:30
 #: ../bin/src/ui_magnatunedownloaddialog.h:138
 #: ../bin/src/ui_magnatunesettingspage.h:171
@@ -2650,9 +2646,13 @@ msgstr "Hajumine"
 msgid "Fading duration"
 msgstr "Hajumise kestus"
 
-#: ripper/ripcddialog.cpp:341
+#: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr "Ei õnnestunud lugeda andmeid CD-seadmest"
+
+#: songinfo/streamdiscoverer.cpp:62
+msgid "Failed to discover stream"
+msgstr ""
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -2690,14 +2690,19 @@ msgstr "%1 vastuse töötlemine ei õnnestunud:\n%2"
 msgid "Failed to parse the XML for this RSS feed"
 msgstr "Ei õnnestunud selle uudisvoo XML'i lugeda"
 
-#: internet/icecast/icecastservice.cpp:126
+#: songinfo/streamdiscoverer.cpp:49
+#, qt-format
+msgid "Failed to start discovering %1"
+msgstr ""
+
+#: internet/icecast/icecastservice.cpp:128
 #, qt-format
 msgid ""
 "Failed to update icecast directory:\n"
 "%1"
 msgstr "Icecasti kataloogi uuendamine ei õnnestunud:\n%1"
 
-#: ui/trackselectiondialog.cpp:247
+#: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
 msgstr "Ei õnnestunud salvestada automaatselt koostatud silte siia: „%1“"
@@ -2727,11 +2732,11 @@ msgstr "Laadi võrgust automaatselt"
 msgid "Fetch completed"
 msgstr "Võrgust laadimine on valmis"
 
-#: internet/plex/plexservice.cpp:487
+#: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
 msgstr "Laadin Plexi muusikakogu"
 
-#: internet/subsonic/subsonicservice.cpp:294
+#: internet/subsonic/subsonicservice.cpp:330
 msgid "Fetching Subsonic library"
 msgstr "Laadin alla Subsonicu kataloogi"
 
@@ -2739,8 +2744,8 @@ msgstr "Laadin alla Subsonicu kataloogi"
 msgid "Fetching cover error"
 msgstr "Viga kaanepildi laadimisel"
 
-#: internet/subsonic/subsonicdynamicplaylist.cpp:97
-#: internet/subsonic/subsonicdynamicplaylist.cpp:163
+#: internet/subsonic/subsonicdynamicplaylist.cpp:93
+#: internet/subsonic/subsonicdynamicplaylist.cpp:161
 msgid "Fetching playlist items"
 msgstr "Laadin esitusloendi kirjeid"
 
@@ -2752,11 +2757,11 @@ msgstr "Faililaiend"
 msgid "File formats"
 msgstr "Faili vormingud"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Faili nimi"
 
-#: playlist/playlist.cpp:1424
+#: playlist/playlist.cpp:1437
 msgid "File name (without path)"
 msgstr "Failinimi (ilma asukohata)"
 
@@ -2764,11 +2769,11 @@ msgstr "Failinimi (ilma asukohata)"
 msgid "File paths"
 msgstr "Failide asukohad"
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Faili suurus"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1428
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2782,7 +2787,7 @@ msgstr "Faili nimi"
 msgid "Filename Preview"
 msgstr "Failinime eelvaade"
 
-#: ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:292
 msgid "Files"
 msgstr "Failid"
 
@@ -2835,7 +2840,7 @@ msgstr "Määra monoheli"
 msgid "Forget device"
 msgstr "Unusta seade"
 
-#: airplay/airplayengine.cpp:179
+#: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr "Unusta paardumine seadmega %1"
@@ -2849,7 +2854,7 @@ msgstr "Seadme unustamine eemaldab selle siit loendist, mistõttu Clementine'il 
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
 #: ../bin/src/ui_suggestionwidget.h:66 ../bin/src/ui_icecastfilterwidget.h:71
-#: ../bin/src/ui_internetviewcontainer.h:68 ../bin/src/ui_searchboxwidget.h:58
+#: ../bin/src/ui_internetviewcontainer.h:68
 #: ../bin/src/ui_libraryfilterwidget.h:89
 #: ../bin/src/ui_libraryviewcontainer.h:55
 #: ../bin/src/ui_playlistcontainer.h:132
@@ -2881,7 +2886,7 @@ msgid "Format"
 msgstr "Vorming"
 
 #: analyzers/analyzercontainer.cpp:52
-#: visualisations/visualisationcontainer.cpp:110
+#: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Kaadrisagedus"
 
@@ -2889,11 +2894,11 @@ msgstr "Kaadrisagedus"
 msgid "Frames per buffer"
 msgstr "Kaadreid puhvri kohta"
 
-#: internet/subsonic/subsonicservice.cpp:106
+#: internet/subsonic/subsonicservice.cpp:107
 msgid "Frequently Played Albums"
 msgstr "Tihtilugu esitatud albumid"
 
-#: moodbar/moodbarrenderer.cpp:174
+#: moodbar/moodbarrenderer.cpp:178
 msgid "Frozen"
 msgstr "Jäätunud"
 
@@ -2925,7 +2930,7 @@ msgstr "Üldine"
 msgid "General settings"
 msgstr "Üldised seadistused"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -2938,14 +2943,14 @@ msgstr "Žanrid"
 
 #: internet/somafm/somafmservice.cpp:119
 #: internet/intergalacticfm/intergalacticfmservice.cpp:119
-#: internet/radiobrowser/radiobrowserservice.cpp:209
-#: internet/radiobrowser/radiobrowserservice.cpp:245
-#: internet/radiobrowser/radiobrowserservice.cpp:263
-#: internet/radiobrowser/radiobrowserservice.cpp:393
+#: internet/radiobrowser/radiobrowserservice.cpp:210
+#: internet/radiobrowser/radiobrowserservice.cpp:256
+#: internet/radiobrowser/radiobrowserservice.cpp:277
+#: internet/radiobrowser/radiobrowserservice.cpp:418
 msgid "Getting channels"
 msgstr "Laadin kanaleid"
 
-#: internet/radiobrowser/radiobrowserservice.cpp:418
+#: internet/radiobrowser/radiobrowserservice.cpp:446
 msgid "Getting station"
 msgstr "Laadin veebiraadiot"
 
@@ -3019,7 +3024,7 @@ msgstr "Rühmita žanri/albumi järgi"
 msgid "Group by Genre/Artist/Album"
 msgstr "Rühmita žanri/esitaja/albumi järgi"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3037,7 +3042,7 @@ msgstr "Rühmitamise nimetus:"
 msgid "HTML page did not contain any RSS feeds"
 msgstr "HTML lehel ei leidunud ühtegi RSS uudisvoogu"
 
-#: internet/subsonic/subsonicsettingspage.cpp:166
+#: internet/subsonic/subsonicsettingspage.cpp:162
 msgid ""
 "HTTP 3xx status code received without URL, verify server configuration."
 msgstr "Sain vastuseks HTTP olekukoodi 3xx ilma uue võrguaadressita, kontrolli serveri seadistusi."
@@ -3046,7 +3051,7 @@ msgstr "Sain vastuseks HTTP olekukoodi 3xx ilma uue võrguaadressita, kontrolli 
 msgid "HTTP proxy"
 msgstr "HTTP-puhverserver"
 
-#: moodbar/moodbarrenderer.cpp:176
+#: moodbar/moodbarrenderer.cpp:180
 msgid "Happy"
 msgstr "Rõõmus"
 
@@ -3067,14 +3072,10 @@ msgid "High"
 msgstr "Kõrge"
 
 #: analyzers/analyzercontainer.cpp:68
-#: visualisations/visualisationcontainer.cpp:116
+#: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
 msgstr "Kõrge (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:126
-msgid "High (1024x1024)"
-msgstr "Kõrge (1024x1024)"
 
 #: ui/equalizer.cpp:129
 msgid "Hip Hop"
@@ -3084,15 +3085,15 @@ msgstr "Hip Hop"
 msgid "Hip-hop"
 msgstr "Hip-hop"
 
-#: internet/subsonic/subsonicsettingspage.cpp:138
+#: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
 msgstr "Hosti ei leidu, kontrolli serveri võrguaadressi. Näiteks: http://localhost:4040/"
 
-#: smartplaylists/searchterm.cpp:429
+#: smartplaylists/searchterm.cpp:452
 msgid "Hours"
 msgstr "tundi"
 
-#: core/backgroundstreams.cpp:49
+#: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
 msgstr "Unine kärnkonn"
 
@@ -3108,7 +3109,7 @@ msgstr "Ma olen loginud sisse"
 msgid "Icon"
 msgstr "Ikoon"
 
-#: widgets/fancytabwidget.cpp:449
+#: widgets/fancytabwidget.cpp:460
 msgid "Icons on top"
 msgstr "Ikoonid üleval"
 
@@ -3129,7 +3130,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Kui seadistus on kasutusel, siis lähtefailid kustutatakse. Kui kodeeritud faildel on lähtefailiga võrreldes sama nimi, laiend ja asukoht, siis lähtefail kirjutatakse üle."
 
-#: devices/devicemanager.cpp:542 devices/devicemanager.cpp:554
+#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3180,15 +3181,15 @@ msgstr "Näita teavituses albumi kaanepilti"
 msgid "Include all songs"
 msgstr "Kaasa kõik lood"
 
-#: internet/subsonic/subsonicsettingspage.cpp:110
+#: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
 msgstr "Mitteühilduv Subsonicu REST-protokolli versioon. Klient vajab uuendust."
 
-#: internet/subsonic/subsonicsettingspage.cpp:115
+#: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
 msgstr "Mitteühilduv Subsonicu REST-protokolli versioon. Server vajab uuendust."
 
-#: internet/subsonic/subsonicsettingspage.cpp:156
+#: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Seadistus on poolik. Palun kontrolli, et kõik väljad oleksid täidetud."
 
@@ -3204,7 +3205,7 @@ msgstr "Suurenda helivaljust <value> protsenti"
 msgid "Increase volume"
 msgstr "Heli valjemaks"
 
-#: internet/core/cloudfileservice.cpp:150
+#: internet/core/cloudfileservice.cpp:152
 #, qt-format
 msgid "Indexing %1"
 msgstr "%1 on indekseerimisel"
@@ -3221,16 +3222,16 @@ msgstr "Sisendvalikud"
 msgid "Insert..."
 msgstr "Lisa..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:553
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumentaalne"
 
-#: core/database.cpp:589
+#: core/database.cpp:611
 msgid "Integrity check"
 msgstr "Tervikluse kontroll"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:298
 msgid "Internet"
 msgstr "Internet"
 
@@ -3243,13 +3244,17 @@ msgstr "Teenused internetis"
 msgid "Intro tracks"
 msgstr "Lugude sissejuhatused"
 
-#: songinfo/streamdiscoverer.cpp:115
+#: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
 msgstr "Vigane võrguaadress"
 
-#: ripper/ripcddialog.cpp:418
+#: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "Sobimatu formaat"
+
+#: airplay/airplayrtspconnection.cpp:272
+msgid "Invalid response from the AirPlay receiver"
+msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3259,7 +3264,7 @@ msgstr "Pööra valik teistpidi"
 msgid "It was stopped from somewhere else"
 msgstr "Esitus on peatatud muust seadmest"
 
-#: internet/jamendo/jamendoservice.cpp:243
+#: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
 msgid ""
 "Jamendo request failed:\n"
@@ -3349,7 +3354,7 @@ msgstr "Albumi suur kaanepilt (lisateabega)"
 msgid "Large album cover (no details)"
 msgstr "Albumi suur kaanepilt (ilma lisateabeta)"
 
-#: widgets/fancytabwidget.cpp:445
+#: widgets/fancytabwidget.cpp:456
 msgid "Large sidebar"
 msgstr "Suur külgriba"
 
@@ -3357,7 +3362,7 @@ msgstr "Suur külgriba"
 msgid "Last played"
 msgstr "Viimati esitatud"
 
-#: playlist/playlist.cpp:1411 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Viimati esitatud"
@@ -3370,15 +3375,15 @@ msgstr "Last.fm"
 msgid "Last.fm Authentication"
 msgstr "Last.fm-i autentimine"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:78
+#: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
 msgstr "Esituskordi Last.fm saidis"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:133
+#: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
 msgstr "Last.fm sildipilv"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:113
+#: songinfo/lastfmtrackinfoprovider.cpp:116
 msgid "Last.fm wiki"
 msgstr "Last.fm wiki"
 
@@ -3394,7 +3399,7 @@ msgstr "Vähim kuulatud lood"
 msgid "Left"
 msgstr "Vasakul"
 
-#: playlist/playlist.cpp:1383 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Kestus"
@@ -3409,7 +3414,7 @@ msgid ""
 " audio to the device."
 msgstr "Lase telefonil või tahvelarvutil, kuhu Clementine'i kaugjuhtimispult on paigaldatud, toimida kõlarina ja saad valid, kus Clementine'i esitus töötab: Clementine jätkab esitamist ja edastab heli tollesse seadmesse."
 
-#: ui/mainwindow.cpp:272 ui/mainwindow.cpp:287
+#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Helikogu"
@@ -3418,7 +3423,7 @@ msgstr "Helikogu"
 msgid "Library advanced grouping"
 msgstr "Helikogu täpsem rühmitamine"
 
-#: ui/mainwindow.cpp:2814
+#: ui/mainwindow.cpp:2874
 msgid "Library rescan notice"
 msgstr "Helikogu täisanalüüsi teade"
 
@@ -3508,16 +3513,16 @@ msgstr "Laadin lugusid"
 msgid "Loading stream"
 msgstr "Laadin voogedastust"
 
-#: playlist/songloaderinserter.cpp:137 ui/edittagdialog.cpp:252
+#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Laadin lugusid"
 
-#: playlist/songloaderinserter.cpp:165
+#: playlist/songloaderinserter.cpp:172
 msgid "Loading tracks info"
 msgstr "Laadin lugude teavet"
 
 #: library/librarymodel.cpp:172
-#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:175
+#: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
@@ -3529,7 +3534,7 @@ msgstr "Laadib faile või võrguaadresse ning asendab kasutuseloleva esitusloend
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:167
 #: ../bin/src/ui_magnatunesettingspage.h:166
-#: ../bin/src/ui_subsonicsettingspage.h:134
+#: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
@@ -3563,14 +3568,10 @@ msgid "Love (Last.fm scrobbling)"
 msgstr "Meeldib (Last.fm-i kraasimine)"
 
 #: analyzers/analyzercontainer.cpp:66
-#: visualisations/visualisationcontainer.cpp:112
+#: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
 msgstr "Madal (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:124
-msgid "Low (256x256)"
-msgstr "Madal (256x256)"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:136
 msgid "Low complexity profile (LC)"
@@ -3594,11 +3595,11 @@ msgstr "Laulusõnad LRCLIB teenusest"
 msgid "Lyrics from the file's tags"
 msgstr "Helifaili siltidesse salvestatud laulusõnad"
 
-#: transcoder/transcoder.cpp:288
+#: transcoder/transcoder.cpp:298
 msgid "M4A AAC"
 msgstr "M4A AAC"
 
-#: core/song.cpp:426 transcoder/transcoder.cpp:291
+#: core/song.cpp:428 transcoder/transcoder.cpp:301
 #: transcoder/transcodersettingspage.cpp:32
 msgid "MP3"
 msgstr "MP3"
@@ -3611,11 +3612,11 @@ msgstr "MP3 256k"
 msgid "MP3 96k"
 msgstr "MP3 96k"
 
-#: core/song.cpp:422
+#: core/song.cpp:424
 msgid "MP4 AAC"
 msgstr "MP4 AAC"
 
-#: core/song.cpp:424
+#: core/song.cpp:426
 msgid "MPC"
 msgstr "MPC"
 
@@ -3636,7 +3637,7 @@ msgstr "Meedia on Magnatune'st alla laaditud"
 msgid "Main profile (MAIN)"
 msgstr "Põhiprofiil (Main profile - MAIN)"
 
-#: core/backgroundstreams.cpp:55
+#: core/backgroundstreams.cpp:58
 msgid "Make it so!"
 msgstr "Anna minna!"
 
@@ -3662,12 +3663,12 @@ msgstr "Käsitsi"
 msgid "Manufacturer"
 msgstr "Tootja"
 
-#: internet/podcasts/podcastservice.cpp:468
+#: internet/podcasts/podcastservice.cpp:486
 #: ../bin/src/ui_filenameformatwidget.h:126
 msgid "Mark as listened"
 msgstr "Märgi kuulatuks"
 
-#: internet/podcasts/podcastservice.cpp:467
+#: internet/podcasts/podcastservice.cpp:485
 msgid "Mark as new"
 msgstr "Märgi uueks"
 
@@ -3688,14 +3689,10 @@ msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Siltide töötlemisel kasutatavate järglasprotsesside arv (muutmine eeldab rakenduse uuesti käivitamist)"
 
 #: analyzers/analyzercontainer.cpp:67
-#: visualisations/visualisationcontainer.cpp:114
+#: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
 msgstr "Keskmine (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:125
-msgid "Medium (512x512)"
-msgstr "Keskmine (512x512)"
 
 #: ../bin/src/ui_magnatunesettingspage.h:160
 msgid "Membership type"
@@ -3713,11 +3710,11 @@ msgstr "Vähim bitikiirus"
 msgid "Minimum buffer fill"
 msgstr "Puhvri täituvuse alampiir"
 
-#: songinfo/streamdiscoverer.cpp:121
+#: songinfo/streamdiscoverer.cpp:140
 msgid "Missing plugins"
 msgstr "Puuduvad pistikprogrammid"
 
-#: visualisations/projectmvisualisation.cpp:159
+#: visualisations/projectmvisualisation.cpp:167
 msgid "Missing projectM presets"
 msgstr "ProjectM eelseadistused puuduvad"
 
@@ -3729,7 +3726,7 @@ msgstr "Mudel"
 msgid "Monitor the library for changes"
 msgstr "Jälgi muutusi helikogus"
 
-#: core/song.cpp:450
+#: core/song.cpp:452
 msgid "Monkey's Audio"
 msgstr "Monkey's Audio"
 
@@ -3737,15 +3734,15 @@ msgstr "Monkey's Audio"
 msgid "Mono playback"
 msgstr "Mono taasesitus"
 
-#: smartplaylists/searchterm.cpp:435
+#: smartplaylists/searchterm.cpp:458
 msgid "Months"
 msgstr "kuud"
 
-#: playlist/playlist.cpp:1439
+#: playlist/playlist.cpp:1452
 msgid "Mood"
 msgstr "Meeleolu"
 
-#: moodbar/moodbarproxystyle.cpp:363
+#: moodbar/moodbarproxystyle.cpp:369
 #: ../bin/src/ui_appearancesettingspage.h:349
 msgid "Moodbar style"
 msgstr "Meeleoluribade stiil"
@@ -3762,11 +3759,11 @@ msgstr "Enim esitatud"
 msgid "Most popular of all time"
 msgstr "Kõige populaarsem läbi aegade"
 
-#: devices/giolister.cpp:182
+#: devices/giolister.cpp:185
 msgid "Mount point"
 msgstr "Haakepunkt"
 
-#: devices/udisks2lister.cpp:83
+#: devices/udisks2lister.cpp:100
 msgid "Mount points"
 msgstr "Haakepunktid"
 
@@ -3775,7 +3772,7 @@ msgstr "Haakepunktid"
 msgid "Move down"
 msgstr "Liiguta alla"
 
-#: ui/mainwindow.cpp:750 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Tõsta helikogusse..."
 
@@ -3784,7 +3781,7 @@ msgstr "Tõsta helikogusse..."
 msgid "Move up"
 msgstr "Liiguta üles"
 
-#: transcoder/transcodedialog.cpp:270 ui/mainwindow.cpp:2166
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
 msgid "Music"
 msgstr "Muusika"
 
@@ -3801,7 +3798,7 @@ msgstr "Kaughaldusliidesest nähtavad muusikafailid"
 msgid "Mute"
 msgstr "Vaigista"
 
-#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:206
+#: library/savedgroupingmanager.cpp:36 ui/equalizer.cpp:210
 #: ../bin/src/ui_deviceproperties.h:368 ../bin/src/ui_wizardfinishpage.h:80
 msgid "Name"
 msgstr "Nimi"
@@ -3831,7 +3828,7 @@ msgstr "Võrgupõhine kaugjuhtimine"
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:224
 msgid "Network Remote Settings..."
 msgstr "Võrgupõhise kaugjuhtimise seadistused..."
 
@@ -3842,7 +3839,7 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Kuulatav võrguaadress, nagu 192.168.1.0/24 või 192.168.1.23:"
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:532
+#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Mitte kunagi"
 
@@ -3855,6 +3852,10 @@ msgstr "Pole iialgi esitatud"
 msgid "Never start playing"
 msgstr "Ära kunagi alusta esitust"
 
+#: networkremote/incomingdataparser.cpp:445
+msgid "New Playlist"
+msgstr ""
+
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Uued albumid"
@@ -3865,7 +3866,7 @@ msgstr "Uued albumid"
 msgid "New folder"
 msgstr "Uus kaust"
 
-#: ui/mainwindow.cpp:1982 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Uus esitusloend"
 
@@ -3881,7 +3882,7 @@ msgstr "Uued laulud"
 msgid "New tracks will be added automatically."
 msgstr "Uued lood lisatakse automaatselt"
 
-#: internet/subsonic/subsonicservice.cpp:100
+#: internet/subsonic/subsonicservice.cpp:101
 msgid "Newest Albums"
 msgstr "Uusimad albumid"
 
@@ -3918,7 +3919,7 @@ msgstr "Analüsaator puudub"
 msgid "No background image"
 msgstr "Ilma taustapildita"
 
-#: ui/albumcovermanager.cpp:807
+#: ui/albumcovermanager.cpp:808
 msgid "No covers to export."
 msgstr "Kaanepilte ei leidunud eksportimiseks."
 
@@ -3951,11 +3952,11 @@ msgstr "Ära kasuta lühikesi blokke"
 msgid "None"
 msgstr "Puudub"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2494 ui/mainwindow.cpp:2672
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Valitud lood ei olnud sobilikud seadmesse kopeerimiseks"
 
-#: moodbar/moodbarrenderer.cpp:170
+#: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
 msgstr "Tavaline"
 
@@ -3992,7 +3993,7 @@ msgstr "Teavituse tüüp"
 msgid "Notifications"
 msgstr "Teavitused"
 
-#: ui/macsystemtrayicon.mm:66
+#: ui/macsystemtrayicon.mm:82
 msgid "Now Playing"
 msgstr "Hetkel on esitamisel"
 
@@ -4016,23 +4017,23 @@ msgstr "Väljas"
 msgid "Offer to send a crash report after Clementine crashes"
 msgstr "Clementine'i kokkujooksmisel paku võimalust edastada arendajatele veateadet"
 
-#: core/song.cpp:428
+#: core/song.cpp:430
 msgid "Ogg FLAC"
 msgstr "Ogg FLAC"
 
-#: transcoder/transcoder.cpp:296
+#: transcoder/transcoder.cpp:306
 msgid "Ogg Flac"
 msgstr "Ogg Flac"
 
-#: core/song.cpp:434 transcoder/transcoder.cpp:302
+#: core/song.cpp:436 transcoder/transcoder.cpp:312
 msgid "Ogg Opus"
 msgstr "Ogg Opus"
 
-#: core/song.cpp:430 transcoder/transcoder.cpp:299
+#: core/song.cpp:432 transcoder/transcoder.cpp:309
 msgid "Ogg Speex"
 msgstr "Ogg Speex"
 
-#: core/song.cpp:432 transcoder/transcoder.cpp:293
+#: core/song.cpp:434 transcoder/transcoder.cpp:303
 #: ../bin/src/ui_magnatunedownloaddialog.h:137
 #: ../bin/src/ui_magnatunesettingspage.h:170
 msgid "Ogg Vorbis"
@@ -4076,13 +4077,13 @@ msgstr "Näita vaid esimest"
 msgid "Opacity"
 msgstr "Läbipaistmatus"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:177
-#: internet/icecast/icecastservice.cpp:300
-#: internet/jamendo/jamendoservice.cpp:388
-#: internet/magnatune/magnatuneservice.cpp:285
+#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/icecast/icecastservice.cpp:309
+#: internet/jamendo/jamendoservice.cpp:392
+#: internet/magnatune/magnatuneservice.cpp:289
 #: internet/somafm/somafmservice.cpp:101
 #: internet/intergalacticfm/intergalacticfmservice.cpp:101
-#: internet/radiobrowser/radiobrowserservice.cpp:291
+#: internet/radiobrowser/radiobrowserservice.cpp:306
 #, qt-format
 msgid "Open %1 in browser"
 msgstr "Ava %1 brauseris"
@@ -4099,7 +4100,7 @@ msgstr "Ava OPML fail"
 msgid "Open OPML file..."
 msgstr "Ava OPML fail..."
 
-#: transcoder/transcodedialog.cpp:285
+#: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
 msgstr "Ava kaust kust importida muusikat"
 
@@ -4111,7 +4112,7 @@ msgstr "Ava seade"
 msgid "Open file..."
 msgstr "Ava fail..."
 
-#: internet/googledrive/googledriveservice.cpp:430
+#: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
 msgstr "Ava Google Drive's"
 
@@ -4126,11 +4127,11 @@ msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
 msgstr "Ava uues esitusloendis"
 
-#: songinfo/artistbiography.cpp:101 songinfo/artistbiography.cpp:281
+#: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
 msgstr "Ava oma brauseris"
 
-#: internet/jamendo/jamendoservice.cpp:382
+#: internet/jamendo/jamendoservice.cpp:386
 msgid "Open on Jamendo"
 msgstr "Ava Jamendo saidis"
 
@@ -4162,7 +4163,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Halda faile"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:753
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
 msgid "Organise files..."
 msgstr "Halda faile..."
 
@@ -4170,7 +4171,7 @@ msgstr "Halda faile..."
 msgid "Organising files"
 msgstr "Haldan faile"
 
-#: ui/trackselectiondialog.cpp:163
+#: ui/trackselectiondialog.cpp:168
 msgid "Original tags"
 msgstr "Algsed sildid"
 
@@ -4233,12 +4234,12 @@ msgstr "Omanik"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
-#: airplay/airplayengine.cpp:175
+#: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
 msgstr "Paardu seadmega %1..."
 
-#: devices/udisks2lister.cpp:84
+#: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Partitsiooni silt"
 
@@ -4247,15 +4248,15 @@ msgid "Party"
 msgstr "Pidu"
 
 #: ../bin/src/ui_magnatunesettingspage.h:167
-#: ../bin/src/ui_subsonicsettingspage.h:131
+#: ../bin/src/ui_subsonicsettingspage.h:125
 #: ../bin/src/ui_podcastsettingspage.h:284
 #: ../bin/src/ui_networkproxysettingspage.h:165
 #: ../bin/src/ui_seafilesettingspage.h:166
 msgid "Password"
 msgstr "Salasõna"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1773
-#: ui/qtsystemtrayicon.cpp:243 wiimotedev/wiimotesettingspage.cpp:115
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Paus"
 
@@ -4267,7 +4268,7 @@ msgstr "Peata esitus"
 msgid "Paused"
 msgstr "Peatatud"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
@@ -4286,13 +4287,13 @@ msgstr "Kodeerimise konveierid"
 msgid "Pixel"
 msgstr "Piksel"
 
-#: widgets/fancytabwidget.cpp:447
+#: widgets/fancytabwidget.cpp:458
 msgid "Plain sidebar"
 msgstr "Täielik külgriba"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:714 ui/mainwindow.cpp:1160
-#: ui/mainwindow.cpp:1181 ui/mainwindow.cpp:1777 ui/qtsystemtrayicon.cpp:231
-#: ui/qtsystemtrayicon.cpp:255 wiimotedev/wiimotesettingspage.cpp:108
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
+#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Esita"
@@ -4305,7 +4306,7 @@ msgstr "Hakka midagi kuulama ning näed siin laulosõnu ja loo teavet."
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Hakka midagi kuulama ning näed siin esitaja pilte ja elulugu."
 
-#: playlist/playlist.cpp:1407 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Esitamisi"
 
@@ -4322,23 +4323,23 @@ msgstr "Esita, kui on peatatud, pane pausile, kui esitamisel"
 msgid "Play if there is nothing already playing"
 msgstr "Esita, kui hetkel juba pole midagi esitamisel"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1889
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
 msgid "Play next"
 msgstr "Esita järgmisena"
 
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:184
+#: widgets/outputbutton.cpp:204
 #, qt-format
 msgid "Play on %1"
 msgstr "Esita seadmes %1"
 
-#: widgets/outputbutton.cpp:121
+#: widgets/outputbutton.cpp:132
 msgid "Play on another device"
 msgstr "Esita muus seadmes"
 
-#: ui/mainwindow.cpp:1887
+#: ui/mainwindow.cpp:1916
 msgid "Play selected tracks next"
 msgstr "Esita valitud lood järgmisena"
 
@@ -4372,14 +4373,14 @@ msgstr "Muusika esitamisel"
 msgid "Playing music on another device"
 msgstr "Muusika esitamisel muus seadmes"
 
-#: widgets/outputbutton.cpp:122
+#: widgets/outputbutton.cpp:133
 #, qt-format
 msgid "Playing on %1"
 msgstr "Esitamisel seadmes %1"
 
 #: playlist/playlistcontainer.cpp:310 playlist/playlistlistcontainer.cpp:329
-#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:185
-#: playlist/playlistmanager.cpp:572 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
 msgstr "Esitusloend"
 
@@ -4396,7 +4397,7 @@ msgstr "Esitusnimekirja valikud"
 msgid "Playlist type"
 msgstr "Esitusloendi tüüp"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:295
 msgid "Playlists"
 msgstr "Esitusloendid"
 
@@ -4427,13 +4428,13 @@ msgstr "Plex pole veel sisselogimist kinnitanud. Kinnita Clementine oma veebibra
 msgid "Podcast Information"
 msgstr "Teave taskuhäälingu kohta"
 
-#: internet/podcasts/podcastservice.cpp:451
-#: internet/podcasts/podcastservice.cpp:548
-#: internet/podcasts/podcastservice.cpp:552
+#: internet/podcasts/podcastservice.cpp:469
+#: internet/podcasts/podcastservice.cpp:566
+#: internet/podcasts/podcastservice.cpp:570
 msgid "Podcast information"
 msgstr "Teave taskuhäälingu kohta"
 
-#: internet/podcasts/podcastservice.cpp:132
+#: internet/podcasts/podcastservice.cpp:137
 #: ../bin/src/ui_podcastsettingspage.h:255
 msgid "Podcasts"
 msgstr "Taskuhäälingud"
@@ -4509,7 +4510,7 @@ msgstr "Vajuta nupukombinatsiooni järgneva valiku jaoks"
 msgid "Press a key"
 msgstr "Vajuta klahvi"
 
-#: ui/globalshortcutgrabber.cpp:36 ../bin/src/ui_globalshortcutgrabber.h:72
+#: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
 msgstr "Vajuta klahvikombinatsiooni %1 kasutamiseks..."
@@ -4592,11 +4593,6 @@ msgctxt "Sound quality"
 msgid "Quality"
 msgstr "Kvaliteet"
 
-#: visualisations/visualisationcontainer.cpp:122
-msgctxt "Visualisation quality"
-msgid "Quality"
-msgstr "Kvaliteet"
-
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
 msgstr "Vaatame, mida seadmes leidub..."
@@ -4605,12 +4601,12 @@ msgstr "Vaatame, mida seadmes leidub..."
 msgid "Queue Manager"
 msgstr "Järjekorrahaldur"
 
-#: ui/mainwindow.cpp:1882
+#: ui/mainwindow.cpp:1911
 msgid "Queue selected tracks"
 msgstr "Lisa valitud lood järjekorda"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1880
+#: ui/mainwindow.cpp:1909
 msgid "Queue track"
 msgstr "Lisa järjekorda"
 
@@ -4626,7 +4622,7 @@ msgstr "Raadio (kõigil paladel võrdne valjus)"
 msgid "RadioBrowser"
 msgstr "Veebiraadiod"
 
-#: core/backgroundstreams.cpp:50
+#: core/backgroundstreams.cpp:53
 msgid "Rain"
 msgstr "Vihm"
 
@@ -4635,11 +4631,11 @@ msgctxt "Label for button to enable/disable rain background sound."
 msgid "Rain"
 msgstr "Vihm"
 
-#: internet/subsonic/subsonicservice.cpp:103
+#: internet/subsonic/subsonicservice.cpp:104
 msgid "Random Albums"
 msgstr "Juhuslikud albumid"
 
-#: internet/subsonic/subsonicservice.cpp:121
+#: internet/subsonic/subsonicservice.cpp:122
 msgid "Random Songs"
 msgstr "Juhuslikud lood"
 
@@ -4671,43 +4667,43 @@ msgstr "Hinda seda lugu 4 tärniga"
 msgid "Rate the current song 5 stars"
 msgstr "Hinda seda lugu 5 tärniga"
 
-#: playlist/playlist.cpp:1405 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Hinnang"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:315
+#: internet/magnatune/magnatunedownloaddialog.cpp:344
 #: ui/albumcovermanager.cpp:214
 msgid "Really cancel?"
 msgstr "Kas tõesti tühistan?"
 
-#: internet/subsonic/subsonicservice.cpp:114
+#: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr "Hiljuti esitatud albumid"
 
-#: internet/subsonic/subsonicsettingspage.cpp:161
+#: internet/subsonic/subsonicsettingspage.cpp:157
 msgid "Redirect limit exceeded, verify server configuration."
 msgstr "Liiga palju ümbersuunamisi, kontrolli serveri seadistusi."
 
-#: internet/jamendo/jamendoservice.cpp:384
+#: internet/jamendo/jamendoservice.cpp:388
 msgid "Refresh"
 msgstr "Laadi uuesti"
 
-#: internet/magnatune/magnatuneservice.cpp:288
-#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:143
+#: internet/magnatune/magnatuneservice.cpp:292
+#: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
 msgid "Refresh catalogue"
 msgstr "Värskenda kataloogi"
 
 #: internet/somafm/somafmservice.cpp:110
 #: internet/intergalacticfm/intergalacticfmservice.cpp:110
-#: internet/radiobrowser/radiobrowserservice.cpp:295
+#: internet/radiobrowser/radiobrowserservice.cpp:310
 msgid "Refresh channels"
 msgstr "Värskenda kanaleid"
 
-#: internet/icecast/icecastservice.cpp:303
+#: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
 msgstr "Värskenda jaamade loendit"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:180
+#: internet/digitally/digitallyimportedservicebase.cpp:199
 msgid "Refresh streams"
 msgstr "Värskenda voogedastusi"
 
@@ -4838,7 +4834,7 @@ msgstr "Nõua autentimiskoodi"
 msgid "Reset"
 msgstr "Algväärtusta"
 
-#: ui/edittagdialog.cpp:804 ../bin/src/ui_edittagdialog.h:701
+#: ui/edittagdialog.cpp:810 ../bin/src/ui_edittagdialog.h:701
 msgid "Reset play counts"
 msgstr "Nulli esituskordade arv"
 
@@ -4875,7 +4871,7 @@ msgstr "Paremal"
 msgid "Rip"
 msgstr "Ripi"
 
-#: ripper/ripcddialog.cpp:114
+#: ripper/ripcddialog.cpp:115
 msgid "Rip CD"
 msgstr "Ripi CD"
 
@@ -4899,7 +4895,7 @@ msgstr "Käivita"
 msgid "S16LE (16-bit)"
 msgstr "S16LE (16-bitine)"
 
-#: core/song.cpp:446
+#: core/song.cpp:448
 msgid "SNES SPC700"
 msgstr "SNES SPC700"
 
@@ -4907,11 +4903,9 @@ msgstr "SNES SPC700"
 msgid "SOCKS proxy"
 msgstr "SOCKS proksi"
 
-#: internet/subsonic/subsonicsettingspage.cpp:150
-msgid ""
-"SSL handshake error, verify server configuration. SSLv3 option below may "
-"workaround some issues."
-msgstr "Viga SSL sessiooni alustamisel, kontrolli serveri seadistusi. SSLv3 kasutamisest võib mõnel juhul kasu olla, kuid pead arvestama et SSLv3 loetakse ebaturvaliseks protokolliks."
+#: internet/subsonic/subsonicsettingspage.cpp:147
+msgid "SSL handshake error, verify server configuration."
+msgstr ""
 
 #: devices/deviceview.cpp:200
 msgid "Safely remove device"
@@ -4921,7 +4915,7 @@ msgstr "Lahuta seade turvaliselt"
 msgid "Safely remove the device after copying"
 msgstr "Peale kopeerimist lahuta seade turvaliselt"
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -4947,7 +4941,7 @@ msgstr "Salvesta albumi kaanepilt kettale..."
 msgid "Save current grouping"
 msgstr "Salvesta praegune rühmitamine"
 
-#: widgets/prettyimage.cpp:192 widgets/prettyimage.cpp:246
+#: widgets/prettyimage.cpp:194 widgets/prettyimage.cpp:248
 msgid "Save image"
 msgstr "Pildi salvestamine"
 
@@ -4956,7 +4950,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Salvesta esitusloend"
 
-#: playlist/playlistmanager.cpp:265
+#: playlist/playlistmanager.cpp:266
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Salvesta esitusloend"
@@ -4965,7 +4959,7 @@ msgstr "Salvesta esitusloend"
 msgid "Save playlist..."
 msgstr "Salvesta esitusloend..."
 
-#: ui/equalizer.cpp:206 ../bin/src/ui_equalizer.h:163
+#: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
 msgstr "Eelmääratluse salvestamine"
 
@@ -4985,15 +4979,15 @@ msgstr "Salvesta see voogedastus internetiallikate kaardile"
 msgid "Saved Grouping Manager"
 msgstr "Salvestatud rühmituste haldur"
 
-#: playlistparsers/cueparser.cpp:360
+#: playlistparsers/cueparser.cpp:361
 msgid "Saving cue files is not yet supported."
 msgstr "Sisukorrafailide salvestamine pole veel toetatud."
 
-#: library/library.cpp:235
+#: library/library.cpp:241
 msgid "Saving songs statistics into songs files"
 msgstr "Salvestad lugude statistikat lugude failidesse"
 
-#: ui/edittagdialog.cpp:713 ui/trackselectiondialog.cpp:255
+#: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
 msgstr "Salvestan lugusid"
 
@@ -5005,7 +4999,7 @@ msgstr "Skaleeritava diskreetimissageduse profiil (Scalable sampling rate profil
 msgid "Scale size"
 msgstr "Skaleeri suurust"
 
-#: playlist/playlist.cpp:1413 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Skoor"
 
@@ -5021,13 +5015,13 @@ msgstr "Pala vahetamiseks rulli üle ikooni"
 msgid "Seafile"
 msgstr "Seafile"
 
-#: ui/albumcoversearcher.cpp:167 ui/albumcoversearcher.cpp:184
+#: ui/albumcoversearcher.cpp:172 ui/albumcoversearcher.cpp:189
 #: ../bin/src/ui_gpoddersearchpage.h:71 ../bin/src/ui_itunessearchpage.h:71
 #: ../bin/src/ui_albumcoversearcher.h:111
 msgid "Search"
 msgstr "Otsing"
 
-#: ui/mainwindow.cpp:284 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Otsing"
@@ -5044,7 +5038,7 @@ msgstr "Otsi Icecasti veebiraadiojaamu"
 msgid "Search Jamendo"
 msgstr "Otsi Jamendo'st"
 
-#: internet/magnatune/magnatuneservice.cpp:297
+#: internet/magnatune/magnatuneservice.cpp:301
 msgid "Search Magnatune"
 msgstr "Otsi Magnatune'st"
 
@@ -5052,7 +5046,7 @@ msgstr "Otsi Magnatune'st"
 msgid "Search Plex"
 msgstr "Otsi Plexist"
 
-#: internet/subsonic/subsonicservice.cpp:127
+#: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
 msgstr "Otsi Subsonic'ust"
 
@@ -5060,7 +5054,7 @@ msgstr "Otsi Subsonic'ust"
 msgid "Search automatically"
 msgstr "Otsi automaatselt"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:736
 msgid "Search for album"
 msgstr "Otsi albumit"
 
@@ -5073,7 +5067,7 @@ msgstr "Otsi albumi kaanepilte..."
 msgid "Search for anything"
 msgstr "Otsi mida iganes vaja"
 
-#: ui/mainwindow.cpp:731
+#: ui/mainwindow.cpp:733
 msgid "Search for artist"
 msgstr "Otsi esitajat"
 
@@ -5093,7 +5087,7 @@ msgstr "Otsingurežiim"
 msgid "Search options"
 msgstr "Otsingu valikud"
 
-#: internet/jamendo/jamendoservice.cpp:366
+#: internet/jamendo/jamendoservice.cpp:370
 #, qt-format
 msgid "Search results for \"%1\""
 msgstr "Otsingutulemused „%1“ märksõnale"
@@ -5167,7 +5161,7 @@ msgstr "Vali esiplaani värv:"
 msgid "Select visualizations"
 msgstr "Vali visualiseerimisi"
 
-#: visualisations/visualisationcontainer.cpp:130
+#: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
 msgstr "Vali visualiseerimisi..."
 
@@ -5187,7 +5181,7 @@ msgstr "Saada veateade"
 msgid "Sending songs to a remote"
 msgstr "Lugude edastamisel kaugseadmesse"
 
-#: devices/udisks2lister.cpp:82
+#: devices/udisks2lister.cpp:99
 msgid "Serial number"
 msgstr "Seerianumber"
 
@@ -5196,17 +5190,17 @@ msgstr "Seerianumber"
 msgid "Server"
 msgstr "Server"
 
-#: ../bin/src/ui_subsonicsettingspage.h:129
+#: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
 msgstr "Serveri võrguaadress"
 
-#: ../bin/src/ui_subsonicsettingspage.h:128
+#: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
 msgstr "Üksikasjalik teave serveri kohta"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1956
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Seadista %1 väärtuseks „%2“..."
@@ -5245,7 +5239,7 @@ msgstr "Lühikest kestust (vähemalt 1 minut või pool loo pikkusest)"
 msgid "Shortcut"
 msgstr "Kiirklahv"
 
-#: ui/globalshortcutssettingspage.cpp:162
+#: ui/globalshortcutssettingspage.cpp:172
 #: ../bin/src/ui_globalshortcutssettingspage.h:225
 #, qt-format
 msgid "Shortcut for %1"
@@ -5300,7 +5294,7 @@ msgstr "Näita ilusat ekraanimenüüd"
 msgid "Show above status bar"
 msgstr "Näita olekuriba kohal"
 
-#: ui/mainwindow.cpp:681
+#: ui/mainwindow.cpp:683
 msgid "Show all songs"
 msgstr "Näita kõiki lugusid"
 
@@ -5316,16 +5310,16 @@ msgstr "Näita helikogus kaanepilte"
 msgid "Show dividers"
 msgstr "Näita eraldajaid"
 
-#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:190
+#: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
 msgstr "Näita täissuuruses..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Näita failihalduris..."
 
-#: ui/mainwindow.cpp:765
+#: ui/mainwindow.cpp:767
 msgid "Show in library..."
 msgstr "Näita helikogus..."
 
@@ -5333,15 +5327,15 @@ msgstr "Näita helikogus..."
 msgid "Show in various artists"
 msgstr "Näita erinevate esitajate all"
 
-#: moodbar/moodbarproxystyle.cpp:358
+#: moodbar/moodbarproxystyle.cpp:364
 msgid "Show moodbar"
 msgstr "Näita meeleoluribasid"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:685
 msgid "Show only duplicates"
 msgstr "Näita vaid duplikaate"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show only untagged"
 msgstr "Näita vaid sildistamata lugusid"
 
@@ -5436,7 +5430,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Samm lugude nimekirjas tagasi"
 
-#: playlist/playlist.cpp:1409 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Vahelejätmiskordi"
 
@@ -5448,7 +5442,7 @@ msgstr "Jäta nende laienditega failid vahele (tõstutundetu komadega eraldatud 
 msgid "Skip forwards in playlist"
 msgstr "Samm lugude nimekirjas edasi"
 
-#: ui/mainwindow.cpp:1898
+#: ui/mainwindow.cpp:1927
 msgid "Skip selected tracks"
 msgstr "Jäta valituid lood vahele"
 
@@ -5456,7 +5450,7 @@ msgstr "Jäta valituid lood vahele"
 msgid "Skip to the next album"
 msgstr "Hüppa järgmise albumi juurde"
 
-#: ui/mainwindow.cpp:1896
+#: ui/mainwindow.cpp:1925
 msgid "Skip track"
 msgstr "Jäta lugu vahele"
 
@@ -5464,7 +5458,7 @@ msgstr "Jäta lugu vahele"
 msgid "Small album cover"
 msgstr "Albumi väike kaanepilt"
 
-#: widgets/fancytabwidget.cpp:446
+#: widgets/fancytabwidget.cpp:457
 msgid "Small sidebar"
 msgstr "Väike külgriba"
 
@@ -5496,7 +5490,7 @@ msgstr "Loo andmed"
 msgid "Song Metadata"
 msgstr "Loo metateave"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Song info"
 msgstr "Loo andmed"
 
@@ -5532,7 +5526,7 @@ msgstr "Sorteerimine"
 msgid "Soundtrack"
 msgstr "Filmimuusika"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1450
 msgid "Source"
 msgstr "Andmeallikas"
 
@@ -5549,11 +5543,11 @@ msgstr "Speex"
 msgid "Standard"
 msgstr "Standardne"
 
-#: internet/subsonic/subsonicservice.cpp:118
+#: internet/subsonic/subsonicservice.cpp:119
 msgid "Starred Albums"
 msgstr "Tärniga märgitud albumid"
 
-#: ripper/ripcddialog.cpp:86
+#: ripper/ripcddialog.cpp:87
 msgid "Start ripping"
 msgstr "Alusta rippimist"
 
@@ -5561,16 +5555,16 @@ msgstr "Alusta rippimist"
 msgid "Start the playlist currently playing"
 msgstr "Alusta hetkel esitatavat esitusloendit uuesti algusest"
 
-#: transcoder/transcodedialog.cpp:105
+#: transcoder/transcodedialog.cpp:106
 msgid "Start transcoding"
 msgstr "Alusta kodeerimist"
 
-#: transcoder/transcoder.cpp:461
+#: transcoder/transcoder.cpp:481
 #, qt-format
 msgid "Starting %1"
 msgstr "Alustame kodeerimist: %1"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:129
+#: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "Alustamine..."
 
@@ -5591,7 +5585,7 @@ msgstr "Peata pärast iga lugu"
 msgid "Stop after every track"
 msgstr "Peata pärast iga lugu"
 
-#: ui/mainwindow.cpp:718 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Peata pärast seda lugu"
 
@@ -5620,7 +5614,7 @@ msgstr "Peata pärast lugu: %1"
 msgid "Stopped"
 msgstr "Peatatud"
 
-#: core/song.cpp:453
+#: core/song.cpp:455
 msgid "Stream"
 msgstr "Voogedastus"
 
@@ -5628,7 +5622,11 @@ msgstr "Voogedastus"
 msgid "Stream Details"
 msgstr "Üksikasjalik teave esitusvoo kohta"
 
-#: internet/subsonic/subsonicsettingspage.cpp:52
+#: songinfo/streamdiscoverer.cpp:41
+msgid "Stream discoverer failed to initialise"
+msgstr ""
+
+#: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
 "Streaming from a Subsonic server requires a valid server license after the "
 "30-day trial period."
@@ -5642,8 +5640,8 @@ msgstr "Voogedastuse liikmelisus"
 msgid "Subscribers"
 msgstr "Tellijad"
 
-#: internet/subsonic/subsonicservice.cpp:154
-#: ../bin/src/ui_subsonicsettingspage.h:127
+#: internet/subsonic/subsonicservice.cpp:155
+#: ../bin/src/ui_subsonicsettingspage.h:121
 msgid "Subsonic"
 msgstr "Subsonic"
 
@@ -5651,16 +5649,16 @@ msgstr "Subsonic"
 msgid "Success!"
 msgstr "Õnnestus kenasti!"
 
-#: transcoder/transcoder.cpp:215
+#: transcoder/transcoder.cpp:221
 #, qt-format
 msgid "Successfully written %1"
 msgstr "Kodeerimine õnnestus: %1"
 
-#: ui/trackselectiondialog.cpp:167
+#: ui/trackselectiondialog.cpp:172
 msgid "Suggested tags"
 msgstr "Soovituslikud sildid"
 
-#: transcoder/transcoder.cpp:160
+#: transcoder/transcoder.cpp:166
 msgid "Suitable element not found"
 msgstr "Sobivat elementi ei leidunud"
 
@@ -5670,14 +5668,10 @@ msgid "Summary"
 msgstr "Kokkuvõte"
 
 #: analyzers/analyzercontainer.cpp:69
-#: visualisations/visualisationcontainer.cpp:118
+#: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
 msgstr "Ülikõrge (%1 fps)"
-
-#: visualisations/visualisationcontainer.cpp:127
-msgid "Super high (2048x2048)"
-msgstr "Ülikõrge (2048x2048)"
 
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
@@ -5687,11 +5681,11 @@ msgstr "Toetatud vormingud"
 msgid "Synchronize statistics to files now"
 msgstr "Sünkrooni lugude statistika lugude failidesse kohe nüüd"
 
-#: moodbar/moodbarrenderer.cpp:178
+#: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
 msgstr "Süsteemi värvid"
 
-#: widgets/fancytabwidget.cpp:448
+#: widgets/fancytabwidget.cpp:459
 msgid "Tabs on top"
 msgstr "Kaardid üleval"
 
@@ -5715,37 +5709,37 @@ msgstr "Tekstivalikud"
 msgid "Thanks to"
 msgstr "Tänud"
 
-#: airplay/airplayengine.cpp:495
+#: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
 msgstr "See PIN-kood polnud õige. Sisesta PIN-kood, mida %1 praegu kuvab:"
 
-#: airplay/airplayengine.cpp:472
+#: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
 msgstr "See salasõna polnud õige. Sisesta AirPlay salasõna (%1):"
 
-#: ui/globalshortcutssettingspage.cpp:202
+#: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
 msgid "The \"%1\" command could not be started."
 msgstr "\"%1\" käsu täitmist ei olnud võimalik alustada"
 
-#: airplay/airplayrtspconnection.cpp:344
+#: airplay/airplayrtspconnection.cpp:362
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr "AirPlay vastuvõtja ei reageerinud %1 sekundi jooksul"
 
-#: chromecast/castmediaplayer.cpp:201
+#: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
 msgstr "Leviedastuse seade ei suutnud lugu esitada (%1)"
 
-#: chromecast/castmediaplayer.cpp:171
+#: chromecast/castmediaplayer.cpp:185
 #, qt-format
 msgid "The Cast device couldn't start playing: %1"
 msgstr "Leviedastuse seade ei suutnud esitamist alustada: %1"
 
-#: chromecast/castmediaplayer.cpp:289
+#: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
 msgstr "Leviedastuse seade lõpetas vea tõttu esitamise"
 
@@ -5753,12 +5747,12 @@ msgstr "Leviedastuse seade lõpetas vea tõttu esitamise"
 msgid "The album cover of the currently playing song"
 msgstr "Parasjagu esitatava loo albumi kaanepilt"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:99
+#: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
 msgid "The directory %1 is not valid"
 msgstr "Kaust %1 ei ole korrektne"
 
-#: songinfo/streamdiscoverer.cpp:119
+#: songinfo/streamdiscoverer.cpp:138
 msgid "The discoverer is busy"
 msgstr "Lugude otsija on hõivatud"
 
@@ -5808,13 +5802,13 @@ msgstr "Sinu soovitud veebisaiti pole olemas!"
 msgid "The site you requested is not an image!"
 msgstr "See võrguaadress ei viita pildile!"
 
-#: internet/subsonic/subsonicsettingspage.cpp:120
+#: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
 "The trial period for the Subsonic server is over. Please donate to get a "
 "license key. Visit subsonic.org for details."
 msgstr "Sunsonicu serveri kasutamise prooviperiood on läbi. Litsentsivõtme saamiseks palun tee annetus. Täpsem teave leidub subsonic.org veebisaidis."
 
-#: ui/mainwindow.cpp:2805
+#: ui/mainwindow.cpp:2865
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5834,7 +5828,7 @@ msgstr "Selles albumis on veel lugusid"
 msgid "There was a problem communicating with gpodder.net"
 msgstr "Suhtlemisel gpodder.net'iga tekkis viga"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:172
+#: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Metaandmete laadimisel Magnatune'st tekkis viga"
 
@@ -5860,7 +5854,7 @@ msgid ""
 "continue?"
 msgstr "Need failid kustutatakse seadmest. Kas sa kindlasti soovid jätkata?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2541 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5884,7 +5878,7 @@ msgstr "Kolmas tase"
 msgid "Third level"
 msgstr "Kolmas tase"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:200
+#: internet/magnatune/magnatunedownloaddialog.cpp:213
 msgid "This album is not available in the requested format"
 msgstr "Album ei ole saadaval soovitud vormingus"
 
@@ -5892,7 +5886,7 @@ msgstr "Album ei ole saadaval soovitud vormingus"
 msgid "This can be changed later through the preferences"
 msgstr "Seda on hiljem võimalik muuta seadistustest"
 
-#: widgets/outputbutton.cpp:76
+#: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "See arvuti"
 
@@ -5906,20 +5900,20 @@ msgstr "Selleks et Clementine saaks kindlaks teha, mis vorminguid ta toetab, pea
 msgid "This device supports the following file formats:"
 msgstr "Seade toetab järgnevaid vorminguid:"
 
-#: devices/devicemanager.cpp:538 devices/devicemanager.cpp:550
+#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
 msgid "This device will not work properly"
 msgstr "See seade ei tööta korralikult"
 
-#: devices/devicemanager.cpp:539
+#: devices/devicemanager.cpp:545
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "See seade kasutab MTP protokolli, kuid Clementine on kompileeritud ilma libmtp toeta."
 
-#: devices/devicemanager.cpp:551
+#: devices/devicemanager.cpp:557
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "See seade on iPod, aga Clementine on kompileeritud ilma libgpod toeta."
 
-#: devices/devicemanager.cpp:264
+#: devices/devicemanager.cpp:270
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -5929,12 +5923,17 @@ msgstr "Oled selle seadme ühendanud arvutiga esimest korda. Clementine sirvib t
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr "Seda seadistust saad hiljem muuta sätete alt valikust „Käitumine“"
 
-#: devices/devicemanager.cpp:568
+#: networkremote/sync/mediasync.cpp:220
+#, qt-format
+msgid "This sync exceeds Clementine's %1-song offer limit per remote."
+msgstr ""
+
+#: devices/devicemanager.cpp:574
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Seda tüüpi seade ei ole toetatud: %1"
 
-#: networkremote/sync/mediasync.cpp:132
+#: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
 msgstr "Antud Clementine'i versioon veel ei oska seda sünkroonida."
 
@@ -5942,7 +5941,7 @@ msgstr "Antud Clementine'i versioon veel ei oska seda sünkroonida."
 msgid "Time step"
 msgstr "Ajasamm"
 
-#: playlist/playlist.cpp:1377 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -5956,11 +5955,11 @@ msgstr "Täna"
 msgid "Toggle Pretty OSD"
 msgstr "Lülita ilus ekraanimenüü sisse või välja"
 
-#: visualisations/visualisationcontainer.cpp:108
+#: visualisations/visualisationcontainer.cpp:111
 msgid "Toggle fullscreen"
 msgstr "Lülita täisekraan sisse või välja"
 
-#: ui/mainwindow.cpp:1884
+#: ui/mainwindow.cpp:1913
 msgid "Toggle queue status"
 msgstr "Vaheta staatus esitusjärjekorras"
 
@@ -5980,7 +5979,7 @@ msgstr "Homme"
 msgid "Too many redirects"
 msgstr "Liiga palju ümbersuunamisi"
 
-#: internet/subsonic/subsonicservice.cpp:110
+#: internet/subsonic/subsonicservice.cpp:111
 msgid "Top Rated Albums"
 msgstr "Parima hinnanguga albumid"
 
@@ -6000,7 +5999,7 @@ msgstr "Võrgupäringuid kokku"
 msgid "Trac&k"
 msgstr "Pala"
 
-#: playlist/playlist.cpp:1385 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Lugu"
@@ -6017,7 +6016,7 @@ msgstr "Kodeeringu muutmise üksikasjad"
 msgid "Transcoding"
 msgstr "Kodeerimine"
 
-#: transcoder/transcoder.cpp:368
+#: transcoder/transcoder.cpp:378
 #, qt-format
 msgid "Transcoding %1 files using %2 threads"
 msgstr "Kasutades %2 lõime muudame %1 faili kodeeringut"
@@ -6031,7 +6030,7 @@ msgstr "Kodeeringu muutmise valikud"
 msgid "Transcoding options - %1"
 msgstr "Kodeeringu muutmise valikud - %1"
 
-#: core/song.cpp:442
+#: core/song.cpp:444
 msgid "TrueAudio"
 msgstr "TrueAudio"
 
@@ -6049,7 +6048,7 @@ msgstr "Turbiin"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:197
+#: widgets/outputbutton.cpp:217
 msgid "Turn On"
 msgstr "Lülita sisse"
 
@@ -6061,7 +6060,7 @@ msgstr "Lülita välja"
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:193
+#: widgets/outputbutton.cpp:213
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6071,7 +6070,7 @@ msgstr "Võrgupõhise kaugjuhtimise lubamine võimaldab ka Clementine'i kaugjuht
 msgid "Two loop searching method"
 msgstr "Kahe tsükliga otsing"
 
-#: devices/giolister.cpp:184
+#: devices/giolister.cpp:187
 msgid "URI"
 msgstr "URI"
 
@@ -6087,7 +6086,7 @@ msgstr "Logo asukoht võrgus:"
 msgid "URL(s)"
 msgstr "Võrguaadress(id)"
 
-#: devices/udisks2lister.cpp:85
+#: devices/udisks2lister.cpp:102
 msgid "UUID"
 msgstr "UUID"
 
@@ -6100,17 +6099,17 @@ msgstr "Ultralairibaühendus (Ultra wide band - UWB)"
 msgid "Unable to connect"
 msgstr "Ühendamine ei õnnestu"
 
-#: internet/magnatune/magnatunedownloaddialog.cpp:157
+#: internet/magnatune/magnatunedownloaddialog.cpp:166
 #, qt-format
 msgid "Unable to download %1 (%2)"
 msgstr "Ei õnnestu alla laadida %1 (%2)"
 
-#: core/song.cpp:457 library/librarymodel.cpp:383 library/librarymodel.cpp:388
+#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
 #: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
-#: playlist/playlistmanager.cpp:579 playlist/playlistmanager.cpp:580
-#: songinfo/streamdiscoverer.cpp:88 ui/albumcoverchoicecontroller.cpp:133
-#: ui/edittagdialog.cpp:463 ui/edittagdialog.cpp:509
+#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
+#: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "Tundmatu"
 
@@ -6127,7 +6126,7 @@ msgid "Unknown error"
 msgstr "Tundmatu viga"
 
 #: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:168
+#: playlistparsers/playlistparser.cpp:172
 #, qt-format
 msgid "Unknown filetype: %1"
 msgstr "Tundmatu failitüüp: %1"
@@ -6136,20 +6135,20 @@ msgstr "Tundmatu failitüüp: %1"
 msgid "Unset cover"
 msgstr "Määramata kaanepilt"
 
-#: ui/mainwindow.cpp:1894
+#: ui/mainwindow.cpp:1923
 msgid "Unskip selected tracks"
 msgstr "Tühista valitud lugude vahelejätmine"
 
-#: ui/mainwindow.cpp:1892
+#: ui/mainwindow.cpp:1921
 msgid "Unskip track"
 msgstr "Tühista loo vahelejätmine"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
-#: internet/podcasts/podcastservice.cpp:462
+#: internet/podcasts/podcastservice.cpp:480
 msgid "Unsubscribe"
 msgstr "Tühista tellimus"
 
-#: internet/podcasts/podcastservice.cpp:436
+#: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Uuenda kõiki taskuhäälinguid"
 
@@ -6161,7 +6160,7 @@ msgstr "Uuenda helikogu kui kaustades on muutusi"
 msgid "Update the library when Clementine starts"
 msgstr "Clementine käivitumisel täienda helikogu"
 
-#: internet/podcasts/podcastservice.cpp:445
+#: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Uuenda seda taskuhäälingut"
 
@@ -6169,7 +6168,7 @@ msgstr "Uuenda seda taskuhäälingut"
 msgid "Updating"
 msgstr "Uuendan"
 
-#: library/librarywatcher.cpp:109
+#: library/librarywatcher.cpp:115
 #, qt-format
 msgid "Updating %1"
 msgstr "Uuendan %1"
@@ -6179,7 +6178,7 @@ msgstr "Uuendan %1"
 msgid "Updating %1%..."
 msgstr "Uuendan %1%"
 
-#: library/librarywatcher.cpp:107
+#: library/librarywatcher.cpp:113
 msgid "Updating library"
 msgstr "Uuendan helikogu"
 
@@ -6202,10 +6201,6 @@ msgstr "Kasuta psühhedeelseid värve"
 #: ../bin/src/ui_playbacksettingspage.h:385
 msgid "Use Replay Gain metadata if it is available"
 msgstr "Kui esitusvaljuse tundlikkuse metainfo on failis olemas, siis kasuta seda"
-
-#: ../bin/src/ui_subsonicsettingspage.h:132
-msgid "Use SSLv3"
-msgstr "Kasuta SSLv3-protokolli"
 
 #: ../bin/src/ui_wiimotesettingspage.h:178
 msgid "Use Wii Remote"
@@ -6272,7 +6267,7 @@ msgid "User interface"
 msgstr "Kasutajaliides"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
-#: ../bin/src/ui_subsonicsettingspage.h:130
+#: ../bin/src/ui_subsonicsettingspage.h:124
 #: ../bin/src/ui_podcastsettingspage.h:282
 #: ../bin/src/ui_networkproxysettingspage.h:164
 msgid "Username"
@@ -6287,7 +6282,7 @@ msgstr "Menüüst loo lisamisel..."
 msgid "VBR MP3"
 msgstr "VBR MP3"
 
-#: core/song.cpp:448
+#: core/song.cpp:450
 msgid "VGM"
 msgstr "VGM"
 
@@ -6296,11 +6291,11 @@ msgid "Variable bit rate"
 msgstr "Varieeruv bitikiirus"
 
 #: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:591 ui/albumcovermanager.cpp:267
+#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Erinevad esitajad"
 
-#: ../bin/src/ui_subsonicsettingspage.h:133
+#: ../bin/src/ui_subsonicsettingspage.h:126
 msgid "Verify Server certificate"
 msgstr "Kontrolli serveri sertifikaati"
 
@@ -6366,11 +6361,11 @@ msgid ""
 "also affect the performance of hardware decoders."
 msgstr "Hoiatus: See pakkimistihedus ei ole voogedastuse jaoks sobilik. See tähendab, et dekodeerija ei pruugi suuta seda poole esituse pealt mängima hakata. Samuti ei pruugi see konkreetne variant olla toetatud raudvaralistes dekodeerijates - seal kas esitus ei toimi üldse või toimib vigaselt. "
 
-#: core/song.cpp:438 transcoder/transcoder.cpp:308
+#: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
 msgstr "Wav"
 
-#: core/song.cpp:440
+#: core/song.cpp:442
 msgid "WavPack"
 msgstr "WawPack"
 
@@ -6378,7 +6373,7 @@ msgstr "WawPack"
 msgid "Website"
 msgstr "Veebisait"
 
-#: smartplaylists/searchterm.cpp:433
+#: smartplaylists/searchterm.cpp:456
 msgid "Weeks"
 msgstr "nädalat"
 
@@ -6492,7 +6487,7 @@ msgstr "Windows Media 40k"
 msgid "Windows Media 64k"
 msgstr "Windows Media 64k"
 
-#: core/song.cpp:418 transcoder/transcoder.cpp:305
+#: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
 msgstr "Windows Media audio"
 
@@ -6510,7 +6505,7 @@ msgid ""
 "well?"
 msgstr "Kas sa soovid ka muud selle albumi lood liigitada erinevate esitajate alla"
 
-#: ui/mainwindow.cpp:2812
+#: ui/mainwindow.cpp:2872
 msgid "Would you like to run a full rescan right now?"
 msgstr "Kas sa soovid teha uut helikogu täisanalüüsi?"
 
@@ -6522,11 +6517,11 @@ msgstr "Kirjuta lugude statistika nende failidesse"
 msgid "Write metadata"
 msgstr "Kirjuta metateavet"
 
-#: internet/subsonic/subsonicsettingspage.cpp:105
+#: internet/subsonic/subsonicsettingspage.cpp:102
 msgid "Wrong username or password."
 msgstr "Vale kasutajanimi või salasõna."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1389
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6538,11 +6533,11 @@ msgstr "Aasta"
 msgid "Year - Album"
 msgstr "Aasta - Album"
 
-#: playlist/playlist.cpp:1391
+#: playlist/playlist.cpp:1404
 msgid "Year - original"
 msgstr "Algne aasta"
 
-#: smartplaylists/searchterm.cpp:437
+#: smartplaylists/searchterm.cpp:460
 msgid "Years"
 msgstr "aastat"
 
@@ -6604,7 +6599,7 @@ msgstr "Sa võid kasutada oma Wii pulti Clementine kaugjuhtimispuldina. Täpsema
 msgid "You do not have an active subscription"
 msgstr "Sul ei ole kehtivat tellimust"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:88
+#: songinfo/lastfmtrackinfoprovider.cpp:91
 msgid "You love this track"
 msgstr "Sulle meeldib see lugu"
 
@@ -6619,7 +6614,7 @@ msgstr "Selleks et globaalsed kiirklahvid toimiks Clementine's pead sa avama sü
 msgid "You will need to restart Clementine if you change the language."
 msgstr "Keele vahetamiseks pead sa taaskäivitama Clementine."
 
-#: internet/dropbox/dropboxservice.cpp:228
+#: internet/dropbox/dropboxservice.cpp:232
 msgid "Your Dropbox login has expired. Log in again in Dropbox's settings."
 msgstr "Sinu Dropboxi sisselogimissessioon on aegunud. Ava Dropboxi seadistused ja logi uuesti sisse."
 
@@ -6660,16 +6655,16 @@ msgstr "Sinu muusikakogu on tühi!"
 msgid "Your radio streams"
 msgstr "Sinu veebiraadiod"
 
-#: songinfo/lastfmtrackinfoprovider.cpp:90
+#: songinfo/lastfmtrackinfoprovider.cpp:93
 #, qt-format
 msgid "Your scrobbles: %1"
 msgstr "Sinu kraasmed: %1"
 
-#: visualisations/visualisationcontainer.cpp:172
+#: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
 msgstr "Sinu arvutis puudub OpenGL-i tugi ja visualiseerimine pole kasutatav."
 
-#: smartplaylists/searchterm.cpp:408
+#: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
 msgstr "Z-A"
 
@@ -6683,7 +6678,7 @@ msgctxt ""
 msgid "add %n songs"
 msgstr "lisa %n laulu"
 
-#: smartplaylists/searchterm.cpp:239
+#: smartplaylists/searchterm.cpp:262
 msgid "after"
 msgstr "pärast"
 
@@ -6699,19 +6694,19 @@ msgstr "kuni"
 msgid "automatic"
 msgstr "määratud automaatselt"
 
-#: smartplaylists/searchterm.cpp:241
+#: smartplaylists/searchterm.cpp:264
 msgid "before"
 msgstr "enne"
 
-#: smartplaylists/searchterm.cpp:251
+#: smartplaylists/searchterm.cpp:274
 msgid "between"
 msgstr "vahemikus"
 
-#: smartplaylists/searchterm.cpp:418
+#: smartplaylists/searchterm.cpp:441
 msgid "biggest first"
 msgstr "suurim esimesena"
 
-#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:502
+#: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
 msgstr "bpm"
 
@@ -6721,7 +6716,7 @@ msgid ""
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
 msgstr "komadega eraldatud loend failidest (näiteks: m3u,mp3,flac,ogg,wav), mis on võrgupõhisest kaugjuhtimisrakendusest nähtavad"
 
-#: smartplaylists/searchterm.cpp:259
+#: smartplaylists/searchterm.cpp:282
 msgid "contains"
 msgstr "sisaldab"
 
@@ -6736,7 +6731,7 @@ msgstr "keelatud"
 msgid "disc %1"
 msgstr "%1. plaat"
 
-#: smartplaylists/searchterm.cpp:261
+#: smartplaylists/searchterm.cpp:284
 msgid "does not contain"
 msgstr "ei sisalda"
 
@@ -6744,15 +6739,15 @@ msgstr "ei sisalda"
 msgid "dump"
 msgstr "tõmmista"
 
-#: smartplaylists/searchterm.cpp:275
+#: smartplaylists/searchterm.cpp:298
 msgid "empty"
 msgstr "väärtus on puudu"
 
-#: smartplaylists/searchterm.cpp:265
+#: smartplaylists/searchterm.cpp:288
 msgid "ends with"
 msgstr "lõpus on"
 
-#: smartplaylists/searchterm.cpp:271
+#: smartplaylists/searchterm.cpp:294
 msgid "equals"
 msgstr "võrdub"
 
@@ -6764,7 +6759,7 @@ msgstr "gpodder.net"
 msgid "gpodder.net directory"
 msgstr "gpodder.net kataloog"
 
-#: smartplaylists/searchterm.cpp:267
+#: smartplaylists/searchterm.cpp:290
 msgid "greater than"
 msgstr "on suurem kui"
 
@@ -6772,19 +6767,19 @@ msgstr "on suurem kui"
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
 msgstr "Vabandust, aga iPod'e ja USB-seadmeid ei saa hetkel Windowsi keskonnas kasutada."
 
-#: smartplaylists/searchterm.cpp:247
+#: smartplaylists/searchterm.cpp:270
 msgid "in the last"
 msgstr "on vähem kui viimased"
 
-#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:504
+#: playlist/playlistview.cpp:262 ui/edittagdialog.cpp:509
 msgid "kbps"
 msgstr "kbps"
 
-#: smartplaylists/searchterm.cpp:269
+#: smartplaylists/searchterm.cpp:292
 msgid "less than"
 msgstr "on väiksem kui"
 
-#: smartplaylists/searchterm.cpp:414
+#: smartplaylists/searchterm.cpp:437
 msgid "longest first"
 msgstr "pikim esimesena"
 
@@ -6794,31 +6789,31 @@ msgctxt ""
 msgid "move %n songs"
 msgstr "tõsta %n lugu uude kohta"
 
-#: smartplaylists/searchterm.cpp:411
+#: smartplaylists/searchterm.cpp:434
 msgid "newest first"
 msgstr "kõige uuem esimesena"
 
-#: smartplaylists/searchterm.cpp:277
+#: smartplaylists/searchterm.cpp:300
 msgid "not empty"
 msgstr "väärtus ei ole puudu"
 
-#: smartplaylists/searchterm.cpp:273
+#: smartplaylists/searchterm.cpp:296
 msgid "not equals"
 msgstr "ei võrdu"
 
-#: smartplaylists/searchterm.cpp:249
+#: smartplaylists/searchterm.cpp:272
 msgid "not in the last"
 msgstr "on enam kui viimased"
 
-#: smartplaylists/searchterm.cpp:245
+#: smartplaylists/searchterm.cpp:268
 msgid "not on"
 msgstr "ei ole kuupäeval"
 
-#: smartplaylists/searchterm.cpp:410
+#: smartplaylists/searchterm.cpp:433
 msgid "oldest first"
 msgstr "kõige vanem esimesena"
 
-#: smartplaylists/searchterm.cpp:243
+#: smartplaylists/searchterm.cpp:266
 msgid "on"
 msgstr "kuupäeval"
 
@@ -6844,7 +6839,7 @@ msgctxt ""
 msgid "remove %n songs"
 msgstr "eemalda %n laulu"
 
-#: smartplaylists/searchterm.cpp:413
+#: smartplaylists/searchterm.cpp:436
 msgid "shortest first"
 msgstr "lühim esimesena"
 
@@ -6852,7 +6847,7 @@ msgstr "lühim esimesena"
 msgid "shuffle songs"
 msgstr "sega lood"
 
-#: smartplaylists/searchterm.cpp:417
+#: smartplaylists/searchterm.cpp:440
 msgid "smallest first"
 msgstr "väikseim esimesena"
 
@@ -6860,7 +6855,7 @@ msgstr "väikseim esimesena"
 msgid "sort songs"
 msgstr "järjesta lood"
 
-#: smartplaylists/searchterm.cpp:263
+#: smartplaylists/searchterm.cpp:286
 msgid "starts with"
 msgstr "alguses on"
 
