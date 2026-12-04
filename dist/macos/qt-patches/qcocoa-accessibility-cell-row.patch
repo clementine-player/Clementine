@@ -1,0 +1,59 @@
+Don't make table cell elements for cells that aren't in the view
+
+Fixes CLEMENTINE-P: QTreeView::setModel() aborted with an NSRangeException
+(index -1 beyond bounds for empty array) when an accessibility client had
+looked at a cell of the old model. The model reset makes
+QAccessibleTable::modelChange() delete the cached cell interface, and
+QAccessibleCache::deleteInterface() posts ObjectDestroyed for it, which makes
+a new QMacAccessibilityElement. A tree cell's rowIndex() is -1 by then, as
+the tree has no rows until it lays out again, and -initWithId:role: indexed
+the table's rows with it, guarded only by Q_ASSERTs.
+
+Against qtbase 6.12.1. Not yet reported upstream.
+
+diff --git a/src/plugins/platforms/cocoa/qcocoaaccessibilityelement.mm b/src/plugins/platforms/cocoa/qcocoaaccessibilityelement.mm
+index ceeb0b1..86a9fb7 100644
+--- a/src/plugins/platforms/cocoa/qcocoaaccessibilityelement.mm
++++ b/src/plugins/platforms/cocoa/qcocoaaccessibilityelement.mm
+@@ -133,7 +133,12 @@ static void convertLineOffset(QAccessibleTextInterface *text, int *line, int *of
+                     QAccessibleInterface *table = cell->table();
+                     Q_ASSERT(table);
+                     QAccessibleTableInterface *tableInterface = table->tableInterface();
+-                    if (tableInterface) {
++                    // A cell that isn't in the view has no row element to go
++                    // into. A tree's cells report row -1 once its model has
++                    // been reset, which is when QAccessibleTable::modelChange()
++                    // deletes their interfaces, and deleting one makes an
++                    // element for it to post the notification on.
++                    if (tableInterface && m_rowIndex >= 0 && m_columnIndex >= 0) {
+                         auto *tableElement = [QMacAccessibilityElement elementWithInterface:table];
+                         Q_ASSERT(tableElement);
+                         if (!tableElement->rows
+@@ -147,8 +152,12 @@ static void convertLineOffset(QAccessibleTextInterface *text, int *line, int *of
+                             [tableElement updateTableModel];
+                         }
+ 
+-                        Q_ASSERT(tableElement->rows);
+-                        Q_ASSERT(int(tableElement->rows.count) > m_rowIndex);
++                        if (!tableElement->rows || int(tableElement->rows.count) <= m_rowIndex) {
++                            qCWarning(lcAccessibilityTable)
++                                    << "Cell requested for row" << m_rowIndex
++                                    << "is not in the table";
++                            return self;
++                        }
+ 
+                         auto *rowElement = tableElement->rows[m_rowIndex];
+                         if (!rowElement->columns || int(rowElement->columns.count) != tableInterface->columnCount()) {
+@@ -169,6 +178,12 @@ static void convertLineOffset(QAccessibleTextInterface *text, int *line, int *of
+                                                       << tableElement->rows.count << "rows and"
+                                                       << rowElement->columns.count << "columns";
+ 
++                        if (int(rowElement->columns.count) <= m_columnIndex) {
++                            qCWarning(lcAccessibilityTable)
++                                    << "Cell requested for column" << m_columnIndex
++                                    << "is not in the table";
++                            return self;
++                        }
+                         rowElement->columns[m_columnIndex] = self;
+                     }
+                 }

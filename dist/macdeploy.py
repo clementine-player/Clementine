@@ -160,6 +160,10 @@ for _prefix in HOMEBREW_PREFIXES:
       os.path.join(_prefix, 'opt/qt@5/plugins'),
       os.path.join(_prefix, 'opt/qt5/plugins'),
   ]
+# Qt plugins built with fixes Homebrew's Qt doesn't have yet, by
+# dist/macos/build_qt_plugins.sh. Searched first, so they replace Homebrew's.
+if os.environ.get('CLEMENTINE_PATCHED_QT_PLUGINS'):
+  QT_PLUGINS_SEARCH_PATH.insert(0, os.environ['CLEMENTINE_PATCHED_QT_PLUGINS'])
 
 GIO_MODULES_SEARCH_PATH = ['/target/lib/gio/modules'] + [
     os.path.join(prefix, 'lib/gio/modules') for prefix in HOMEBREW_PREFIXES

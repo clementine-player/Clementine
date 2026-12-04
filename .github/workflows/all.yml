@@ -3267,6 +3267,15 @@ jobs:
           sudo xcode-select -s "$xcode"
           xcodebuild -version
           xcrun --show-sdk-version
+      # Qt's cocoa platform plugin, built from Homebrew's qtbase sources
+      # with the fixes in dist/macos/qt-patches, for macdeploy.py to bundle
+      # instead of Homebrew's. If a patch stops applying when Homebrew moves
+      # to a newer Qt, check whether that Qt has the fix and drop the patch.
+      - name: Build patched Qt plugins
+        run: |
+          JOBS="$(sysctl -n hw.ncpu)" dist/macos/build_qt_plugins.sh \
+            dist/macos/qt-patches "$RUNNER_TEMP/qt-plugins"
+          echo "CLEMENTINE_PATCHED_QT_PLUGINS=$RUNNER_TEMP/qt-plugins" >> "$GITHUB_ENV"
 
       # Real Developer ID signing runs for pushes to master (release builds)
       # and for PRs opened from branches *within this repo* - so the
