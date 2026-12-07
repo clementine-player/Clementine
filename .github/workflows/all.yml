@@ -1687,6 +1687,13 @@ jobs:
         run: |
           mkdir -p gstreamer-plugins
           cp /clang64/lib/gstreamer-1.0/*.dll gstreamer-plugins/
+          # Leave out the GPU video codec and Direct3D plugins. Clementine
+          # plays audio only, and these probe the graphics driver when
+          # GStreamer scans its plugins, which has crashed inside Intel's
+          # driver (CLEMENTINE-S, libgstqsv; CLEMENTINE-B, D3D11 decoder).
+          for plugin in amfcodec d3d11 d3d12 nvcodec qsv; do
+            rm gstreamer-plugins/libgst${plugin}.dll
+          done
 
       # Direct + transitive linked DLL dependencies are discovered from the
       # built binaries themselves rather than hardcoded by name/version, since
