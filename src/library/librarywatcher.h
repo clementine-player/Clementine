@@ -23,8 +23,8 @@
 #include <QMutex>
 #include <QObject>
 #include <QStringList>
-#include <atomic>
 #include <memory>
+#include <stop_token>
 
 #include "core/song.h"
 #include "directory.h"
@@ -88,19 +88,17 @@ class LibraryWatcher : public QObject {
  private:
   class WatchedDir : public Directory {
    public:
-    WatchedDir() : active_(std::make_shared<std::atomic<bool>>(true)) {}
-    WatchedDir(const Directory& dir)
-        : Directory(dir), active_(std::make_shared<std::atomic<bool>>(true)) {}
+    WatchedDir() = default;
+    WatchedDir(const Directory& dir) : Directory(dir) {}
 
-    bool is_active() const { return active_ && active_->load(); }
-    void stop() {
-      if (active_) active_->store(false);
-    }
+    bool is_active() const { return !stop_source_.stop_requested(); }
+    void stop() { stop_source_.request_stop(); }
+    std::stop_token stop_token() const { return stop_source_.get_token(); }
 
    private:
-    // Shared atomic flag lets Stop()/StopAll() abort in-flight scans even
-    // though WatchList returns WatchedDir copies to avoid holding mutex_.
-    std::shared_ptr<std::atomic<bool>> active_;
+    // Copies share the stop state, so Stop()/StopAll() stop scans in flight
+    // even though WatchList hands out copies to avoid holding mutex_.
+    std::stop_source stop_source_;
   };
 
   // This class encapsulates a full or partial scan of a directory.
@@ -132,7 +130,9 @@ class LibraryWatcher : public QObject {
     bool is_incremental() const { return incremental_; }
     bool ignores_mtime() const { return ignores_mtime_; }
 
-    bool aborted() { return !dir_.is_active(); }
+    bool aborted() const { return !dir_.is_active(); }
+    // For work the scan does elsewhere, such as reading from the database.
+    std::stop_token stop_token() const { return dir_.stop_token(); }
 
     SongList deleted_songs;
     SongList readded_songs;

@@ -22,6 +22,7 @@
 #include <QObject>
 #include <QSet>
 #include <QUrl>
+#include <stop_token>
 
 #include "core/song.h"
 #include "directory.h"
@@ -74,7 +75,13 @@ class LibraryBackendInterface : public QObject {
   // Counts the songs in the library.  Emits TotalSongCountUpdated
   virtual void UpdateTotalSongCountAsync() = 0;
 
-  virtual SongList FindSongsInDirectory(int id) = 0;
+  SongList FindSongsInDirectory(int id) {
+    return FindSongsInDirectory(id, std::stop_token());
+  }
+  // Gives up, returning an empty list, once stop is requested. It checks
+  // before each song, so that a library scan that's stopping isn't held up by
+  // reading a whole directory's songs.
+  virtual SongList FindSongsInDirectory(int id, std::stop_token stop) = 0;
   virtual SubdirectoryList SubdirsInDirectory(int id) = 0;
   virtual DirectoryList GetAllDirectories() = 0;
   virtual void ChangeDirPath(int id, const QString& old_path,
@@ -147,7 +154,8 @@ class LibraryBackend : public LibraryBackendInterface {
   // Counts the songs in the library.  Emits TotalSongCountUpdated
   void UpdateTotalSongCountAsync();
 
-  SongList FindSongsInDirectory(int id);
+  using LibraryBackendInterface::FindSongsInDirectory;
+  SongList FindSongsInDirectory(int id, std::stop_token stop) override;
   SubdirectoryList SubdirsInDirectory(int id);
   DirectoryList GetAllDirectories();
   void ChangeDirPath(int id, const QString& old_path, const QString& new_path);
