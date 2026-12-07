@@ -279,7 +279,7 @@ void LibraryBackend::RemoveDirectory(int dir_id) {
   transaction.Commit();
 }
 
-SongList LibraryBackend::FindSongsInDirectory(int id) {
+SongList LibraryBackend::FindSongsInDirectory(int id, std::stop_token stop) {
   QMutexLocker l(db_->Mutex());
   QSqlDatabase db(db_->Connect());
 
@@ -293,6 +293,7 @@ SongList LibraryBackend::FindSongsInDirectory(int id) {
 
   SongList ret;
   while (q.next()) {
+    if (stop.stop_requested()) return SongList();
     Song song;
     song.InitFromQuery(q, true);
     ret << song;

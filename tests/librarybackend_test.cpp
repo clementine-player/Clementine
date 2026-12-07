@@ -22,6 +22,7 @@
 #include <QThread>
 #include <QtDebug>
 #include <memory>
+#include <stop_token>
 
 #include "core/database.h"
 #include "core/song.h"
@@ -137,6 +138,24 @@ TEST_F(LibraryBackendTest, AlbumWithAnAlbumArtist) {
   LibraryBackend::AlbumList albums = backend_->GetAllAlbums();
   ASSERT_EQ(1, albums.size());
   EXPECT_EQ("Artist", albums[0].album_artist);
+}
+
+// A library scan that's stopping asks to stop reading a directory's songs.
+TEST_F(LibraryBackendTest, FindSongsInDirectoryStopsWhenAsked) {
+  backend_->AddDirectory("/tmp");
+  SongList songs;
+  for (int i = 0; i < 3; ++i) {
+    Song song = MakeDummySong(1);
+    song.set_url(QUrl::fromLocalFile(QString("/tmp/%1.mp3").arg(i)));
+    songs << song;
+  }
+  backend_->AddOrUpdateSongs(songs);
+
+  std::stop_source stop;
+  EXPECT_EQ(3, backend_->FindSongsInDirectory(1, stop.get_token()).size());
+
+  stop.request_stop();
+  EXPECT_TRUE(backend_->FindSongsInDirectory(1, stop.get_token()).isEmpty());
 }
 
 // Test adding a single song to the database, then getting various information

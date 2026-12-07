@@ -165,7 +165,8 @@ void LibraryWatcher::ScanTransaction::AddToProgressMax(int n) {
 SongList LibraryWatcher::ScanTransaction::FindSongsInSubdirectory(
     const QString& path) {
   if (cached_songs_dirty_) {
-    cached_songs_ = watcher_->backend_->FindSongsInDirectory(dir_id());
+    cached_songs_ =
+        watcher_->backend_->FindSongsInDirectory(dir_id(), stop_token());
     cached_songs_dirty_ = false;
   }
 
@@ -372,6 +373,8 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
 
   // Ask the database for a list of files in this directory
   SongList songs_in_db = t->FindSongsInSubdirectory(path);
+  // Stopping cuts the list short, so it mustn't be compared with the files.
+  if (t->aborted()) return;
 
   // Start reading the tags the loop below will need: files that are new, or
   // changed since they were last read. Files with cue sheets go their own way.

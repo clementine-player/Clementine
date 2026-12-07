@@ -39,6 +39,7 @@
 #include <filesystem>
 #include <functional>
 #include <memory>
+#include <stop_token>
 
 #include "core/database.h"
 #include "core/song.h"
@@ -68,14 +69,14 @@ TagReaderClient* sTagReader = nullptr;
 // through its files.
 class HookedLibraryBackend : public LibraryBackend {
  public:
-  SongList FindSongsInDirectory(int id) override {
+  SongList FindSongsInDirectory(int id, std::stop_token stop) override {
     if (before_find_songs_) {
       // Once: the hook is the test's, not every scan's.
       std::function<void()> hook;
       hook.swap(before_find_songs_);
       hook();
     }
-    return LibraryBackend::FindSongsInDirectory(id);
+    return LibraryBackend::FindSongsInDirectory(id, stop);
   }
 
   std::function<void()> before_find_songs_;
