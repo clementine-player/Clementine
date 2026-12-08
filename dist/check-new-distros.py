@@ -4,8 +4,8 @@
 Prints it as GitHub Actions outputs (action=add|remove, image=, name=,
 branch=), additions first, or prints nothing when CI is up to date.
 
-Supported releases are released, non-EOL Fedora; Ubuntu LTS; and Debian
-stable/oldstable. Only releases past end-of-life are removed, never unknown or
+Supported releases are released, non-EOL Fedora and Ubuntu (LTS and interim
+releases), and Debian stable/oldstable. Only releases past end-of-life are removed, never unknown or
 unreleased ones.
 """
 
@@ -42,9 +42,8 @@ def known_releases(today):
   for r in fetch_json('https://endoflife.date/api/fedora.json'):
     releases[f"fedora:{r['cycle']}"] = f"Fedora {r['cycle']}", r
   for r in fetch_json('https://endoflife.date/api/ubuntu.json'):
-    if r.get('lts'):
-      codename = r['codename'].split()[0].lower()
-      releases[f'ubuntu:{codename}'] = f"Ubuntu {r['cycle']} {r['codename']}", r
+    codename = r['codename'].split()[0].lower()
+    releases[f'ubuntu:{codename}'] = f"Ubuntu {r['cycle']} {r['codename']}", r
   for r in fetch_json('https://endoflife.date/api/debian.json'):
     codename = r['codename'].lower()
     releases[f'debian:{codename}'] = f"Debian {r['cycle']} {r['codename']}", r
