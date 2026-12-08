@@ -17,6 +17,7 @@
 
 #include "globalsearch.h"
 
+#include <QSet>
 #include <QSettings>
 #include <QStringBuilder>
 #include <QTimerEvent>
@@ -389,21 +390,30 @@ void GlobalSearch::SaveProvidersSettings() {
   }
 }
 
-QStringList GlobalSearch::GetSuggestions(int count) {
+QStringList GlobalSearch::NormaliseSuggestions(const QStringList& suggestions) {
   QStringList ret;
+  QSet<QString> seen;
+  for (const QString& suggestion : suggestions) {
+    const QString normalised = suggestion.simplified().toLower();
+    if (!normalised.isEmpty() && !seen.contains(normalised)) {
+      seen.insert(normalised);
+      ret << normalised;
+    }
+  }
+  return ret;
+}
+
+QStringList GlobalSearch::GetSuggestions(int count) {
+  QStringList suggestions;
 
   // Get count suggestions from each provider
   for (SearchProvider* provider : providers_.keys()) {
     if (is_provider_enabled(provider) && provider->can_give_suggestions()) {
-      for (QString suggestion : provider->GetSuggestions(count)) {
-        suggestion = suggestion.trimmed().toLower();
-
-        if (!suggestion.isEmpty()) {
-          ret << suggestion;
-        }
-      }
+      suggestions << provider->GetSuggestions(count);
     }
   }
+
+  QStringList ret = NormaliseSuggestions(suggestions);
 
   static std::random_device rd;
   static std::mt19937 gen(rd());
