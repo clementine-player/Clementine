@@ -639,7 +639,7 @@ jobs:
         if: steps.releasable.outputs.skip != 'true'
         # One file at a time: 2.6.2 quit partway through 1.4.1-258's 34 uploads, all
         # at once, among a run of Not Found errors from GitHub.
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -3140,7 +3140,7 @@ jobs:
         uses: google-github-actions/setup-gcloud@v3.0.1
       - name: Set up Ruby
         if: steps.signing.outputs.enabled == 'true'
-        uses: ruby/setup-ruby@v1.344.0
+        uses: ruby/setup-ruby@v1.346.0
         with:
           # Pinned (rather than relying on whatever the runner image ships)
           # so it always matches the Ruby that generated Gemfile.lock.
