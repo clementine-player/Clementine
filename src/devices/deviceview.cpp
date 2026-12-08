@@ -189,6 +189,33 @@ void DeviceView::SetApplication(Application* app) {
   organise_dialog_->SetDestinationModel(app_->directory_model());
 }
 
+void DeviceView::paintEvent(QPaintEvent* event) {
+  if (model() && model()->rowCount() > 0) {
+    AutoExpandingTreeView::paintEvent(event);
+    return;
+  }
+
+  // Nothing to list yet, so say what will appear here.
+  QPainter p(viewport());
+  p.setPen(palette().color(QPalette::Disabled, QPalette::Text));
+
+  const int kMargin = 10;
+  QRect rect = viewport()->rect().adjusted(kMargin, kMargin, -kMargin, 0);
+  const int kFlags = Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap;
+
+  QFont bold_font(font());
+  bold_font.setBold(true);
+  p.setFont(bold_font);
+  QRect title_rect;
+  p.drawText(rect, kFlags, tr("No devices"), &title_rect);
+
+  rect.setTop(title_rect.bottom() + kMargin);
+  p.setFont(font());
+  p.drawText(rect, kFlags,
+             tr("Phones, music players, USB drives and audio CDs appear here "
+                "when you connect them."));
+}
+
 void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
   if (!device_menu_) {
     device_menu_ = new QMenu(this);
