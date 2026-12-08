@@ -3397,8 +3397,8 @@ jobs:
       - name: Smoke test - trusted certificates are the system's
         run: >
           echo | openssl s_client -verify_return_error
-          -connect valid-isrgrootx1.letsencrypt.org:443
-          -servername valid-isrgrootx1.letsencrypt.org
+          -connect valid.x1.test-certs.letsencrypt.org:443
+          -servername valid.x1.test-certs.letsencrypt.org
           -CAfile "$HOME/Library/Application Support/Clementine/trusted-certificates.pem"
 
       - name: Notarize DMG
@@ -3502,8 +3502,8 @@ jobs:
       - name: Smoke test - trusted certificates are the system's
         run: >
           echo | openssl s_client -verify_return_error
-          -connect valid-isrgrootx1.letsencrypt.org:443
-          -servername valid-isrgrootx1.letsencrypt.org
+          -connect valid.x1.test-certs.letsencrypt.org:443
+          -servername valid.x1.test-certs.letsencrypt.org
           -CAfile "$HOME/Library/Application Support/Clementine/trusted-certificates.pem"
       - name: Show crash reports
         if: failure()
