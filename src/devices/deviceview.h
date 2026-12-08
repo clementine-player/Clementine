@@ -56,6 +56,7 @@ class DeviceView : public AutoExpandingTreeView {
  protected:
   void contextMenuEvent(QContextMenuEvent*);
   void mouseDoubleClickEvent(QMouseEvent* event);
+  void paintEvent(QPaintEvent* event);
 
  private slots:
   // Device menu actions
