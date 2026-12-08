@@ -118,16 +118,20 @@ QStringList LibrarySearchProvider::GetSuggestions(int count) {
     const QString artist = q.Value(0).toString();
     const QString album = q.Value(1).toString();
 
-    if (!artist.isEmpty() && !album.isEmpty())
-#if (QT_VERSION < QT_VERSION_CHECK(5, 10, 0))
-      ret << ((qrand() % 2 == 0) ? artist : album);
-#else
-      ret << (QRandomGenerator::global()->bounded(2) == 0 ? artist : album);
-#endif
-    else if (!artist.isEmpty())
-      ret << artist;
-    else if (!album.isEmpty())
-      ret << album;
+    QString suggestion;
+    if (!artist.isEmpty() && !album.isEmpty()) {
+      suggestion = QRandomGenerator::global()->bounded(2) == 0 ? artist : album;
+    } else if (!artist.isEmpty()) {
+      suggestion = artist;
+    } else {
+      suggestion = album;
+    }
+
+    // Many songs share an artist and album, so the same one can come up again.
+    if (!suggestion.isEmpty() &&
+        !ret.contains(suggestion, Qt::CaseInsensitive)) {
+      ret << suggestion;
+    }
   }
 
   return ret;

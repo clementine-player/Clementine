@@ -17,12 +17,11 @@
 
 #include "simplesearchprovider.h"
 
+#include <QRandomGenerator>
+#include <algorithm>
+
 #include "core/logging.h"
 #include "playlist/songmimedata.h"
-
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 10, 0))
-#include <QRandomGenerator>
-#endif
 
 const int SimpleSearchProvider::kDefaultResultLimit = 6;
 
@@ -106,21 +105,25 @@ QStringList SimpleSearchProvider::GetSuggestions(int count) {
   QStringList ret;
   QMutexLocker l(&items_mutex_);
 
-  if (items_.isEmpty()) return ret;
+  // Visit the items in a random order, so none is suggested twice.
+  QList<int> order;
+  order.reserve(items_.count());
+  for (int i = 0; i < items_.count(); ++i) order << i;
+  std::shuffle(order.begin(), order.end(), *QRandomGenerator::global());
 
-  for (int attempt = 0; attempt < count * 5; ++attempt) {
-    if (ret.count() >= count) {
-      break;
+  for (int i : order) {
+    if (ret.count() >= count) break;
+
+    // Suggest one term per item.  The keyword is the shorter of the two where
+    // both are set: a station's name, where the title adds the service's name
+    // ("The Dark Zone" rather than "SomaFM The Dark Zone").
+    const Item& item = items_[i];
+    const QString suggestion =
+        item.keyword_.isEmpty() ? item.metadata_.title() : item.keyword_;
+    if (!suggestion.isEmpty() &&
+        !ret.contains(suggestion, Qt::CaseInsensitive)) {
+      ret << suggestion;
     }
-
-#if (QT_VERSION < QT_VERSION_CHECK(5, 10, 0))
-    const Item& item = items_[qrand() % items_.count()];
-#else
-    const Item& item =
-        items_[QRandomGenerator::global()->bounded(items_.count())];
-#endif
-    if (!item.keyword_.isEmpty()) ret << item.keyword_;
-    if (!item.metadata_.title().isEmpty()) ret << item.metadata_.title();
   }
 
   return ret;

@@ -50,6 +50,11 @@ class GlobalSearch : public QObject {
   MimeData* LoadTracks(const SearchProvider::ResultList& results);
   QStringList GetSuggestions(int count);
 
+  // Lower-cases suggestions and collapses their whitespace, dropping empty
+  // ones and any that repeat an earlier one, which providers can give more
+  // than once (an artist from two of its songs, or a term from two providers).
+  static QStringList NormaliseSuggestions(const QStringList& suggestions);
+
   void CancelSearch(int id);
   void CancelArt(int id);
 
