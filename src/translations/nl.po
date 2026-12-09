@@ -1056,7 +1056,7 @@ msgstr "Uiterlijk"
 msgid "Append files/URLs to the playlist"
 msgstr "Bestanden/URLs aan afspeellijst toevoegen"
 
-#: devices/deviceview.cpp:212 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1741,7 +1741,7 @@ msgstr ""
 msgid "Copy to device..."
 msgstr "Naar apparaat kopiëren…"
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Naar bibliotheek kopiëren…"
@@ -2011,12 +2011,12 @@ msgstr ""
 msgid "Delete downloaded data"
 msgstr ""
 
-#: devices/deviceview.cpp:396 library/libraryview.cpp:679
+#: devices/deviceview.cpp:423 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Bestanden verwijderen"
 
-#: devices/deviceview.cpp:225
+#: devices/deviceview.cpp:252
 msgid "Delete from device..."
 msgstr "Van apparaat verwijderen…"
 
@@ -2086,7 +2086,7 @@ msgstr "Apparaateigenschappen"
 msgid "Device name"
 msgstr "Apparaatnaam"
 
-#: devices/deviceview.cpp:207
+#: devices/deviceview.cpp:234
 msgid "Device properties..."
 msgstr "Apparaateigenschappen…"
 
@@ -2842,8 +2842,8 @@ msgstr "Tekengrootte"
 msgid "Force mono encoding"
 msgstr "Mono-encodering forceren"
 
-#: devices/deviceview.cpp:202 devices/deviceview.cpp:322
-#: devices/deviceview.cpp:327
+#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
+#: devices/deviceview.cpp:354
 msgid "Forget device"
 msgstr "Apparaat vergeten"
 
@@ -2852,7 +2852,7 @@ msgstr "Apparaat vergeten"
 msgid "Forget pairing with %1"
 msgstr ""
 
-#: devices/deviceview.cpp:323
+#: devices/deviceview.cpp:350
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3930,6 +3930,10 @@ msgstr ""
 msgid "No covers to export."
 msgstr ""
 
+#: devices/deviceview.cpp:210
+msgid "No devices"
+msgstr ""
+
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
 msgstr "Geen lange blokken"
@@ -4123,7 +4127,7 @@ msgstr ""
 msgid "Open in Google Drive"
 msgstr ""
 
-#: devices/deviceview.cpp:218 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4280,6 +4284,12 @@ msgstr "Gepauzeerd"
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
+msgstr ""
+
+#: devices/deviceview.cpp:215
+msgid ""
+"Phones, music players, USB drives and audio CDs appear here when you connect"
+" them."
 msgstr ""
 
 #: ../bin/src/ui_gstenginedebug.h:64
@@ -4807,7 +4817,7 @@ msgstr "Afspeellijst herhalen"
 msgid "Repeat track"
 msgstr "Nummer herhalen"
 
-#: devices/deviceview.cpp:215 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -4914,7 +4924,7 @@ msgstr "SOCKS proxy"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:200
+#: devices/deviceview.cpp:227
 msgid "Safely remove device"
 msgstr "Apparaat veilig verwijderen"
 
@@ -5855,7 +5865,7 @@ msgid ""
 "deleted:"
 msgstr "Er waren problemen tijdens het verwijderen van bepaalde nummers. De volgende bestanden konden niet verwijderd worden:"
 
-#: devices/deviceview.cpp:397
+#: devices/deviceview.cpp:424
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"

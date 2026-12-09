@@ -350,7 +350,7 @@ msgstr "%1  %2\nЭтот компьютер — %3"
 #: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
-msgstr "%1. Разрешите это там, затем запустите воспроизведение снова."
+msgstr "%1. Разрешите это там, затем начните воспроизведение снова."
 
 #: widgets/osd.cpp:243 widgets/osd.cpp:249 widgets/osd.cpp:255
 #: widgets/osd.cpp:261 widgets/osd.cpp:267 widgets/osd.cpp:274
@@ -1073,7 +1073,7 @@ msgstr "Внешний вид"
 msgid "Append files/URLs to the playlist"
 msgstr "Добавить файлы/адреса в плейлист"
 
-#: devices/deviceview.cpp:212 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1758,7 +1758,7 @@ msgstr "Скопировать в буфер"
 msgid "Copy to device..."
 msgstr "Копировать на носитель"
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Копировать в фонотеку…"
@@ -2028,12 +2028,12 @@ msgstr "Удалить"
 msgid "Delete downloaded data"
 msgstr "Удалить загруженные данные"
 
-#: devices/deviceview.cpp:396 library/libraryview.cpp:679
+#: devices/deviceview.cpp:423 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Удалить файлы"
 
-#: devices/deviceview.cpp:225
+#: devices/deviceview.cpp:252
 msgid "Delete from device..."
 msgstr "Удалить с носителя"
 
@@ -2103,7 +2103,7 @@ msgstr "Свойства носителя"
 msgid "Device name"
 msgstr "Имя носителя"
 
-#: devices/deviceview.cpp:207
+#: devices/deviceview.cpp:234
 msgid "Device properties..."
 msgstr "Свойства носителя…"
 
@@ -2859,8 +2859,8 @@ msgstr "Размер шрифта"
 msgid "Force mono encoding"
 msgstr "Принудительно кодировать в моно"
 
-#: devices/deviceview.cpp:202 devices/deviceview.cpp:322
-#: devices/deviceview.cpp:327
+#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
+#: devices/deviceview.cpp:354
 msgid "Forget device"
 msgstr "«Забыть» носитель"
 
@@ -2869,7 +2869,7 @@ msgstr "«Забыть» носитель"
 msgid "Forget pairing with %1"
 msgstr "Забыть сопряжение с %1"
 
-#: devices/deviceview.cpp:323
+#: devices/deviceview.cpp:350
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3947,6 +3947,10 @@ msgstr "Без фонового изображения"
 msgid "No covers to export."
 msgstr "Нет обложек для экспорта."
 
+#: devices/deviceview.cpp:210
+msgid "No devices"
+msgstr ""
+
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
 msgstr "Без длинных блоков"
@@ -4140,7 +4144,7 @@ msgstr "Открыть файл…"
 msgid "Open in Google Drive"
 msgstr "Открыть в Google Диске"
 
-#: devices/deviceview.cpp:218 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4299,6 +4303,12 @@ msgstr "Приостановлен"
 msgid "Performer"
 msgstr "Исполнитель"
 
+#: devices/deviceview.cpp:215
+msgid ""
+"Phones, music players, USB drives and audio CDs appear here when you connect"
+" them."
+msgstr ""
+
 #: ../bin/src/ui_gstenginedebug.h:64
 msgid "Pipeline"
 msgstr "Канал обработки"
@@ -4324,11 +4334,11 @@ msgstr "Играть"
 
 #: songinfo/songinfoview.cpp:46
 msgid "Play a song to see its lyrics and information about it here."
-msgstr "Запустите воспроизведение песни, чтобы здесь увидеть её текст и сведения о ней."
+msgstr "Начните играть песню, чтобы увидеть её текст и сведения о ней здесь."
 
 #: songinfo/artistinfoview.cpp:29
 msgid "Play a song to see pictures of its artist and their biography here."
-msgstr "Запустите воспроизведение песни, чтобы здесь увидеть изображения артиста и его биографию."
+msgstr "Начните играть песню, чтобы увидеть изображения артиста и его биографию здесь."
 
 #: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
@@ -4824,7 +4834,7 @@ msgstr "Повторять плейлист"
 msgid "Repeat track"
 msgstr "Повторять трек"
 
-#: devices/deviceview.cpp:215 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -4931,7 +4941,7 @@ msgstr "SOCKS прокси"
 msgid "SSL handshake error, verify server configuration."
 msgstr "Ошибка рукопожатия SSL. Проверьте конфигурацию сервера."
 
-#: devices/deviceview.cpp:200
+#: devices/deviceview.cpp:227
 msgid "Safely remove device"
 msgstr "Безопасно извлечь устройство"
 
@@ -5872,7 +5882,7 @@ msgid ""
 "deleted:"
 msgstr "В процессе удаления некоторых композиций возникли проблемы. Следующие файлы не могут быть удалены:"
 
-#: devices/deviceview.cpp:397
+#: devices/deviceview.cpp:424
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"

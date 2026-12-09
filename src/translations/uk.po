@@ -1047,7 +1047,7 @@ msgstr "Вигляд"
 msgid "Append files/URLs to the playlist"
 msgstr "Додати файли/адреси до списку відтворення"
 
-#: devices/deviceview.cpp:212 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1732,7 +1732,7 @@ msgstr "Копіювати до буфера"
 msgid "Copy to device..."
 msgstr "Копіювати до пристрою…"
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Скопіювати до фонотеки…"
@@ -2002,12 +2002,12 @@ msgstr "Вилучити"
 msgid "Delete downloaded data"
 msgstr "Вилучити отримані дані"
 
-#: devices/deviceview.cpp:396 library/libraryview.cpp:679
+#: devices/deviceview.cpp:423 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Вилучити файли"
 
-#: devices/deviceview.cpp:225
+#: devices/deviceview.cpp:252
 msgid "Delete from device..."
 msgstr "Вилучити з пристрою…"
 
@@ -2077,7 +2077,7 @@ msgstr "Налаштування пристрою"
 msgid "Device name"
 msgstr "Назва пристрою"
 
-#: devices/deviceview.cpp:207
+#: devices/deviceview.cpp:234
 msgid "Device properties..."
 msgstr "Налаштування пристрою…"
 
@@ -2833,8 +2833,8 @@ msgstr "Розмір шрифту"
 msgid "Force mono encoding"
 msgstr "Примусове моно-кодування"
 
-#: devices/deviceview.cpp:202 devices/deviceview.cpp:322
-#: devices/deviceview.cpp:327
+#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
+#: devices/deviceview.cpp:354
 msgid "Forget device"
 msgstr "Забути пристрій"
 
@@ -2843,7 +2843,7 @@ msgstr "Забути пристрій"
 msgid "Forget pairing with %1"
 msgstr "Забути про сполучення з %1"
 
-#: devices/deviceview.cpp:323
+#: devices/deviceview.cpp:350
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3921,6 +3921,10 @@ msgstr "Без зображення тла"
 msgid "No covers to export."
 msgstr "Немає зображень обкладинок для експортування."
 
+#: devices/deviceview.cpp:210
+msgid "No devices"
+msgstr "Немає пристроїв"
+
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
 msgstr "Без довгих блоків"
@@ -4114,7 +4118,7 @@ msgstr "Відкрити файл…"
 msgid "Open in Google Drive"
 msgstr "Відкрити у Диску Google"
 
-#: devices/deviceview.cpp:218 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4272,6 +4276,12 @@ msgstr "Призупинено"
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr "Виконавець"
+
+#: devices/deviceview.cpp:215
+msgid ""
+"Phones, music players, USB drives and audio CDs appear here when you connect"
+" them."
+msgstr "Тут буде показано телефони, музичні програвачі, накопичувачі USB та звукові компакт-диски після встановлення з'єднання з ними."
 
 #: ../bin/src/ui_gstenginedebug.h:64
 msgid "Pipeline"
@@ -4798,7 +4808,7 @@ msgstr "Повторювати список відтворення"
 msgid "Repeat track"
 msgstr "Повторювати композицію"
 
-#: devices/deviceview.cpp:215 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -4905,7 +4915,7 @@ msgstr "SOCKS проксі"
 msgid "SSL handshake error, verify server configuration."
 msgstr "Помилка узгодження зв'язку SSL, перевірте налаштування сервера."
 
-#: devices/deviceview.cpp:200
+#: devices/deviceview.cpp:227
 msgid "Safely remove device"
 msgstr "Безпечно вилучити пристрій"
 
@@ -5846,7 +5856,7 @@ msgid ""
 "deleted:"
 msgstr "Виникли проблеми вилучення деяких композицій.  Не вдалось вилучити такі:"
 
-#: devices/deviceview.cpp:397
+#: devices/deviceview.cpp:424
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"

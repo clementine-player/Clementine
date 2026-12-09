@@ -1069,7 +1069,7 @@ msgstr "Εμφάνιση"
 msgid "Append files/URLs to the playlist"
 msgstr "Προσάρτηση αρχείων/URLs στην λίστα αναπαραγωγής"
 
-#: devices/deviceview.cpp:212 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1754,7 +1754,7 @@ msgstr "Αντιγραφή στο πρόχειρο"
 msgid "Copy to device..."
 msgstr "Αντιγραφή στην συσκευή..."
 
-#: devices/deviceview.cpp:222 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Αντιγραφή στην βιβλιοθήκη..."
@@ -2024,12 +2024,12 @@ msgstr "Διαγραφή"
 msgid "Delete downloaded data"
 msgstr "Διαγραφή ληφθέντων δεδομένων"
 
-#: devices/deviceview.cpp:396 library/libraryview.cpp:679
+#: devices/deviceview.cpp:423 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Διαγραφή αρχείων"
 
-#: devices/deviceview.cpp:225
+#: devices/deviceview.cpp:252
 msgid "Delete from device..."
 msgstr "Διαγραφή από την συσκευή..."
 
@@ -2099,7 +2099,7 @@ msgstr "Ιδιότητες συσκευής"
 msgid "Device name"
 msgstr "Όνομα συσκευής"
 
-#: devices/deviceview.cpp:207
+#: devices/deviceview.cpp:234
 msgid "Device properties..."
 msgstr "Ιδιότητες συσκευής..."
 
@@ -2855,8 +2855,8 @@ msgstr "Μέγεθος γραμματοσειράς"
 msgid "Force mono encoding"
 msgstr "Επιβολή κωδικοποίησης mono"
 
-#: devices/deviceview.cpp:202 devices/deviceview.cpp:322
-#: devices/deviceview.cpp:327
+#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
+#: devices/deviceview.cpp:354
 msgid "Forget device"
 msgstr "Λήθη της συσκευής"
 
@@ -2865,7 +2865,7 @@ msgstr "Λήθη της συσκευής"
 msgid "Forget pairing with %1"
 msgstr "Διαγραφή σύζευξης με τη συσκευή %1"
 
-#: devices/deviceview.cpp:323
+#: devices/deviceview.cpp:350
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3943,6 +3943,10 @@ msgstr "Χωρίς εικόνα παρασκηνίου"
 msgid "No covers to export."
 msgstr "Δεν υπάρχουν εξώφυλλα προς εξαγωγή."
 
+#: devices/deviceview.cpp:210
+msgid "No devices"
+msgstr ""
+
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
 msgstr "Χωρίς μακριές πλοκάδες"
@@ -4136,7 +4140,7 @@ msgstr "Άνοιγμα αρχείου..."
 msgid "Open in Google Drive"
 msgstr "Άνοιγμα στο Google Drive"
 
-#: devices/deviceview.cpp:218 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4294,6 +4298,12 @@ msgstr "Σταματημένο"
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr "Εκτελεστής"
+
+#: devices/deviceview.cpp:215
+msgid ""
+"Phones, music players, USB drives and audio CDs appear here when you connect"
+" them."
+msgstr ""
 
 #: ../bin/src/ui_gstenginedebug.h:64
 msgid "Pipeline"
@@ -4820,7 +4830,7 @@ msgstr "Επανάληψη λίστας"
 msgid "Repeat track"
 msgstr "Επανάληψη κομματιού"
 
-#: devices/deviceview.cpp:215 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -4927,7 +4937,7 @@ msgstr "Διαμεσολαβητής SOCKS"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:200
+#: devices/deviceview.cpp:227
 msgid "Safely remove device"
 msgstr "Ασφαλής αφαίρεση συσκευής"
 
@@ -5868,7 +5878,7 @@ msgid ""
 "deleted:"
 msgstr "Υπήρξαν προβλήματα κατά την διαγραφή κάποιων τραγουδιών. Τα ακόλουθα αρχεία δεν μπόρεσαν να διαγραφούν:"
 
-#: devices/deviceview.cpp:397
+#: devices/deviceview.cpp:424
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
