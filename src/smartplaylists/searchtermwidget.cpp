@@ -84,7 +84,7 @@ SearchTermWidget::SearchTermWidget(LibraryBackend* library, QWidget* parent)
   connect(ui_->value_number, SIGNAL(valueChanged(int)), SIGNAL(Changed()));
   connect(ui_->value_rating, SIGNAL(RatingChanged(float)), SIGNAL(Changed()));
   connect(ui_->value_text, SIGNAL(textChanged(QString)), SIGNAL(Changed()));
-  connect(ui_->value_time, SIGNAL(timeChanged(QTime)), SIGNAL(Changed()));
+  connect(ui_->value_time, SIGNAL(valueChanged(int)), SIGNAL(Changed()));
   connect(ui_->value_date_numeric, SIGNAL(valueChanged(int)),
           SIGNAL(Changed()));
   connect(ui_->value_date_numeric1, SIGNAL(valueChanged(int)),
@@ -316,7 +316,7 @@ void SearchTermWidget::SetTerm(const SearchTerm& term) {
       break;
 
     case SearchTerm::Type_Time:
-      ui_->value_time->setTime(QTime(0, 0).addSecs(term.value_.toInt()));
+      ui_->value_time->setValue(term.value_.toInt());
       break;
 
     case SearchTerm::Type_Rating:
@@ -347,7 +347,7 @@ SearchTerm SearchTermWidget::Term() const {
   } else if (value_page == ui_->page_date) {
     ret.value_ = ui_->value_date->dateTime().toSecsSinceEpoch();
   } else if (value_page == ui_->page_time) {
-    ret.value_ = QTime(0, 0).secsTo(ui_->value_time->time());
+    ret.value_ = ui_->value_time->value();
   } else if (value_page == ui_->page_rating) {
     ret.value_ = ui_->value_rating->rating();
   } else if (value_page == ui_->page_date_numeric) {
