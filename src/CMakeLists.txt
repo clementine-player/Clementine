@@ -445,6 +445,7 @@ set(SOURCES
   widgets/busyindicator.cpp
   widgets/clickablelabel.cpp
   widgets/didyoumean.cpp
+  widgets/durationspinbox.cpp
   widgets/elidedlabel.cpp
   widgets/equalizerslider.cpp
   widgets/errordialog.cpp
@@ -776,6 +777,7 @@ set(HEADERS
   widgets/busyindicator.h
   widgets/clickablelabel.h
   widgets/didyoumean.h
+  widgets/durationspinbox.h
   widgets/elidedlabel.h
   widgets/equalizerslider.h
   widgets/errordialog.h
