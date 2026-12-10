@@ -65,7 +65,7 @@ jobs:
       # One uv project, pyproject.toml at the root, for the tools in tools/
       # and the scripts in dist/. ruff and ty are pinned in its dev group,
       # so uv runs the same versions here as locally.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Generate the protobuf module
         # ty needs the remote's generated module and its type stubs to exist.
         run: uv run python -m clementine_remote.proto
@@ -252,7 +252,7 @@ jobs:
         working-directory: bin
         # For the smoke tests below; builds clementine-tagreader too.
         run: make -j$(nproc) clementine
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Remote playback smoke tests
         env:
           CLEMENTINE_BINARY: ${{ github.workspace }}/bin/clementine
@@ -598,7 +598,7 @@ jobs:
           VERSION=$(echo release_artifacts/**/*.tar.xz | sed -e 's/.*clementine-\(.*\).tar.xz/\1/')
           echo "Version: ${VERSION}"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       # The Release-note: trailers of the commits since the previous release
       # (see "Release notes" in README.md): for a development build, since
       # the previous build, so usually none; for a numbered release, since
@@ -639,7 +639,7 @@ jobs:
         if: steps.releasable.outputs.skip != 'true'
         # One file at a time: 2.6.2 quit partway through 1.4.1-258's 34 uploads, all
         # at once, among a run of Not Found errors from GitHub.
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@v3.0.5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -1045,7 +1045,7 @@ jobs:
       # builds that are published check and upload them. The Fedora 45 job
       # reuses these steps.
       - &rpm_symbols_setup_uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         if: github.event_name != 'pull_request'
         timeout-minutes: 5
       - &rpm_symbols_check
@@ -1343,7 +1343,7 @@ jobs:
           # Fails if the build fails for any release or architecture.
           copr-cli watch-build "$build"
           copr-cli download-build "$build" --dest copr
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         timeout-minutes: 5
       # As in the Fedora jobs, for each release and architecture COPR
       # built for: the shipped executables, and the debug files from the
@@ -1640,7 +1640,7 @@ jobs:
             bin/clementine-tagreader.exe bin/clementine-tagreader.pdb \
             "$(cygpath -u "$RUNNER_TEMP")"/sentry-native/bin/crashpad_handler.{exe,pdb} \
             symbols/
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         timeout-minutes: 5
       # Against what the installer ships, so the PDBs are for these.
       - name: Check debug symbols
@@ -2232,7 +2232,7 @@ jobs:
       # names and line tables. Only in published builds: see DEBUG_SYMBOLS.
       # The other deb jobs reuse these steps through their anchors.
       - &deb_symbols_setup_uv
-        uses: astral-sh/setup-uv@v10.4.0
+        uses: astral-sh/setup-uv@v10.4.2
         if: env.DEBUG_SYMBOLS == 'true'
         timeout-minutes: 5
       - &deb_symbols_check
@@ -3140,7 +3140,7 @@ jobs:
         uses: google-github-actions/setup-gcloud@v3.0.1
       - name: Set up Ruby
         if: steps.signing.outputs.enabled == 'true'
-        uses: ruby/setup-ruby@v1.344.0
+        uses: ruby/setup-ruby@v1.346.0
         with:
           # Pinned (rather than relying on whatever the runner image ships)
           # so it always matches the Ruby that generated Gemfile.lock.
@@ -3164,7 +3164,7 @@ jobs:
           rm -rf 3rdparty/libprojectm/presets-cream/.git
 
       # For updates: a pinned release, checked against its checksum.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Download Sparkle
         run: >
           uv run clementine-mac-update fetch-sparkle "$RUNNER_TEMP/sparkle"
@@ -3562,7 +3562,7 @@ jobs:
           pattern: release_*_{64,arm64}
           path: debs
           merge-multiple: true
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Authenticate to GCP
         uses: google-github-actions/auth@v3.0.0
         with:
