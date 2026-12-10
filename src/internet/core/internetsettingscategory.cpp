@@ -19,6 +19,7 @@
 
 #include "internet/digitally/digitallyimportedsettingspage.h"
 #include "internet/lastfm/lastfmsettingspage.h"
+#include "internet/listenbrainz/listenbrainzsettingspage.h"
 #include "internet/magnatune/magnatunesettingspage.h"
 #include "internet/plex/plexsettingspage.h"
 #include "internet/podcasts/podcastsettingspage.h"
@@ -54,6 +55,8 @@ InternetSettingsCategory::InternetSettingsCategory(SettingsDialog* dialog)
 
 void InternetSettingsCategory::AddChildren() {
   AddPage(SettingsDialog::Page_Lastfm, new LastFMSettingsPage(dialog_));
+  AddPage(SettingsDialog::Page_ListenBrainz,
+          new ListenBrainzSettingsPage(dialog_));
 
 #ifdef HAVE_GOOGLE_DRIVE
   AddPage(SettingsDialog::Page_GoogleDrive,

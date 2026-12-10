@@ -74,6 +74,7 @@
 #include "internet/core/internetview.h"
 #include "internet/core/internetviewcontainer.h"
 #include "internet/internetradio/savedradio.h"
+#include "internet/listenbrainz/listenbrainzservice.h"
 #include "internet/magnatune/magnatuneservice.h"
 #include "internet/podcasts/podcastservice.h"
 #include "library/groupbydialog.h"
@@ -1595,6 +1596,10 @@ void MainWindow::UpdateTrackPosition() {
       if (app_->scrobbler()->IsScrobblingEnabled() &&
           app_->scrobbler()->IsAuthenticated()) {
         app_->scrobbler()->CacheSong(scrobble_point);
+      }
+      if (app_->listenbrainz()->IsScrobblingEnabled() &&
+          app_->listenbrainz()->IsAuthenticated()) {
+        app_->listenbrainz()->CacheSong(scrobble_point);
       }
     }
   }

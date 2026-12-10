@@ -972,6 +972,9 @@ list(APPEND SOURCES
   internet/lastfm/lastfmsettingspage.cpp
   internet/lastfm/lastfmws.cpp
   internet/lastfm/lastfmxmlquery.cpp
+  internet/listenbrainz/listenbrainzscrobblecache.cpp
+  internet/listenbrainz/listenbrainzservice.cpp
+  internet/listenbrainz/listenbrainzsettingspage.cpp
   songinfo/lastfmtrackinfoprovider.cpp
   songinfo/tagwidget.cpp
 )
@@ -979,11 +982,14 @@ list(APPEND HEADERS
   covers/lastfmcoverprovider.h
   internet/lastfm/lastfmservice.h
   internet/lastfm/lastfmsettingspage.h
+  internet/listenbrainz/listenbrainzservice.h
+  internet/listenbrainz/listenbrainzsettingspage.h
   songinfo/lastfmtrackinfoprovider.h
   songinfo/tagwidget.h
 )
 list(APPEND UI
   internet/lastfm/lastfmsettingspage.ui
+  internet/listenbrainz/listenbrainzsettingspage.ui
 )
 
 # Platform specific - OS X
