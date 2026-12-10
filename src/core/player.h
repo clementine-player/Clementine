@@ -42,6 +42,7 @@
 
 class Application;
 class GstEngine;
+class ListenBrainzService;
 class MediaPlaybackRequest;
 class Scrobbler;
 
@@ -216,6 +217,7 @@ class Player : public PlayerInterface {
  private:
   Application* app_;
   Scrobbler* lastfm_;
+  ListenBrainzService* listenbrainz_;
   QSettings settings_;
 
   PlaylistItemPtr current_item_;

@@ -43,6 +43,7 @@
 #include "engines/enginerouter.h"
 #include "engines/gstengine.h"
 #include "internet/lastfm/lastfmservice.h"
+#include "internet/listenbrainz/listenbrainzservice.h"
 #include "library/librarybackend.h"
 #include "playlist/playlist.h"
 #include "playlist/playlistitem.h"
@@ -65,6 +66,7 @@ Player::Player(Application* app, QObject* parent)
     : PlayerInterface(parent),
       app_(app),
       lastfm_(nullptr),
+      listenbrainz_(nullptr),
       engine_(CreateEngine(app_)),
       stream_change_type_(Engine::First),
       last_state_(Engine::Empty),
@@ -133,6 +135,7 @@ void Player::Init() {
   ReloadSettings();
 
   lastfm_ = app_->scrobbler();
+  listenbrainz_ = app_->listenbrainz();
 }
 
 void Player::ReloadSettings() {
@@ -439,6 +442,7 @@ void Player::RestartOrPrevious() {
 
 void Player::Stop(bool stop_after) {
   lastfm_->Scrobble();
+  listenbrainz_->Scrobble();
 
   engine_->Stop(stop_after);
   app_->playlist_manager()->active()->set_current_row(-1);
@@ -607,6 +611,8 @@ void Player::PlayAt(int index, Engine::TrackChangeFlags change,
 
     if (lastfm_->IsScrobblingEnabled())
       lastfm_->NowPlaying(current_item_->Metadata());
+    if (listenbrainz_->IsScrobblingEnabled())
+      listenbrainz_->NowPlaying(current_item_->Metadata());
   }
 }
 
@@ -617,6 +623,8 @@ void Player::CurrentMetadataChanged(const Song& metadata) {
 
   lastfm_->Scrobble();
   lastfm_->NowPlaying(metadata);
+  listenbrainz_->Scrobble();
+  listenbrainz_->NowPlaying(metadata);
 }
 
 void Player::SeekTo(int seconds) {

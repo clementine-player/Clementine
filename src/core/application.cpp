@@ -47,6 +47,7 @@
 #include "internet/core/internetmodel.h"
 #include "internet/core/scrobbler.h"
 #include "internet/lastfm/lastfmservice.h"
+#include "internet/listenbrainz/listenbrainzservice.h"
 #include "internet/podcasts/gpoddersync.h"
 #include "internet/podcasts/podcastbackend.h"
 #include "internet/podcasts/podcastdeleter.h"
@@ -178,7 +179,8 @@ class ApplicationImpl {
           if (!router) return nullptr;
           return new RendererRegistry(app, router);
         }),
-        scrobbler_([=]() { return new LastFMService(app, app); }) {
+        scrobbler_([=]() { return new LastFMService(app, app); }),
+        listenbrainz_([=]() { return new ListenBrainzService(app, app); }) {
   }
 
   QTimer settings_timer_;
@@ -213,6 +215,7 @@ class ApplicationImpl {
   // After the Player, so it's deleted first: its outputs are the router's.
   Lazy<RendererRegistry> renderer_registry_;
   Lazy<Scrobbler> scrobbler_;
+  Lazy<ListenBrainzService> listenbrainz_;
 };
 
 Application::Application(QObject* parent)
@@ -438,6 +441,9 @@ PodcastUpdater* Application::podcast_updater() const {
   return p_->podcast_updater_.get();
 }
 
+ListenBrainzService* Application::listenbrainz() const {
+  return p_->listenbrainz_.get();
+}
 Scrobbler* Application::scrobbler() const { return p_->scrobbler_.get(); }
 
 SleepInhibitor* Application::sleep_inhibitor() const {

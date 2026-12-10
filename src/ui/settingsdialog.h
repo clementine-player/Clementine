@@ -81,6 +81,7 @@ class SettingsDialog : public QDialog {
     // Internet services
     Page_InternetShow,
     Page_Lastfm,
+    Page_ListenBrainz,
     Page_Magnatune,
     Page_DigitallyImported,
     Page_Subsonic,

@@ -43,6 +43,7 @@ class InternetModel;
 class Library;
 class LibraryBackend;
 class LibraryModel;
+class ListenBrainzService;
 class MoodbarController;
 class MoodbarLoader;
 class NetworkRemote;
@@ -96,6 +97,7 @@ class Application : public QObject {
   LibraryBackend* library_backend() const;
   LibraryDirectoryModel* directory_model() const;
   LibraryModel* library_model() const;
+  ListenBrainzService* listenbrainz() const;
   MoodbarController* moodbar_controller() const;
   MoodbarLoader* moodbar_loader() const;
   NetworkRemoteHelper* network_remote_helper() const;
