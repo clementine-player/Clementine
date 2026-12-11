@@ -32,6 +32,9 @@
 #include "blockanalyzer.h"
 #include "boomanalyzer.h"
 #include "core/logging.h"
+#include "glanalyzer.h"
+#include "glanalyzer2.h"
+#include "glanalyzer3.h"
 #include "rainbowanalyzer.h"
 #include "sonogram.h"
 #include "turbine.h"
@@ -79,6 +82,9 @@ AnalyzerContainer::AnalyzerContainer(QWidget* parent)
   AddAnalyzerType<TurbineAnalyzer>();
   AddAnalyzerType<Rainbow::NyanCatAnalyzer>();
   AddAnalyzerType<Rainbow::RainbowDashAnalyzer>();
+  AddAnalyzerType<GLAnalyzer>();
+  AddAnalyzerType<GLAnalyzer2>();
+  AddAnalyzerType<GLAnalyzer3>();
 
   disable_action_ = context_menu_->addAction(tr("No analyzer"), this,
                                              SLOT(DisableAnalyzer()));

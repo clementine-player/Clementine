@@ -91,6 +91,11 @@ set(SOURCES
   analyzers/sonogram.cpp
   analyzers/turbine.cpp
   analyzers/fht.cpp
+  analyzers/glanalyzer.cpp
+  analyzers/glanalyzer2.cpp
+  analyzers/glanalyzer3.cpp
+  analyzers/glbase.cpp
+  analyzers/glport.cpp
 
   chromecast/castchannel.cpp
   chromecast/castdevice.cpp
@@ -495,6 +500,10 @@ set(HEADERS
   analyzers/rainbowanalyzer.h
   analyzers/sonogram.h
   analyzers/turbine.h
+  analyzers/glanalyzer.h
+  analyzers/glanalyzer2.h
+  analyzers/glanalyzer3.h
+  analyzers/glbase.h
 
   chromecast/castchannel.h
   chromecast/castdiscovery.h
