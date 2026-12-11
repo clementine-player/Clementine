@@ -750,7 +750,7 @@ msgstr "Añadir otra transmisión…"
 msgid "Add directory..."
 msgstr "Añadir directorio…"
 
-#: ui/mainwindow.cpp:2209
+#: ui/mainwindow.cpp:2214
 msgid "Add file"
 msgstr "Añadir archivo"
 
@@ -774,7 +774,7 @@ msgstr "Añadir archivos para convertir"
 msgid "Add files..."
 msgstr "Añadir archivos…"
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Añadir carpeta"
@@ -879,7 +879,7 @@ msgstr "Añadir etiqueta de año a la canción"
 msgid "Add stream..."
 msgstr "Añadir transmisión…"
 
-#: ui/mainwindow.cpp:1998
+#: ui/mainwindow.cpp:2003
 msgid "Add to another playlist"
 msgstr "Añadir a otra lista de reproducción"
 
@@ -981,7 +981,7 @@ msgstr "Álbumes sin portadas"
 msgid "All"
 msgstr "Todo"
 
-#: ui/mainwindow.cpp:161
+#: ui/mainwindow.cpp:162
 msgid "All Files (*)"
 msgstr "Todos los archivos (*)"
 
@@ -1139,7 +1139,7 @@ msgstr "¿Confirma que quiere guardar las estadísticas de las canciones en sus 
 msgid "Artist"
 msgstr "Artista"
 
-#: ui/mainwindow.cpp:309
+#: ui/mainwindow.cpp:310
 msgid "Artist info"
 msgstr "Inf. artista"
 
@@ -1164,6 +1164,7 @@ msgstr "Salida de audio"
 #: internet/digitally/digitallyimportedsettingspage.cpp:82
 #: internet/magnatune/magnatunesettingspage.cpp:114
 #: internet/lastfm/lastfmsettingspage.cpp:75
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:66
 msgid "Authentication failed"
 msgstr "Falló la autenticación"
 
@@ -1416,7 +1417,7 @@ msgstr "Buscar episodios nuevos"
 msgid "Check for updates"
 msgstr "Buscar actualizaciones"
 
-#: ui/mainwindow.cpp:866
+#: ui/mainwindow.cpp:867
 msgid "Check for updates..."
 msgstr "Buscar actualizaciones…"
 
@@ -1698,7 +1699,7 @@ msgstr "Configurar Subsonic…"
 msgid "Configure global search..."
 msgstr "Configurar búsqueda global…"
 
-#: ui/mainwindow.cpp:699
+#: ui/mainwindow.cpp:700
 msgid "Configure library..."
 msgstr "Configurar fonoteca…"
 
@@ -1782,14 +1783,21 @@ msgid "Copy to clipboard"
 msgstr "Copiar en el portapapeles"
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Copiar en un dispositivo…"
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Copiar en la fonoteca…"
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:129
+msgid ""
+"Copy your user token from your <a "
+"href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
+"click Login."
+msgstr ""
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1834,6 +1842,10 @@ msgstr "No se pudo acceder a Last.fm. Inténtelo de nuevo."
 #: playlistparsers/playlistparser.cpp:180
 #, qt-format
 msgid "Could not open playlist %1"
+msgstr "No se pudo abrir la lista de reproducción %1"
+
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:68
+msgid "Could not validate ListenBrainz user token."
 msgstr ""
 
 #: airplay/airplaysession.cpp:619
@@ -2057,7 +2069,7 @@ msgid "Delete downloaded data"
 msgstr "Eliminar datos descargados"
 
 #: devices/deviceview.cpp:423 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Eliminar archivos"
 
@@ -2065,7 +2077,7 @@ msgstr "Eliminar archivos"
 msgid "Delete from device..."
 msgstr "Eliminar del dispositivo…"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Eliminar del disco…"
@@ -2098,11 +2110,11 @@ msgstr "Eliminando archivos"
 msgid "Depth"
 msgstr "Profundidad"
 
-#: ui/mainwindow.cpp:1907
+#: ui/mainwindow.cpp:1912
 msgid "Dequeue selected tracks"
 msgstr "Quitar las pistas seleccionadas de la cola"
 
-#: ui/mainwindow.cpp:1905
+#: ui/mainwindow.cpp:1910
 msgid "Dequeue track"
 msgstr "Quitar pista de la cola"
 
@@ -2135,7 +2147,7 @@ msgstr "Nombre del dispositivo"
 msgid "Device properties..."
 msgstr "Propiedades del dispositivo…"
 
-#: ui/mainwindow.cpp:302
+#: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "Dispositivos"
 
@@ -2387,7 +2399,7 @@ msgstr "Mezcla dinámica al azar"
 msgid "Edit smart playlist..."
 msgstr "Editar lista inteligente…"
 
-#: ui/mainwindow.cpp:1957
+#: ui/mainwindow.cpp:1962
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Editar etiqueta «%1»…"
@@ -2551,7 +2563,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "Equivalente a --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Error"
@@ -2839,7 +2851,7 @@ msgstr "Nombre del archivo"
 msgid "Filename Preview"
 msgstr "Previsualización de nombre de archivo"
 
-#: ui/mainwindow.cpp:292
+#: ui/mainwindow.cpp:293
 msgid "Files"
 msgstr "Archivos"
 
@@ -3283,7 +3295,7 @@ msgstr "Instrumental"
 msgid "Integrity check"
 msgstr "Comprobación de integridad"
 
-#: ui/mainwindow.cpp:298
+#: ui/mainwindow.cpp:299
 msgid "Internet"
 msgstr "Internet"
 
@@ -3295,6 +3307,10 @@ msgstr "Servicios de Internet"
 #: widgets/osd.cpp:321 ../bin/src/ui_playlistsequence.h:113
 msgid "Intro tracks"
 msgstr "Pistas de introducción"
+
+#: internet/listenbrainz/listenbrainzservice.cpp:107
+msgid "Invalid ListenBrainz token."
+msgstr ""
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3466,7 +3482,7 @@ msgid ""
 " audio to the device."
 msgstr "Permita que un teléfono o una tableta con Mando a distancia de Clementine actúe como altavoz y elija dónde reproduce Clementine: Clementine conserva la lista de reproducción y transmite el audio al dispositivo."
 
-#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
+#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Fonoteca"
@@ -3475,7 +3491,7 @@ msgstr "Fonoteca"
 msgid "Library advanced grouping"
 msgstr "Agrupamiento avanzado de la fonoteca"
 
-#: ui/mainwindow.cpp:2874
+#: ui/mainwindow.cpp:2879
 msgid "Library rescan notice"
 msgstr "Aviso de reanálisis de la fonoteca"
 
@@ -3494,6 +3510,14 @@ msgstr "Límites"
 #: ../bin/src/ui_networkremotesettingspage.h:341
 msgid "Listen on"
 msgstr "Escuchar en"
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:126
+msgid "ListenBrainz"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:309
+msgid "ListenBrainz token is invalid or unauthorized."
+msgstr ""
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -3588,6 +3612,7 @@ msgstr "Carga archivos/URL, reemplazando la lista de reproducción actual"
 #: ../bin/src/ui_magnatunesettingspage.h:166
 #: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
+#: ../bin/src/ui_listenbrainzsettingspage.h:128
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
 #: ../bin/src/ui_skydrivesettingspage.h:98 ../bin/src/ui_boxsettingspage.h:98
@@ -3726,11 +3751,11 @@ msgstr "Marcar como nuevo"
 
 #: ../bin/src/ui_querysearchpage.h:115
 msgid "Match every search term (AND)"
-msgstr "Coincide cualquier término de búsqueda (Y)"
+msgstr "Encontrar todo término de búsqueda (Y)"
 
 #: ../bin/src/ui_querysearchpage.h:116
 msgid "Match one or more search terms (OR)"
-msgstr "Coincide uno o más términos de búsqueda (O)"
+msgstr "Encontrar uno o más términos de búsqueda (O)"
 
 #: ../bin/src/ui_transcoderoptionsvorbis.h:205
 msgid "Maximum bitrate"
@@ -3824,7 +3849,7 @@ msgstr "Puntos de montaje"
 msgid "Move down"
 msgstr "Bajar"
 
-#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Mover a la fonoteca…"
 
@@ -3833,7 +3858,7 @@ msgstr "Mover a la fonoteca…"
 msgid "Move up"
 msgstr "Subir"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
 msgid "Music"
 msgstr "Música"
 
@@ -3906,7 +3931,7 @@ msgstr "Nunca comenzar la reproducción"
 
 #: networkremote/incomingdataparser.cpp:445
 msgid "New Playlist"
-msgstr ""
+msgstr "Lista de reproducción nueva"
 
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
@@ -3918,7 +3943,7 @@ msgstr "Álbumes nuevos"
 msgid "New folder"
 msgstr "Carpeta nueva"
 
-#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Lista de reproducción nueva"
 
@@ -4008,7 +4033,7 @@ msgstr "Sin bloques cortos"
 msgid "None"
 msgstr "Ninguno"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Ninguna de las canciones seleccionadas fue apta para copiarse en un dispositivo"
 
@@ -4219,7 +4244,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Organizar archivos"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
 msgid "Organise files..."
 msgstr "Organizar archivos…"
 
@@ -4311,7 +4336,7 @@ msgstr "Fiesta"
 msgid "Password"
 msgstr "Contraseña"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Pausar"
@@ -4353,8 +4378,8 @@ msgstr "Píxel"
 msgid "Plain sidebar"
 msgstr "Barra lateral simple"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
-#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
+#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4385,7 +4410,7 @@ msgstr "Reproducir si está detenida, pausar si se está reproduciendo"
 msgid "Play if there is nothing already playing"
 msgstr "Reproducir si no hay nada en reproducción"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
 msgid "Play next"
 msgstr "Reproducir siguiente"
 
@@ -4401,7 +4426,7 @@ msgstr "Reproducir en %1"
 msgid "Play on another device"
 msgstr "Reproducir en otro dispositivo"
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1921
 msgid "Play selected tracks next"
 msgstr "Reproducir a continuación las pistas seleccionadas"
 
@@ -4459,7 +4484,7 @@ msgstr "Opciones de la lista de reproducción"
 msgid "Playlist type"
 msgstr "Tipo de lista de reproducción"
 
-#: ui/mainwindow.cpp:295
+#: ui/mainwindow.cpp:296
 msgid "Playlists"
 msgstr "Listas"
 
@@ -4537,6 +4562,7 @@ msgstr "Preferencia"
 #: ../bin/src/ui_digitallyimportedsettingspage.h:170
 #: ../bin/src/ui_magnatunesettingspage.h:168
 #: ../bin/src/ui_settingsdialog.h:114 ../bin/src/ui_lastfmsettingspage.h:131
+#: ../bin/src/ui_listenbrainzsettingspage.h:130
 msgid "Preferences"
 msgstr "Preferencias"
 
@@ -4663,12 +4689,12 @@ msgstr "Consultando dispositivo…"
 msgid "Queue Manager"
 msgstr "Gestor de la cola"
 
-#: ui/mainwindow.cpp:1911
+#: ui/mainwindow.cpp:1916
 msgid "Queue selected tracks"
 msgstr "Añadir las pistas seleccionadas a la cola"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1909
+#: ui/mainwindow.cpp:1914
 msgid "Queue track"
 msgstr "Añadir a la cola de reproducción"
 
@@ -5066,6 +5092,7 @@ msgid "Score"
 msgstr "Valoración"
 
 #: ../bin/src/ui_lastfmsettingspage.h:132
+#: ../bin/src/ui_listenbrainzsettingspage.h:131
 msgid "Scrobble tracks that I listen to"
 msgstr "Enviar las pistas que reproduzco"
 
@@ -5083,7 +5110,7 @@ msgstr "Seafile"
 msgid "Search"
 msgstr "Buscar"
 
-#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Buscar"
@@ -5116,7 +5143,7 @@ msgstr "Buscar en Subsonic"
 msgid "Search automatically"
 msgstr "Buscar automáticamente"
 
-#: ui/mainwindow.cpp:736
+#: ui/mainwindow.cpp:737
 msgid "Search for album"
 msgstr "Buscar álbum"
 
@@ -5129,7 +5156,7 @@ msgstr "Buscar portadas de álbumes…"
 msgid "Search for anything"
 msgstr "Buscar cualquier cosa"
 
-#: ui/mainwindow.cpp:733
+#: ui/mainwindow.cpp:734
 msgid "Search for artist"
 msgstr "Buscar artista"
 
@@ -5262,7 +5289,7 @@ msgstr "URL de servidor"
 msgid "Server details"
 msgstr "Detalles del servidor"
 
-#: ui/mainwindow.cpp:1956
+#: ui/mainwindow.cpp:1961
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Establecer %1 a «%2»…"
@@ -5356,7 +5383,7 @@ msgstr "Mostrar OSD estético"
 msgid "Show above status bar"
 msgstr "Mostrar sobre la barra de estado"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:684
 msgid "Show all songs"
 msgstr "Mostrar todas las canciones"
 
@@ -5376,12 +5403,12 @@ msgstr "Mostrar divisores"
 msgid "Show fullsize..."
 msgstr "Mostrar a tamaño completo…"
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Mostrar en el gestor de archivos…"
 
-#: ui/mainwindow.cpp:767
+#: ui/mainwindow.cpp:768
 msgid "Show in library..."
 msgstr "Mostrar en fonoteca…"
 
@@ -5393,11 +5420,11 @@ msgstr "Mostrar en Varios artistas"
 msgid "Show moodbar"
 msgstr "Mostrar barra de ánimo"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:686
 msgid "Show only duplicates"
 msgstr "Mostrar solo los duplicados"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:688
 msgid "Show only untagged"
 msgstr "Solo mostrar no etiquetadas"
 
@@ -5504,7 +5531,7 @@ msgstr "Omitir archivos con estas extensiones (separadas por comas, sin distingu
 msgid "Skip forwards in playlist"
 msgstr "Saltar hacia adelante en la lista de reproducción"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1932
 msgid "Skip selected tracks"
 msgstr "Omitir pistas seleccionadas"
 
@@ -5512,7 +5539,7 @@ msgstr "Omitir pistas seleccionadas"
 msgid "Skip to the next album"
 msgstr "Saltar al siguiente álbum"
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1930
 msgid "Skip track"
 msgstr "Omitir pista"
 
@@ -5552,7 +5579,7 @@ msgstr "Información de la canción"
 msgid "Song Metadata"
 msgstr "Metadatos de canción"
 
-#: ui/mainwindow.cpp:306
+#: ui/mainwindow.cpp:307
 msgid "Song info"
 msgstr "Inf. canción"
 
@@ -5647,7 +5674,7 @@ msgstr "Detener después de cada pista"
 msgid "Stop after every track"
 msgstr "Detener después de cada pista"
 
-#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Detener reproducción al finalizar la pista"
 
@@ -5870,7 +5897,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr "Terminó el periodo de prueba del servidor Subsonic. Haga un donativo para obtener una clave de licencia. Visite subsonic.org para más detalles."
 
-#: ui/mainwindow.cpp:2865
+#: ui/mainwindow.cpp:2870
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5916,7 +5943,7 @@ msgid ""
 "continue?"
 msgstr "Se eliminarán estos archivos del dispositivo. ¿Confirma que quiere continuar?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6021,7 +6048,7 @@ msgstr "Alternar OSD estético"
 msgid "Toggle fullscreen"
 msgstr "Alternar pantalla completa"
 
-#: ui/mainwindow.cpp:1913
+#: ui/mainwindow.cpp:1918
 msgid "Toggle queue status"
 msgstr "Alternar estado de cola"
 
@@ -6197,11 +6224,11 @@ msgstr "Tipo de archivo desconocido: %1"
 msgid "Unset cover"
 msgstr "Eliminar portada"
 
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1928
 msgid "Unskip selected tracks"
 msgstr "No omitir pistas seleccionadas"
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1926
 msgid "Unskip track"
 msgstr "No omitir pista"
 
@@ -6249,6 +6276,7 @@ msgid "Usage"
 msgstr "Uso"
 
 #: ../bin/src/ui_lastfmsettingspage.h:135
+#: ../bin/src/ui_listenbrainzsettingspage.h:132
 msgid "Use Album Artist tag when available"
 msgstr "Usar etiqueta Artista del álbum cuando esté disponible"
 
@@ -6327,6 +6355,14 @@ msgstr "En uso"
 #: ui/settingsdialog.cpp:138
 msgid "User interface"
 msgstr "Interfaz de usuario"
+
+#: internet/listenbrainz/listenbrainzservice.cpp:82
+msgid "User token cannot be empty."
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:127
+msgid "User token:"
+msgstr ""
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124
@@ -6567,7 +6603,7 @@ msgid ""
 "well?"
 msgstr "¿Quisiera además mover las otras canciones de este álbum a Varios artistas?"
 
-#: ui/mainwindow.cpp:2872
+#: ui/mainwindow.cpp:2877
 msgid "Would you like to run a full rescan right now?"
 msgstr "¿Quiere ejecutar un reanálisis completo ahora?"
 

@@ -702,7 +702,7 @@ msgstr "إضافة Stream أخر"
 msgid "Add directory..."
 msgstr "أضف مجلد..."
 
-#: ui/mainwindow.cpp:2209
+#: ui/mainwindow.cpp:2214
 msgid "Add file"
 msgstr ""
 
@@ -726,7 +726,7 @@ msgstr "أضف ملفات للتحويل"
 msgid "Add files..."
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "إضافة مجلد"
@@ -831,7 +831,7 @@ msgstr "أضف وسم سنة المقطع"
 msgid "Add stream..."
 msgstr "أضف رابط انترنت..."
 
-#: ui/mainwindow.cpp:1998
+#: ui/mainwindow.cpp:2003
 msgid "Add to another playlist"
 msgstr "أضف إلى قائمة تشغيل أخرى"
 
@@ -933,7 +933,7 @@ msgstr "ألبومات بدون غلاف"
 msgid "All"
 msgstr ""
 
-#: ui/mainwindow.cpp:161
+#: ui/mainwindow.cpp:162
 msgid "All Files (*)"
 msgstr "جميع الملفات (*)"
 
@@ -1091,7 +1091,7 @@ msgstr ""
 msgid "Artist"
 msgstr "الفنان"
 
-#: ui/mainwindow.cpp:309
+#: ui/mainwindow.cpp:310
 msgid "Artist info"
 msgstr "معلومات الفنان"
 
@@ -1116,6 +1116,7 @@ msgstr ""
 #: internet/digitally/digitallyimportedsettingspage.cpp:82
 #: internet/magnatune/magnatunesettingspage.cpp:114
 #: internet/lastfm/lastfmsettingspage.cpp:75
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:66
 msgid "Authentication failed"
 msgstr "فشلت عملية التحقق"
 
@@ -1368,7 +1369,7 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: ui/mainwindow.cpp:866
+#: ui/mainwindow.cpp:867
 msgid "Check for updates..."
 msgstr "التمس التحديثات"
 
@@ -1650,7 +1651,7 @@ msgstr ""
 msgid "Configure global search..."
 msgstr ""
 
-#: ui/mainwindow.cpp:699
+#: ui/mainwindow.cpp:700
 msgid "Configure library..."
 msgstr "إعدادات المكتبة"
 
@@ -1734,14 +1735,21 @@ msgid "Copy to clipboard"
 msgstr ""
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "نسخ إلى جهاز..."
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "نسخ إلى المكتبة..."
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:129
+msgid ""
+"Copy your user token from your <a "
+"href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
+"click Login."
+msgstr ""
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1786,6 +1794,10 @@ msgstr ""
 #: playlistparsers/playlistparser.cpp:180
 #, qt-format
 msgid "Could not open playlist %1"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:68
+msgid "Could not validate ListenBrainz user token."
 msgstr ""
 
 #: airplay/airplaysession.cpp:619
@@ -2009,7 +2021,7 @@ msgid "Delete downloaded data"
 msgstr ""
 
 #: devices/deviceview.cpp:423 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "احذف الملفات"
 
@@ -2017,7 +2029,7 @@ msgstr "احذف الملفات"
 msgid "Delete from device..."
 msgstr "احذف من الجهاز"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "احذف من القرص..."
@@ -2050,11 +2062,11 @@ msgstr "حذف الملفات"
 msgid "Depth"
 msgstr ""
 
-#: ui/mainwindow.cpp:1907
+#: ui/mainwindow.cpp:1912
 msgid "Dequeue selected tracks"
 msgstr "أزل المختارة من لائحة الانتظار"
 
-#: ui/mainwindow.cpp:1905
+#: ui/mainwindow.cpp:1910
 msgid "Dequeue track"
 msgstr "أزل المقطع من لائحة الانتظار"
 
@@ -2087,7 +2099,7 @@ msgstr "اسم الجهاز"
 msgid "Device properties..."
 msgstr "خصائص الجهاز..."
 
-#: ui/mainwindow.cpp:302
+#: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "أجهزة"
 
@@ -2339,7 +2351,7 @@ msgstr "مزج عشوائي تلقائيا"
 msgid "Edit smart playlist..."
 msgstr "حرر قائمة التشغيل الذكية"
 
-#: ui/mainwindow.cpp:1957
+#: ui/mainwindow.cpp:1962
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "حرر الوسم \"%1\""
@@ -2503,7 +2515,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "يكافئ --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "خطأ"
@@ -2791,7 +2803,7 @@ msgstr "اسم الملف"
 msgid "Filename Preview"
 msgstr ""
 
-#: ui/mainwindow.cpp:292
+#: ui/mainwindow.cpp:293
 msgid "Files"
 msgstr "الملفات"
 
@@ -3235,7 +3247,7 @@ msgstr ""
 msgid "Integrity check"
 msgstr ""
 
-#: ui/mainwindow.cpp:298
+#: ui/mainwindow.cpp:299
 msgid "Internet"
 msgstr "انترنت"
 
@@ -3246,6 +3258,10 @@ msgstr ""
 
 #: widgets/osd.cpp:321 ../bin/src/ui_playlistsequence.h:113
 msgid "Intro tracks"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:107
+msgid "Invalid ListenBrainz token."
 msgstr ""
 
 #: songinfo/streamdiscoverer.cpp:134
@@ -3418,7 +3434,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
+#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "المكتبة"
@@ -3427,7 +3443,7 @@ msgstr "المكتبة"
 msgid "Library advanced grouping"
 msgstr "إعدادات متقدمة لتجميع المكتبة"
 
-#: ui/mainwindow.cpp:2874
+#: ui/mainwindow.cpp:2879
 msgid "Library rescan notice"
 msgstr "إشعار إعادة فحص المكتبة"
 
@@ -3445,6 +3461,14 @@ msgstr "الحدود"
 
 #: ../bin/src/ui_networkremotesettingspage.h:341
 msgid "Listen on"
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:126
+msgid "ListenBrainz"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:309
+msgid "ListenBrainz token is invalid or unauthorized."
 msgstr ""
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
@@ -3540,6 +3564,7 @@ msgstr "تحميل ملفات/روابط، استبدال قائمة التشغ�
 #: ../bin/src/ui_magnatunesettingspage.h:166
 #: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
+#: ../bin/src/ui_listenbrainzsettingspage.h:128
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
 #: ../bin/src/ui_skydrivesettingspage.h:98 ../bin/src/ui_boxsettingspage.h:98
@@ -3776,7 +3801,7 @@ msgstr "نقط الوصل"
 msgid "Move down"
 msgstr "أسفل"
 
-#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "انقل إلى المكتبة"
 
@@ -3785,7 +3810,7 @@ msgstr "انقل إلى المكتبة"
 msgid "Move up"
 msgstr "أعلى"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
 msgid "Music"
 msgstr ""
 
@@ -3870,7 +3895,7 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
-#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "قائمة تشغيل جديدة"
 
@@ -3960,7 +3985,7 @@ msgstr "بدون أجزاء قصيرة"
 msgid "None"
 msgstr "لا شيء"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "لا مقطع من المقاطع المختارة مناسب لنسخه لجهاز."
 
@@ -4171,7 +4196,7 @@ msgstr ""
 msgid "Organise Files"
 msgstr "ترتيب الملفات"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
 msgid "Organise files..."
 msgstr "ترتيب الملفات..."
 
@@ -4263,7 +4288,7 @@ msgstr "حفلة"
 msgid "Password"
 msgstr "كلمة السر"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "إيقاف مؤقت"
@@ -4305,8 +4330,8 @@ msgstr ""
 msgid "Plain sidebar"
 msgstr "شريط جانبي عريض"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
-#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
+#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4337,7 +4362,7 @@ msgstr "شغل إذا انتهى، أوقف إذا كان قيد التشغيل"
 msgid "Play if there is nothing already playing"
 msgstr "شغل إذا لم يكن هناك مقطع قيد التشغيل "
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
 msgid "Play next"
 msgstr ""
 
@@ -4353,7 +4378,7 @@ msgstr ""
 msgid "Play on another device"
 msgstr ""
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1921
 msgid "Play selected tracks next"
 msgstr ""
 
@@ -4411,7 +4436,7 @@ msgstr "خيارات قائمة التشغيل"
 msgid "Playlist type"
 msgstr "نوع قائمة التشغيل"
 
-#: ui/mainwindow.cpp:295
+#: ui/mainwindow.cpp:296
 msgid "Playlists"
 msgstr ""
 
@@ -4489,6 +4514,7 @@ msgstr ""
 #: ../bin/src/ui_digitallyimportedsettingspage.h:170
 #: ../bin/src/ui_magnatunesettingspage.h:168
 #: ../bin/src/ui_settingsdialog.h:114 ../bin/src/ui_lastfmsettingspage.h:131
+#: ../bin/src/ui_listenbrainzsettingspage.h:130
 msgid "Preferences"
 msgstr "التفضيلات"
 
@@ -4615,12 +4641,12 @@ msgstr "الاستعلام عن الجهاز..."
 msgid "Queue Manager"
 msgstr "مدير لائحة الانتظار"
 
-#: ui/mainwindow.cpp:1911
+#: ui/mainwindow.cpp:1916
 msgid "Queue selected tracks"
 msgstr "أضف المختارة للائحة الانتظار"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1909
+#: ui/mainwindow.cpp:1914
 msgid "Queue track"
 msgstr "أضف للائحة الانتظار"
 
@@ -5018,6 +5044,7 @@ msgid "Score"
 msgstr "النتيجة"
 
 #: ../bin/src/ui_lastfmsettingspage.h:132
+#: ../bin/src/ui_listenbrainzsettingspage.h:131
 msgid "Scrobble tracks that I listen to"
 msgstr "أرسل معلومات المقاطع التي استمع إليها"
 
@@ -5035,7 +5062,7 @@ msgstr ""
 msgid "Search"
 msgstr "البحث"
 
-#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr ""
@@ -5068,7 +5095,7 @@ msgstr ""
 msgid "Search automatically"
 msgstr ""
 
-#: ui/mainwindow.cpp:736
+#: ui/mainwindow.cpp:737
 msgid "Search for album"
 msgstr ""
 
@@ -5081,7 +5108,7 @@ msgstr "ابحث عن أغلفة الألبومات..."
 msgid "Search for anything"
 msgstr ""
 
-#: ui/mainwindow.cpp:733
+#: ui/mainwindow.cpp:734
 msgid "Search for artist"
 msgstr ""
 
@@ -5214,7 +5241,7 @@ msgstr ""
 msgid "Server details"
 msgstr ""
 
-#: ui/mainwindow.cpp:1956
+#: ui/mainwindow.cpp:1961
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "غير %1 إلى %2"
@@ -5308,7 +5335,7 @@ msgstr "أظهر تنبيهات كلمنتاين"
 msgid "Show above status bar"
 msgstr "أظهر فوق شريط الحالة"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:684
 msgid "Show all songs"
 msgstr "أظهر جميع المقاطع"
 
@@ -5328,12 +5355,12 @@ msgstr "أظهر الفواصل"
 msgid "Show fullsize..."
 msgstr "أظهر الحجم الأصلي..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "أظهر في متصفح الملفات..."
 
-#: ui/mainwindow.cpp:767
+#: ui/mainwindow.cpp:768
 msgid "Show in library..."
 msgstr ""
 
@@ -5345,11 +5372,11 @@ msgstr "أظهر في فنانين متنوعين"
 msgid "Show moodbar"
 msgstr ""
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:686
 msgid "Show only duplicates"
 msgstr "أظهر المقاطع المكررة فقط"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:688
 msgid "Show only untagged"
 msgstr "أظهر المقطاع غير الموسومة فقط"
 
@@ -5456,7 +5483,7 @@ msgstr ""
 msgid "Skip forwards in playlist"
 msgstr "تجاهل اللاحق في قائمة التشغيل"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1932
 msgid "Skip selected tracks"
 msgstr ""
 
@@ -5464,7 +5491,7 @@ msgstr ""
 msgid "Skip to the next album"
 msgstr ""
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1930
 msgid "Skip track"
 msgstr ""
 
@@ -5504,7 +5531,7 @@ msgstr "معلومات المقطع"
 msgid "Song Metadata"
 msgstr ""
 
-#: ui/mainwindow.cpp:306
+#: ui/mainwindow.cpp:307
 msgid "Song info"
 msgstr "معلومات المقطع"
 
@@ -5599,7 +5626,7 @@ msgstr ""
 msgid "Stop after every track"
 msgstr ""
 
-#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "أوقف بعد هذا المقطع"
 
@@ -5822,7 +5849,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr ""
 
-#: ui/mainwindow.cpp:2865
+#: ui/mainwindow.cpp:2870
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5868,7 +5895,7 @@ msgid ""
 "continue?"
 msgstr "سيتم حذف هذه الملفات من الجهاز. هل أنت متأكد من رغبتك بالاستمرار؟"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5973,7 +6000,7 @@ msgstr "بدّل تنبيهات كلمنتاين"
 msgid "Toggle fullscreen"
 msgstr "بدّل نمط ملء الشاشة"
 
-#: ui/mainwindow.cpp:1913
+#: ui/mainwindow.cpp:1918
 msgid "Toggle queue status"
 msgstr "بدّل حالة لائحة الانتظار"
 
@@ -6149,11 +6176,11 @@ msgstr ""
 msgid "Unset cover"
 msgstr "ألغ الغلاف"
 
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1928
 msgid "Unskip selected tracks"
 msgstr ""
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1926
 msgid "Unskip track"
 msgstr ""
 
@@ -6201,6 +6228,7 @@ msgid "Usage"
 msgstr "الإستخدام"
 
 #: ../bin/src/ui_lastfmsettingspage.h:135
+#: ../bin/src/ui_listenbrainzsettingspage.h:132
 msgid "Use Album Artist tag when available"
 msgstr ""
 
@@ -6278,6 +6306,14 @@ msgstr "مستعمل"
 
 #: ui/settingsdialog.cpp:138
 msgid "User interface"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:82
+msgid "User token cannot be empty."
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:127
+msgid "User token:"
 msgstr ""
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
@@ -6519,7 +6555,7 @@ msgid ""
 "well?"
 msgstr ""
 
-#: ui/mainwindow.cpp:2872
+#: ui/mainwindow.cpp:2877
 msgid "Would you like to run a full rescan right now?"
 msgstr "هل ترغب بالقيام بفحص شامل الآن؟"
 

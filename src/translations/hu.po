@@ -709,7 +709,7 @@ msgstr "Új közvetítés hozzáadása…"
 msgid "Add directory..."
 msgstr "Könyvtár hozzáadása…"
 
-#: ui/mainwindow.cpp:2209
+#: ui/mainwindow.cpp:2214
 msgid "Add file"
 msgstr "Fájl hozzáadása"
 
@@ -733,7 +733,7 @@ msgstr "Fájlok hozzáadása az átkódoláshoz"
 msgid "Add files..."
 msgstr "Fájlok hozzáadása…"
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Mappa hozzáadása"
@@ -838,7 +838,7 @@ msgstr "Szám éve címke hozzáadása"
 msgid "Add stream..."
 msgstr "Közvetítés hozzáadása…"
 
-#: ui/mainwindow.cpp:1998
+#: ui/mainwindow.cpp:2003
 msgid "Add to another playlist"
 msgstr "Hozzáadás másik lejátszólistához"
 
@@ -940,7 +940,7 @@ msgstr "Albumok bórító nélkül"
 msgid "All"
 msgstr "Összes"
 
-#: ui/mainwindow.cpp:161
+#: ui/mainwindow.cpp:162
 msgid "All Files (*)"
 msgstr "Összes fájl (*)"
 
@@ -1098,7 +1098,7 @@ msgstr "Biztos, hogy beleírja a számok sztatisztikáit a fájlokba a zenetár 
 msgid "Artist"
 msgstr "Előadó"
 
-#: ui/mainwindow.cpp:309
+#: ui/mainwindow.cpp:310
 msgid "Artist info"
 msgstr "Előadóinformációk"
 
@@ -1123,6 +1123,7 @@ msgstr "Hangkimenet"
 #: internet/digitally/digitallyimportedsettingspage.cpp:82
 #: internet/magnatune/magnatunesettingspage.cpp:114
 #: internet/lastfm/lastfmsettingspage.cpp:75
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:66
 msgid "Authentication failed"
 msgstr "Nem sikerült a hitelesítés"
 
@@ -1375,7 +1376,7 @@ msgstr "Új epizódok keresése"
 msgid "Check for updates"
 msgstr "Frissítések keresés"
 
-#: ui/mainwindow.cpp:866
+#: ui/mainwindow.cpp:867
 msgid "Check for updates..."
 msgstr "Frissítések keresése…"
 
@@ -1657,7 +1658,7 @@ msgstr "Subsonic beállítása…"
 msgid "Configure global search..."
 msgstr "Globális keresése beállítása…"
 
-#: ui/mainwindow.cpp:699
+#: ui/mainwindow.cpp:700
 msgid "Configure library..."
 msgstr "Zenetár beállítása…"
 
@@ -1741,14 +1742,21 @@ msgid "Copy to clipboard"
 msgstr "Másolás a vágólapra"
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Másolás eszközre…"
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Másolás a zenetárba…"
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:129
+msgid ""
+"Copy your user token from your <a "
+"href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
+"click Login."
+msgstr ""
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1793,6 +1801,10 @@ msgstr ""
 #: playlistparsers/playlistparser.cpp:180
 #, qt-format
 msgid "Could not open playlist %1"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:68
+msgid "Could not validate ListenBrainz user token."
 msgstr ""
 
 #: airplay/airplaysession.cpp:619
@@ -2016,7 +2028,7 @@ msgid "Delete downloaded data"
 msgstr "Letöltött adatok törlése"
 
 #: devices/deviceview.cpp:423 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Fájlok törlése"
 
@@ -2024,7 +2036,7 @@ msgstr "Fájlok törlése"
 msgid "Delete from device..."
 msgstr "Törlés az eszközről…"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Törlés a lemezről…"
@@ -2057,11 +2069,11 @@ msgstr "Fájlok törlése"
 msgid "Depth"
 msgstr "Mélység"
 
-#: ui/mainwindow.cpp:1907
+#: ui/mainwindow.cpp:1912
 msgid "Dequeue selected tracks"
 msgstr "Kiválasztott számok törlése a sorból"
 
-#: ui/mainwindow.cpp:1905
+#: ui/mainwindow.cpp:1910
 msgid "Dequeue track"
 msgstr "Szám törlése a sorból"
 
@@ -2094,7 +2106,7 @@ msgstr "Eszköznév"
 msgid "Device properties..."
 msgstr "Eszköztulajdonságok…"
 
-#: ui/mainwindow.cpp:302
+#: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "Eszközök"
 
@@ -2346,7 +2358,7 @@ msgstr "Dinamikus véletlenszerű mix"
 msgid "Edit smart playlist..."
 msgstr "Intelligens lejátszólista szerkesztése…"
 
-#: ui/mainwindow.cpp:1957
+#: ui/mainwindow.cpp:1962
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "„%1” címke szerkesztése…"
@@ -2510,7 +2522,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "Megegyezik a --log-levels *:3 kapcsolóval"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Hiba"
@@ -2798,7 +2810,7 @@ msgstr "Fájlnév"
 msgid "Filename Preview"
 msgstr "Fájlnévelőnézet"
 
-#: ui/mainwindow.cpp:292
+#: ui/mainwindow.cpp:293
 msgid "Files"
 msgstr "Fájlok"
 
@@ -3242,7 +3254,7 @@ msgstr ""
 msgid "Integrity check"
 msgstr "Épségellenőrzés"
 
-#: ui/mainwindow.cpp:298
+#: ui/mainwindow.cpp:299
 msgid "Internet"
 msgstr "Internet"
 
@@ -3254,6 +3266,10 @@ msgstr "Internetes szolgáltatások"
 #: widgets/osd.cpp:321 ../bin/src/ui_playlistsequence.h:113
 msgid "Intro tracks"
 msgstr "Bevezető számok"
+
+#: internet/listenbrainz/listenbrainzservice.cpp:107
+msgid "Invalid ListenBrainz token."
+msgstr ""
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3425,7 +3441,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
+#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Zenetár"
@@ -3434,7 +3450,7 @@ msgstr "Zenetár"
 msgid "Library advanced grouping"
 msgstr "Zenetár speciális csoportosítása"
 
-#: ui/mainwindow.cpp:2874
+#: ui/mainwindow.cpp:2879
 msgid "Library rescan notice"
 msgstr "Zenetár újraolvasási figyelmeztetés"
 
@@ -3452,6 +3468,14 @@ msgstr "Szűrések"
 
 #: ../bin/src/ui_networkremotesettingspage.h:341
 msgid "Listen on"
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:126
+msgid "ListenBrainz"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:309
+msgid "ListenBrainz token is invalid or unauthorized."
 msgstr ""
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
@@ -3547,6 +3571,7 @@ msgstr "Fájlok/webcímek betöltése, jelenlegi lejátszólista cseréje"
 #: ../bin/src/ui_magnatunesettingspage.h:166
 #: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
+#: ../bin/src/ui_listenbrainzsettingspage.h:128
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
 #: ../bin/src/ui_skydrivesettingspage.h:98 ../bin/src/ui_boxsettingspage.h:98
@@ -3783,7 +3808,7 @@ msgstr "Csatolási pontok"
 msgid "Move down"
 msgstr "Mozgatás lefelé"
 
-#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Áthelyezés a zenetárba…"
 
@@ -3792,7 +3817,7 @@ msgstr "Áthelyezés a zenetárba…"
 msgid "Move up"
 msgstr "Mozgatás felfelé"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
 msgid "Music"
 msgstr "Zene"
 
@@ -3877,7 +3902,7 @@ msgstr ""
 msgid "New folder"
 msgstr "Új mappa"
 
-#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Új lejátszólista"
 
@@ -3967,7 +3992,7 @@ msgstr "Rövid blokkok nélkül"
 msgid "None"
 msgstr "Egyik sem"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Egy kiválasztott szám sem alkalmas az eszközre való másoláshoz"
 
@@ -4178,7 +4203,7 @@ msgstr ""
 msgid "Organise Files"
 msgstr "Fájlok rendezése"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
 msgid "Organise files..."
 msgstr "Fájlok rendezése…"
 
@@ -4270,7 +4295,7 @@ msgstr "Party"
 msgid "Password"
 msgstr "Jelszó"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Szünet"
@@ -4312,8 +4337,8 @@ msgstr ""
 msgid "Plain sidebar"
 msgstr "Egyszerű oldalsáv"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
-#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
+#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4344,7 +4369,7 @@ msgstr "Lejátszás, ha le van állítva, különben szünet"
 msgid "Play if there is nothing already playing"
 msgstr "Lejátszás, ha nincs lejátszás folyamatban"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
 msgid "Play next"
 msgstr ""
 
@@ -4360,7 +4385,7 @@ msgstr ""
 msgid "Play on another device"
 msgstr ""
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1921
 msgid "Play selected tracks next"
 msgstr ""
 
@@ -4418,7 +4443,7 @@ msgstr "Lejátszólista beállítások"
 msgid "Playlist type"
 msgstr "Lejátszólista típusa"
 
-#: ui/mainwindow.cpp:295
+#: ui/mainwindow.cpp:296
 msgid "Playlists"
 msgstr ""
 
@@ -4496,6 +4521,7 @@ msgstr ""
 #: ../bin/src/ui_digitallyimportedsettingspage.h:170
 #: ../bin/src/ui_magnatunesettingspage.h:168
 #: ../bin/src/ui_settingsdialog.h:114 ../bin/src/ui_lastfmsettingspage.h:131
+#: ../bin/src/ui_listenbrainzsettingspage.h:130
 msgid "Preferences"
 msgstr "Beállítások"
 
@@ -4622,12 +4648,12 @@ msgstr "Eszköz lekérdezése…"
 msgid "Queue Manager"
 msgstr "Sorkezelő"
 
-#: ui/mainwindow.cpp:1911
+#: ui/mainwindow.cpp:1916
 msgid "Queue selected tracks"
 msgstr "Sorba állítja a kiválasztott számokat"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1909
+#: ui/mainwindow.cpp:1914
 msgid "Queue track"
 msgstr "Szám sorba állítása"
 
@@ -5025,6 +5051,7 @@ msgid "Score"
 msgstr "Pontszám"
 
 #: ../bin/src/ui_lastfmsettingspage.h:132
+#: ../bin/src/ui_listenbrainzsettingspage.h:131
 msgid "Scrobble tracks that I listen to"
 msgstr "Az általam hallgatott számok Scrobble funkcióval történő figyelése"
 
@@ -5042,7 +5069,7 @@ msgstr ""
 msgid "Search"
 msgstr "Keresés"
 
-#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr ""
@@ -5075,7 +5102,7 @@ msgstr ""
 msgid "Search automatically"
 msgstr ""
 
-#: ui/mainwindow.cpp:736
+#: ui/mainwindow.cpp:737
 msgid "Search for album"
 msgstr ""
 
@@ -5088,7 +5115,7 @@ msgstr "Albumborítók keresése…"
 msgid "Search for anything"
 msgstr ""
 
-#: ui/mainwindow.cpp:733
+#: ui/mainwindow.cpp:734
 msgid "Search for artist"
 msgstr ""
 
@@ -5221,7 +5248,7 @@ msgstr ""
 msgid "Server details"
 msgstr ""
 
-#: ui/mainwindow.cpp:1956
+#: ui/mainwindow.cpp:1961
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "%1 beállítása erre: „%2”…"
@@ -5315,7 +5342,7 @@ msgstr "Pretty OSD megjelenítése"
 msgid "Show above status bar"
 msgstr "Megjelenítése az állapotsáv fölött"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:684
 msgid "Show all songs"
 msgstr "Összes szám megjelenítése"
 
@@ -5335,12 +5362,12 @@ msgstr "Elválasztók megjelenítése"
 msgid "Show fullsize..."
 msgstr "Megjelenítés teljes méretben…"
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Megjelenítés fájlböngészőben…"
 
-#: ui/mainwindow.cpp:767
+#: ui/mainwindow.cpp:768
 msgid "Show in library..."
 msgstr "Megjelenítés a zenetárban…"
 
@@ -5352,11 +5379,11 @@ msgstr "Megjelenítés a különböző előadók között"
 msgid "Show moodbar"
 msgstr "Hangulatsáv megjelenítése"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:686
 msgid "Show only duplicates"
 msgstr "Csak az ismétlődések megjelenítése"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:688
 msgid "Show only untagged"
 msgstr "Csak a címke nélküliek megjelenítése"
 
@@ -5463,7 +5490,7 @@ msgstr ""
 msgid "Skip forwards in playlist"
 msgstr "Léptetés előre a lejátszólistában"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1932
 msgid "Skip selected tracks"
 msgstr ""
 
@@ -5471,7 +5498,7 @@ msgstr ""
 msgid "Skip to the next album"
 msgstr ""
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1930
 msgid "Skip track"
 msgstr ""
 
@@ -5511,7 +5538,7 @@ msgstr "Száminformációk"
 msgid "Song Metadata"
 msgstr ""
 
-#: ui/mainwindow.cpp:306
+#: ui/mainwindow.cpp:307
 msgid "Song info"
 msgstr "Szám infó"
 
@@ -5606,7 +5633,7 @@ msgstr "Leállítás az egyes számok után"
 msgid "Stop after every track"
 msgstr "Leállítás az összes szám után"
 
-#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Leállítás a jelenlegi szám után"
 
@@ -5829,7 +5856,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr ""
 
-#: ui/mainwindow.cpp:2865
+#: ui/mainwindow.cpp:2870
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5875,7 +5902,7 @@ msgid ""
 "continue?"
 msgstr "Ezek a fájlok törölve lesznek az eszközről. Biztos benne, hogy folytatja?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5980,7 +6007,7 @@ msgstr "Pretty OSD be/ki"
 msgid "Toggle fullscreen"
 msgstr "Teljes képernyő be/ki"
 
-#: ui/mainwindow.cpp:1913
+#: ui/mainwindow.cpp:1918
 msgid "Toggle queue status"
 msgstr "Sorállapot be/ki"
 
@@ -6156,11 +6183,11 @@ msgstr "Ismeretlen fájltípus: %1"
 msgid "Unset cover"
 msgstr "Borító törlése"
 
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1928
 msgid "Unskip selected tracks"
 msgstr ""
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1926
 msgid "Unskip track"
 msgstr ""
 
@@ -6208,6 +6235,7 @@ msgid "Usage"
 msgstr "Kihasználtság"
 
 #: ../bin/src/ui_lastfmsettingspage.h:135
+#: ../bin/src/ui_listenbrainzsettingspage.h:132
 msgid "Use Album Artist tag when available"
 msgstr ""
 
@@ -6285,6 +6313,14 @@ msgstr "Használt"
 
 #: ui/settingsdialog.cpp:138
 msgid "User interface"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:82
+msgid "User token cannot be empty."
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:127
+msgid "User token:"
 msgstr ""
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
@@ -6526,7 +6562,7 @@ msgid ""
 "well?"
 msgstr ""
 
-#: ui/mainwindow.cpp:2872
+#: ui/mainwindow.cpp:2877
 msgid "Would you like to run a full rescan right now?"
 msgstr "Szeretne most teljes újraolvasást végezni?"
 

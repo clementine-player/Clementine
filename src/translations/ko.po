@@ -713,7 +713,7 @@ msgstr "다른 스트림 추가하기..."
 msgid "Add directory..."
 msgstr "디렉터리 추가하기..."
 
-#: ui/mainwindow.cpp:2209
+#: ui/mainwindow.cpp:2214
 msgid "Add file"
 msgstr ""
 
@@ -737,7 +737,7 @@ msgstr "코드 변환할 파일 추가하기"
 msgid "Add files..."
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2236
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "폴더 추가하기"
@@ -842,7 +842,7 @@ msgstr "곡 년도 태그 추가하기"
 msgid "Add stream..."
 msgstr "스트림 추가하기..."
 
-#: ui/mainwindow.cpp:1998
+#: ui/mainwindow.cpp:2003
 msgid "Add to another playlist"
 msgstr "다른 재생목록에 추가하기"
 
@@ -944,7 +944,7 @@ msgstr "앨범 표지가 없는 앨범"
 msgid "All"
 msgstr ""
 
-#: ui/mainwindow.cpp:161
+#: ui/mainwindow.cpp:162
 msgid "All Files (*)"
 msgstr "모든 파일 (*)"
 
@@ -1102,7 +1102,7 @@ msgstr ""
 msgid "Artist"
 msgstr "아티스트"
 
-#: ui/mainwindow.cpp:309
+#: ui/mainwindow.cpp:310
 msgid "Artist info"
 msgstr "아티스트 정보"
 
@@ -1127,6 +1127,7 @@ msgstr ""
 #: internet/digitally/digitallyimportedsettingspage.cpp:82
 #: internet/magnatune/magnatunesettingspage.cpp:114
 #: internet/lastfm/lastfmsettingspage.cpp:75
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:66
 msgid "Authentication failed"
 msgstr "인증 실패"
 
@@ -1379,7 +1380,7 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: ui/mainwindow.cpp:866
+#: ui/mainwindow.cpp:867
 msgid "Check for updates..."
 msgstr "업데이트 확인..."
 
@@ -1661,7 +1662,7 @@ msgstr ""
 msgid "Configure global search..."
 msgstr ""
 
-#: ui/mainwindow.cpp:699
+#: ui/mainwindow.cpp:700
 msgid "Configure library..."
 msgstr "라이브러리 구성하기..."
 
@@ -1745,14 +1746,21 @@ msgid "Copy to clipboard"
 msgstr ""
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:759 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "장치에 복사하기..."
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:749
+#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "라이브러리에 복사하기..."
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:129
+msgid ""
+"Copy your user token from your <a "
+"href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
+"click Login."
+msgstr ""
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1797,6 +1805,10 @@ msgstr ""
 #: playlistparsers/playlistparser.cpp:180
 #, qt-format
 msgid "Could not open playlist %1"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzsettingspage.cpp:68
+msgid "Could not validate ListenBrainz user token."
 msgstr ""
 
 #: airplay/airplaysession.cpp:619
@@ -2020,7 +2032,7 @@ msgid "Delete downloaded data"
 msgstr ""
 
 #: devices/deviceview.cpp:423 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2595 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "파일 삭제"
 
@@ -2028,7 +2040,7 @@ msgstr "파일 삭제"
 msgid "Delete from device..."
 msgstr "장치에서 삭제..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:762
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "디스크에서 삭제..."
@@ -2061,11 +2073,11 @@ msgstr "파일 삭제 중"
 msgid "Depth"
 msgstr ""
 
-#: ui/mainwindow.cpp:1907
+#: ui/mainwindow.cpp:1912
 msgid "Dequeue selected tracks"
 msgstr "선택한 트랙을 대기열에서 빼기"
 
-#: ui/mainwindow.cpp:1905
+#: ui/mainwindow.cpp:1910
 msgid "Dequeue track"
 msgstr "트랙을 대기열에서 빼기"
 
@@ -2098,7 +2110,7 @@ msgstr "장치 이름"
 msgid "Device properties..."
 msgstr "장치 속성..."
 
-#: ui/mainwindow.cpp:302
+#: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "장치"
 
@@ -2350,7 +2362,7 @@ msgstr "동적 무작위 조합"
 msgid "Edit smart playlist..."
 msgstr "스마트 재생목록 편집하기..."
 
-#: ui/mainwindow.cpp:1957
+#: ui/mainwindow.cpp:1962
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "태그 \"%1\" 편집하기..."
@@ -2514,7 +2526,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "동등한 --log-level *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2548 ui/mainwindow.cpp:2731
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "오류"
@@ -2802,7 +2814,7 @@ msgstr "파일이름"
 msgid "Filename Preview"
 msgstr ""
 
-#: ui/mainwindow.cpp:292
+#: ui/mainwindow.cpp:293
 msgid "Files"
 msgstr "파일"
 
@@ -3246,7 +3258,7 @@ msgstr ""
 msgid "Integrity check"
 msgstr ""
 
-#: ui/mainwindow.cpp:298
+#: ui/mainwindow.cpp:299
 msgid "Internet"
 msgstr "인터넷"
 
@@ -3257,6 +3269,10 @@ msgstr ""
 
 #: widgets/osd.cpp:321 ../bin/src/ui_playlistsequence.h:113
 msgid "Intro tracks"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:107
+msgid "Invalid ListenBrainz token."
 msgstr ""
 
 #: songinfo/streamdiscoverer.cpp:134
@@ -3429,7 +3445,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:274 ui/mainwindow.cpp:289
+#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "라이브러리 "
@@ -3438,7 +3454,7 @@ msgstr "라이브러리 "
 msgid "Library advanced grouping"
 msgstr "향상된 그룹 "
 
-#: ui/mainwindow.cpp:2874
+#: ui/mainwindow.cpp:2879
 msgid "Library rescan notice"
 msgstr "라이브러리 재탐색 알림"
 
@@ -3456,6 +3472,14 @@ msgstr "제한"
 
 #: ../bin/src/ui_networkremotesettingspage.h:341
 msgid "Listen on"
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:126
+msgid "ListenBrainz"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:309
+msgid "ListenBrainz token is invalid or unauthorized."
 msgstr ""
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
@@ -3551,6 +3575,7 @@ msgstr "현재 재생목록을 교체할 파일/URL 불러오기"
 #: ../bin/src/ui_magnatunesettingspage.h:166
 #: ../bin/src/ui_subsonicsettingspage.h:127
 #: ../bin/src/ui_lastfmsettingspage.h:129
+#: ../bin/src/ui_listenbrainzsettingspage.h:128
 #: ../bin/src/ui_googledrivesettingspage.h:145
 #: ../bin/src/ui_dropboxsettingspage.h:98
 #: ../bin/src/ui_skydrivesettingspage.h:98 ../bin/src/ui_boxsettingspage.h:98
@@ -3787,7 +3812,7 @@ msgstr "마운트 지점"
 msgid "Move down"
 msgstr "아래로 이동"
 
-#: ui/mainwindow.cpp:752 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "라이브러리로 이동..."
 
@@ -3796,7 +3821,7 @@ msgstr "라이브러리로 이동..."
 msgid "Move up"
 msgstr "위로 이동"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2211
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
 msgid "Music"
 msgstr ""
 
@@ -3881,7 +3906,7 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
-#: ui/mainwindow.cpp:2015 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "새로운 재생목록"
 
@@ -3971,7 +3996,7 @@ msgstr "짧은 블록 "
 msgid "None"
 msgstr "없음"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2549 ui/mainwindow.cpp:2732
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "선택한 곡 중 장치에 복사하기에 적합한 노래가 없습니다"
 
@@ -4182,7 +4207,7 @@ msgstr ""
 msgid "Organise Files"
 msgstr "파일 정리"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:755
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
 msgid "Organise files..."
 msgstr "파일 정리..."
 
@@ -4274,7 +4299,7 @@ msgstr "파티"
 msgid "Password"
 msgstr "암호"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1209 ui/mainwindow.cpp:1802
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "일시중지"
@@ -4316,8 +4341,8 @@ msgstr ""
 msgid "Plain sidebar"
 msgstr "일반 사이드바"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:716 ui/mainwindow.cpp:1173
-#: ui/mainwindow.cpp:1194 ui/mainwindow.cpp:1806 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
+#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4348,7 +4373,7 @@ msgstr "중지중일때 재생, 재생중일때 중지"
 msgid "Play if there is nothing already playing"
 msgstr "이미 재생되는 곡이 없다면 재생"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1918
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
 msgid "Play next"
 msgstr ""
 
@@ -4364,7 +4389,7 @@ msgstr ""
 msgid "Play on another device"
 msgstr ""
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1921
 msgid "Play selected tracks next"
 msgstr ""
 
@@ -4422,7 +4447,7 @@ msgstr "재생목록 옵션"
 msgid "Playlist type"
 msgstr "재생목록 유형"
 
-#: ui/mainwindow.cpp:295
+#: ui/mainwindow.cpp:296
 msgid "Playlists"
 msgstr ""
 
@@ -4500,6 +4525,7 @@ msgstr ""
 #: ../bin/src/ui_digitallyimportedsettingspage.h:170
 #: ../bin/src/ui_magnatunesettingspage.h:168
 #: ../bin/src/ui_settingsdialog.h:114 ../bin/src/ui_lastfmsettingspage.h:131
+#: ../bin/src/ui_listenbrainzsettingspage.h:130
 msgid "Preferences"
 msgstr "환경설정"
 
@@ -4626,12 +4652,12 @@ msgstr "장치 질의..."
 msgid "Queue Manager"
 msgstr "대기열 관리자"
 
-#: ui/mainwindow.cpp:1911
+#: ui/mainwindow.cpp:1916
 msgid "Queue selected tracks"
 msgstr "선택한 트랙을 대기열에 넣기"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1909
+#: ui/mainwindow.cpp:1914
 msgid "Queue track"
 msgstr "트랙을 대기열에 넣기"
 
@@ -5029,6 +5055,7 @@ msgid "Score"
 msgstr "점수"
 
 #: ../bin/src/ui_lastfmsettingspage.h:132
+#: ../bin/src/ui_listenbrainzsettingspage.h:131
 msgid "Scrobble tracks that I listen to"
 msgstr "내가 들은 청취 기록"
 
@@ -5046,7 +5073,7 @@ msgstr ""
 msgid "Search"
 msgstr "검색"
 
-#: ui/mainwindow.cpp:286 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr ""
@@ -5079,7 +5106,7 @@ msgstr ""
 msgid "Search automatically"
 msgstr ""
 
-#: ui/mainwindow.cpp:736
+#: ui/mainwindow.cpp:737
 msgid "Search for album"
 msgstr ""
 
@@ -5092,7 +5119,7 @@ msgstr "앨범 표지 검색하기..."
 msgid "Search for anything"
 msgstr ""
 
-#: ui/mainwindow.cpp:733
+#: ui/mainwindow.cpp:734
 msgid "Search for artist"
 msgstr ""
 
@@ -5225,7 +5252,7 @@ msgstr ""
 msgid "Server details"
 msgstr ""
 
-#: ui/mainwindow.cpp:1956
+#: ui/mainwindow.cpp:1961
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "%1을 \"%2\"로 설정..."
@@ -5319,7 +5346,7 @@ msgstr "예쁜 OSD 표시"
 msgid "Show above status bar"
 msgstr "상태 표시 줄 위에 표시"
 
-#: ui/mainwindow.cpp:683
+#: ui/mainwindow.cpp:684
 msgid "Show all songs"
 msgstr "모든 곡 표시"
 
@@ -5339,12 +5366,12 @@ msgstr "구분선 표시"
 msgid "Show fullsize..."
 msgstr "전체크기 표시..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:765
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "파일 브라우져에서 표시..."
 
-#: ui/mainwindow.cpp:767
+#: ui/mainwindow.cpp:768
 msgid "Show in library..."
 msgstr ""
 
@@ -5356,11 +5383,11 @@ msgstr "다양한 아티스트에서 표시하기"
 msgid "Show moodbar"
 msgstr ""
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:686
 msgid "Show only duplicates"
 msgstr "복사본만 표시"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:688
 msgid "Show only untagged"
 msgstr "태그되지 않은 것만 표시"
 
@@ -5467,7 +5494,7 @@ msgstr ""
 msgid "Skip forwards in playlist"
 msgstr "재생목록에서 앞으로 건너뛰기"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1932
 msgid "Skip selected tracks"
 msgstr ""
 
@@ -5475,7 +5502,7 @@ msgstr ""
 msgid "Skip to the next album"
 msgstr ""
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1930
 msgid "Skip track"
 msgstr ""
 
@@ -5515,7 +5542,7 @@ msgstr "곡 정보"
 msgid "Song Metadata"
 msgstr ""
 
-#: ui/mainwindow.cpp:306
+#: ui/mainwindow.cpp:307
 msgid "Song info"
 msgstr "곡 정보"
 
@@ -5610,7 +5637,7 @@ msgstr ""
 msgid "Stop after every track"
 msgstr ""
 
-#: ui/mainwindow.cpp:720 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "이 트랙 이후 중지하기"
 
@@ -5833,7 +5860,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr ""
 
-#: ui/mainwindow.cpp:2865
+#: ui/mainwindow.cpp:2870
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5879,7 +5906,7 @@ msgid ""
 "continue?"
 msgstr "파일들이 장치로 부터 삭제될 것 입니다. 계속 진행 하시겠습니까?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2596 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -5984,7 +6011,7 @@ msgstr "예쁜 OSD 토글"
 msgid "Toggle fullscreen"
 msgstr "전체화면 토글"
 
-#: ui/mainwindow.cpp:1913
+#: ui/mainwindow.cpp:1918
 msgid "Toggle queue status"
 msgstr "대기열 상황 토글"
 
@@ -6160,11 +6187,11 @@ msgstr ""
 msgid "Unset cover"
 msgstr "표지 지정해제"
 
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1928
 msgid "Unskip selected tracks"
 msgstr ""
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1926
 msgid "Unskip track"
 msgstr ""
 
@@ -6212,6 +6239,7 @@ msgid "Usage"
 msgstr "사용"
 
 #: ../bin/src/ui_lastfmsettingspage.h:135
+#: ../bin/src/ui_listenbrainzsettingspage.h:132
 msgid "Use Album Artist tag when available"
 msgstr ""
 
@@ -6289,6 +6317,14 @@ msgstr "사용 됨"
 
 #: ui/settingsdialog.cpp:138
 msgid "User interface"
+msgstr ""
+
+#: internet/listenbrainz/listenbrainzservice.cpp:82
+msgid "User token cannot be empty."
+msgstr ""
+
+#: ../bin/src/ui_listenbrainzsettingspage.h:127
+msgid "User token:"
 msgstr ""
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
@@ -6530,7 +6566,7 @@ msgid ""
 "well?"
 msgstr ""
 
-#: ui/mainwindow.cpp:2872
+#: ui/mainwindow.cpp:2877
 msgid "Would you like to run a full rescan right now?"
 msgstr "지금 전부 다시 검색해도 좋습니까?"
 
