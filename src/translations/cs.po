@@ -580,7 +580,7 @@ msgid ""
 "<p>Tokens start with %, for example: %artist %album %title </p>\n"
 "\n"
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
-msgstr "<p>Symboly začínají %, například: %artist %album %title </p>\n\n<p>Pokud obklopíte části textu obsahující symbol složenými závorkami, tato část bude skryta, je-li symbol prázdný.</p>"
+msgstr "<p>Známky začínají %, například: %artist %album %title </p>\n\n<p>Pokud obklopíte části textu obsahující známku složenými závorkami, tato část bude skryta, je-li známka prázdná.</p>"
 
 #: ../bin/src/ui_networkremotesettingspage.h:334
 msgid "A client can connect only, if the correct code was entered."
@@ -1754,7 +1754,7 @@ msgid ""
 "Copy your user token from your <a "
 "href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
 "click Login."
-msgstr ""
+msgstr "Zkopírujte svoji uživatelskou známku (token) z <a href=\"https://listenbrainz.org/settings/\">nastavení ListenBrainz</a> a klepněte na Přihlásit se."
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1803,7 +1803,7 @@ msgstr "Nepodařilo se otevřít seznam skladeb %1"
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
-msgstr ""
+msgstr "Nepodařilo se ověřit uživatelskou známku služby ListenBrainz."
 
 #: airplay/airplaysession.cpp:619
 #, qt-format
@@ -3267,7 +3267,7 @@ msgstr "Úvodní skladby"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:107
 msgid "Invalid ListenBrainz token."
-msgstr ""
+msgstr "Neplatná uživatelská známka ListenBrainz."
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3470,11 +3470,11 @@ msgstr "Poslechněte si dále"
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:126
 msgid "ListenBrainz"
-msgstr ""
+msgstr "ListenBrainz"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:309
 msgid "ListenBrainz token is invalid or unauthorized."
-msgstr ""
+msgstr "Známka ListenBrainz je neplatná nebo neautorizovaná."
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -6315,11 +6315,11 @@ msgstr "Uživatelské rozhraní"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:82
 msgid "User token cannot be empty."
-msgstr ""
+msgstr "Uživatelská známka nesmí být prázdná."
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:127
 msgid "User token:"
-msgstr ""
+msgstr "Uživatelská známka (token):"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124
