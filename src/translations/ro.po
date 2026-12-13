@@ -508,6 +508,10 @@ msgstr "128k MP3"
 msgid "192,000Hz"
 msgstr "192,000Hz"
 
+#: analyzers/glanalyzer.cpp:36
+msgid "3D Bars (Amarok)"
+msgstr "Bare 3D (Amarok)"
+
 #: ../bin/src/ui_appearancesettingspage.h:346
 msgid "40%"
 msgstr "40%"
@@ -1275,6 +1279,10 @@ msgstr "Corp"
 msgid "Boom analyzer"
 msgstr "Analizor Boom"
 
+#: analyzers/glanalyzer3.cpp:35
+msgid "Bouncing Balls (Amarok)"
+msgstr "Bile care sar (Amarok)"
+
 #: ../bin/src/ui_boxsettingspage.h:96
 msgid "Box"
 msgstr "Box"
@@ -1755,7 +1763,7 @@ msgid ""
 "Copy your user token from your <a "
 "href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
 "click Login."
-msgstr ""
+msgstr "Copiază tokenul de utilizator din <a href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> și apasă butonul «Login»."
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1804,7 +1812,7 @@ msgstr "Nu s-a putut deschide lista de redare %1"
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
-msgstr ""
+msgstr "Nu s-a putut valida tokenul de utilizator ListenBrainz."
 
 #: airplay/airplaysession.cpp:619
 #, qt-format
@@ -2907,7 +2915,7 @@ msgstr "Formular"
 msgid "Format"
 msgstr "Format"
 
-#: analyzers/analyzercontainer.cpp:52
+#: analyzers/analyzercontainer.cpp:55
 #: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Rată de cadre"
@@ -3093,7 +3101,7 @@ msgstr "Ascunde bara de instrumente pentru filtrarea listelor de redare"
 msgid "High"
 msgstr "Înaltă"
 
-#: analyzers/analyzercontainer.cpp:68
+#: analyzers/analyzercontainer.cpp:71
 #: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
@@ -3268,7 +3276,7 @@ msgstr "Piese introductive"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:107
 msgid "Invalid ListenBrainz token."
-msgstr ""
+msgstr "Tokenul ListenBrainz nu este valid."
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3471,11 +3479,11 @@ msgstr "Ascultă pe"
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:126
 msgid "ListenBrainz"
-msgstr ""
+msgstr "ListenBrainz"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:309
 msgid "ListenBrainz token is invalid or unauthorized."
-msgstr ""
+msgstr "Tokenul ListenBrainz este nevalid sau neautorizat."
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -3602,7 +3610,7 @@ msgstr "Îmi place"
 msgid "Love (Last.fm scrobbling)"
 msgstr "Îmi place (scrobbling Last.fm)"
 
-#: analyzers/analyzercontainer.cpp:66
+#: analyzers/analyzercontainer.cpp:69
 #: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
@@ -3723,7 +3731,7 @@ msgstr "Rata de biți maximă"
 msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Numărul maxim de procese-copil pentru gestionarea etichetelor (necesită repornirea)"
 
-#: analyzers/analyzercontainer.cpp:67
+#: analyzers/analyzercontainer.cpp:70
 #: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
@@ -3946,7 +3954,7 @@ msgstr "Săptămâna viitoare"
 msgid "No Plex Media Servers were found on your account."
 msgstr "Nu s-au găsit servere Plex Media în contul dumneavoastră."
 
-#: analyzers/analyzercontainer.cpp:83
+#: analyzers/analyzercontainer.cpp:89
 msgid "No analyzer"
 msgstr "Fără analizor"
 
@@ -5714,7 +5722,7 @@ msgstr "Nu s-a găsit niciun element adecvat"
 msgid "Summary"
 msgstr "Sumar"
 
-#: analyzers/analyzercontainer.cpp:69
+#: analyzers/analyzercontainer.cpp:72
 #: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
@@ -5723,6 +5731,10 @@ msgstr "Foarte înaltă (%1 fps)"
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
 msgstr "Formate acceptate"
+
+#: analyzers/glanalyzer2.cpp:34
+msgid "Swirls (Amarok)"
+msgstr "Vârtejuri (Amarok)"
 
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
@@ -6242,7 +6254,7 @@ msgstr "Utilizează eticheta Artist album dacă este disponibilă"
 msgid "Use Gnome's shortcut keys"
 msgstr "Utilizați scurtăturile de tastatură Gnome"
 
-#: analyzers/analyzercontainer.cpp:90
+#: analyzers/analyzercontainer.cpp:96
 msgid "Use Psychedelic Colors"
 msgstr "Folosește culori psihedelice"
 
@@ -6316,11 +6328,11 @@ msgstr "Interfața cu utilizatorul"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:82
 msgid "User token cannot be empty."
-msgstr ""
+msgstr "Tokenul utilizatorului nu poate fi gol."
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:127
 msgid "User token:"
-msgstr ""
+msgstr "Tokenul utilizatorului:"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124

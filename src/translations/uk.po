@@ -496,6 +496,10 @@ msgstr "128k MP3"
 msgid "192,000Hz"
 msgstr "192000 Гц"
 
+#: analyzers/glanalyzer.cpp:36
+msgid "3D Bars (Amarok)"
+msgstr "Просторові смужки (Amarok)"
+
 #: ../bin/src/ui_appearancesettingspage.h:346
 msgid "40%"
 msgstr "40%"
@@ -1263,6 +1267,10 @@ msgstr "Текст"
 msgid "Boom analyzer"
 msgstr "Плаваючий аналізатор"
 
+#: analyzers/glanalyzer3.cpp:35
+msgid "Bouncing Balls (Amarok)"
+msgstr "М'ячики-стрибунці (Amarok)"
+
 #: ../bin/src/ui_boxsettingspage.h:96
 msgid "Box"
 msgstr "Box"
@@ -1743,7 +1751,7 @@ msgid ""
 "Copy your user token from your <a "
 "href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
 "click Login."
-msgstr ""
+msgstr "Скопіюйте ваш жетон користувача з шваших <a href=\"https://listenbrainz.org/settings/\">параметрів ListenBrainz</a> і натисніть «Увійти»."
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1792,7 +1800,7 @@ msgstr "Не вдалося відкрити список відтворення
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
-msgstr ""
+msgstr "Не вдалося перевірити жетон користувача ListenBrainz."
 
 #: airplay/airplaysession.cpp:619
 #, qt-format
@@ -2895,7 +2903,7 @@ msgstr "Форма"
 msgid "Format"
 msgstr "Формат"
 
-#: analyzers/analyzercontainer.cpp:52
+#: analyzers/analyzercontainer.cpp:55
 #: visualisations/visualisationcontainer.cpp:113
 msgid "Framerate"
 msgstr "Частота кадрів"
@@ -3081,7 +3089,7 @@ msgstr "Приховати панель фільтрування списку"
 msgid "High"
 msgstr "Високий"
 
-#: analyzers/analyzercontainer.cpp:68
+#: analyzers/analyzercontainer.cpp:71
 #: visualisations/visualisationcontainer.cpp:119
 #, qt-format
 msgid "High (%1 fps)"
@@ -3256,7 +3264,7 @@ msgstr "Вступні композиції"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:107
 msgid "Invalid ListenBrainz token."
-msgstr ""
+msgstr "Некоректний жетон ListenBrainz."
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3459,11 +3467,11 @@ msgstr "Слухати"
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:126
 msgid "ListenBrainz"
-msgstr ""
+msgstr "ListenBrainz"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:309
 msgid "ListenBrainz token is invalid or unauthorized."
-msgstr ""
+msgstr "Жетон ListenBrainz є некоректним або нечинним."
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -3590,7 +3598,7 @@ msgstr "Додати до улюблених"
 msgid "Love (Last.fm scrobbling)"
 msgstr "Уподобати (скроблінг Last.fm)"
 
-#: analyzers/analyzercontainer.cpp:66
+#: analyzers/analyzercontainer.cpp:69
 #: visualisations/visualisationcontainer.cpp:115
 #, qt-format
 msgid "Low (%1 fps)"
@@ -3711,7 +3719,7 @@ msgstr "Найбільша бітова швидкість"
 msgid "Maximum number of child processes for tag handling (requires restart)"
 msgstr "Максимальна кількість дочірніх процесів для обробки міток (потребує перезапуску)"
 
-#: analyzers/analyzercontainer.cpp:67
+#: analyzers/analyzercontainer.cpp:70
 #: visualisations/visualisationcontainer.cpp:117
 #, qt-format
 msgid "Medium (%1 fps)"
@@ -3934,7 +3942,7 @@ msgstr "Наступний тиждень"
 msgid "No Plex Media Servers were found on your account."
 msgstr "На вашому обліковому записі не знайдено жодного мультимедійного сервера Plex."
 
-#: analyzers/analyzercontainer.cpp:83
+#: analyzers/analyzercontainer.cpp:89
 msgid "No analyzer"
 msgstr "Без аналізатора"
 
@@ -5702,7 +5710,7 @@ msgstr "Не знайдено відповідного елемента"
 msgid "Summary"
 msgstr "Зведення"
 
-#: analyzers/analyzercontainer.cpp:69
+#: analyzers/analyzercontainer.cpp:72
 #: visualisations/visualisationcontainer.cpp:121
 #, qt-format
 msgid "Super high (%1 fps)"
@@ -5711,6 +5719,10 @@ msgstr "Найвища  (%1 к/с)"
 #: ../bin/src/ui_deviceproperties.h:373
 msgid "Supported formats"
 msgstr "Підтримувані формати"
+
+#: analyzers/glanalyzer2.cpp:34
+msgid "Swirls (Amarok)"
+msgstr "Спіралі (Amarok)"
 
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
@@ -6230,7 +6242,7 @@ msgstr "Використовувати мітку виконавця альбо�
 msgid "Use Gnome's shortcut keys"
 msgstr "Використовувати комбінації клавіш Gnome"
 
-#: analyzers/analyzercontainer.cpp:90
+#: analyzers/analyzercontainer.cpp:96
 msgid "Use Psychedelic Colors"
 msgstr "Психоделічні кольори"
 
@@ -6304,11 +6316,11 @@ msgstr "Інтерфейс користувача"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:82
 msgid "User token cannot be empty."
-msgstr ""
+msgstr "Жетон користувача не може бути порожнім."
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:127
 msgid "User token:"
-msgstr ""
+msgstr "Жетон користувача:"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124
