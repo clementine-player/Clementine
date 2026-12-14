@@ -548,6 +548,7 @@ jobs:
       - build_jammy_64
       - build_noble_64
       - build_resolute_64
+      - build_stonking_64
       - build_mac
       - build_mingw
       - sign_installer_mingw
@@ -3041,6 +3042,196 @@ jobs:
           path: /ccache
           key: ccache-${{ github.job }}-${{ runner.arch }}-${{ github.sha }}
 
+  build_stonking_64:
+    name: ${{ matrix.name }}
+    needs:
+      - lint
+      - test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Build Ubuntu Stonking 64-bit deb
+            runner: ubuntu-24.04
+            artifact: release_stonking_64
+          - name: Build Ubuntu Stonking arm64 deb
+            runner: ubuntu-24.04-arm
+            artifact: release_stonking_arm64
+    runs-on: ${{ matrix.runner }}
+    container:
+      image: ubuntu:stonking
+    env:
+      CCACHE_DIR: /ccache
+      # Absolute paths reach the hash through -I flags, the generated
+      # sources and the preprocessor's line markers, so without this a
+      # build at a different path misses everything.
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_MAXSIZE: 250M
+      # A fresh checkout stamps every file with the current time, which
+      # ccache's direct mode would otherwise treat as too new to trust.
+      CCACHE_SLOPPINESS: include_file_mtime,include_file_ctime
+      # Picked up by every cmake run in the job, including the ones
+      # dpkg-buildpackage and rpmbuild start themselves.
+      CMAKE_C_COMPILER_LAUNCHER: ccache
+      CMAKE_CXX_COMPILER_LAUNCHER: ccache
+      # As in build_bookworm_64.
+      DEBUG_SYMBOLS: *debug_symbols
+    steps:
+      - name: Install dependencies
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          # QCA is unused by CMakeLists.txt (dead dependency). liblastfm and
+          # libmygpo-qt: see the note in push_translations above.
+          packages="
+            ccache
+            cmake
+            dpkg-dev
+            debhelper
+            fakeroot
+            g++
+            gettext
+            git
+            libasound2-dev
+            libboost-dev
+            libboost-serialization-dev
+            libcdio-cdda2
+            libcdio-dev
+            libcurl4-openssl-dev
+            libchromaprint-dev
+            libcrypto++-dev
+            libdbus-1-dev
+            libfftw3-dev
+            libgl1-mesa-dev
+            libglew-dev
+            libglx-dev
+            libgpod-dev
+            libgstreamer-plugins-base1.0-dev
+            libgstreamer1.0-dev
+            libmtp-dev
+            libplist-dev
+            libprotobuf-dev
+            libpulse-dev
+            qt6-5compat-dev
+            libqt6opengl6-dev
+            libsparsehash-dev
+            libsqlite3-dev
+            libqt6sql6-sqlite
+            libtag1-dev
+            libusbmuxd-dev
+            libx11-dev
+            libxcb1-dev
+            protobuf-compiler
+            qt6-base-dev
+            qt6-base-private-dev
+            qt6-l10n-tools
+            qt6-tools-dev
+            qt6-tools-dev-tools
+            ssh
+            zlib1g-dev
+            zstd
+          "
+          # The archives sometimes rotate a package out between the index
+          # apt-get update fetched and the download of the .deb itself,
+          # which fails the whole step with a 404. Refreshing the index
+          # and trying again picks up the replacement.
+          for attempt in 1 2 3; do
+            if apt-get update && apt-get install -y $packages; then
+              exit 0
+            fi
+            echo "apt-get failed (attempt ${attempt} of 3)"
+            sleep $((attempt * 20))
+          done
+          exit 1
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: git hackery
+        run: git config --global --add safe.directory ${GITHUB_WORKSPACE}
+      # Cache entries are immutable, so the key carries the commit and the
+      # prefix restores the newest earlier one: master's, the only runs
+      # that save one.
+      - name: Restore ccache
+        uses: actions/cache/restore@v6.1.0
+        with:
+          path: /ccache
+          key: ccache-${{ github.job }}-${{ runner.arch }}-${{ github.sha }}
+          restore-keys: ccache-${{ github.job }}-${{ runner.arch }}-
+      # ccache's counters live in the cache directory and would otherwise
+      # come back with the restored cache, reporting this build's hit rate
+      # added to every earlier one's.
+      - name: Reset ccache statistics
+        run: ccache --zero-stats
+      # Crash reporting, as in build_bookworm_64.
+      - *deb_sentry_restore
+      - *deb_sentry_build
+      - *deb_sentry_save
+      - name: cmake
+        working-directory: bin
+        run: >
+          cmake ..
+          -DWITH_DEBIAN=ON
+          -DDEB_DIST=stonking
+          -DENABLE_SENTRY=ON
+          -Dsentry_DIR=/opt/sentry-native/lib/cmake/sentry
+          "-DSENTRY_DSN=$SENTRY_DSN"
+          ${{ env.DEBUG_SYMBOLS == 'true' && '-DCMAKE_C_FLAGS=-g1 -DCMAKE_CXX_FLAGS=-g1' || '' }}
+      - *deb_sentry_check
+      - name: make
+        working-directory: bin
+        run : make -j2 deb
+      # See the bookworm job for why this installs and runs the .deb rather
+      # than the build tree, and what the headless setup is for.
+      - name: Install built package
+        working-directory: bin
+        run: apt-get install -y ./clementine_*.deb
+
+      - name: Set up headless playback
+        run: |
+          printf 'pcm.!default { type null }\nctl.!default { type null }\n' \
+            > /etc/asound.conf
+
+      - name: Smoke test - local playback
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: clementine --play-and-exit 30 tests/data/beep.mp3
+      - name: Smoke test - HTTPS playback
+        timeout-minutes: 5
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: >
+          clementine --play-and-exit 30
+          https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
+
+      - *deb_crash_test
+
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ${{ matrix.artifact }}
+          path: bin/clementine_*.deb
+      # Debug symbols for Sentry, as in build_bookworm_64.
+      - *deb_symbols_setup_uv
+      - *deb_symbols_check
+      - *deb_symbols_artifact
+      - *deb_symbols_upload
+      - name: ccache statistics
+        if: always()
+        # Tolerant: if the job failed before the packages were installed,
+        # this should not add a second failure on top.
+        run: ccache --show-stats || true
+      # Saved even when the build failed: the objects compiled before it
+      # broke are still worth keeping for the next attempt. Only for pushes
+      # to master: see the Test job.
+      - name: Save ccache
+        if: >
+          always() && github.event_name == 'push'
+          && github.ref == 'refs/heads/master'
+        uses: actions/cache/save@v6.1.0
+        with:
+          path: /ccache
+          key: ccache-${{ github.job }}-${{ runner.arch }}-${{ github.sha }}
+
   build_mac:
     name: Build Mac DMG
     needs:
@@ -3676,6 +3867,7 @@ jobs:
       - build_jammy_64
       - build_noble_64
       - build_resolute_64
+      - build_stonking_64
       - build_fedora_44
       - build_fedora_45
       - build_mac
