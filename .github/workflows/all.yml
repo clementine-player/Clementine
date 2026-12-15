@@ -3140,7 +3140,7 @@ jobs:
         uses: google-github-actions/setup-gcloud@v3.0.1
       - name: Set up Ruby
         if: steps.signing.outputs.enabled == 'true'
-        uses: ruby/setup-ruby@v1.346.0
+        uses: ruby/setup-ruby@v1.348.0
         with:
           # Pinned (rather than relying on whatever the runner image ships)
           # so it always matches the Ruby that generated Gemfile.lock.

@@ -15,7 +15,7 @@ workflows:
         - 'google-github-actions/auth@v3.0.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'msys2/setup-msys2@v2.34.0'
-        - 'ruby/setup-ruby@v1.346.0'
+        - 'ruby/setup-ruby@v1.348.0'
         - 'signpath/github-action-submit-signing-request@v3.2'
         - 'softprops/action-gh-release@v3.0.5'
         - 'supplypike/setup-bin@v5'
@@ -24,7 +24,7 @@ workflows:
         - 'actions/create-github-app-token@v3.4.0'
         - 'actions/download-artifact@v8.0.2'
         - 'actions/upload-artifact@v7.0.2'
-        - 'anthropics/claude-code-action@v1.0.293'
+        - 'anthropics/claude-code-action@v1.0.296'
     '.github/workflows/mac-update.yml':
         - 'actions/checkout@v7.0.1'
         - 'astral-sh/setup-uv@v10.4.2'
@@ -63,9 +63,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'anthropics/claude-code-action@v1.0.293':
-        ref: 'v1.0.293'
-        commit: 'sha1-79726e053e92242dd7646f03bbe761ca2a2a6aa6'
+    'anthropics/claude-code-action@v1.0.296':
+        ref: 'v1.0.296'
+        commit: 'sha1-d305b0f28abc435c6c13fb5a49abec683fbfc74f'
         owner_id: 76263028
         repo_id: 986421638
         uses:
@@ -95,9 +95,9 @@ dependencies:
         commit: 'sha1-0c5077e51419868618aeaa5fe8019c62421857d6'
         owner_id: 108928776
         repo_id: 512644635
-    'ruby/setup-ruby@v1.346.0':
-        ref: 'v1.346.0'
-        commit: 'sha1-13841a643d859a0b8166ebb0211afbf488121be4'
+    'ruby/setup-ruby@v1.348.0':
+        ref: 'v1.348.0'
+        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
         owner_id: 210414
         repo_id: 231208785
     'signpath/github-action-submit-signing-request@v3.2':
