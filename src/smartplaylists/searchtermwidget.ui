@@ -166,11 +166,7 @@
               <number>0</number>
              </property>
              <item>
-              <widget class="QTimeEdit" name="value_time">
-               <property name="displayFormat">
-                <string notr="true">mm:ss</string>
-               </property>
-              </widget>
+              <widget class="DurationSpinBox" name="value_time"/>
              </item>
             </layout>
            </widget>
@@ -338,6 +334,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>DurationSpinBox</class>
+   <extends>QSpinBox</extends>
+   <header>widgets/durationspinbox.h</header>
+  </customwidget>
   <customwidget>
    <class>RatingWidget</class>
    <extends>QWidget</extends>
