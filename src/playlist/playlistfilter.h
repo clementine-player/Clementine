@@ -40,10 +40,14 @@ class PlaylistFilter : public QSortFilterProxyModel {
   // public so Playlist::NextVirtualIndex and friends can get at it
   bool filterAcceptsRow(int source_row, const QModelIndex& source_parent) const;
 
+  // Sets the search typed in the playlist's filter box, such as
+  // "artist:foo bar", and filters the playlist with it.
+  void SetFilterText(const QString& text);
+  const QString& filter_text() const { return filter_text_; }
+
  private:
-  // Mutable because they're modified from filterAcceptsRow() const
-  mutable QScopedPointer<FilterTree> filter_tree_;
-  mutable uint query_hash_;
+  QString filter_text_;
+  QScopedPointer<FilterTree> filter_tree_;
 
   QMap<QString, int> column_names_;
   QSet<int> numerical_columns_;

@@ -22,9 +22,7 @@
 #include "playlistfilterparser.h"
 
 PlaylistFilter::PlaylistFilter(QObject* parent)
-    : QSortFilterProxyModel(parent),
-      filter_tree_(new NopFilter),
-      query_hash_(0) {
+    : QSortFilterProxyModel(parent), filter_tree_(new NopFilter) {
   setDynamicSortFilter(true);
 
   column_names_["title"] = Playlist::Column_Title;
@@ -64,17 +62,23 @@ void PlaylistFilter::sort(int column, Qt::SortOrder order) {
 
 bool PlaylistFilter::filterAcceptsRow(int row,
                                       const QModelIndex& parent) const {
-  QString filter = filterRegularExpression().pattern();
-
-  uint hash = qHash(filter);
-  if (hash != query_hash_) {
-    // Parse the query
-    FilterParser p(filter, column_names_, numerical_columns_);
-    filter_tree_.reset(p.parse());
-
-    query_hash_ = hash;
-  }
-
-  // Test the row
   return filter_tree_->accept(row, parent, sourceModel());
+}
+
+void PlaylistFilter::SetFilterText(const QString& text) {
+  if (text == filter_text_) return;
+
+  // The text is kept here rather than in QSortFilterProxyModel's filter
+  // regular expression, because setFilterFixedString() escapes it.
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+  beginFilterChange();
+#endif
+  filter_text_ = text;
+  FilterParser parser(text, column_names_, numerical_columns_);
+  filter_tree_.reset(parser.parse());
+#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
+  endFilterChange(QSortFilterProxyModel::Direction::Rows);
+#else
+  invalidateRowsFilter();
+#endif
 }
