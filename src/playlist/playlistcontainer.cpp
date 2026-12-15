@@ -34,6 +34,7 @@
 #include "core/logging.h"
 #include "core/player.h"
 #include "core/timeconstants.h"
+#include "playlistfilter.h"
 #include "playlistmanager.h"
 #include "playlistparsers/playlistparser.h"
 #include "ui/iconloader.h"
@@ -212,7 +213,7 @@ void PlaylistContainer::SetViewModel(Playlist* playlist) {
   emit ViewSelectionModelChanged();
 
   // Update filter
-  ui_->filter->setText(playlist->proxy()->filterRegularExpression().pattern());
+  ui_->filter->setText(playlist->filter()->filter_text());
 
   // Update the no matches label
   connect(playlist_->proxy(), SIGNAL(modelReset()),
@@ -384,7 +385,7 @@ void PlaylistContainer::MaybeUpdateFilter() {
 }
 
 void PlaylistContainer::UpdateFilter() {
-  manager_->current()->proxy()->setFilterFixedString(ui_->filter->text());
+  manager_->current()->filter()->SetFilterText(ui_->filter->text());
   ui_->playlist->JumpToCurrentlyPlayingTrack();
 
   UpdateNoMatchesLabel();

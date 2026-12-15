@@ -183,6 +183,8 @@ class Playlist : public QAbstractListModel {
 
   // Accessors
   QSortFilterProxyModel* proxy() const;
+  // The same model as proxy(), for setting the filter box's search.
+  PlaylistFilter* filter() const { return proxy_; }
   Queue* queue() const { return queue_; }
 
   int id() const { return id_; }

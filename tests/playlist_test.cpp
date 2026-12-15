@@ -25,6 +25,7 @@
 #include "library/libraryplaylistitem.h"
 #include "mock_playlistitem.h"
 #include "mock_settingsprovider.h"
+#include "playlist/playlistfilter.h"
 #include "playlist/queue.h"
 #include "test_utils.h"
 
@@ -591,6 +592,40 @@ TEST_F(PlaylistTest, QueueHasNoIndexesPastItsEnd) {
   EXPECT_TRUE(queue->index(0, 0).isValid());
   EXPECT_FALSE(queue->index(1, 0).isValid());
   EXPECT_FALSE(queue->index(-1, 0).isValid());
+}
+
+// The filter box's text is given to the filter parser as typed (issue #7802).
+// Qt 6's setFilterFixedString() escapes it, which broke spaces, quotes,
+// hyphens and column:value searches.
+TEST_F(PlaylistTest, FilterTextWithSpecialCharacters) {
+  playlist_.InsertItems(PlaylistItemList()
+                        << MakeMockItemP("Foo Bar", "Someone")
+                        << MakeMockItemP("Foo", "Other")
+                        << MakeMockItemP("Bar", "Baz"));
+  PlaylistFilter* filter = playlist_.filter();
+  ASSERT_EQ(3, filter->rowCount());
+
+  filter->SetFilterText("foo");
+  EXPECT_EQ(2, filter->rowCount());
+
+  filter->SetFilterText("foo ");
+  EXPECT_EQ(2, filter->rowCount());
+
+  filter->SetFilterText("foo bar");
+  EXPECT_EQ(1, filter->rowCount());
+
+  filter->SetFilterText("\"foo bar\"");
+  EXPECT_EQ(1, filter->rowCount());
+
+  filter->SetFilterText("foo -bar");
+  EXPECT_EQ(1, filter->rowCount());
+
+  filter->SetFilterText("artist:other");
+  EXPECT_EQ(1, filter->rowCount());
+  EXPECT_EQ("artist:other", filter->filter_text());
+
+  filter->SetFilterText("");
+  EXPECT_EQ(3, filter->rowCount());
 }
 
 }  // namespace
