@@ -143,10 +143,13 @@ QT_PLUGINS = [
     # Qt6 moved TLS support out of QtNetwork and into a plugin. Without one
     # bundled, every HTTPS request (cover art, Last.fm, podcasts, internet
     # radio) silently fails with "No functional TLS backend was found".
-    # libqsecuretransportbackend uses macOS's native Security framework, so
-    # unlike libqopensslbackend it needs no separate OpenSSL dylibs bundled
-    # alongside it.
-    'tls/libqsecuretransportbackend.dylib',
+    # OpenSSL's, for TLS 1.3 and post-quantum key exchange (X25519MLKEM768),
+    # which Secure Transport has neither of. Homebrew's QtCore and QtNetwork
+    # link OpenSSL already, so its dylibs are bundled anyway. It's the only
+    # backend bundled, with no Secure Transport fallback: if it goes
+    # missing, the build fails here, rather than HTTPS quietly dropping to
+    # TLS 1.2.
+    'tls/libqopensslbackend.dylib',
 ]
 QT_PLUGINS_SEARCH_PATH = ['/target/plugins']
 for _prefix in HOMEBREW_PREFIXES:
