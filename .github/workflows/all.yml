@@ -1476,6 +1476,8 @@ jobs:
             mingw-w64-clang-x86_64-gst-plugins-bad
             mingw-w64-clang-x86_64-gst-plugins-ugly
             mingw-w64-clang-x86_64-gst-libav
+            mingw-w64-clang-x86_64-glib-networking
+            mingw-w64-clang-x86_64-openssl
             mingw-w64-clang-x86_64-gtest
 
       # These aren't confirmed to exist as MSYS2 clang64 packages (libmtp in
@@ -1671,17 +1673,29 @@ jobs:
              /clang64/share/qt6/plugins/imageformats/qjpeg.dll \
              /clang64/share/qt6/plugins/imageformats/qsvg.dll \
              imageformats/
-          # Qt6 moved TLS support out of QtNetwork and into a plugin.
-          # qschannelbackend uses Windows' native Secure Channel, so unlike
-          # the qopensslbackend alternative it needs no separate OpenSSL DLLs
-          # bundled alongside it.
-          cp /clang64/share/qt6/plugins/tls/qschannelbackend.dll tls/
+          # Qt6 moved TLS support out of QtNetwork and into a plugin. Ship
+          # only the OpenSSL one: Windows' own Secure Channel needs Windows 11
+          # for TLS 1.3, and leaves post-quantum key exchange off unless an
+          # administrator turns it on, while OpenSSL offers TLS 1.3 and
+          # X25519MLKEM768 on every Windows version. It reads the trusted
+          # roots from Windows' certificate store. There's no fallback, so
+          # a missing plugin fails this copy rather than quietly costing
+          # TLS 1.3.
+          cp /clang64/share/qt6/plugins/tls/qopensslbackend.dll tls/
+          # The plugin loads libssl and libcrypto at run time, so ntldd below
+          # can't see that it needs them.
+          cp -v /clang64/bin/libssl-*.dll /clang64/bin/libcrypto-*.dll .
 
+      # GStreamer's HTTPS goes through GIO's TLS backend. MSYS2 builds both
+      # of glib-networking's: GnuTLS has no post-quantum key exchange there,
+      # OpenSSL offers X25519MLKEM768. GIO picks GnuTLS when it finds both,
+      # so only the OpenSSL one is shipped. It trusts what Windows' ROOT
+      # certificate store trusts.
       - name: Copy GIO modules
         working-directory: dist/windows
         run: |
           mkdir -p gio-modules
-          cp /clang64/lib/gio/modules/libgiognutls.dll gio-modules/ || true
+          cp /clang64/lib/gio/modules/libgioopenssl.dll gio-modules/
 
       - name: Copy GStreamer plugins
         working-directory: dist/windows
