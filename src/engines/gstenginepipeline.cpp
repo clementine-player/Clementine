@@ -1531,7 +1531,9 @@ void GstEnginePipeline::StartFader(qint64 duration_nanosec,
 }
 
 void GstEnginePipeline::FaderTimelineFinished() {
-  fader_.reset();
+  // The fader is still emitting finished(), and uses itself after the slots
+  // return, so it can't be deleted here.
+  fader_.release()->deleteLater();
 
   // Wait a little while longer before emitting the finished signal (and
   // probably destroying the pipeline) to account for delays in the audio
