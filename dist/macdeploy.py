@@ -171,6 +171,10 @@ if os.environ.get('CLEMENTINE_PATCHED_QT_PLUGINS'):
 GIO_MODULES_SEARCH_PATH = ['/target/lib/gio/modules'] + [
     os.path.join(prefix, 'lib/gio/modules') for prefix in HOMEBREW_PREFIXES
 ]
+# glib-networking's OpenSSL TLS module, built by
+# dist/macos/build_gio_openssl.sh, since Homebrew builds only the GnuTLS one.
+if os.environ.get('CLEMENTINE_GIO_OPENSSL_MODULE'):
+  GIO_MODULES_SEARCH_PATH.insert(0, os.environ['CLEMENTINE_GIO_OPENSSL_MODULE'])
 
 INSTALL_NAME_TOOL_APPLE = 'install_name_tool'
 INSTALL_NAME_TOOL_CROSS = 'x86_64-apple-darwin-%s' % INSTALL_NAME_TOOL_APPLE
@@ -746,7 +750,11 @@ def main():
     FixPlugin(FindGstreamerPlugin(plugin), 'gstreamer')
 
   FixPlugin(FindGstreamerPlugin('gst-plugin-scanner'), '.')
-  FixPlugin(FindGioModule('libgiognutls.so'), 'gio-modules')
+  # GStreamer's HTTPS goes through GIO's TLS backend. OpenSSL's, unlike
+  # Homebrew's GnuTLS, offers post-quantum key exchange (X25519MLKEM768), and
+  # it uses the libssl the Qt TLS backend does. Only one is bundled: GIO
+  # would pick GnuTLS if both were there.
+  FixPlugin(FindGioModule('libgioopenssl.so'), 'gio-modules')
 
   # libgstsoup.dylib doesn't declare libsoup as a normal LC_LOAD_DYLIB
   # dependency - it dlopen()s "libsoup-3.0.0.dylib"/"libsoup-2.4.1.dylib" by

@@ -19,6 +19,10 @@ brew 'gtk-doc'
 brew 'intltool'
 brew 'libmtp'
 brew 'libplist'
+# glib-networking's OpenSSL module is built with these
+# (dist/macos/build_gio_openssl.sh).
+brew 'meson'
+brew 'ninja'
 brew 'pkgconfig'
 brew 'protobuf'
 brew 'protobuf-c'
