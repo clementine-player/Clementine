@@ -27,3 +27,14 @@ The PSK is the bytes 0x00..0x1f, identity `clementine`.
 - `ios/`: Swift package whose tests are Network.framework and URLSession clients. Run on a
   simulator with `xcodebuild test -scheme TLSProbe-Package -destination 'platform=iOS Simulator,...'`;
   set `TLSPROBE_HOST` (passed as `TEST_RUNNER_TLSPROBE_HOST`) for a server elsewhere.
+
+## Media over TLS 1.3 PSK
+
+Checks that downloads and streaming work over the pairing-secret PSK the way the remotes would
+do them. `qt/pskproxy LISTEN UPSTREAM` is a Qt PSK server (as Clementine would be) in front of
+`media/rangeserver.py DIR PORT` (plain HTTP with Range), serving `media/make-media.sh DIR`'s
+tones in Ogg Opus, MP3 and AAC.
+
+- iOS: `MediaProbeTests` (HTTP/1.1 on an NWConnection with the PSK; URLProtocol for URLSession
+  downloads, AVAssetResourceLoaderDelegate for AVPlayer). Env: `TLSPROBE_MEDIA_PORT` (8700),
+  `TLSPROBE_MEDIA_DIR` (the files, to compare downloads with).
