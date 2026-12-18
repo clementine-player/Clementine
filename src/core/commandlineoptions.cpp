@@ -90,6 +90,7 @@ CommandlineOptions::CommandlineOptions(int argc, char** argv)
       toggle_pretty_osd_(false),
       play_and_exit_timeout_secs_(-1),
       media_sync_(false),
+      remote_encryption_(false),
       crash_(false),
       log_levels_(logging::kDefaultLogLevels) {
 #ifdef Q_OS_DARWIN
@@ -160,6 +161,10 @@ bool CommandlineOptions::Parse() {
       // Undocumented while it's being built: let remotes keep songs on the
       // phone to play offline. Left out of kHelpText.
       {"media-sync", no_argument, 0, MediaSync},
+      // Undocumented while it's being built: take TLS with pre-shared keys
+      // from remotes, and pair them. See docs/remote-protocol.md. Left out of
+      // kHelpText.
+      {"remote-encryption", no_argument, 0, RemoteEncryption},
       // Undocumented: crash on purpose once the main window is up, to test
       // crash reporting - see CrashReporting::CrashForTesting().
       {"crash", no_argument, 0, Crash},
@@ -341,6 +346,10 @@ bool CommandlineOptions::Parse() {
 
       case MediaSync:
         media_sync_ = true;
+        break;
+
+      case RemoteEncryption:
+        remote_encryption_ = true;
         break;
 
       case Crash:

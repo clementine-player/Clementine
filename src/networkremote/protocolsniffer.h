@@ -29,13 +29,18 @@ class ProtocolSniffer {
     Remote,
     // HTTP/1.x.
     Http,
+    // A TLS record: the ClientHello of TLS on the remote's port. See
+    // docs/remote-protocol.md.
+    Tls,
   };
 
   // The remote protocol starts with a big-endian length that RemoteClient
   // rejects above 128 MiB, so its first byte is 0x00-0x08. Every HTTP method
-  // starts with an upper-case letter. The ranges don't overlap.
+  // starts with an upper-case letter, and a TLS handshake record with 0x16.
+  // None of them overlap.
   static Protocol Classify(unsigned char first_byte) {
     if (first_byte <= 0x08) return Remote;
+    if (first_byte == 0x16) return Tls;
     if (first_byte >= 'A' && first_byte <= 'Z') return Http;
     return Unknown;
   }

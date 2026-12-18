@@ -75,6 +75,7 @@ OutgoingDataCreator::OutgoingDataCreator(Application* app)
       allow_downloads_(false),
       streaming_enabled_(false),
       sync_enabled_(false),
+      encryption_enabled_(false),
       lyrics_fetcher_(nullptr) {
   connect(keep_alive_timer_, SIGNAL(timeout()), this, SLOT(SendKeepAlive()));
   connect(track_position_timer_, SIGNAL(timeout()), this,
@@ -183,8 +184,14 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
     info->add_features(cpb::remote::SERVER_FEATURE_RENDERING);
   }
   info->set_server_id(NetworkRemoteServerId().toStdString());
-  if (sync_enabled_) {
+  // With encryption on, media sync is only for paired remotes.
+  RemoteClient* client = FindClient(client_id);
+  if (sync_enabled_ &&
+      (!encryption_enabled_ || (client && !client->device_id().isEmpty()))) {
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC);
+  }
+  if (encryption_enabled_) {
+    info->add_features(cpb::remote::SERVER_FEATURE_TLS_PSK);
   }
   SendDataToClient(client_id, &msg);
 }

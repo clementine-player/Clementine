@@ -42,6 +42,7 @@ class OutgoingDataCreator : public QObject {
   }
   void SetStreamingEnabled(bool enabled) { streaming_enabled_ = enabled; }
   void SetSyncEnabled(bool enabled) { sync_enabled_ = enabled; }
+  void SetEncryptionEnabled(bool enabled) { encryption_enabled_ = enabled; }
   void SendDataToClients(cpb::remote::Message* msg);
   static void CreateSong(const Song& song, const QImage& art, const int index,
                          cpb::remote::SongMetadata* song_metadata);
@@ -112,6 +113,7 @@ class OutgoingDataCreator : public QObject {
   bool allow_downloads_;
   bool streaming_enabled_;
   bool sync_enabled_;
+  bool encryption_enabled_;
 
   LyricsFetcher* lyrics_fetcher_;
   QHash<int, int> lyrics_requests_;

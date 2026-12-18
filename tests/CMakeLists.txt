@@ -141,6 +141,15 @@ add_test_file(gstelementdeleter_test.cpp false)
 add_test_file(gstenginepipeline_test.cpp false)
 add_test_file(internetbrowser_test.cpp false)
 add_test_file(networkremote_test.cpp false)
+add_test_file(remotepairing_test.cpp false)
+# The phones' side of the TLS handshake, which Qt can't play: its TLS 1.3
+# client only offers PSKs for resumption. Without OpenSSL's headers the TLS
+# tests are left out.
+find_package(OpenSSL 1.1.1 COMPONENTS SSL)
+if (OPENSSL_FOUND)
+  target_compile_definitions(remotepairing_test PRIVATE HAVE_OPENSSL_TEST_CLIENT)
+  target_link_libraries(remotepairing_test OpenSSL::SSL)
+endif (OPENSSL_FOUND)
 add_test_file(remotesmartplaylists_test.cpp false)
 add_test_file(remotestreaming_test.cpp false)
 add_test_file(mediasync_test.cpp false)

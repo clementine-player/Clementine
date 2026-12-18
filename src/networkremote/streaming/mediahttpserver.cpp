@@ -57,6 +57,8 @@ void ArmSocketTimeout(QTcpSocket* socket, int msec) {
   timer->start();
 }
 const char* kHandledProperty = "clementine_http_handled";
+// Set on a connection that is TLS from a paired remote.
+const char* kPairedProperty = "clementine_http_paired";
 
 }  // namespace
 
@@ -166,7 +168,7 @@ bool MediaHttpServer::AtResponseLimit() const {
          kMaxResponses;
 }
 
-void MediaHttpServer::HandleConnection(QTcpSocket* socket) {
+void MediaHttpServer::HandleConnection(QTcpSocket* socket, bool paired) {
   if (CountPendingRequests() >= kMaxPendingRequests) {
     qLog(Warning) << "Too many incomplete media requests; dropping one from"
                   << socket->peerAddress().toString();
@@ -176,6 +178,7 @@ void MediaHttpServer::HandleConnection(QTcpSocket* socket) {
   }
 
   socket->setParent(this);
+  socket->setProperty(kPairedProperty, paired);
   connect(socket, SIGNAL(readyRead()), SLOT(ReadyRead()));
   connect(socket, SIGNAL(disconnected()), socket, SLOT(deleteLater()));
 
@@ -318,6 +321,11 @@ void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
   }
   if (!found) {
     WriteError(socket, 404, "Not Found");
+    return;
+  }
+  if (found->table == sync_items_.get() && sync_needs_pairing_ &&
+      !socket->property(kPairedProperty).toBool()) {
+    WriteError(socket, 403, "Forbidden");
     return;
   }
 

@@ -25,6 +25,7 @@
 #include <QNetworkInterface>
 #include <QNetworkProxy>
 #include <QSettings>
+#include <QSslSocket>
 #include <QTcpServer>
 #include <QThread>
 #include <QTimer>
@@ -45,11 +46,14 @@
 #include "networkremote/incomingdataparser.h"
 #include "networkremote/internetbrowser.h"
 #include "networkremote/outgoingdatacreator.h"
+#include "networkremote/pairing/remotepairing.h"
+#include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
 #include "networkremote/remotesmartplaylists.h"
 #include "networkremote/streaming/mediahttpserver.h"
 #include "networkremote/streaming/rendererregistry.h"
 #include "networkremote/sync/mediasync.h"
+#include "networkremote/sync/serverid.h"
 #include "networkremote/sync/syncsourceid.h"
 #include "networkremote/zeroconf.h"
 #include "playlist/playlist.h"
@@ -73,6 +77,12 @@ const char* kSniffedProperty = "clementine_sniffed";
 // Set on a connection that isn't from the local network when only those are
 // allowed. It's told why once it's said which protocol it speaks.
 const char* kRefusedProperty = "clementine_refused";
+// Set on a TLS connection once its inner protocol has been told.
+const char* kDecryptedSniffedProperty = "clementine_decrypted_sniffed";
+
+// Where the paired remotes are kept: with the rest of the settings, so that
+// resetting them unpairs the phones as it gives Clementine a new server id.
+const char* kPairingSettingsGroup = "NetworkRemotePairing";
 
 // Non-public ranges that aren't a local network by themselves. Tailscale
 // gives its devices addresses from carrier-grade NAT space, so a listen
@@ -89,6 +99,9 @@ QString sRemoteName;
 
 // From --media-sync.
 bool sMediaSyncEnabled = false;
+
+// From --remote-encryption.
+bool sEncryptionEnabled = false;
 
 bool InSharedSubnet(const QHostAddress& address) {
   for (const char* subnet : kSharedSubnets) {
@@ -534,6 +547,8 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
       internet_browser_(nullptr),
       smart_playlists_(nullptr),
       media_sync_(nullptr),
+      encryption_(false),
+      only_paired_remotes_(false),
       allow_streaming_(false),
       app_(app),
       auth_limiter_(new AuthAttemptLimiter) {
@@ -577,6 +592,13 @@ void NetworkRemote::ReadSettings() {
     s.setValue("listen_networks", listen_networks_);
   }
   allow_streaming_ = s.value("allow_streaming", false).toBool();
+  if (!s.contains("only_paired_remotes")) {
+    // New installs only take paired phones. One that had the network remote
+    // set up before keeps taking its phones as it did, until the user says
+    // otherwise. Saved, so turning the remote on later doesn't change it.
+    s.setValue("only_paired_remotes", !s.contains("use_remote"));
+  }
+  only_paired_remotes_ = s.value("only_paired_remotes").toBool();
 
   s.endGroup();
 }
@@ -594,6 +616,12 @@ void NetworkRemote::SetMediaSyncEnabled(bool enabled) {
 }
 
 bool NetworkRemote::MediaSyncEnabled() { return sMediaSyncEnabled; }
+
+void NetworkRemote::SetEncryptionEnabled(bool enabled) {
+  sEncryptionEnabled = enabled;
+}
+
+bool NetworkRemote::EncryptionEnabled() { return sEncryptionEnabled; }
 
 QList<QHostAddress> NetworkRemote::ListenAddresses(
     bool all, const QStringList& networks, const QList<QHostAddress>& present) {
@@ -955,12 +983,25 @@ void NetworkRemote::StartServer() {
 
   qLog(Info) << "Starting network remote";
 
+  encryption_ = EncryptionEnabled() && remotetls::Available();
+  if (EncryptionEnabled() && !encryption_) {
+    qLog(Warning) << "Remote encryption needs a TLS backend with TLS 1.3 and "
+                     "pre-shared keys, which this Qt doesn't have";
+  }
+  if (encryption_ && !pairing_) {
+    pairing_.reset(
+        new RemotePairing(kPairingSettingsGroup, NetworkRemoteServerId()));
+    pairing_->Load();
+  }
+  outgoing_data_creator_->SetEncryptionEnabled(encryption_);
+
   // Cast devices and the like fetch media over HTTP on the same port.
   if (renderer_registry_) {
     media_http_server_.reset(new MediaHttpServer(
         renderer_registry_->items(), renderer_registry_->event_callbacks()));
     if (media_sync_) media_http_server_->SetSyncItems(media_sync_->items());
     media_http_server_->SetSleepInhibitor(app_->sleep_inhibitor());
+    media_http_server_->SetSyncNeedsPairing(encryption_);
   }
   // Remotes can sync once there's somewhere to download from.
   outgoing_data_creator_->SetSyncEnabled(media_sync_ && media_http_server_);
@@ -1014,7 +1055,10 @@ bool NetworkRemote::Bind() {
   for (const QHostAddress& address : wanted) {
     if (bound.contains(address)) continue;
 
-    std::unique_ptr<QTcpServer> server(new QTcpServer);
+    // TLS starts on a socket that's already been read from, which only a
+    // QSslSocket from the start can do.
+    std::unique_ptr<QTcpServer> server(encryption_ ? new remotetls::SslTcpServer
+                                                   : new QTcpServer);
     server->setProxy(QNetworkProxy::NoProxy);
     connect(server.get(), SIGNAL(newConnection()), this,
             SLOT(AcceptConnection()));
@@ -1285,41 +1329,28 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
     return;
   }
 
+  const bool clear =
+      protocol == ProtocolSniffer::Remote || protocol == ProtocolSniffer::Http;
+  if (clear && encryption_ && only_paired_remotes_) {
+    Refuse(socket, protocol, cpb::remote::Not_Authenticated);
+    return;
+  }
+
   switch (protocol) {
-    case ProtocolSniffer::Remote: {
-      // Evict the oldest unauthenticated client before rejecting new peers so
-      // idle unauthenticated sockets cannot starve real remotes.
-      if (clients_.size() >= kMaxRemoteClients) {
-        for (int i = 0; i < clients_.size(); ++i) {
-          if (!clients_[i]->is_authenticated()) {
-            RemoteClient* evicted = clients_.takeAt(i);
-            // Disconnect signals first so DisconnectClient() cannot re-enter
-            // OnClientDisconnected() on an already-removed client.
-            evicted->disconnect(this);
-            evicted->DisconnectClient(cpb::remote::Not_Authenticated);
-            evicted->FlushBeforeDelete(50);
-            emit ClientDisconnected(evicted->id());
-            evicted->deleteLater();
-            break;
-          }
-        }
-      }
-      if (clients_.size() >= kMaxRemoteClients) {
-        qLog(Warning) << "Max remote client limit reached; closing"
-                      << socket->peerAddress().toString();
-        break;
-      }
-      CreateRemoteClient(socket);
-      // The first message is already waiting, and readyRead won't be emitted
-      // again for it.
-      QMetaObject::invokeMethod(clients_.last(), "IncomingData",
-                                Qt::QueuedConnection);
+    case ProtocolSniffer::Remote:
+      AcceptRemote(socket, remotekeys::Identity());
       return;
-    }
 
     case ProtocolSniffer::Http:
       if (media_http_server_) {
         media_http_server_->HandleConnection(socket);
+        return;
+      }
+      break;
+
+    case ProtocolSniffer::Tls:
+      if (encryption_) {
+        StartTls(socket);
         return;
       }
       break;
@@ -1334,8 +1365,119 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
   socket->deleteLater();
 }
 
+void NetworkRemote::StartTls(QTcpSocket* socket) {
+  QSslSocket* ssl = qobject_cast<QSslSocket*>(socket);
+  if (!ssl || !pairing_) {
+    socket->abort();
+    socket->deleteLater();
+    return;
+  }
+
+  // The handshake and the first message inside it get as long as a clear
+  // connection's first byte does.
+  QTimer::singleShot(kFirstByteTimeoutMsec, ssl, [ssl]() {
+    if (ssl->property(kDecryptedSniffedProperty).toBool()) return;
+    qLog(Debug) << "Dropping a TLS connection that didn't get going from"
+                << ssl->peerAddress().toString();
+    ssl->abort();
+    ssl->deleteLater();
+  });
+  connect(ssl, &QSslSocket::encrypted, this, [this, ssl]() {
+    connect(ssl, &QSslSocket::readyRead, this,
+            [this, ssl]() { SniffDecrypted(ssl); });
+    if (ssl->bytesAvailable() > 0) SniffDecrypted(ssl);
+  });
+  remotetls::StartServerHandshake(ssl, pairing_.get());
+}
+
+void NetworkRemote::SniffDecrypted(QSslSocket* socket) {
+  char first_byte = 0;
+  if (socket->property(kDecryptedSniffedProperty).toBool() ||
+      socket->peek(&first_byte, 1) != 1) {
+    return;
+  }
+  socket->setProperty(kDecryptedSniffedProperty, true);
+  disconnect(socket, &QSslSocket::readyRead, this, nullptr);
+  disconnect(socket, &QSslSocket::encrypted, this, nullptr);
+
+  const remotekeys::Identity link = remotetls::Identity(socket);
+  switch (ProtocolSniffer::Classify(static_cast<unsigned char>(first_byte))) {
+    case ProtocolSniffer::Remote:
+      AcceptRemote(socket, link);
+      return;
+
+    case ProtocolSniffer::Http:
+      // Media is for paired remotes, which fetch it with their own key.
+      if (media_http_server_ && link.kind == remotekeys::KeyKind::Device &&
+          !link.removed) {
+        media_http_server_->HandleConnection(socket, true);
+        return;
+      }
+      break;
+
+    case ProtocolSniffer::Tls:
+    case ProtocolSniffer::Unknown:
+      break;
+  }
+
+  qLog(Debug) << "Closing a TLS connection with an unexpected protocol from"
+              << socket->peerAddress().toString();
+  socket->abort();
+  socket->deleteLater();
+}
+
+void NetworkRemote::AcceptRemote(QTcpSocket* socket,
+                                 const remotekeys::Identity& link) {
+  // Evict the oldest unauthenticated client before rejecting new peers so
+  // idle unauthenticated sockets cannot starve real remotes.
+  if (clients_.size() >= kMaxRemoteClients) {
+    for (int i = 0; i < clients_.size(); ++i) {
+      if (!clients_[i]->is_authenticated()) {
+        RemoteClient* evicted = clients_.takeAt(i);
+        // Disconnect signals first so DisconnectClient() cannot re-enter
+        // OnClientDisconnected() on an already-removed client.
+        evicted->disconnect(this);
+        evicted->DisconnectClient(cpb::remote::Not_Authenticated);
+        evicted->FlushBeforeDelete(50);
+        emit ClientDisconnected(evicted->id());
+        evicted->deleteLater();
+        break;
+      }
+    }
+  }
+  if (clients_.size() >= kMaxRemoteClients) {
+    qLog(Warning) << "Max remote client limit reached; closing"
+                  << socket->peerAddress().toString();
+    socket->abort();
+    socket->deleteLater();
+    return;
+  }
+  CreateRemoteClient(socket, link);
+  // The first message is already waiting, and readyRead won't be emitted
+  // again for it.
+  QMetaObject::invokeMethod(clients_.last(), "IncomingData",
+                            Qt::QueuedConnection);
+}
+
+void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
+  if (!pairing_ || !pairing_->Forget(device_id)) return;
+  QMetaObject::invokeMethod(this, [this, device_id]() {
+    for (RemoteClient* client : clients_) {
+      if (client->device_id() == device_id) {
+        client->DisconnectClient(cpb::remote::Device_Forgotten);
+      }
+    }
+  });
+}
+
 void NetworkRemote::RefuseNotLocal(QTcpSocket* socket,
                                    ProtocolSniffer::Protocol protocol) {
+  Refuse(socket, protocol, cpb::remote::Not_Local_Network);
+}
+
+void NetworkRemote::Refuse(QTcpSocket* socket,
+                           ProtocolSniffer::Protocol protocol,
+                           cpb::remote::ReasonDisconnect reason) {
   // Closing with unread data makes the kernel reset the connection, which can
   // throw away the reply before the client reads it.
   socket->readAll();
@@ -1349,7 +1491,7 @@ void NetworkRemote::RefuseNotLocal(QTcpSocket* socket,
 
   switch (protocol) {
     case ProtocolSniffer::Remote:
-      socket->write(DisconnectMessage(cpb::remote::Not_Local_Network));
+      socket->write(DisconnectMessage(reason));
       socket->disconnectFromHost();
       return;
 
@@ -1357,6 +1499,7 @@ void NetworkRemote::RefuseNotLocal(QTcpSocket* socket,
       MediaHttpServer::WriteError(socket, 403, "Forbidden");
       return;
 
+    case ProtocolSniffer::Tls:
     case ProtocolSniffer::Unknown:
       socket->abort();
       return;
@@ -1423,12 +1566,13 @@ bool NetworkRemote::LocalClientsCanReach(const QHostAddress& address) {
   return IpIsPrivate(address) || InSharedSubnet(address);
 }
 
-void NetworkRemote::CreateRemoteClient(QTcpSocket* client_socket) {
+void NetworkRemote::CreateRemoteClient(QTcpSocket* client_socket,
+                                       const remotekeys::Identity& link) {
   if (client_socket) {
     breadcrumbs::Add(breadcrumbs::Category::kRemote, "Remote connected");
     // Add the client to the list
-    RemoteClient* client =
-        new RemoteClient(app_, client_socket, auth_limiter_.get());
+    RemoteClient* client = new RemoteClient(
+        app_, client_socket, auth_limiter_.get(), link, pairing_.get());
     clients_.push_back(client);
     if (bridge_) PostTo(bridge_.data(), &RemoteBridge::SetHasClients, true);
 

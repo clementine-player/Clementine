@@ -16,6 +16,7 @@
 #include "core/song.h"
 #include "engines/enginebase.h"
 #include "globalsearch/searchprovider.h"
+#include "networkremote/pairing/remotekeys.h"
 #include "networkremote/protocolsniffer.h"
 #include "playlist/playlistsequence.h"
 #include "remotecontrolmessages.pb.h"
@@ -29,7 +30,9 @@ class RemoteSmartPlaylists;
 class MediaSync;
 class MediaHttpServer;
 class OutgoingDataCreator;
+class RemotePairing;
 class RendererRegistry;
+class QSslSocket;
 class QTcpServer;
 class QTcpSocket;
 class QTimer;
@@ -182,6 +185,19 @@ class NetworkRemote : public QObject {
   static void SetMediaSyncEnabled(bool enabled);
   static bool MediaSyncEnabled();
 
+  // Forgets a paired remote, and disconnects it if it's connected. Any
+  // thread.
+  void ForgetPairedRemote(const QString& device_id);
+
+  // The paired remotes and the pairing code, while encryption is enabled and
+  // the server has started; otherwise null.
+  RemotePairing* pairing() const { return pairing_.get(); }
+
+  // Whether remotes can connect with TLS and pair (from --remote-encryption).
+  // Off while it's being built. Set before the server starts.
+  static void SetEncryptionEnabled(bool enabled);
+  static bool EncryptionEnabled();
+
   // A DISCONNECT message giving |reason|, framed as on the wire.
   static QByteArray DisconnectMessage(cpb::remote::ReasonDisconnect reason);
 
@@ -246,6 +262,14 @@ class NetworkRemote : public QObject {
   // Lives on this thread with the sockets.
   std::unique_ptr<MediaHttpServer> media_http_server_;
 
+  // With --remote-encryption, once the server first starts.
+  std::unique_ptr<RemotePairing> pairing_;
+  // Whether this server takes TLS: --remote-encryption, with a TLS backend
+  // that can do it.
+  bool encryption_;
+  // Refuse connections in the clear.
+  bool only_paired_remotes_;
+
   quint16 port_;
   bool use_remote_;
   bool only_non_public_ip_;
@@ -278,7 +302,19 @@ class NetworkRemote : public QObject {
   // Tells a client that isn't on the local network why it's refused, in the
   // |protocol| it speaks, then closes the connection.
   void RefuseNotLocal(QTcpSocket* socket, ProtocolSniffer::Protocol protocol);
-  void CreateRemoteClient(QTcpSocket* client_socket);
+  // Tells a client why it's refused, in the |protocol| it speaks, then
+  // closes the connection.
+  void Refuse(QTcpSocket* socket, ProtocolSniffer::Protocol protocol,
+              cpb::remote::ReasonDisconnect reason);
+  // Starts TLS on a connection whose first byte is a TLS record. Once it's
+  // set up, the first decrypted byte tells the protocol inside.
+  void StartTls(QTcpSocket* socket);
+  void SniffDecrypted(QSslSocket* socket);
+  // Hands |socket| to a new RemoteClient, which connected with the key
+  // |link| names, or in the clear.
+  void AcceptRemote(QTcpSocket* socket, const remotekeys::Identity& link);
+  void CreateRemoteClient(QTcpSocket* client_socket,
+                          const remotekeys::Identity& link);
 };
 
 #endif  // NETWORKREMOTE_H

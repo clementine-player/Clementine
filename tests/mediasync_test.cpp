@@ -804,7 +804,7 @@ class SyncDownloadTest : public MediaSyncTest {
     ASSERT_TRUE(server_.listen(QHostAddress::LocalHost));
     QObject::connect(&server_, &QTcpServer::newConnection, [this]() {
       while (QTcpSocket* socket = server_.nextPendingConnection()) {
-        http_.HandleConnection(socket);
+        http_.HandleConnection(socket, paired_);
       }
     });
 
@@ -843,6 +843,8 @@ class SyncDownloadTest : public MediaSyncTest {
   QTemporaryDir dir_;
   MediaHttpServer http_{std::make_shared<StreamItemTable>()};
   QTcpServer server_;
+  // Whether connections come as TLS from a paired remote.
+  bool paired_ = false;
   cpb::remote::SyncItem item_;
 };
 
@@ -889,6 +891,18 @@ TEST_F(SyncDownloadTest, OnlyTheRemoteItWasGivenToCanDownload) {
   const cpb::remote::SyncItem elsewhere =
       Manifest(SyncSourceId::ForSong(Find("Debaser").id()), 2).items(0);
   EXPECT_TRUE(Get(elsewhere.url()).startsWith("HTTP/1.1 403"));
+}
+
+TEST_F(SyncDownloadTest, WithEncryptionOnlyPairedRemotesCanDownload) {
+  http_.SetSyncNeedsPairing(true);
+  EXPECT_TRUE(Get(item_.url()).startsWith("HTTP/1.1 403"));
+  ASSERT_TRUE(item_.has_art());
+  EXPECT_TRUE(Get(item_.art().url()).startsWith("HTTP/1.1 403"));
+
+  paired_ = true;
+  const QByteArray response = Get(item_.url());
+  EXPECT_TRUE(response.startsWith("HTTP/1.1 200 OK\r\n")) << response.data();
+  EXPECT_EQ(kContents, Body(response));
 }
 
 TEST_F(SyncDownloadTest, DownloadsTheCover) {
