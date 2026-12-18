@@ -304,6 +304,108 @@ When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="pairing_container">
+     <property name="title">
+      <string>Paired devices</string>
+     </property>
+     <layout class="QVBoxLayout" name="pairing_layout">
+      <item>
+       <layout class="QHBoxLayout" name="pair_phone_layout">
+        <item>
+         <widget class="QLabel" name="pairing_qr">
+          <property name="alignment">
+           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="pairing_text_layout">
+          <item>
+           <widget class="QLabel" name="pairing_help">
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="pairing_code">
+            <property name="textInteractionFlags">
+             <set>Qt::TextSelectableByMouse</set>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="pairing_code_buttons">
+            <item>
+             <widget class="QPushButton" name="new_pairing_code"/>
+            </item>
+            <item>
+             <widget class="QLabel" name="pairing_hosts">
+              <property name="wordWrap">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="pairing_text_spacer">
+            <property name="orientation">
+             <enum>Qt::Vertical</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QListWidget" name="paired_phones">
+        <property name="maximumSize">
+         <size>
+          <width>16777215</width>
+          <height>120</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QHBoxLayout" name="paired_phones_buttons">
+        <item>
+         <widget class="QPushButton" name="forget_phone">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="paired_phones_buttons_spacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="only_paired_remotes"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupBox">
      <property name="title">
       <string>Download Clementine Remote for Android</string>

@@ -25,6 +25,8 @@
 #include "settingspage.h"
 
 class QListWidgetItem;
+class QTimer;
+class RemotePairing;
 class Ui_NetworkRemoteSettingsPage;
 
 class NetworkRemoteSettingsPage : public SettingsPage {
@@ -39,11 +41,15 @@ class NetworkRemoteSettingsPage : public SettingsPage {
 
  protected:
   bool eventFilter(QObject* object, QEvent* event);
+  void showEvent(QShowEvent* event);
+  void hideEvent(QHideEvent* event);
 
  private slots:
   void Options();
   void AddNetwork();
   void RemoveNetwork();
+  void NewPairingCode();
+  void ForgetPhone();
 
  private:
   // Fills the listen network list with the networks this computer is on,
@@ -60,9 +66,21 @@ class NetworkRemoteSettingsPage : public SettingsPage {
   void UpdateListenWarning();
   void UpdateRemoveButton();
 
+  // The paired phones and the pairing code, while remote encryption is on
+  // and the server has started; otherwise null.
+  RemotePairing* pairing() const;
+  // Shows the current pairing code and paired phones. The code changes when
+  // a phone pairs with it or it runs out, and phones pair from elsewhere, so
+  // this runs on a timer while the page is shown.
+  void UpdatePairing();
+
   static const char* kPlayStoreUrl;
 
   Ui_NetworkRemoteSettingsPage* ui_;
+  QTimer* pairing_timer_;
+  // What UpdatePairing last showed, so it only redraws on a change.
+  QString shown_link_;
+  QStringList shown_phones_;
 };
 
 #endif  // NETWORKREMOTESETTINGSPAGE_H

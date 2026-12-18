@@ -22,9 +22,12 @@
 #include <QFile>
 #include <QHostInfo>
 #include <QInputDialog>
+#include <QLocale>
+#include <QMessageBox>
 #include <QNetworkInterface>
 #include <QSettings>
 #include <QStyle>
+#include <QTimer>
 #include <QUrl>
 #include <algorithm>
 
@@ -35,6 +38,10 @@
 #include "core/application.h"
 #include "networkremote/networkremote.h"
 #include "networkremote/networkremotehelper.h"
+#include "networkremote/pairing/pairinglink.h"
+#include "networkremote/pairing/remotepairing.h"
+#include "networkremote/pairing/remotetls.h"
+#include "remotecontrolmessages.pb.h"
 #include "transcoder/transcoder.h"
 #include "transcoder/transcoderoptionsdialog.h"
 #include "ui/iconloader.h"
@@ -51,7 +58,9 @@ static bool ComparePresetsByName(const TranscoderPreset& left,
 }
 
 NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
-    : SettingsPage(dialog), ui_(new Ui_NetworkRemoteSettingsPage) {
+    : SettingsPage(dialog),
+      ui_(new Ui_NetworkRemoteSettingsPage),
+      pairing_timer_(new QTimer(this)) {
   ui_->setupUi(this);
   setWindowIcon(IconLoader::Load("ipodtouchicon", IconLoader::Base));
 
@@ -100,6 +109,49 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
           &NetworkRemoteSettingsPage::UpdateListenWarning);
 
   ui_->play_store->installEventFilter(this);
+
+  // Pairing, behind --remote-encryption while it's being built.
+  const bool pairing_offered =
+      NetworkRemote::EncryptionEnabled() && remotetls::Available();
+  ui_->pairing_container->setVisible(pairing_offered);
+  ui_->pairing_container->setEnabled(false);
+  connect(ui_->use_remote, &QCheckBox::toggled, ui_->pairing_container,
+          &QWidget::setEnabled);
+  ui_->pairing_help->setText(
+      // TRANSLATORS: On the Network Remote settings page, beside a QR code and
+      // eight words. Clementine Remote is the app on the phone or tablet. The
+      // words are the pairing code, which works once, for 10 minutes.
+      tr("Scan this code with the device's camera, or type these words in "
+         "Clementine Remote."));
+  QFont code_font = ui_->pairing_code->font();
+  code_font.setPointSizeF(code_font.pointSizeF() * 1.4);
+  ui_->pairing_code->setFont(code_font);
+  // TRANSLATORS: A button beside the pairing code, which replaces it with a
+  // new one.
+  ui_->new_pairing_code->setText(tr("New code"));
+  // TRANSLATORS: A button under the list of paired devices, which removes the
+  // selected one. It has to pair again to connect.
+  ui_->forget_phone->setText(tr("Forget"));
+  ui_->only_paired_remotes->setText(
+      // TRANSLATORS: A setting on the Network Remote settings page.
+      tr("Only allow paired devices"));
+  ui_->only_paired_remotes->setToolTip(
+      // TRANSLATORS: The tooltip of "Only allow paired devices".
+      tr("Devices that haven't paired, and older versions of Clementine "
+         "Remote, are refused while this is on."));
+  // Pairing replaces the auth code, so it's no longer offered. One that was
+  // set before keeps working for devices that haven't paired.
+  ui_->use_auth_code->setVisible(!pairing_offered);
+  ui_->auth_code->setVisible(!pairing_offered);
+  connect(ui_->new_pairing_code, SIGNAL(clicked()), SLOT(NewPairingCode()));
+  connect(ui_->forget_phone, SIGNAL(clicked()), SLOT(ForgetPhone()));
+  connect(ui_->paired_phones, &QListWidget::currentItemChanged, this,
+          [this](QListWidgetItem* current) {
+            ui_->forget_phone->setEnabled(current != nullptr);
+          });
+  pairing_timer_->setInterval(1000);
+  connect(pairing_timer_, &QTimer::timeout, this,
+          &NetworkRemoteSettingsPage::UpdatePairing);
 
   // Get presets
   QList<TranscoderPreset> presets = Transcoder::GetAllPresets();
@@ -156,6 +208,11 @@ void NetworkRemoteSettingsPage::Load() {
       s.value("auth_code", QRandomGenerator::global()->bounded(100000))
           .toInt());
 #endif
+
+  // NetworkRemote saves the default: on for new installs.
+  ui_->only_paired_remotes->setChecked(
+      s.value("only_paired_remotes", !s.contains("use_remote")).toBool());
+  ui_->pairing_container->setEnabled(ui_->use_remote->isChecked());
 
   ui_->allow_downloads->setChecked(s.value("allow_downloads", false).toBool());
   ui_->allow_streaming->setChecked(s.value("allow_streaming", false).toBool());
@@ -434,8 +491,13 @@ void NetworkRemoteSettingsPage::Save() {
     }
   }
   s.setValue("listen_networks", listen_networks);
-  s.setValue("use_auth_code", ui_->use_auth_code->isChecked());
-  s.setValue("auth_code", ui_->auth_code->value());
+  if (!ui_->use_auth_code->isHidden()) {
+    s.setValue("use_auth_code", ui_->use_auth_code->isChecked());
+    s.setValue("auth_code", ui_->auth_code->value());
+  }
+  if (ui_->pairing_container->isVisible()) {
+    s.setValue("only_paired_remotes", ui_->only_paired_remotes->isChecked());
+  }
   s.setValue("allow_downloads", ui_->allow_downloads->isChecked());
   s.setValue("allow_streaming", ui_->allow_streaming->isChecked());
   s.setValue("convert_lossless", ui_->convert_lossless->isChecked());
@@ -469,4 +531,155 @@ void NetworkRemoteSettingsPage::Options() {
   TranscoderOptionsDialog dialog(preset, this);
   dialog.set_settings_postfix(NetworkRemote::kTranscoderSettingPostfix);
   dialog.exec();
+}
+
+void NetworkRemoteSettingsPage::showEvent(QShowEvent* event) {
+  SettingsPage::showEvent(event);
+  if (ui_->pairing_container->isVisible()) {
+    UpdatePairing();
+    pairing_timer_->start();
+  }
+}
+
+void NetworkRemoteSettingsPage::hideEvent(QHideEvent* event) {
+  pairing_timer_->stop();
+  SettingsPage::hideEvent(event);
+}
+
+RemotePairing* NetworkRemoteSettingsPage::pairing() const {
+  NetworkRemote* remote = dialog()->app()->network_remote();
+  return remote ? remote->pairing() : nullptr;
+}
+
+void NetworkRemoteSettingsPage::UpdatePairing() {
+  RemotePairing* pairing = this->pairing();
+  if (!pairing) {
+    // The server isn't running, or hasn't started yet.
+    shown_link_.clear();
+    ui_->pairing_qr->clear();
+    ui_->pairing_code->setText(
+        // TRANSLATORS: Shown instead of the pairing code while the network
+        // remote isn't running.
+        tr("Turn on the network remote control and save to pair a device."));
+    ui_->pairing_hosts->clear();
+    ui_->new_pairing_code->setEnabled(false);
+    return;
+  }
+  ui_->new_pairing_code->setEnabled(true);
+
+  // As the running server has them, which may not be what's on the page yet.
+  QSettings s;
+  s.beginGroup(NetworkRemote::kSettingsGroup);
+  const quint16 port =
+      s.value("port", NetworkRemote::kDefaultServerPort).toUInt();
+  const bool all = s.value("listen_on_all_addresses", true).toBool();
+  const QStringList networks = s.value("listen_networks").toStringList();
+  s.endGroup();
+
+  QList<QHostAddress> present;
+  for (const QNetworkAddressEntry& entry : NetworkRemote::PresentAddresses()) {
+    present << entry.ip();
+  }
+  const QList<QHostAddress> listening =
+      all ? present : NetworkRemote::ListenAddresses(false, networks, present);
+  const QStringList hosts =
+      pairinglink::Hosts(listening, QHostInfo::localHostName());
+
+  const RemotePairing::Offer offer = pairing->PairingOffer();
+  const QString code = offer.code;
+  const QString link =
+      pairinglink::Link(hosts, port, pairing->server_id(), offer.link_secret);
+  if (link != shown_link_) {
+    shown_link_ = link;
+    const int module_size = qMax(2, fontMetrics().height() / 5);
+    ui_->pairing_qr->setPixmap(
+        QPixmap::fromImage(pairinglink::QrCode(link, module_size)));
+    QStringList words = code.split('-');
+    // Two lines of four, as the phones show them.
+    ui_->pairing_code->setText(words.mid(0, 4).join(' ') + "\n" +
+                               words.mid(4).join(' '));
+    ui_->pairing_hosts->setText(
+        // TRANSLATORS: Under the pairing code. %1 is a list of this
+        // computer's addresses, such as "192.168.1.20, zem.local", and %2 the
+        // port number.
+        tr("Addresses in the code: %1, port %2")
+            .arg(QLocale().createSeparatedList(hosts))
+            .arg(port));
+  }
+
+  QStringList phones;
+  for (const RemotePairing::Client& client : pairing->Clients()) {
+    phones << client.device_id;
+  }
+  if (phones == shown_phones_) return;
+  shown_phones_ = phones;
+
+  const QString current =
+      ui_->paired_phones->currentItem()
+          ? ui_->paired_phones->currentItem()->data(Qt::UserRole).toString()
+          : QString();
+  ui_->paired_phones->clear();
+  for (const RemotePairing::Client& client : pairing->Clients()) {
+    QString platform;
+    switch (client.platform) {
+      case cpb::remote::CLIENT_PLATFORM_ANDROID:
+        platform = "Android";
+        break;
+      case cpb::remote::CLIENT_PLATFORM_IOS:
+        platform = "iOS";
+        break;
+      default:
+        break;
+    }
+    const QString paired = QLocale().toString(client.paired_at.toLocalTime(),
+                                              QLocale::ShortFormat);
+    QString text =
+        platform.isEmpty()
+            // TRANSLATORS: A row in the list of paired devices. %1 is the
+            // device's name, and %2 when it paired.
+            ? tr("%1, paired %2").arg(client.name, paired)
+            // TRANSLATORS: A row in the list of paired devices. %1 is the
+            // device's name, %2 Android or iOS, and %3 when it paired.
+            : tr("%1 (%2), paired %3").arg(client.name, platform, paired);
+    QListWidgetItem* item = new QListWidgetItem(text, ui_->paired_phones);
+    item->setData(Qt::UserRole, client.device_id);
+    item->setData(Qt::UserRole + 1, client.name);
+    if (client.device_id == current) ui_->paired_phones->setCurrentItem(item);
+  }
+  if (ui_->paired_phones->count() == 0) {
+    // TRANSLATORS: In the list of paired devices, when there are none.
+    QListWidgetItem* item =
+        new QListWidgetItem(tr("No devices paired yet"), ui_->paired_phones);
+    item->setFlags(Qt::NoItemFlags);
+  }
+  ui_->forget_phone->setEnabled(ui_->paired_phones->currentItem() != nullptr);
+}
+
+void NetworkRemoteSettingsPage::NewPairingCode() {
+  if (RemotePairing* pairing = this->pairing()) {
+    pairing->NewPairingOffer();
+    UpdatePairing();
+  }
+}
+
+void NetworkRemoteSettingsPage::ForgetPhone() {
+  QListWidgetItem* item = ui_->paired_phones->currentItem();
+  if (!item) return;
+  const QString device_id = item->data(Qt::UserRole).toString();
+  if (device_id.isEmpty()) return;
+
+  if (QMessageBox::question(
+          this,
+          // TRANSLATORS: The title of the question asked before forgetting a
+          // paired device.
+          tr("Forget this device?"),
+          // TRANSLATORS: Asked before forgetting a paired device. %1 is its
+          // name.
+          tr("%1 will be disconnected, and has to pair again to connect.")
+              .arg(item->data(Qt::UserRole + 1).toString())) !=
+      QMessageBox::Yes) {
+    return;
+  }
+  dialog()->app()->network_remote()->ForgetPairedRemote(device_id);
+  UpdatePairing();
 }

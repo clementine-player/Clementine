@@ -32,6 +32,7 @@
 #include <thread>
 
 #include "gtest/gtest.h"
+#include "networkremote/pairing/pairinglink.h"
 #include "networkremote/pairing/remotekeys.h"
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/remoteclient.h"
@@ -205,6 +206,61 @@ TEST(RemoteKeysTest, ParsesIdentities) {
         "m1:0b5c2f3e-7a41-4d8e-9c1f-2a6b8d4e0f13", "d1:", "p2", ""}) {
     EXPECT_EQ(KeyKind::Unknown, remotekeys::ParseIdentity(bad).kind) << bad;
   }
+}
+
+TEST(PairingLinkTest, HostsPutLikelyAddressesFirst) {
+  QHostAddress zoned("2001:db8::7");
+  zoned.setScopeId("eth0");
+  const QList<QHostAddress> addresses = {
+      QHostAddress("203.0.113.5"),     QHostAddress("fd00::20"),
+      QHostAddress::LocalHost,         QHostAddress("169.254.3.4"),
+      QHostAddress("fe80::1"),         QHostAddress("::ffff:192.168.1.20"),
+      QHostAddress(QHostAddress::Any), zoned,
+      QHostAddress("100.101.102.103"), QHostAddress("192.168.1.20"),
+  };
+  EXPECT_EQ(QStringList({"192.168.1.20", "100.101.102.103", "203.0.113.5",
+                         "fd00::20", "zem.local"}),
+            pairinglink::Hosts(addresses, "zem"));
+  // Only kMaxAddresses addresses, and a name that's already .local stays.
+  EXPECT_EQ(
+      QStringList(
+          {"10.0.0.1", "10.0.0.2", "10.0.0.3", "10.0.0.4", "zem.local"}),
+      pairinglink::Hosts({QHostAddress("10.0.0.1"), QHostAddress("10.0.0.2"),
+                          QHostAddress("10.0.0.3"), QHostAddress("10.0.0.4"),
+                          QHostAddress("10.0.0.5")},
+                         "zem.local"));
+  EXPECT_EQ(QStringList({"2001:db8::7"}), pairinglink::Hosts({zoned}, ""));
+}
+
+TEST(PairingLinkTest, LinkCarriesEveryHostAndTheSecret) {
+  QByteArray secret;
+  for (int i = 0; i < 32; ++i) secret.append(char(i));
+  EXPECT_EQ(
+      "clementine-remote://pair?v=1&host=192.168.1.20&host=fd00::20"
+      "&host=zem.local&port=5500&id=0b5c2f3e-7a41-4d8e-9c1f-2a6b8d4e0f13"
+      "&secret=AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8",
+      pairinglink::Link({"192.168.1.20", "fd00::20", "zem.local"}, 5500,
+                        kServerId, secret));
+}
+
+TEST(PairingLinkTest, QrCodesHaveAQuietZone) {
+  const QImage image = pairinglink::QrCode(
+      pairinglink::Link({"192.168.1.20", "zem.local"}, 5500, kServerId,
+                        remotekeys::NewLinkSecret()),
+      3);
+  ASSERT_FALSE(image.isNull());
+  EXPECT_EQ(image.width(), image.height());
+  EXPECT_EQ(0, image.width() % 3);
+  // White around the edge, and black at the finder pattern's corner.
+  EXPECT_EQ(qRgb(255, 255, 255), image.pixel(0, 0));
+  EXPECT_EQ(qRgb(255, 255, 255), image.pixel(4 * 3 - 1, 4 * 3 - 1));
+  EXPECT_EQ(qRgb(0, 0, 0), image.pixel(4 * 3, 4 * 3));
+}
+
+TEST(PairingLinkTest, TextTooLongForAQrCodeGivesNoImage) {
+  // Version 40 at medium error correction holds 2331 bytes.
+  EXPECT_FALSE(pairinglink::QrCode(QString(2331, 'a'), 1).isNull());
+  EXPECT_TRUE(pairinglink::QrCode(QString(2332, 'a'), 1).isNull());
 }
 
 class RemotePairingTest : public ::testing::Test {
