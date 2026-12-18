@@ -134,6 +134,14 @@ enum MsgType {
   // Server -> client
   SMART_PLAYLISTS = 410;
   SMART_PLAYLIST_ADD_RESULT = 411;
+
+  // Pairing, behind SERVER_FEATURE_TLS_PSK. Only inside TLS: over a pairing
+  // code it pairs, and over a device identity it re-keys. See
+  // docs/remote-protocol.md.
+  // Client -> server
+  REQUEST_PAIR = 420;
+  // Server -> client
+  PAIRED = 430;
 }
 
 // Valid Engine states
@@ -317,6 +325,8 @@ message ResponseUpdateTrackPosition {
 
 // The connect message containing the authentication code
 message RequestConnect {
+  // Not needed, and ignored, over TLS with a device identity: the key
+  // already says which client this is.
   optional int32 auth_code = 1;
   optional bool send_playlist_songs = 2;
   optional bool downloader = 3;
@@ -340,6 +350,15 @@ enum ReasonDisconnect {
   // Clementine isn't checking its codes for a while: see retry_after_seconds.
   // Older clients read this as Server_Shutdown.
   Too_Many_Wrong_Auth_Codes = 6;
+  // The client sent something other than REQUEST_PAIR over a pairing code or
+  // link, or REQUEST_PAIR in the clear.
+  // Older clients read this as Server_Shutdown.
+  Pairing_Refused = 7;
+  // Someone removed this client from Clementine's paired phones. Only ever
+  // sent inside TLS, over the removed client's own device identity, so the
+  // client can trust it, forget its device secret and say it was removed.
+  // Older clients read this as Server_Shutdown.
+  Device_Forgotten = 8;
 }
 message ResponseDisconnect {
   optional ReasonDisconnect reason_disconnect = 1;
@@ -554,13 +573,19 @@ enum ServerFeature {
   // The server honors RequestInsertUrls.enqueue_next.
   SERVER_FEATURE_ENQUEUE_NEXT = 3;
   // The server answers REQUEST_SYNC_SOURCES and REQUEST_SYNC_MANIFEST, and
-  // serves the files they list.
+  // serves the files they list. Only over TLS with a device identity: see
+  // "Media sync needs a paired phone" in docs/remote-protocol.md.
   SERVER_FEATURE_SYNC = 4;
-  // The server applies plays sent with REPORT_PLAYS.
+  // The server applies plays sent with REPORT_PLAYS. Only over TLS with a
+  // device identity, as SERVER_FEATURE_SYNC.
   SERVER_FEATURE_PLAY_REPORTS = 5;
   // The server answers REQUEST_SMART_PLAYLISTS and
   // REQUEST_SMART_PLAYLIST_ADD.
   SERVER_FEATURE_SMART_PLAYLISTS = 6;
+  // The server takes TLS 1.3 with a pre-shared key on its remote port, and
+  // REQUEST_PAIR inside it. See docs/remote-protocol.md. Once a client has
+  // seen it, it never talks to this server in the clear again.
+  SERVER_FEATURE_TLS_PSK = 7;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1097,9 +1122,42 @@ message ResponseReportPlays {
   optional int32 accepted = 1;
 }
 
+// Pairing. See "Encryption" in docs/remote-protocol.md.
+
+enum ClientPlatform {
+  CLIENT_PLATFORM_UNSPECIFIED = 0;
+  CLIENT_PLATFORM_ANDROID = 1;
+  CLIENT_PLATFORM_IOS = 2;
+}
+
+// The first message over a pairing code or link.
+message RequestPair {
+  // What Clementine calls the phone in its list of paired phones, such as the
+  // device's name.
+  optional string client_name = 1;
+  optional ClientPlatform platform = 2;
+  // Over a pairing code or link: the device id this phone held for the same
+  // server id, if any, so that pairing again replaces its record rather than
+  // adding a second one.
+  optional string replaces_device_id = 3;
+}
+
+// Answers REQUEST_PAIR. The client stores the secret, and connects with it
+// from then on. The connection stays open, and the client goes on with CONNECT as
+// usual.
+message ResponsePaired {
+  // Names this phone's record in Clementine: 22 characters of base64url.
+  optional string device_id = 1;
+  // 32 random bytes, which the phone's PSK identity and device PSK are
+  // derived from. A re-key gives a new one for the same device_id.
+  optional bytes device_secret = 2;
+  // The same as ResponseClementineInfo.server_id.
+  optional string server_id = 3;
+}
+
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 23];
+  optional int32 version = 1 [default = 24];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 
@@ -1170,4 +1228,6 @@ message Message {
   optional ResponseSmartPlaylistAdd response_smart_playlist_add = 81;
   optional RequestSmartPlaylists request_smart_playlists = 82;
   optional ResponseSmartPlaylists response_smart_playlists = 83;
+  optional RequestPair request_pair = 84;
+  optional ResponsePaired response_paired = 85;
 }
