@@ -1,0 +1,85 @@
+# TLS capability probe (tools/tlsprobe): Qt's TLS as a server on each desktop platform, tested
+# with the OpenSSL reference client. Measurement only, on its own branch; not part of CI.
+name: tlsprobe
+on:
+  push:
+    branches: [claude/project-thread-np2crx]
+  workflow_dispatch:
+
+jobs:
+  linux:
+    name: Linux ${{ matrix.image }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "ubuntu:26.04", "ubuntu:26.10", "debian:trixie", "debian:forky", "fedora:44", "fedora:45"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: tools/tlsprobe
+      - name: Make the certificates
+        run: |
+          docker build -t tlsprobe-server tools/tlsprobe
+          mkdir -p "$RUNNER_TEMP/out"
+          docker run --rm -e CERTS_ONLY=1 -v "$RUNNER_TEMP/out:/out" tlsprobe-server
+      - name: Build and start qtlsprobe
+        run: |
+          docker run -d --name qt --network host -v "$PWD/tools/tlsprobe:/p:ro" -v "$RUNNER_TEMP/out/certs:/certs:ro" \
+            ${{ matrix.image }} bash -c '
+              set -e
+              if command -v dnf > /dev/null; then
+                dnf -y -q install qt6-qtbase-devel cmake gcc-c++ make openssl-devel openssl > /dev/null
+                rpm -q qt6-qtbase openssl-libs
+              else
+                apt-get update -qq > /dev/null
+                DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends qt6-base-dev cmake g++ make libssl-dev openssl > /dev/null
+                dpkg -l | grep -E "libqt6network6|libssl3|libssl4" | awk "{print \$2, \$3}"
+              fi
+              cmake -S /p/qt -B /tmp/b -DCMAKE_BUILD_TYPE=Release > /dev/null
+              cmake --build /tmp/b -j4
+              /tmp/b/qtlsprobe /certs > /tmp/q.log 2>&1 &
+              sleep 3600'
+          timeout 900 bash -c 'until docker exec qt test -s /tmp/q.log 2> /dev/null; do sleep 5; if ! docker ps -q -f name=qt | grep -q .; then exit 1; fi; done'
+          sleep 3
+      - name: Reference client against Qt
+        run: docker run --rm --network host -v "$PWD/tools/tlsprobe:/p:ro" --entrypoint bash tlsprobe-server /p/refclient.sh 127.0.0.1 | tee refclient.log
+      - name: Qt's log
+        if: always()
+        run: |
+          docker logs qt 2>&1 | tail -20
+          docker exec qt cat /tmp/q.log | grep QTLSPROBE | tee qtlsprobe.log || true
+
+  windows:
+    name: Windows (MSYS2 CLANG64)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: tools/tlsprobe
+      - uses: msys2/setup-msys2@v2.34.0
+        with:
+          msystem: CLANG64
+          update: true
+          install: >-
+            mingw-w64-clang-x86_64-toolchain
+            mingw-w64-clang-x86_64-cmake
+            mingw-w64-clang-x86_64-ninja
+            mingw-w64-clang-x86_64-qt6-base
+            mingw-w64-clang-x86_64-openssl
+      - name: Build qtlsprobe
+        run: |
+          pacman -Q mingw-w64-clang-x86_64-qt6-base mingw-w64-clang-x86_64-openssl
+          cmake -S tools/tlsprobe/qt -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build
+      - name: Probe
+        run: |
+          OUT="$PWD/out" CERTS_ONLY=1 bash tools/tlsprobe/refserver.sh
+          ./build/qtlsprobe.exe "$PWD/out/certs" > qtlsprobe.log 2>&1 &
+          sleep 5
+          bash tools/tlsprobe/refclient.sh 127.0.0.1 | tee refclient.log
+          sleep 2
+          grep QTLSPROBE qtlsprobe.log || cat qtlsprobe.log

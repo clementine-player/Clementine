@@ -21,9 +21,9 @@ Every probe uses the same ports, one feature each:
 The PSK is the bytes 0x00..0x1f, identity `clementine`.
 
 - `refserver.sh`: reference server, OpenSSL 3.5 or later (`OPENSSL=` to pick one; the
-  Dockerfile uses Ubuntu 26.10's OpenSSL 4). Certificates go in `$OUT/certs`.
+  Dockerfile uses Ubuntu 26.10's OpenSSL 4). Certificates go in `$OUT/certs`; `CERTS_ONLY=1` makes them and exits.
 - `refclient.sh HOST`: reference client for the same cases, to test a server.
 - `qt/`: `qtlsprobe CERT_DIR`, the same ports served by Qt's QSslServer.
 - `ios/`: Swift package whose tests are Network.framework and URLSession clients. Run on a
-  simulator with `xcodebuild test -scheme TLSProbe -destination 'platform=iOS Simulator,...'`;
+  simulator with `xcodebuild test -scheme TLSProbe-Package -destination 'platform=iOS Simulator,...'`;
   set `TLSPROBE_HOST` (passed as `TEST_RUNNER_TLSPROBE_HOST`) for a server elsewhere.

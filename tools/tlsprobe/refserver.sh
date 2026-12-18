@@ -17,6 +17,7 @@ mk mldsa44 -algorithm ML-DSA-44
 mk mldsa65 -algorithm ML-DSA-65
 mk mldsa87 -algorithm ML-DSA-87
 for f in *.crt; do "$OPENSSL" x509 -in $f -noout -text | grep -m1 "Signature Algorithm" | sed "s/^/$f: /"; done
+[ -n "${CERTS_ONLY:-}" ] && exit 0
 PSK=000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
 EXP="-keymatexport EXPORTER-clementine-probe -keymatexportlen 32"
 srv() { # port log-name args...
