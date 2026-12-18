@@ -70,8 +70,12 @@ class Probe : public QObject {
     if (!c.cert.isEmpty()) {
       const QString crt = cert_dir_ + "/" + c.cert + ".crt";
       const QString key = cert_dir_ + "/" + c.cert + ".key";
-      const QList<QSslCertificate> certs = QSslCertificate::fromPath(crt);
+      // fromData rather than fromPath, which found nothing on Windows.
+      QFile cf(crt);
+      if (!cf.open(QIODevice::ReadOnly)) setup["cert_open_error"] = cf.errorString();
+      const QList<QSslCertificate> certs = QSslCertificate::fromData(cf.readAll());
       setup["qsslcertificate_parses"] = !certs.isEmpty() && !certs.first().isNull();
+      setup["qsslcertificate_frompath"] = !QSslCertificate::fromPath(crt).isEmpty();
       QFile kf(key);
       if (!kf.open(QIODevice::ReadOnly)) setup["key_open_error"] = kf.errorString();
       const QByteArray key_pem = kf.readAll();
