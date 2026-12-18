@@ -112,7 +112,7 @@ void Avahi::AddServices(int generation, const QString& domain,
                                   domain,  // Domain, eg. local
                                   QString(),  // Hostname (filled in by Avahi)
                                   port,       // Port our service is running on
-                                  QList<QByteArray>()),  // TXT record
+                                  TxtStrings(txt())),  // TXT record
                 QString("add the service on interface %1, protocol %2")
                     .arg(target.first)
                     .arg(target.second));

@@ -10,8 +10,10 @@
 #include <QMap>
 #include <QMutex>
 #include <QMutexLocker>
+#include <QStringList>
 #include <QtEndian>
 #include <memory>
+#include <vector>
 
 #include "core/logging.h"
 
@@ -202,10 +204,23 @@ bool WindowsDnsSd::Register(const QString& instance_name, const QString& host,
     }
   }
 
-  registration->instance =
-      Api().construct_instance(reinterpret_cast<PCWSTR>(instance_name.utf16()),
-                               reinterpret_cast<PCWSTR>(host.utf16()), ipv4,
-                               ipv6, port, 0, 0, 0, nullptr, nullptr);
+  // Windows copies the TXT record's strings into the instance.
+  QStringList keys, values;
+  for (const QPair<QByteArray, QByteArray>& entry : txt()) {
+    keys << QString::fromUtf8(entry.first);
+    values << QString::fromUtf8(entry.second);
+  }
+  std::vector<PCWSTR> key_ptrs, value_ptrs;
+  for (int i = 0; i < keys.size(); ++i) {
+    key_ptrs.push_back(reinterpret_cast<PCWSTR>(keys.at(i).utf16()));
+    value_ptrs.push_back(reinterpret_cast<PCWSTR>(values.at(i).utf16()));
+  }
+
+  registration->instance = Api().construct_instance(
+      reinterpret_cast<PCWSTR>(instance_name.utf16()),
+      reinterpret_cast<PCWSTR>(host.utf16()), ipv4, ipv6, port, 0, 0,
+      DWORD(key_ptrs.size()), key_ptrs.empty() ? nullptr : key_ptrs.data(),
+      value_ptrs.empty() ? nullptr : value_ptrs.data());
   if (!registration->instance) {
     qLog(Warning) << "Couldn't describe the remote's service to Windows";
     return false;

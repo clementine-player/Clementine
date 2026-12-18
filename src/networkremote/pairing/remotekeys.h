@@ -81,6 +81,10 @@ QByteArray Hkdf(const QByteArray& salt, const QByteArray& ikm, int length);
 QByteArray PairingKey(const QString& canonical_code);
 // The link PSK for the link secret |link_secret|.
 QByteArray LinkKey(const QByteArray& link_secret);
+// The tag Clementine publishes in its Zeroconf TXT record for |server_id|,
+// which a client holding the server id can recognise and nobody else can
+// turn back into it: 12 bytes of HKDF output in unpadded base64url.
+QByteArray ZeroconfTag(const QString& server_id);
 // The device PSK and identity key derived from a device secret.
 QByteArray DevicePsk(const QByteArray& secret);
 QByteArray IdentityKey(const QByteArray& secret);
