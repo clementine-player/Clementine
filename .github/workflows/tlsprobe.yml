@@ -77,8 +77,11 @@ jobs:
           cmake --build build
       - name: Probe
         run: |
+          # MSYS2 would turn openssl's -subj "/CN=..." into a Windows path.
+          export MSYS2_ARG_CONV_EXCL='*'
           OUT="$PWD/out" CERTS_ONLY=1 bash tools/tlsprobe/refserver.sh
-          ./build/qtlsprobe.exe "$PWD/out/certs" > qtlsprobe.log 2>&1 &
+          ls out/certs
+          ./build/qtlsprobe.exe "$(cygpath -m "$PWD/out/certs")" > qtlsprobe.log 2>&1 &
           sleep 5
           bash tools/tlsprobe/refclient.sh 127.0.0.1 | tee refclient.log
           sleep 2
