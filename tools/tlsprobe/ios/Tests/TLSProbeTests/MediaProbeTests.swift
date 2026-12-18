@@ -249,7 +249,7 @@ final class MediaProbeTests: XCTestCase {
             let resumed = (tailResponse as? HTTPURLResponse)?.statusCode == 206 && tail == expected[half...]
             log(["test": "download", "file": name, "bytes": data.count, "status": (response as? HTTPURLResponse)?.statusCode ?? 0,
                  "sha256_match": whole, "seconds": seconds, "mbit_per_s": Double(data.count) * 8 / seconds / 1e6,
-                 "range_resume_ok": resumed, "ciphersuites": PSKHTTPClient.shared.negotiated.suffix(2)])
+                 "range_resume_ok": resumed, "ciphersuites": Array(PSKHTTPClient.shared.negotiated.suffix(2))])
             XCTAssertTrue(whole, name)
             XCTAssertTrue(resumed, name)
         }
