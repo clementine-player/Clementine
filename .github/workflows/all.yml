@@ -144,6 +144,7 @@ jobs:
         # packaging tools - this job builds the test binaries, not a .deb.
         # The GStreamer plugins and tools are for the remote playback smoke
         # tests, which run a real Clementine and encode and decode audio.
+        # libssl-dev is for the PSK client in remotepairing_test.
         run: |
           packages="
             ccache
@@ -181,6 +182,7 @@ jobs:
             libqt6opengl6-dev
             libsparsehash-dev
             libsqlite3-dev
+            libssl-dev
             libqt6sql6-sqlite
             libtag1-dev
             libusbmuxd-dev

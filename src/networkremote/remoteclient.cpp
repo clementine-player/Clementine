@@ -25,6 +25,7 @@
 #include "core/logging.h"
 #include "networkremote.h"
 #include "networkremote/authattemptlimiter.h"
+#include "networkremote/pairing/remotepairing.h"
 
 namespace {
 // Cap pre-auth frames at 64 KiB so unauthenticated peers cannot buffer up to
@@ -37,10 +38,14 @@ constexpr int kAuthTimeoutMsec = 10000;
 std::atomic<int> RemoteClient::sNextId(1);
 
 RemoteClient::RemoteClient(Application* app, QTcpSocket* client,
-                           AuthAttemptLimiter* auth_limiter)
+                           AuthAttemptLimiter* auth_limiter,
+                           const remotekeys::Identity& link,
+                           RemotePairing* pairing)
     : app_(app),
       id_(sNextId++),
       auth_limiter_(auth_limiter),
+      link_(link),
+      pairing_(pairing),
       use_auth_code_(false),
       auth_code_(0),
       authenticated_(false),
@@ -76,8 +81,11 @@ RemoteClient::RemoteClient(Application* app, QTcpSocket* client,
           .toStringList();
   s.endGroup();
 
-  // If we don't use an auth code, we don't need to authenticate the client.
-  authenticated_ = !use_auth_code_;
+  // See "Connection states" in docs/remote-protocol.md. A client in the clear
+  // is authenticated by CONNECT, with the auth code if one is set, and a
+  // pairing code by pairing. A device identity authenticates it by itself,
+  // unless it was removed.
+  authenticated_ = link_.kind == remotekeys::KeyKind::Device && !link_.removed;
   if (!authenticated_) {
     // Drop peers that do not authenticate within kAuthTimeoutMsec to free
     // client slots.
@@ -181,7 +189,36 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
     return;
   }
 
-  if (msg.type() == cpb::remote::CONNECT && use_auth_code_) {
+  if (remotekeys::IsPairing(link_.kind)) {
+    Pair(msg);
+    return;
+  }
+  // A removed client is only told so, over its own key, which it can trust.
+  if (link_.kind == remotekeys::KeyKind::Device && link_.removed) {
+    DisconnectClient(cpb::remote::Device_Forgotten);
+    return;
+  }
+  if (msg.type() == cpb::remote::REQUEST_PAIR) {
+    if (link_.kind == remotekeys::KeyKind::Device) {
+      Rekey();
+    } else {
+      DisconnectClient(cpb::remote::Pairing_Refused);
+    }
+    return;
+  }
+  // With encryption on, media sync is only for paired remotes, so that
+  // everything it does is authenticated.
+  if (pairing_ && link_.kind != remotekeys::KeyKind::Device &&
+      (msg.type() == cpb::remote::REQUEST_SYNC_SOURCES ||
+       msg.type() == cpb::remote::REQUEST_SYNC_MANIFEST ||
+       msg.type() == cpb::remote::REPORT_PLAYS)) {
+    DisconnectClient(cpb::remote::Not_Authenticated);
+    return;
+  }
+
+  // Over TLS, the key has already said who the client is.
+  if (msg.type() == cpb::remote::CONNECT && use_auth_code_ &&
+      link_.kind == remotekeys::KeyKind::Unknown) {
     // While its address is locked out, the code isn't even looked at, so
     // there's nothing to learn from trying.
     if (auth_limiter_) {
@@ -212,6 +249,7 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
   }
 
   if (msg.type() == cpb::remote::CONNECT) {
+    if (!use_auth_code_) authenticated_ = true;
     setDownloader(msg.request_connect().downloader());
     qDebug() << "Downloader" << downloader_;
   }
@@ -237,6 +275,51 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
 
   // Now parse the other data
   emit Parse(msg);
+}
+
+void RemoteClient::Pair(const cpb::remote::Message& msg) {
+  if (msg.type() != cpb::remote::REQUEST_PAIR || !pairing_) {
+    DisconnectClient(cpb::remote::Pairing_Refused);
+    return;
+  }
+  const cpb::remote::RequestPair& request = msg.request_pair();
+
+  RemotePairing::Client paired;
+  if (!pairing_->Pair(link_, QString::fromStdString(request.client_name()),
+                      request.platform(),
+                      QString::fromStdString(request.replaces_device_id()),
+                      &paired)) {
+    DisconnectClient(cpb::remote::Pairing_Refused);
+    return;
+  }
+  qLog(Info) << "Paired a remote:" << paired.name;
+  SendPaired(paired.device_id, paired.secret);
+
+  // From here on the connection is the paired client's own.
+  link_.kind = remotekeys::KeyKind::Device;
+  link_.id = paired.device_id;
+  authenticated_ = true;
+}
+
+void RemoteClient::Rekey() {
+  QByteArray secret;
+  if (!pairing_ || !pairing_->Rekey(link_.id, &secret)) {
+    DisconnectClient(cpb::remote::Pairing_Refused);
+    return;
+  }
+  qLog(Info) << "Re-keyed a remote";
+  SendPaired(link_.id, secret);
+}
+
+void RemoteClient::SendPaired(const QString& device_id,
+                              const QByteArray& secret) {
+  cpb::remote::Message reply;
+  reply.set_type(cpb::remote::PAIRED);
+  cpb::remote::ResponsePaired* response = reply.mutable_response_paired();
+  response->set_device_id(device_id.toStdString());
+  response->set_device_secret(secret.toStdString());
+  response->set_server_id(pairing_->server_id().toStdString());
+  SendDataToClient(&reply);
 }
 
 void RemoteClient::DisconnectClient(cpb::remote::ReasonDisconnect reason,

@@ -1,0 +1,152 @@
+/* This file is part of Clementine.
+   Copyright 2026, John Maguire <john.maguire@gmail.com>
+
+   Clementine is free software: you can redistribute it and/or modify
+   it under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   Clementine is distributed in the hope that it will be useful,
+   but WITHOUT ANY WARRANTY; without even the implied warranty of
+   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+   GNU General Public License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+#ifndef NETWORKREMOTE_PAIRING_REMOTEPAIRING_H_
+#define NETWORKREMOTE_PAIRING_REMOTEPAIRING_H_
+
+#include <QByteArray>
+#include <QDateTime>
+#include <QHash>
+#include <QHostAddress>
+#include <QList>
+#include <QMap>
+#include <QMutex>
+#include <QString>
+#include <functional>
+
+#include "networkremote/pairing/remotekeys.h"
+
+// The remotes paired with this Clementine, each with its own device secret,
+// and the pairing code and link secret that pair a new one. See "Encryption" in
+// docs/remote-protocol.md.
+//
+// Kept in Clementine's settings, so that resetting them unpairs every phone,
+// as it gives Clementine a new server id. The network remote's thread uses it
+// for handshakes and the settings page shows it, so every method may be called
+// from any thread.
+class RemotePairing {
+ public:
+  // How long a pairing code and link secret are taken for.
+  static const int kPairingCodeLifetimeSecs;
+  // After this many failed pairing handshakes from one address within
+  // kPairingFailureWindowSecs, pairing from that address is refused until the
+  // oldest of them is that old.
+  static const int kPairingFailuresAllowed;
+  static const int kPairingFailureWindowSecs;
+  // How long a removed client's record is kept, so that it can be told it
+  // was removed.
+  static const int kRemovedRecordLifetimeDays;
+
+  // What the pairing page shows: the words to type, and the QR code's link
+  // secret.
+  struct Offer {
+    QString code;
+    QByteArray link_secret;
+  };
+
+  struct Client {
+    // Names the record. Only sent in PAIRED.
+    QString device_id;
+    // The device secret its keys are derived from.
+    QByteArray secret;
+    // While it re-keys: the secret PAIRED gave it, which replaces |secret| at
+    // the first handshake made with it.
+    QByteArray new_secret;
+    // As the client gave it, with control and direction characters removed.
+    QString name;
+    // A cpb::remote::ClientPlatform.
+    int platform = 0;
+    QDateTime paired_at;
+    // When it was removed from the paired phones, or null if it wasn't.
+    QDateTime removed_at;
+  };
+
+  // Kept in |settings_group| of the default QSettings. |now| is for tests.
+  RemotePairing(
+      const QString& settings_group, const QString& server_id,
+      std::function<QDateTime()> now = &QDateTime::currentDateTimeUtc);
+
+  // Reads the paired clients, if any were saved. Returns false if they were
+  // saved by a later version, which leaves no clients paired.
+  bool Load();
+
+  // The server id the clients pair with.
+  QString server_id() const;
+
+  // The pre-shared key for |identity|, or an empty array to refuse the
+  // handshake: an unknown device, or a pairing code that isn't being taken.
+  // For a device identity, fills in whose it is, which may be a removed
+  // client's.
+  QByteArray KeyFor(remotekeys::Identity* identity);
+
+  // Whether a pairing handshake from |peer| may be tried now.
+  bool PairingAllowedFrom(const QHostAddress& peer);
+
+  // A handshake with |identity|, as KeyFor filled it in, completed. One made
+  // with a client's new secret finishes its re-key.
+  void HandshakeSucceeded(const remotekeys::Identity& identity);
+
+  // A handshake from |peer| with a pairing identity failed, as a wrong code
+  // does.
+  void PairingHandshakeFailed(const QHostAddress& peer);
+
+  // Pairs a client that connected with |via|, a pairing identity, and saves
+  // it, removing |replaces_device_id|'s record if there is one. Returns false,
+  // pairing nothing, if the offer isn't being taken any more or the settings
+  // can't be written. Pairing uses the offer up.
+  bool Pair(const remotekeys::Identity& via, const QString& name, int platform,
+            const QString& replaces_device_id, Client* paired);
+
+  // Gives |device_id| a new secret, which it takes over from the old one as
+  // HandshakeSucceeded describes, and saves it. Returns false if there's no
+  // such client, it was removed, or the settings can't be written.
+  bool Rekey(const QString& device_id, QByteArray* new_secret);
+
+  // Removes a client from the paired phones, keeping its record for
+  // kRemovedRecordLifetimeDays. Returns false if it wasn't paired.
+  bool Forget(const QString& device_id);
+
+  // The paired clients, newest first, without removed ones.
+  QList<Client> Clients() const;
+
+  // The offer to show: the current one while it's being taken, otherwise a
+  // new one.
+  Offer PairingOffer();
+  // Replaces the offer with a new one, to show.
+  Offer NewPairingOffer();
+
+ private:
+  bool OfferAcceptedLocked() const;
+  Offer NewPairingOfferLocked();
+  // Drops removed records older than kRemovedRecordLifetimeDays.
+  void DropExpiredLocked();
+  bool SaveLocked();
+
+  const QString settings_group_;
+  const std::function<QDateTime()> now_;
+  const QString server_id_;
+
+  mutable QMutex mutex_;
+  QMap<QString, Client> clients_;
+
+  Offer offer_;
+  QDateTime offer_made_;
+  // Recent failed pairing handshakes, by address.
+  QHash<QHostAddress, QList<QDateTime>> pairing_failures_;
+};
+
+#endif  // NETWORKREMOTE_PAIRING_REMOTEPAIRING_H_

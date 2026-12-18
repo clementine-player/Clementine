@@ -8,17 +8,23 @@
 
 #include "core/application.h"
 #include "core/sleepinhibitor.h"
+#include "networkremote/pairing/remotekeys.h"
 #include "remotecontrolmessages.pb.h"
 #include "songsender.h"
 
 class AuthAttemptLimiter;
+class RemotePairing;
 
 class RemoteClient : public QObject {
   Q_OBJECT
  public:
   // |auth_limiter| is shared by every connection, and outlives this one.
+  // |link| is the key the client connected with over TLS, or Unknown for a
+  // client in the clear. |pairing| pairs it if that's the pairing code.
   RemoteClient(Application* app, QTcpSocket* client,
-               AuthAttemptLimiter* auth_limiter);
+               AuthAttemptLimiter* auth_limiter,
+               const remotekeys::Identity& link = remotekeys::Identity(),
+               RemotePairing* pairing = nullptr);
   ~RemoteClient();
 
   // This method checks if client is authenticated before sending the data
@@ -27,6 +33,11 @@ class RemoteClient : public QObject {
   QAbstractSocket::SocketState State();
   bool is_closing() const { return closing_; }
   bool is_authenticated() const { return authenticated_; }
+  // The paired remote's device id, once it's connected with its key or paired
+  // on this connection; empty otherwise.
+  QString device_id() const {
+    return link_.kind == remotekeys::KeyKind::Device ? link_.id : QString();
+  }
   qint64 bytesToWrite() const { return client_->bytesToWrite(); }
   void setDownloader(bool downloader);
   bool isDownloader() { return downloader_; }
@@ -60,6 +71,11 @@ class RemoteClient : public QObject {
 
  private:
   void ParseMessage(const QByteArray& data);
+  // Over the pairing code, the only message is REQUEST_PAIR.
+  void Pair(const cpb::remote::Message& msg);
+  // REQUEST_PAIR over a device identity: gives it a new secret.
+  void Rekey();
+  void SendPaired(const QString& device_id, const QByteArray& secret);
 
   // Sends data to client without check if authenticated
   void SendDataToClient(cpb::remote::Message* msg);
@@ -71,6 +87,8 @@ class RemoteClient : public QObject {
   const int id_;
 
   AuthAttemptLimiter* auth_limiter_;
+  remotekeys::Identity link_;
+  RemotePairing* pairing_;
   bool use_auth_code_;
   int auth_code_;
   bool authenticated_;

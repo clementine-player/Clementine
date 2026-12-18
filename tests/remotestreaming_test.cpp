@@ -286,9 +286,15 @@ TEST(ProtocolSnifferTest, HttpMethods) {
   EXPECT_EQ(ProtocolSniffer::Http, ProtocolSniffer::Classify('P'));
 }
 
+TEST(ProtocolSnifferTest, TlsHandshakeRecord) {
+  EXPECT_EQ(ProtocolSniffer::Tls, ProtocolSniffer::Classify(0x16));
+}
+
 TEST(ProtocolSnifferTest, EverythingElseIsUnknown) {
   EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0x09));
-  EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0x16));  // TLS
+  // TLS alerts and application data never start a connection.
+  EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0x15));
+  EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0x17));
   EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify('g'));
   EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0xff));
 }

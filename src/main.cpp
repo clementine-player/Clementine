@@ -403,6 +403,7 @@ int main(int argc, char* argv[]) {
     logging::SetLevels(options.log_levels());
     NetworkRemote::SetRemoteName(options.remote_name());
     NetworkRemote::SetMediaSyncEnabled(options.media_sync());
+    NetworkRemote::SetEncryptionEnabled(options.remote_encryption());
 
     if (a.isRunning()) {
       // Its options would go to the running one, which ignores them.

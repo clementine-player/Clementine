@@ -271,6 +271,9 @@ set(SOURCES
   networkremote/networkremote.cpp
   networkremote/networkremotehelper.cpp
   networkremote/outgoingdatacreator.cpp
+  networkremote/pairing/remotekeys.cpp
+  networkremote/pairing/remotepairing.cpp
+  networkremote/pairing/remotetls.cpp
   networkremote/remoteclient.cpp
   networkremote/remotefiles.cpp
   networkremote/remotesongloader.cpp
@@ -639,6 +642,7 @@ set(HEADERS
   networkremote/incomingdataparser.h
   networkremote/internetbrowser.h
   networkremote/outgoingdatacreator.h
+  networkremote/pairing/remotetls.h
   networkremote/remoteclient.h
   networkremote/remotesmartplaylists.h
   networkremote/songsender.h
