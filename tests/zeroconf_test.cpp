@@ -18,6 +18,14 @@ static const char kLongMultiByteString[] =
     "我会说一点汉语"
     "我会说一点汉语";
 
+TEST(ZeroconfTest, TxtStringsAreKeyEqualsValue) {
+  Zeroconf::TxtRecord txt;
+  txt << qMakePair(QByteArray("sid"), QByteArray("7tMkv-aeCxp20LT8"))
+      << qMakePair(QByteArray("empty"), QByteArray());
+  EXPECT_EQ(QList<QByteArray>({"sid=7tMkv-aeCxp20LT8", "empty="}),
+            Zeroconf::TxtStrings(txt));
+}
+
 TEST(ZeroconfTest, TruncatesAscii) {
   QByteArray truncated =
       Zeroconf::TruncateName(QString::fromLatin1(k64CharAscii));

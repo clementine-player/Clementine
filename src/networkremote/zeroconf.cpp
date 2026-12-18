@@ -58,11 +58,21 @@ QByteArray Zeroconf::TruncateName(const QString& name) {
 
 void Zeroconf::Publish(const QString& domain, const QString& type,
                        const QString& name, quint16 port,
-                       const QList<QHostAddress>& addresses) {
+                       const QList<QHostAddress>& addresses,
+                       const TxtRecord& txt) {
   Unpublish();
+  txt_ = txt;
   QByteArray truncated_name = TruncateName(name);
   PublishInternal(domain, type, truncated_name, port, addresses);
   published_ = true;
+}
+
+QList<QByteArray> Zeroconf::TxtStrings(const TxtRecord& txt) {
+  QList<QByteArray> strings;
+  for (const QPair<QByteArray, QByteArray>& entry : txt) {
+    strings << entry.first + '=' + entry.second;
+  }
+  return strings;
 }
 
 void Zeroconf::Unpublish() {

@@ -46,6 +46,7 @@
 #include "networkremote/incomingdataparser.h"
 #include "networkremote/internetbrowser.h"
 #include "networkremote/outgoingdatacreator.h"
+#include "networkremote/pairing/remotekeys.h"
 #include "networkremote/pairing/remotepairing.h"
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
@@ -1100,9 +1101,17 @@ void NetworkRemote::Advertise() {
       Zeroconf::GetZeroconf()->Unpublish();
     } else {
       QString name = QString("Clementine on %1").arg(RemoteName());
+      // A paired phone finds its Clementine again by this tag, without
+      // connecting to each one it sees. See "Finding Clementine" in
+      // docs/remote-protocol.md.
+      Zeroconf::TxtRecord txt;
+      if (pairing_) {
+        txt << qMakePair(QByteArray("sid"),
+                         remotekeys::ZeroconfTag(pairing_->server_id()));
+      }
       Zeroconf::GetZeroconf()->Publish(
           "local", "_clementine._tcp", name, port_,
-          listen_on_all_addresses_ ? QList<QHostAddress>() : listening_);
+          listen_on_all_addresses_ ? QList<QHostAddress>() : listening_, txt);
     }
   }
 }

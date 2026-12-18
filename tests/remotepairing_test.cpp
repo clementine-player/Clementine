@@ -125,6 +125,10 @@ TEST(RemoteKeysTest, LinkKeyComesFromTheLinkSecret) {
             remotekeys::ToBase64Url(Bytes(0, 32)));
 }
 
+TEST(RemoteKeysTest, ZeroconfTagComesFromTheServerId) {
+  EXPECT_EQ("7tMkv-aeCxp20LT8", remotekeys::ZeroconfTag(kServerId));
+}
+
 TEST(RemoteKeysTest, EachConnectionHasItsOwnIdentity) {
   const QByteArray secret = remotekeys::NewDeviceSecret();
   EXPECT_EQ(remotekeys::kKeySize, secret.size());

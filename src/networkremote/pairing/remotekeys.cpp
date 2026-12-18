@@ -33,6 +33,8 @@ namespace {
 const char kDevicePrefix[] = "d1:";
 const char kPairingSalt[] = "clementine-remote-pairing-v1";
 const char kLinkSalt[] = "clementine-remote-pairing-link-v1";
+const char kZeroconfSalt[] = "clementine-remote-zeroconf-v1";
+constexpr int kZeroconfTagSize = 12;
 const char kDevicePskSalt[] = "clementine-remote-device-psk-v1";
 const char kIdentityKeySalt[] = "clementine-remote-device-identity-v1";
 // 16 bytes in unpadded base64url.
@@ -132,6 +134,11 @@ QByteArray PairingKey(const QString& canonical_code) {
 
 QByteArray LinkKey(const QByteArray& link_secret) {
   return Hkdf(kLinkSalt, link_secret, kKeySize);
+}
+
+QByteArray ZeroconfTag(const QString& server_id) {
+  return ToBase64Url(
+      Hkdf(kZeroconfSalt, server_id.toUtf8(), kKeySize).left(kZeroconfTagSize));
 }
 
 QByteArray DevicePsk(const QByteArray& secret) {

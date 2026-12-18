@@ -29,6 +29,21 @@ Inside TLS, Clementine peeks at the first decrypted byte the same way, so the
 remote protocol and HTTP both run inside TLS as well. TLS inside TLS isn't
 accepted.
 
+### Finding Clementine
+
+With encryption on, the Zeroconf service's TXT record carries `sid`, a tag
+of Clementine's server id: the first 12 bytes of HKDF(salt
+`clementine-remote-zeroconf-v1`, IKM the server id in UTF-8), in unpadded
+base64url (16 characters). A paired client computes the tag for each server
+id it holds a secret for, and so finds its Clementine among the services it
+sees without connecting to each one. The tag doesn't give the server id
+away, so it can't be used to pair or to answer as that Clementine.
+
+The tag is a hint, not proof. Anyone can publish any tag, so a client still
+connects with its device identity and trusts only the handshake. A client
+that sees no tag, from an older Clementine or one with encryption off, falls
+back to the address it last used.
+
 ## Framing
 
 Each message is a serialized `cpb.remote.Message`, sent after its length as a

@@ -52,11 +52,21 @@ void Bonjour::PublishInternal(const QString& domain, const QString& type, const 
   // Use DNSServiceRegister with a dispatch queue even for all-interface
   // publishing because NetworkRemote's thread has no NSRunLoop for
   // NSNetService delegates.
+  TXTRecordRef record;
+  TXTRecordCreate(&record, 0, nullptr);
+  for (const QPair<QByteArray, QByteArray>& entry : txt()) {
+    TXTRecordSetValue(&record, entry.first.constData(),
+                      static_cast<uint8_t>(entry.second.size()),
+                      entry.second.constData());
+  }
+
   for (uint32_t iface : interfaces) {
     DNSServiceRef registration = nullptr;
     DNSServiceErrorType error = DNSServiceRegister(
         &registration, 0, iface, name.constData(), type.toUtf8().constData(),
-        domain.toUtf8().constData(), nullptr, htons(port), 0, nullptr, LogRegistration, nullptr);
+        domain.toUtf8().constData(), nullptr, htons(port),
+        TXTRecordGetLength(&record), TXTRecordGetBytesPtr(&record),
+        LogRegistration, nullptr);
     if (error == kDNSServiceErr_NoError) {
       error = DNSServiceSetDispatchQueue(registration, RegistrationQueue());
     }
@@ -70,6 +80,7 @@ void Bonjour::PublishInternal(const QString& domain, const QString& type, const 
     }
     registrations_ << registration;
   }
+  TXTRecordDeallocate(&record);
 }
 
 void Bonjour::UnpublishInternal() {
