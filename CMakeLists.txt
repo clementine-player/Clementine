@@ -465,6 +465,9 @@ add_subdirectory(3rdparty/cast_channel)
 add_subdirectory(3rdparty/monocypher)
 add_subdirectory(3rdparty/mini-gmp)
 
+# The network remote's pairing QR code
+add_subdirectory(3rdparty/qrcodegen)
+
 # Subdirectories
 add_subdirectory(src)
 if(GTest_FOUND)

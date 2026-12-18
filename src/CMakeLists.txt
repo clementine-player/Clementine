@@ -271,6 +271,7 @@ set(SOURCES
   networkremote/networkremote.cpp
   networkremote/networkremotehelper.cpp
   networkremote/outgoingdatacreator.cpp
+  networkremote/pairing/pairinglink.cpp
   networkremote/pairing/remotekeys.cpp
   networkremote/pairing/remotepairing.cpp
   networkremote/pairing/remotetls.cpp
@@ -1393,6 +1394,7 @@ target_link_libraries(clementine_lib
   cast_channel
   mini-gmp
   monocypher
+  qrcodegen
   libclementine-common
   libclementine-tagreader
   libclementine-remote
