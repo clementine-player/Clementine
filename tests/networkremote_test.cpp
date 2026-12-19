@@ -76,6 +76,35 @@ TEST(NetworkRemoteTest, OnlyPairedDevicesStillServesSpeakersOverHttp) {
   EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Tls, true, true));
 }
 
+TEST(NetworkRemoteTest, TlsThatNamedNoKeyIsRefused) {
+  // A handshake that ran none of our PSK callback, such as a resumed
+  // session, names no key, and mustn't pass as a connection in the clear.
+  const remotekeys::Identity none;
+  ASSERT_EQ(remotekeys::KeyKind::Unknown, none.kind);
+  EXPECT_FALSE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Remote, none));
+  EXPECT_FALSE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Http, none));
+}
+
+TEST(NetworkRemoteTest, TlsWithAKeyTakesTheRemoteAndDevicesMedia) {
+  remotekeys::Identity device;
+  device.kind = remotekeys::KeyKind::Device;
+  EXPECT_TRUE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Remote, device));
+  EXPECT_TRUE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Http, device));
+  EXPECT_FALSE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Tls, device));
+
+  // A removed device is told so over the remote protocol, but gets no media.
+  remotekeys::Identity removed = device;
+  removed.removed = true;
+  EXPECT_TRUE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Remote, removed));
+  EXPECT_FALSE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Http, removed));
+
+  // A pairing code pairs, and fetches nothing.
+  remotekeys::Identity pairing;
+  pairing.kind = remotekeys::KeyKind::Pairing;
+  EXPECT_TRUE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Remote, pairing));
+  EXPECT_FALSE(NetworkRemote::TakesDecrypted(ProtocolSniffer::Http, pairing));
+}
+
 TEST(NetworkRemoteTest, ListensOnPresentAddressesInChosenNetworks) {
   const QList<QHostAddress> present =
       QList<QHostAddress>()

@@ -176,6 +176,12 @@ class NetworkRemote : public QObject {
   static bool TakesInTheClear(ProtocolSniffer::Protocol protocol,
                               bool encryption, bool only_paired_remotes);
 
+  // Whether a connection whose decrypted bytes start with |protocol| is
+  // taken, after a handshake with |link|. One that named none of our keys,
+  // such as a resumed session, is refused rather than treated as clear.
+  static bool TakesDecrypted(ProtocolSniffer::Protocol protocol,
+                             const remotekeys::Identity& link);
+
   // Whether any client counting as local could connect through a chosen
   // listen |address|. When not, only allowing local clients refuses everyone
   // on it.
