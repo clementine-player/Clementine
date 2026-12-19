@@ -18,8 +18,10 @@
 #ifndef LAZY_H
 #define LAZY_H
 
+#include <atomic>
 #include <functional>
-#include <memory>
+#include <mutex>
+#include <utility>
 
 // Helper for lazy initialisation of objects.
 // Usage1:
@@ -31,47 +33,65 @@
 //       unique_ptr would have a specialization for arrays. The second usage
 //       should be used with arrays.
 //
+// Thread safety: every method can be called from any thread at once. The
+// first call to get(), operator* or operator-> runs the initialisation
+// function, once: other threads asking at the same time wait for it and get
+// the same object. The initialisation function must not ask the same Lazy for
+// its object, because that waits for itself.
+//
 template <typename T>
 class Lazy {
  public:
   explicit Lazy(std::function<T*()> init,
                 std::function<void(T*)> deleter = Lazy::default_deleter)
-      : init_(init), ptr_(nullptr, deleter) {}
+      : init_(std::move(init)), deleter_(std::move(deleter)) {}
 
   // Convenience constructor that will lazily default construct the object.
-  Lazy()
-      : init_([]() { return new T; }), ptr_(nullptr, Lazy::default_deleter) {}
+  Lazy() : Lazy([]() { return new T; }) {}
 
+  ~Lazy() { reset(); }
+
+  Lazy(const Lazy&) = delete;
+  Lazy& operator=(const Lazy&) = delete;
+
+  // nullptr if the initialisation function gave nullptr, or after reset().
   T* get() const {
-    CheckInitialised();
-    return ptr_.get();
+    std::call_once(
+        once_, [this]() { ptr_.store(init_(), std::memory_order_release); });
+    return ptr_.load(std::memory_order_acquire);
   }
 
   typename std::add_lvalue_reference<T>::type operator*() const {
-    CheckInitialised();
-    return *ptr_;
+    return *get();
   }
 
   T* operator->() const { return get(); }
 
   // Returns true if the object has been initialised.
-  explicit operator bool() const { return static_cast<bool>(ptr_); }
+  explicit operator bool() const {
+    return ptr_.load(std::memory_order_acquire) != nullptr;
+  }
 
-  // Deletes the underlying object and will re-run the initialisation function
-  // if the object is requested again.
-  void reset() { ptr_.reset(nullptr); }
+  // Deletes the object for good, to delete it before something it uses, at a
+  // time of the caller's choosing. The initialisation function isn't run
+  // again, so get() gives nullptr from then on. It's up to the caller to make
+  // sure nothing still uses a pointer it got earlier.
+  void reset() {
+    // If the object is being made, waits for it; if it hasn't been, stops it
+    // being made later.
+    std::call_once(once_, []() {});
+    T* ptr = ptr_.exchange(nullptr, std::memory_order_acq_rel);
+    if (ptr) deleter_(ptr);
+  }
 
   static void default_deleter(T* obj) { delete obj; }
 
  private:
-  void CheckInitialised() const {
-    if (!ptr_) {
-      ptr_.reset(init_());
-    }
-  }
-
   const std::function<T*()> init_;
-  mutable std::unique_ptr<T, std::function<void(T*)>> ptr_;
+  const std::function<void(T*)> deleter_;
+
+  mutable std::once_flag once_;
+  mutable std::atomic<T*> ptr_{nullptr};
 };
 
 #endif  // LAZY_H
