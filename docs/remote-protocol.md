@@ -88,7 +88,10 @@ renew.
 - No certificates, no server name indication, and no ALPN.
 - No session resumption and no early data: every connection is a full
   handshake with one of the external PSKs below. Clementine doesn't resume
-  sessions, and clients ignore any session ticket.
+  sessions, and refuses a connection whose handshake named none of its keys.
+  It does send session tickets, as OpenSSL does in TLS 1.3 even with tickets
+  turned off, and Qt can't stop it; they can't be resumed from. Clients
+  ignore any session ticket.
 
 ### Keys
 

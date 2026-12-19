@@ -1397,6 +1397,26 @@ bool NetworkRemote::TakesInTheClear(ProtocolSniffer::Protocol protocol,
          !only_paired_remotes;
 }
 
+bool NetworkRemote::TakesDecrypted(ProtocolSniffer::Protocol protocol,
+                                   const remotekeys::Identity& link) {
+  // Every handshake we finish ran our PSK callback, which named the key. One
+  // that didn't, such as a resumed session, isn't from any paired device:
+  // RemoteClient would treat it as a connection in the clear, after "Only
+  // allow paired devices" was checked.
+  if (link.kind == remotekeys::KeyKind::Unknown) return false;
+  switch (protocol) {
+    case ProtocolSniffer::Remote:
+      return true;
+    case ProtocolSniffer::Http:
+      // Media is for paired remotes, which fetch it with their own key.
+      return link.kind == remotekeys::KeyKind::Device && !link.removed;
+    case ProtocolSniffer::Tls:
+    case ProtocolSniffer::Unknown:
+      return false;
+  }
+  return false;
+}
+
 void NetworkRemote::StartTls(QTcpSocket* socket) {
   QSslSocket* ssl = qobject_cast<QSslSocket*>(socket);
   if (!ssl || !pairing_) {
@@ -1434,23 +1454,17 @@ void NetworkRemote::SniffDecrypted(QSslSocket* socket) {
   disconnect(socket, &QSslSocket::encrypted, this, nullptr);
 
   const remotekeys::Identity link = remotetls::Identity(socket);
-  switch (ProtocolSniffer::Classify(static_cast<unsigned char>(first_byte))) {
-    case ProtocolSniffer::Remote:
+  const ProtocolSniffer::Protocol protocol =
+      ProtocolSniffer::Classify(static_cast<unsigned char>(first_byte));
+  if (TakesDecrypted(protocol, link)) {
+    if (protocol == ProtocolSniffer::Remote) {
       AcceptRemote(socket, link);
       return;
-
-    case ProtocolSniffer::Http:
-      // Media is for paired remotes, which fetch it with their own key.
-      if (media_http_server_ && link.kind == remotekeys::KeyKind::Device &&
-          !link.removed) {
-        media_http_server_->HandleConnection(socket, true);
-        return;
-      }
-      break;
-
-    case ProtocolSniffer::Tls:
-    case ProtocolSniffer::Unknown:
-      break;
+    }
+    if (media_http_server_) {
+      media_http_server_->HandleConnection(socket, true);
+      return;
+    }
   }
 
   qLog(Debug) << "Closing a TLS connection with an unexpected protocol from"
