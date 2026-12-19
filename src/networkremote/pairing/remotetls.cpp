@@ -21,6 +21,7 @@
 #include <QSslKey>
 #include <QSslPreSharedKeyAuthenticator>
 #include <QSslSocket>
+#include <QTimer>
 #include <memory>
 
 #include "core/lazy.h"
@@ -35,6 +36,11 @@ const char kIdentityKindProperty[] = "clementine_psk_kind";
 const char kIdentityIdProperty[] = "clementine_psk_id";
 const char kIdentityNewSecretProperty[] = "clementine_psk_new_secret";
 const char kIdentityRemovedProperty[] = "clementine_psk_removed";
+const char kHandshakeFailedProperty[] = "clementine_tls_failed";
+
+// How long a socket whose handshake failed is given to send its alert and
+// close, before it's aborted anyway.
+constexpr int kFailedHandshakeCloseMsec = 1000;
 
 // One suite, as the phones offer: it hashes with SHA-256, as every key is used
 // with, and is quick without AES instructions (Bouncy Castle on Android is
@@ -151,15 +157,27 @@ void StartServerHandshake(QSslSocket* socket, RemotePairing* pairing) {
   // Errors before the handshake finishes fail it. Afterwards the socket's
   // new owner deals with them.
   auto failed = [socket, pairing]() {
-    if (socket->isEncrypted()) return;
+    if (socket->isEncrypted() ||
+        socket->property(kHandshakeFailedProperty).toBool()) {
+      return;
+    }
+    socket->setProperty(kHandshakeFailedProperty, true);
     const remotekeys::Identity identity = Identity(socket);
     qLog(Debug) << "TLS handshake from" << socket->peerAddress().toString()
                 << "failed:" << socket->errorString();
     if (remotekeys::IsPairing(identity.kind)) {
       pairing->PairingHandshakeFailed(socket->peerAddress());
     }
-    socket->abort();
-    socket->deleteLater();
+    // Qt sends the TLS alert after this returns, and then closes the socket.
+    // Aborting it here would lose the alert, and the alert is how a phone
+    // tells a refused key, "not the Clementine it paired with", from a
+    // connection that just dropped. The timer is in case it doesn't close.
+    QObject::connect(socket, &QAbstractSocket::disconnected, socket,
+                     &QObject::deleteLater);
+    QTimer::singleShot(kFailedHandshakeCloseMsec, socket, [socket]() {
+      socket->abort();
+      socket->deleteLater();
+    });
   };
   QObject::connect(socket, &QSslSocket::errorOccurred, socket, failed);
   // A client re-keying has proved it holds its new secret.

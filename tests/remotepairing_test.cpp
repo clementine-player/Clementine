@@ -633,7 +633,17 @@ class PskClient {
     return name ? QString::fromLatin1(name) : QString();
   }
 
+  // Whether the server sent a TLS alert: how a phone tells a refused key from
+  // a connection that dropped.
+  bool received_alert() const { return received_alert_; }
+
  private:
+  static void OnMessage(int write_p, int, int content_type, const void*, size_t,
+                        SSL* ssl, void*) {
+    if (write_p || content_type != SSL3_RT_ALERT) return;
+    static_cast<PskClient*>(SSL_get_app_data(ssl))->received_alert_ = true;
+  }
+
   static int UseSession(SSL* ssl, const EVP_MD* md, const unsigned char** id,
                         size_t* id_length, SSL_SESSION** session) {
     PskClient* self = static_cast<PskClient*>(SSL_get_app_data(ssl));
@@ -664,6 +674,7 @@ class PskClient {
     ssl_ = SSL_new(ctx_);
     SSL_set_app_data(ssl_, this);
     SSL_set_psk_use_session_callback(ssl_, &PskClient::UseSession);
+    SSL_set_msg_callback(ssl_, &PskClient::OnMessage);
     const std::string address = "127.0.0.1:" + std::to_string(port);
     BIO* bio = BIO_new_connect(address.c_str());
     if (BIO_do_connect(bio) <= 0) {
@@ -679,6 +690,7 @@ class PskClient {
   const char* groups_;
   SSL_CTX* ctx_ = nullptr;
   SSL* ssl_ = nullptr;
+  std::atomic<bool> received_alert_{false};
 };
 
 const char* RemotePairingTest::kGroup = "RemotePairingTest";
@@ -707,7 +719,12 @@ class RemoteTlsTest : public RemotePairingTest {
           // Only failed handshakes: a client that handshook may still close
           // without saying goodbye.
           QObject::connect(ssl, &QSslSocket::errorOccurred, ssl, [this, ssl]() {
-            if (!ssl->property("accepted").toBool()) ++failures_;
+            if (ssl->property("accepted").toBool() ||
+                ssl->property("failed").toBool()) {
+              return;
+            }
+            ssl->setProperty("failed", true);
+            ++failures_;
           });
           remotetls::StartServerHandshake(ssl, pairing_.get());
         });
@@ -809,6 +826,8 @@ TEST_F(RemoteTlsTest, AWrongKeyFailsTheHandshake) {
   WaitFor([this]() { return failures_ == 1; });
   EXPECT_EQ(1, failures_);
   EXPECT_TRUE(accepted_.isEmpty());
+  // Told so, rather than left to find the connection closed.
+  EXPECT_TRUE(client.received_alert());
 }
 
 TEST_F(RemoteTlsTest, AnUnknownDeviceFailsTheHandshake) {
@@ -819,6 +838,8 @@ TEST_F(RemoteTlsTest, AnUnknownDeviceFailsTheHandshake) {
   WaitFor([this]() { return failures_ == 1; });
   EXPECT_EQ(1, failures_);
   EXPECT_TRUE(accepted_.isEmpty());
+  // Told so, rather than left to find the connection closed.
+  EXPECT_TRUE(client.received_alert());
 }
 
 TEST_F(RemoteTlsTest, TheShownCodePairsAndWrongOnesCount) {
