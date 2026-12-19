@@ -169,6 +169,13 @@ class NetworkRemote : public QObject {
   static bool IsLocalClient(const QHostAddress& peer, const QHostAddress& local,
                             Listening listening);
 
+  // Whether a connection that starts with |protocol| is taken as it is, with
+  // |encryption| on or off and "Only allow paired devices" as
+  // |only_paired_remotes|. Only the remote protocol in the clear is ever
+  // refused: HTTP in the clear is how speakers fetch their media.
+  static bool TakesInTheClear(ProtocolSniffer::Protocol protocol,
+                              bool encryption, bool only_paired_remotes);
+
   // Whether any client counting as local could connect through a chosen
   // listen |address|. When not, only allowing local clients refuses everyone
   // on it.

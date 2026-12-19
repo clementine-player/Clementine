@@ -365,16 +365,18 @@ them can pretend to be Clementine to every paired phone.
 
 ### Only allow paired devices
 
-A setting in Clementine, "Only allow paired devices", refuses everything but
-TLS with a device identity or a pairing code: connections in the clear get
-`DISCONNECT` with `Not_Authenticated`, and so do the remotes' own HTTP
-requests in the clear. Older clients stop working until they update and
-pair. It is on for new installs, and off for installs that already had the
-network remote set up, so upgrading doesn't break their phones.
+A setting in Clementine, "Only allow paired devices", takes the remote
+protocol only inside TLS, with a device identity or a pairing code: in the
+clear it gets `DISCONNECT` with `Not_Authenticated`. Older clients stop
+working until they update and pair. It is on for new installs, and off for
+installs that already had the network remote set up, so upgrading doesn't
+break their phones.
 
 Plain HTTP for speakers and renderers (UPnP, Chromecast, Sonos, AirPlay) is
 unaffected, with no setting: they can't do TLS, and each URL they're given
-works only from that speaker's address.
+works only from that speaker's address. The setting doesn't open anything
+else to HTTP in the clear: sync downloads (`/d/`) get 403 there whenever
+encryption is on, whatever the setting.
 
 #### The auth code
 
