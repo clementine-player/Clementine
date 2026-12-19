@@ -76,10 +76,15 @@ renew.
   key leaks later. `psk_ke` without a key exchange is refused.
 - Key exchange group: `X25519MLKEM768` (hybrid post-quantum), where both sides
   have it. Clementine built against OpenSSL 3.5 or later offers it, as do
-  iOS 27, Android 17 and Bouncy Castle. `x25519` is accepted for clients and
-  servers that don't have it, such as iOS 18 and OpenSSL 3.0 to 3.4.
-- Cipher suite: `TLS_AES_128_GCM_SHA256` or `TLS_CHACHA20_POLY1305_SHA256`.
-  Every PSK here is used with SHA-256.
+  both phones, which bring their own TLS: Bouncy Castle on Android and
+  OpenSSL on iOS (Apple's own TLS can't do TLS 1.3 with an external PSK).
+  `x25519` is accepted for a Clementine on OpenSSL 3.0 to 3.4, such as
+  Ubuntu 22.04 and 24.04 and Debian 12 ship; clients offer key shares for
+  both, so such a Clementine moves to the hybrid group as soon as its OpenSSL
+  has it.
+- Cipher suite: `TLS_CHACHA20_POLY1305_SHA256` only. It hashes with
+  SHA-256, which every PSK here is used with, and is quick on phones without
+  AES instructions and in Bouncy Castle's Java code.
 - No certificates, no server name indication, and no ALPN.
 - No session resumption and no early data: every connection is a full
   handshake with one of the external PSKs below. Clementine doesn't resume

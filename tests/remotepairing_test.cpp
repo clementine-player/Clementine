@@ -628,9 +628,9 @@ class PskClient {
   static int UseSession(SSL* ssl, const EVP_MD* md, const unsigned char** id,
                         size_t* id_length, SSL_SESSION** session) {
     PskClient* self = static_cast<PskClient*>(SSL_get_app_data(ssl));
-    // TLS_AES_128_GCM_SHA256: the hash the PSK is bound to.
-    const unsigned char kAes128GcmSha256[] = {0x13, 0x01};
-    const SSL_CIPHER* cipher = SSL_CIPHER_find(ssl, kAes128GcmSha256);
+    // TLS_CHACHA20_POLY1305_SHA256: the hash the PSK is bound to.
+    const unsigned char kChaCha20Poly1305Sha256[] = {0x13, 0x03};
+    const SSL_CIPHER* cipher = SSL_CIPHER_find(ssl, kChaCha20Poly1305Sha256);
     if (!cipher || (md && md != SSL_CIPHER_get_handshake_digest(cipher))) {
       *session = nullptr;
       return 1;
@@ -650,7 +650,7 @@ class PskClient {
   bool Handshake(quint16 port) {
     ctx_ = SSL_CTX_new(TLS_client_method());
     SSL_CTX_set_min_proto_version(ctx_, TLS1_3_VERSION);
-    SSL_CTX_set_ciphersuites(ctx_, "TLS_AES_128_GCM_SHA256");
+    SSL_CTX_set_ciphersuites(ctx_, "TLS_CHACHA20_POLY1305_SHA256");
     ssl_ = SSL_new(ctx_);
     SSL_set_app_data(ssl_, this);
     SSL_set_psk_use_session_callback(ssl_, &PskClient::UseSession);
