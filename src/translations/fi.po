@@ -80,7 +80,7 @@ msgstr " kappaletta"
 #. a network this computer isn't connected to now, such as a home
 #. network while it's at work. %1 is the network, such as
 #. "192.168.1.0/24".
-#: ui/networkremotesettingspage.cpp:318
+#: ui/networkremotesettingspage.cpp:375
 #, qt-format
 msgid ""
 "%1\n"
@@ -91,11 +91,18 @@ msgstr ""
 #. a network that was added by hand. %1 is the network, such as
 #. "192.168.1.0/24", and %2 this computer's addresses in it, such
 #. as "192.168.1.57", separated by commas.
-#: ui/networkremotesettingspage.cpp:325
+#: ui/networkremotesettingspage.cpp:382
 #, qt-format
 msgid ""
 "%1\n"
 "This computer is %2"
+msgstr ""
+
+#. TRANSLATORS: A row in the list of paired devices. %1 is the
+#. device's name, %2 Android or iOS, and %3 when it paired.
+#: ui/networkremotesettingspage.cpp:643
+#, qt-format
+msgid "%1 (%2), paired %3"
 msgstr ""
 
 #: ui/playbacksettingspage.cpp:152
@@ -310,16 +317,30 @@ msgstr "%1 kappaletta"
 msgid "%1 transferred"
 msgstr "%1 siirretty"
 
+#. TRANSLATORS: Asked before forgetting a paired device. %1 is its
+#. name.
+#: ui/networkremotesettingspage.cpp:678
+#, qt-format
+msgid "%1 will be disconnected, and has to pair again to connect."
+msgstr ""
+
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
 #. a network interface's name, such as "Wi-Fi" or "eth0", %2 its
 #. networks, such as "192.168.1.0/24", separated by commas, and %3
 #. this computer's addresses on them, such as "192.168.1.57",
 #. separated by commas.
-#: ui/networkremotesettingspage.cpp:280
+#: ui/networkremotesettingspage.cpp:337
 #, qt-format
 msgid ""
 "%1  %2\n"
 "This computer is %3"
+msgstr ""
+
+#. TRANSLATORS: A row in the list of paired devices. %1 is the
+#. device's name, and %2 when it paired.
+#: ui/networkremotesettingspage.cpp:640
+#, qt-format
+msgid "%1, paired %2"
 msgstr ""
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
@@ -578,7 +599,7 @@ msgid ""
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
 msgstr "<p>Tietueet alkavat % merkillä, esim: %artist %album %title </p>\n\n<p>Jos ympäröit tekstin sulkeilla, se piilotetaan, jos tietue on tyhjä.</p>"
 
-#: ../bin/src/ui_networkremotesettingspage.h:334
+#: ../bin/src/ui_networkremotesettingspage.h:432
 msgid "A client can connect only, if the correct code was entered."
 msgstr "Ohjelma yhdistää vain oikealla koodilla."
 
@@ -736,11 +757,11 @@ msgstr "Lisää kansio"
 msgid "Add folder..."
 msgstr "Lisää kansio..."
 
-#: ui/networkremotesettingspage.cpp:342
+#: ui/networkremotesettingspage.cpp:399
 msgid "Add network or address"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:346
+#: ../bin/src/ui_networkremotesettingspage.h:444
 msgid "Add network or address..."
 msgstr ""
 
@@ -878,6 +899,14 @@ msgstr "Lisätty tänään"
 msgid "Added within three months"
 msgstr "Lisätty kolmen kuukauden sisään"
 
+#. TRANSLATORS: Under the pairing code. %1 is a list of this
+#. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
+#. port number.
+#: ui/networkremotesettingspage.cpp:605
+#, qt-format
+msgid "Addresses in the code: %1, port %2"
+msgstr ""
+
 #: library/libraryfilterwidget.cpp:177
 msgid "Advanced grouping..."
 msgstr "Kirjaston tarkempi järjestely..."
@@ -955,7 +984,7 @@ msgstr "Kaikki esittäjät"
 msgid "All files (*)"
 msgstr "Kaikki tiedostot (*)"
 
-#: ../bin/src/ui_networkremotesettingspage.h:342
+#: ../bin/src/ui_networkremotesettingspage.h:440
 msgid "All networks"
 msgstr ""
 
@@ -980,11 +1009,11 @@ msgstr "Kaikki kappaleet"
 msgid "Allow %1 on %2 to play there"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:349
+#: ../bin/src/ui_networkremotesettingspage.h:447
 msgid "Allow a client to download music from this computer."
 msgstr "Salli ohjelman ladata musiikkia tältä tietokoneelta."
 
-#: ../bin/src/ui_networkremotesettingspage.h:351
+#: ../bin/src/ui_networkremotesettingspage.h:449
 msgid "Allow downloads"
 msgstr "Salli lataukset"
 
@@ -998,7 +1027,7 @@ msgstr ""
 msgid "Allow mid/side encoding"
 msgstr "Salli puolivälissä koodaus"
 
-#: ../bin/src/ui_networkremotesettingspage.h:352
+#: ../bin/src/ui_networkremotesettingspage.h:450
 msgid "Allow playing on remote devices"
 msgstr "Salli soiton ohjaaminen toiselta laitteelta"
 
@@ -1050,7 +1079,7 @@ msgstr "Vihainen"
 msgid "Appearance"
 msgstr "Ulkoasu"
 
-#: core/commandlineoptions.cpp:202
+#: core/commandlineoptions.cpp:207
 msgid "Append files/URLs to the playlist"
 msgstr "Lisää tiedostoja/verkko-osoitteita soittolistalle"
 
@@ -1105,7 +1134,7 @@ msgid "As&k when saving"
 msgstr "Kys&y kun tallennetaan"
 
 #: ../bin/src/ui_transcodedialog.h:233
-#: ../bin/src/ui_networkremotesettingspage.h:358
+#: ../bin/src/ui_networkremotesettingspage.h:456
 #: ../bin/src/ui_ripcddialog.h:347
 msgid "Audio format"
 msgstr "Audiomuoto"
@@ -1348,7 +1377,7 @@ msgstr "Vaihda sekoituksen tilaa"
 msgid "Change the currently playing song"
 msgstr "Vaihda soitettavaa kappaletta"
 
-#: core/commandlineoptions.cpp:208
+#: core/commandlineoptions.cpp:213
 msgid "Change the language"
 msgstr "Vaihda kieltä"
 
@@ -1429,7 +1458,7 @@ msgstr "Valitse, mitkä tiedostot Clementine voi nähdä. Clementine pääsee ti
 #. can play on, download the audio from Clementine through the network
 #. remote, so they only work while it's on, listening on an address in
 #. the device's network.
-#: ui/networkremotesettingspage.cpp:65
+#: ui/networkremotesettingspage.cpp:74
 msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
@@ -1605,7 +1634,7 @@ msgstr "S&äveltäjä"
 msgid "Colors"
 msgstr "Värit"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:216
 msgid "Comma separated list of class:level, level is 0-3"
 msgstr "Pilkuin erotettu lista luokka:taso -määritteitä, jossa taso on väliltä 0-3"
 
@@ -1727,11 +1756,11 @@ msgstr "Muunna kaikki"
 msgid "Convert any music that the device can't play"
 msgstr "Muunna musiikit joita laite ei pysty toistamaan"
 
-#: ../bin/src/ui_networkremotesettingspage.h:355
+#: ../bin/src/ui_networkremotesettingspage.h:453
 msgid "Convert lossless audiofiles before sending them to the remote."
 msgstr "Muunna häviöttömät äänitiedostot ennen niiden lähettämistä."
 
-#: ../bin/src/ui_networkremotesettingspage.h:357
+#: ../bin/src/ui_networkremotesettingspage.h:455
 msgid "Convert lossless files"
 msgstr "Muunna häviöttömät tiedostot"
 
@@ -1904,7 +1933,7 @@ msgstr "Kansikuva asetettu kohteesta %1"
 msgid "Covers from %1"
 msgstr "Kansikuvat kohteesta %1"
 
-#: core/commandlineoptions.cpp:201
+#: core/commandlineoptions.cpp:206
 msgid "Create a new playlist with files/URLs"
 msgstr "Luo uusi soittolista tiedosto tai verkko-osoite"
 
@@ -1987,11 +2016,11 @@ msgstr "Päivää"
 msgid "De&fault"
 msgstr "&Oletus"
 
-#: core/commandlineoptions.cpp:191
+#: core/commandlineoptions.cpp:196
 msgid "Decrease the volume by 4 percent"
 msgstr "Vähennä voimakkuutta 4 prosenttia"
 
-#: core/commandlineoptions.cpp:193
+#: core/commandlineoptions.cpp:198
 msgid "Decrease the volume by <value> percent"
 msgstr "Vähennä voimakkuutta <value> prosentilla"
 
@@ -2051,7 +2080,7 @@ msgstr "Poista asetus"
 msgid "Delete smart playlist"
 msgstr "Poista älykäs soittolista"
 
-#: core/commandlineoptions.cpp:213
+#: core/commandlineoptions.cpp:218
 msgid "Delete the currently playing song"
 msgstr "Poista nyt soiva kappale"
 
@@ -2107,6 +2136,13 @@ msgstr "Laitteen lisäasetukset..."
 #: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "Laitteet"
+
+#. TRANSLATORS: The tooltip of "Only allow paired devices".
+#: ui/networkremotesettingspage.cpp:140
+msgid ""
+"Devices that haven't paired, and older versions of Clementine Remote, are "
+"refused while this is on."
+msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:324
 msgid "Dialog"
@@ -2171,7 +2207,7 @@ msgstr "Tiedonsiirron säännöstely"
 msgid "Display options"
 msgstr "Näkymän asetukset"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:211
 msgid "Display the on-screen-display"
 msgstr "Näytä ilmoituslaatikko"
 
@@ -2253,7 +2289,7 @@ msgctxt ""
 msgid "Download %n episodes"
 msgstr "Lataa %n jaksoa"
 
-#: ../bin/src/ui_networkremotesettingspage.h:368
+#: ../bin/src/ui_networkremotesettingspage.h:466
 msgid "Download Clementine Remote for Android"
 msgstr "Lataa Clementine Remote Androidille"
 
@@ -2278,7 +2314,7 @@ msgstr "Lataa uudet jaksot automaattisesti"
 msgid "Download queued"
 msgstr "Lataus jonossa"
 
-#: ../bin/src/ui_networkremotesettingspage.h:353
+#: ../bin/src/ui_networkremotesettingspage.h:451
 msgid "Download settings"
 msgstr "Lataamisen asetukset"
 
@@ -2453,7 +2489,7 @@ msgstr "Anna osoite kansikuvien lataamiseen Internetistä:"
 msgid "Enter a filename for exported covers (no extension):"
 msgstr "Anna tiedostonimi kansille (ei tiedostopäätettä):"
 
-#: ui/networkremotesettingspage.cpp:374
+#: ui/networkremotesettingspage.cpp:431
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
@@ -2463,8 +2499,8 @@ msgstr ""
 msgid "Enter a new name for this playlist"
 msgstr "Anna uusi nimi tälle soittolistalle"
 
-#: ../bin/src/ui_networkremotesettingspage.h:339
-#: ../bin/src/ui_networkremotesettingspage.h:344
+#: ../bin/src/ui_networkremotesettingspage.h:437
+#: ../bin/src/ui_networkremotesettingspage.h:442
 msgid "Enter one of these addresses in the app to connect to Clementine."
 msgstr "Anna sovellukseen jokin näistä osoitteista ja muodosta yhteys Clementineen."
 
@@ -2511,11 +2547,11 @@ msgstr "Jakson tiedot"
 msgid "Equalizer"
 msgstr "Taajuuskorjain"
 
-#: core/commandlineoptions.cpp:209
+#: core/commandlineoptions.cpp:214
 msgid "Equivalent to --log-levels *:1"
 msgstr "Vastaa --log-levels *:1"
 
-#: core/commandlineoptions.cpp:210
+#: core/commandlineoptions.cpp:215
 msgid "Equivalent to --log-levels *:3"
 msgstr "Vastaa --log-levels *:3"
 
@@ -2812,7 +2848,7 @@ msgstr "Tiedostonimen esikatselu"
 msgid "Files"
 msgstr "Tiedostot"
 
-#: ../bin/src/ui_networkremotesettingspage.h:363
+#: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Files root folder"
 msgstr "Tiedostojen root-kansio"
 
@@ -2856,6 +2892,12 @@ msgstr "Kirjasinkoko"
 msgid "Force mono encoding"
 msgstr "Pakota monokoodaus"
 
+#. TRANSLATORS: A button under the list of paired devices, which removes the
+#. selected one. It has to pair again to connect.
+#: ui/networkremotesettingspage.cpp:134
+msgid "Forget"
+msgstr ""
+
 #: devices/deviceview.cpp:229 devices/deviceview.cpp:349
 #: devices/deviceview.cpp:354
 msgid "Forget device"
@@ -2864,6 +2906,12 @@ msgstr "Unohda laite"
 #: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
+msgstr ""
+
+#. TRANSLATORS: The title of the question asked before forgetting a
+#. paired device.
+#: ui/networkremotesettingspage.cpp:675
+msgid "Forget this device?"
 msgstr ""
 
 #: devices/deviceview.cpp:350
@@ -3214,11 +3262,11 @@ msgstr "Ei yhteensopiva Subsonic REST-protokollaversio. Palvelin on päivitettä
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Puutteelliset asetukset, varmista että kaikki kentät on täytetty."
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:195
 msgid "Increase the volume by 4 percent"
 msgstr "Lisää voimakkuutta 4 prosenttia"
 
-#: core/commandlineoptions.cpp:192
+#: core/commandlineoptions.cpp:197
 msgid "Increase the volume by <value> percent"
 msgstr "Lisää voimakkuutta <value> prosentilla"
 
@@ -3243,7 +3291,7 @@ msgstr "Sisääntulon valinnat"
 msgid "Insert..."
 msgstr "Lisää..."
 
-#: networkremote/outgoingdatacreator.cpp:553
+#: networkremote/outgoingdatacreator.cpp:560
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumental"
@@ -3432,7 +3480,7 @@ msgstr "Kesto"
 #. TRANSLATORS: The tooltip of "Allow playing on remote devices". It's
 #. for phones running the Clementine Remote app, which can act as the
 #. speaker and choose where Clementine plays; Chromecasts don't need it.
-#: ui/networkremotesettingspage.cpp:72
+#: ui/networkremotesettingspage.cpp:81
 msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
@@ -3464,7 +3512,7 @@ msgstr "Vaalea"
 msgid "Limits"
 msgstr "Rajat"
 
-#: ../bin/src/ui_networkremotesettingspage.h:341
+#: ../bin/src/ui_networkremotesettingspage.h:439
 msgid "Listen on"
 msgstr "Kuunnellaan"
 
@@ -3480,7 +3528,7 @@ msgstr ""
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
 #. per line, of this computer's network interfaces and their addresses,
 #. such as "eth0: 192.168.1.57".
-#: ui/networkremotesettingspage.cpp:295
+#: ui/networkremotesettingspage.cpp:352
 #, qt-format
 msgid ""
 "Listens on every address this computer has:\n"
@@ -3561,7 +3609,7 @@ msgstr "Kappaletietoja ladataan"
 msgid "Loading..."
 msgstr "Ladataan..."
 
-#: core/commandlineoptions.cpp:203
+#: core/commandlineoptions.cpp:208
 msgid "Loads files/URLs, replacing current playlist"
 msgstr "Lataa tiedostoja tai osoitteita, korvaten samalla nykyisen soittolistan"
 
@@ -3823,7 +3871,7 @@ msgstr "Musiikki"
 msgid "Music Library"
 msgstr "Musiikkikirjasto"
 
-#: ../bin/src/ui_networkremotesettingspage.h:367
+#: ../bin/src/ui_networkremotesettingspage.h:465
 msgid "Music extensions remotely visible"
 msgstr "Musiikki nähtävissä etänä"
 
@@ -3854,7 +3902,7 @@ msgstr "Narrow band (NB)"
 msgid "Network Proxy"
 msgstr "Välityspalvelin"
 
-#: ../bin/src/ui_networkremotesettingspage.h:319
+#: ../bin/src/ui_networkremotesettingspage.h:416
 msgid "Network Remote"
 msgstr "Kauko-ohjaus"
 
@@ -3868,7 +3916,7 @@ msgstr ""
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
-#: ui/networkremotesettingspage.cpp:337
+#: ui/networkremotesettingspage.cpp:394
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr ""
@@ -3893,6 +3941,12 @@ msgstr ""
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Uusia levyjä"
+
+#. TRANSLATORS: A button beside the pairing code, which replaces it with a
+#. new one.
+#: ui/networkremotesettingspage.cpp:131
+msgid "New code"
+msgstr ""
 
 #: playlist/playlistlistcontainer.cpp:158
 #: playlist/playlistlistcontainer.cpp:263
@@ -3959,6 +4013,10 @@ msgstr "Ei vietäviä kansikuvia."
 
 #: devices/deviceview.cpp:210
 msgid "No devices"
+msgstr ""
+
+#: ui/networkremotesettingspage.cpp:652
+msgid "No devices paired yet"
 msgstr ""
 
 #: ../bin/src/ui_transcoderoptionsaac.h:145
@@ -4085,7 +4143,7 @@ msgstr "Päällä"
 msgid "OneDrive"
 msgstr "OneDrive"
 
-#: ../bin/src/ui_networkremotesettingspage.h:324
+#: ../bin/src/ui_networkremotesettingspage.h:422
 msgid ""
 "Only accept connections from clients within the ip ranges:\n"
 "10.x.x.x\n"
@@ -4096,11 +4154,16 @@ msgid ""
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
 msgstr "Salli yhteydet vain seuraavilla IP-alueilla:\n10.x.x.x\n172.16.0.0 - 172.31.255.255\n192.168.x.x\nsekä paikallisista IPv6-osoitteista.\n\nKun kuunnellaan valittua osoitetta 100.64.0.0/10 -alueella esim. Tailscale-osoitetta, myös sen alueelta tulevat yhteydet lasketaan paikallisiksi."
 
-#: ../bin/src/ui_networkremotesettingspage.h:332
+#: ../bin/src/ui_networkremotesettingspage.h:430
 msgid "Only allow connections from the local network"
 msgstr "Salli yhteydet vain paikallisessa lähiverkossa"
 
-#: ui/networkremotesettingspage.cpp:414
+#. TRANSLATORS: A setting on the Network Remote settings page.
+#: ui/networkremotesettingspage.cpp:137
+msgid "Only allow paired devices"
+msgstr ""
+
+#: ui/networkremotesettingspage.cpp:471
 #, qt-format
 msgid ""
 "Only connections from the local network are allowed, so nothing can connect "
@@ -4188,7 +4251,7 @@ msgid "Optimize for quality"
 msgstr "Optimoi laatuun"
 
 #: ../bin/src/ui_transcodedialog.h:234
-#: ../bin/src/ui_networkremotesettingspage.h:359
+#: ../bin/src/ui_networkremotesettingspage.h:457
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
 msgstr "Valinnat..."
@@ -4232,7 +4295,7 @@ msgstr "Julkaisuvuoden tunnistetuki"
 msgid "Other"
 msgstr "Muu"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:211
 msgid "Other options"
 msgstr "Muut valinnat"
 
@@ -4277,6 +4340,10 @@ msgstr "Omistaja"
 msgid "Pair with %1..."
 msgstr ""
 
+#: ../bin/src/ui_networkremotesettingspage.h:418
+msgid "Paired devices"
+msgstr ""
+
 #: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Osion nimi"
@@ -4298,7 +4365,7 @@ msgstr "Salasana"
 msgid "Pause"
 msgstr "Keskeytä"
 
-#: core/commandlineoptions.cpp:185
+#: core/commandlineoptions.cpp:190
 msgid "Pause playback"
 msgstr "Keskeytä soitto"
 
@@ -4354,11 +4421,11 @@ msgstr "Soita kappaletta ja näe esittäjän kuvia ja elämänkertaa täällä."
 msgid "Play count"
 msgstr "Soittolaskuri"
 
-#: core/commandlineoptions.cpp:205
+#: core/commandlineoptions.cpp:210
 msgid "Play given playlist"
 msgstr "Soita annettu soittolista"
 
-#: core/commandlineoptions.cpp:184
+#: core/commandlineoptions.cpp:189
 msgid "Play if stopped, pause if playing"
 msgstr "Soita jos pysäytetty, pysäytä jos soi"
 
@@ -4387,7 +4454,7 @@ msgstr "Soita toisessa laitteessa"
 msgid "Play selected tracks next"
 msgstr "Soita seuraavaksi valitut kappaleet"
 
-#: core/commandlineoptions.cpp:204
+#: core/commandlineoptions.cpp:209
 msgid "Play the <n>th track in the playlist"
 msgstr "Soita soittolistan <n>. kappale"
 
@@ -4399,7 +4466,7 @@ msgstr "Soita/Keskeytä"
 msgid "Playback"
 msgstr "Toisto"
 
-#: core/commandlineoptions.cpp:182
+#: core/commandlineoptions.cpp:187
 msgid "Player options"
 msgstr "Soittimen asetukset"
 
@@ -4432,7 +4499,7 @@ msgstr "Soittolista"
 msgid "Playlist finished"
 msgstr "Soittolista soitettiin loppuun"
 
-#: core/commandlineoptions.cpp:200
+#: core/commandlineoptions.cpp:205
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
 msgstr "Soittolistan valinnat"
@@ -4504,7 +4571,7 @@ msgid "Popup duration"
 msgstr "Ponnahdusikkunan kesto"
 
 #: ../bin/src/ui_networkproxysettingspage.h:162
-#: ../bin/src/ui_networkremotesettingspage.h:322
+#: ../bin/src/ui_networkremotesettingspage.h:420
 msgid "Port"
 msgstr "Portti"
 
@@ -4583,7 +4650,7 @@ msgstr "Edellinen"
 msgid "Previous track"
 msgstr "Edellinen"
 
-#: core/commandlineoptions.cpp:212
+#: core/commandlineoptions.cpp:217
 msgid "Print out version information"
 msgstr "Tulosta versiotiedot"
 
@@ -4624,7 +4691,7 @@ msgstr "Laita kappaleet satunnaiseen järjestykseen"
 msgid "Qt"
 msgstr "Qt"
 
-#: core/commandlineoptions.cpp:214
+#: core/commandlineoptions.cpp:219
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
@@ -4776,7 +4843,7 @@ msgstr "Muista valintani"
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
 #: ../bin/src/ui_transcodedialog.h:231
-#: ../bin/src/ui_networkremotesettingspage.h:347
+#: ../bin/src/ui_networkremotesettingspage.h:445
 #: ../bin/src/ui_googledrivesettingspage.h:149
 msgid "Remove"
 msgstr "Poista"
@@ -4871,7 +4938,7 @@ msgstr "Toistovoimakkuuden tasaus-moodi"
 msgid "Repopulate"
 msgstr "Täytä uudelleen"
 
-#: ../bin/src/ui_networkremotesettingspage.h:336
+#: ../bin/src/ui_networkremotesettingspage.h:434
 msgid "Require authentication code"
 msgstr "Vaadi todennuskoodin"
 
@@ -4887,7 +4954,7 @@ msgstr "Nollaa soittolaskuri"
 msgid "Restart song, then jump to previous if pressed again"
 msgstr "Soita kappale uudelleen, siirtyy edelliseen jos painat uudestaan"
 
-#: core/commandlineoptions.cpp:198
+#: core/commandlineoptions.cpp:203
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
 msgstr "Soita kappale uudelleen tai soita edellinen, jos se on alle 8 s alusta."
@@ -4928,7 +4995,7 @@ msgstr "Kopioi ääni-CD:n sisältö"
 msgid "Rock"
 msgstr "Rock"
 
-#: ../bin/src/ui_networkremotesettingspage.h:361
+#: ../bin/src/ui_networkremotesettingspage.h:459
 msgid "Root folder that will be browsable from the network remote"
 msgstr "Root-kansio, jota voidaan selata ja kauko-ohjata verkosta käsin"
 
@@ -5043,6 +5110,15 @@ msgstr "Skaalautuva näytteenottotaajuusprofiili (SSR)"
 #: ../bin/src/ui_albumcoverexport.h:210
 msgid "Scale size"
 msgstr "Skaalaa koko"
+
+#. TRANSLATORS: On the Network Remote settings page, beside a QR code and
+#. eight words. Clementine Remote is the app on the phone or tablet. The
+#. words are the pairing code, which works once, for 10 minutes.
+#: ui/networkremotesettingspage.cpp:124
+msgid ""
+"Scan this code with the device's camera, or type these words in Clementine "
+"Remote."
+msgstr ""
 
 #: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
@@ -5159,11 +5235,11 @@ msgstr "Kelaa taakse"
 msgid "Seek forward"
 msgstr "Kelaa eteen"
 
-#: core/commandlineoptions.cpp:196
+#: core/commandlineoptions.cpp:201
 msgid "Seek the currently playing track by a relative amount"
 msgstr "Pikakelaus eteen- tai taaksepäin"
 
-#: core/commandlineoptions.cpp:194
+#: core/commandlineoptions.cpp:199
 msgid "Seek the currently playing track to an absolute position"
 msgstr "Pikakelaus eteen- tai taaksepäin tiettyyn kohtaan"
 
@@ -5256,7 +5332,7 @@ msgstr "Aseta %1 - %2"
 msgid "Set target rate"
 msgstr "Aseta tavoitetaajuus"
 
-#: core/commandlineoptions.cpp:189
+#: core/commandlineoptions.cpp:194
 msgid "Set the volume to <value> percent"
 msgstr "Säädä voimakkuudeksi <value> prosenttia"
 
@@ -5273,7 +5349,7 @@ msgstr ""
 msgid "Set value for all selected tracks..."
 msgstr "Aseta arvo kaikille valituille kappaleille..."
 
-#: ../bin/src/ui_networkremotesettingspage.h:321
+#: ../bin/src/ui_networkremotesettingspage.h:419
 msgid "Settings"
 msgstr "Asetukset"
 
@@ -5472,7 +5548,7 @@ msgstr "Koko:"
 msgid "Ska"
 msgstr "Ska"
 
-#: core/commandlineoptions.cpp:187
+#: core/commandlineoptions.cpp:192
 msgid "Skip backwards in playlist"
 msgstr "Siirry soittolistan edelliseen"
 
@@ -5484,7 +5560,7 @@ msgstr "Ohituskerrat"
 msgid "Skip files with these extensions (comma separated, case insensitive)"
 msgstr "Ohita tiedostot, joilla on nämä tiedostopäätteet (pilkuilla erotettuna, kirjainkoosta riippumatta)"
 
-#: core/commandlineoptions.cpp:188
+#: core/commandlineoptions.cpp:193
 msgid "Skip forwards in playlist"
 msgstr "Siirry soittolistan seuraavaan"
 
@@ -5597,7 +5673,7 @@ msgstr "Tähdelliset levyt"
 msgid "Start ripping"
 msgstr "Aloita kopiointi"
 
-#: core/commandlineoptions.cpp:183
+#: core/commandlineoptions.cpp:188
 msgid "Start the playlist currently playing"
 msgstr "Aloita soittolista alusta"
 
@@ -5635,11 +5711,11 @@ msgstr "Pysäytä jokaisen kappaleen jälkeen"
 msgid "Stop after this track"
 msgstr "Lopeta kappaleen jälkeen"
 
-#: core/commandlineoptions.cpp:185
+#: core/commandlineoptions.cpp:190
 msgid "Stop playback"
 msgstr "Lopeta toisto"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:191
 msgid "Stop playback after current track"
 msgstr "Lopeta toisto kappaleen jälkeen"
 
@@ -6017,7 +6093,7 @@ msgstr "Vaihda jonon tila"
 msgid "Toggle scrobbling"
 msgstr "Vaihda scrobbling lähetystä"
 
-#: core/commandlineoptions.cpp:207
+#: core/commandlineoptions.cpp:212
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "Vaihda tyylikäs ilmoituslaatikko päälle tai pois"
 
@@ -6106,6 +6182,12 @@ msgstr ""
 msgid "Turn off"
 msgstr "Sammuta"
 
+#. TRANSLATORS: Shown instead of the pairing code while the network
+#. remote isn't running.
+#: ui/networkremotesettingspage.cpp:563
+msgid "Turn on the network remote control and save to pair a device."
+msgstr ""
+
 #. TRANSLATORS: Below the message saying the network remote is off,
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
@@ -6132,7 +6214,7 @@ msgstr "URL"
 msgid "URL of its Logo:"
 msgstr "Logon osoite:"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "URL(s)"
 msgstr "Osoitteet"
 
@@ -6232,7 +6314,7 @@ msgstr "Päivitetään %1 %..."
 msgid "Updating library"
 msgstr "Päivitetään kirjastoa"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "Usage"
 msgstr "Käyttö"
 
@@ -6265,7 +6347,7 @@ msgstr "Käytä omaa väripalettia"
 msgid "Use a custom message for notifications"
 msgstr "Käytä omaa viestiä ilmoituksissa"
 
-#: ../bin/src/ui_networkremotesettingspage.h:320
+#: ../bin/src/ui_networkremotesettingspage.h:417
 msgid "Use a network remote control"
 msgstr "Käytä kauko-ohjausta verkon kautta"
 
@@ -6769,7 +6851,7 @@ msgstr "suurin ensin"
 msgid "bpm"
 msgstr "bpm"
 
-#: ../bin/src/ui_networkremotesettingspage.h:365
+#: ../bin/src/ui_networkremotesettingspage.h:463
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
@@ -6876,11 +6958,11 @@ msgstr "vanhin ensin"
 msgid "on"
 msgstr "päällä"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "options"
 msgstr "valinnat"
 
-#: ../bin/src/ui_networkremotesettingspage.h:369
+#: ../bin/src/ui_networkremotesettingspage.h:467
 msgid "or scan the QR code: "
 msgstr "tai lue QR-koodi:"
 

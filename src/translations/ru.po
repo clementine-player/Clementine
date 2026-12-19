@@ -103,7 +103,7 @@ msgstr " песен"
 #. a network this computer isn't connected to now, such as a home
 #. network while it's at work. %1 is the network, such as
 #. "192.168.1.0/24".
-#: ui/networkremotesettingspage.cpp:318
+#: ui/networkremotesettingspage.cpp:375
 #, qt-format
 msgid ""
 "%1\n"
@@ -114,12 +114,19 @@ msgstr "%1\nСейчас нет подключения. Clementine начина�
 #. a network that was added by hand. %1 is the network, such as
 #. "192.168.1.0/24", and %2 this computer's addresses in it, such
 #. as "192.168.1.57", separated by commas.
-#: ui/networkremotesettingspage.cpp:325
+#: ui/networkremotesettingspage.cpp:382
 #, qt-format
 msgid ""
 "%1\n"
 "This computer is %2"
 msgstr "%1\nЭтот компьютер — %2"
+
+#. TRANSLATORS: A row in the list of paired devices. %1 is the
+#. device's name, %2 Android or iOS, and %3 when it paired.
+#: ui/networkremotesettingspage.cpp:643
+#, qt-format
+msgid "%1 (%2), paired %3"
+msgstr "%1 (%2), сопряжён с %3"
 
 #: ui/playbacksettingspage.cpp:152
 #, qt-format
@@ -333,17 +340,31 @@ msgstr "%1 треков"
 msgid "%1 transferred"
 msgstr "%1 передано"
 
+#. TRANSLATORS: Asked before forgetting a paired device. %1 is its
+#. name.
+#: ui/networkremotesettingspage.cpp:678
+#, qt-format
+msgid "%1 will be disconnected, and has to pair again to connect."
+msgstr "%1 будет отключено, и для подключения потребуется выполнить сопряжение заново."
+
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
 #. a network interface's name, such as "Wi-Fi" or "eth0", %2 its
 #. networks, such as "192.168.1.0/24", separated by commas, and %3
 #. this computer's addresses on them, such as "192.168.1.57",
 #. separated by commas.
-#: ui/networkremotesettingspage.cpp:280
+#: ui/networkremotesettingspage.cpp:337
 #, qt-format
 msgid ""
 "%1  %2\n"
 "This computer is %3"
 msgstr "%1  %2\nЭтот компьютер — %3"
+
+#. TRANSLATORS: A row in the list of paired devices. %1 is the
+#. device's name, and %2 when it paired.
+#: ui/networkremotesettingspage.cpp:640
+#, qt-format
+msgid "%1, paired %2"
+msgstr "%1, сопряжён с %2"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
@@ -601,7 +622,7 @@ msgid ""
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
 msgstr "<p>Токены начинаются со знака %, например: %artist %album %title </p>\n\n<p>Если вы окружили часть текста фигурными скобками, то эта часть текста не будет видна при пустом токене.</p>"
 
-#: ../bin/src/ui_networkremotesettingspage.h:334
+#: ../bin/src/ui_networkremotesettingspage.h:432
 msgid "A client can connect only, if the correct code was entered."
 msgstr "Клиент сможет подключиться, только если был введён правильный код."
 
@@ -759,11 +780,11 @@ msgstr "Добавить папку"
 msgid "Add folder..."
 msgstr "Добавить папку…"
 
-#: ui/networkremotesettingspage.cpp:342
+#: ui/networkremotesettingspage.cpp:399
 msgid "Add network or address"
 msgstr "Добавить сеть или адрес"
 
-#: ../bin/src/ui_networkremotesettingspage.h:346
+#: ../bin/src/ui_networkremotesettingspage.h:444
 msgid "Add network or address..."
 msgstr "Добавить сеть или адрес…"
 
@@ -901,6 +922,14 @@ msgstr "Добавлено сегодня"
 msgid "Added within three months"
 msgstr "Добавлено за три месяца"
 
+#. TRANSLATORS: Under the pairing code. %1 is a list of this
+#. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
+#. port number.
+#: ui/networkremotesettingspage.cpp:605
+#, qt-format
+msgid "Addresses in the code: %1, port %2"
+msgstr "Адреса в коде: %1, порт %2"
+
 #: library/libraryfilterwidget.cpp:177
 msgid "Advanced grouping..."
 msgstr "Расширенная группировка…"
@@ -978,7 +1007,7 @@ msgstr "Все артисты"
 msgid "All files (*)"
 msgstr "Все файлы (*)"
 
-#: ../bin/src/ui_networkremotesettingspage.h:342
+#: ../bin/src/ui_networkremotesettingspage.h:440
 msgid "All networks"
 msgstr "Все сети"
 
@@ -1003,11 +1032,11 @@ msgstr "Все треки"
 msgid "Allow %1 on %2 to play there"
 msgstr "Разрешите %1 на %2 играть там"
 
-#: ../bin/src/ui_networkremotesettingspage.h:349
+#: ../bin/src/ui_networkremotesettingspage.h:447
 msgid "Allow a client to download music from this computer."
 msgstr "Позволяет клиенту скачивать музыку с этого компьютера."
 
-#: ../bin/src/ui_networkremotesettingspage.h:351
+#: ../bin/src/ui_networkremotesettingspage.h:449
 msgid "Allow downloads"
 msgstr "Разрешить загрузки"
 
@@ -1021,7 +1050,7 @@ msgstr "Разрешите загрузки в настройках сетево
 msgid "Allow mid/side encoding"
 msgstr "Разрешить mid/side кодирование"
 
-#: ../bin/src/ui_networkremotesettingspage.h:352
+#: ../bin/src/ui_networkremotesettingspage.h:450
 msgid "Allow playing on remote devices"
 msgstr "Разрешить воспроизведение на удалённых устройствах"
 
@@ -1073,7 +1102,7 @@ msgstr "Сердитый"
 msgid "Appearance"
 msgstr "Внешний вид"
 
-#: core/commandlineoptions.cpp:202
+#: core/commandlineoptions.cpp:207
 msgid "Append files/URLs to the playlist"
 msgstr "Добавить файлы/адреса в плейлист"
 
@@ -1128,7 +1157,7 @@ msgid "As&k when saving"
 msgstr "Сп&рашивать при сохранении"
 
 #: ../bin/src/ui_transcodedialog.h:233
-#: ../bin/src/ui_networkremotesettingspage.h:358
+#: ../bin/src/ui_networkremotesettingspage.h:456
 #: ../bin/src/ui_ripcddialog.h:347
 msgid "Audio format"
 msgstr "Формат аудио"
@@ -1371,7 +1400,7 @@ msgstr "Сменить режим перемешивания"
 msgid "Change the currently playing song"
 msgstr "Сменить активный трек"
 
-#: core/commandlineoptions.cpp:208
+#: core/commandlineoptions.cpp:213
 msgid "Change the language"
 msgstr "Сменить язык"
 
@@ -1452,7 +1481,7 @@ msgstr "Выберите, какие файлы может видеть Clementi
 #. can play on, download the audio from Clementine through the network
 #. remote, so they only work while it's on, listening on an address in
 #. the device's network.
-#: ui/networkremotesettingspage.cpp:65
+#: ui/networkremotesettingspage.cpp:74
 msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
@@ -1628,7 +1657,7 @@ msgstr "Ко&мпозитор"
 msgid "Colors"
 msgstr "Цвета"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:216
 msgid "Comma separated list of class:level, level is 0-3"
 msgstr "Разделённый запятыми список «класс:уровень», где уровень от 0 до 3"
 
@@ -1750,11 +1779,11 @@ msgstr "Конвертировать всю музыку"
 msgid "Convert any music that the device can't play"
 msgstr "Конвертировать всю музыку, которую не может проигрывать носитель"
 
-#: ../bin/src/ui_networkremotesettingspage.h:355
+#: ../bin/src/ui_networkremotesettingspage.h:453
 msgid "Convert lossless audiofiles before sending them to the remote."
 msgstr "Конвертировать аудиофайлы, сжатые без потери качества, перед отправкой их на удалённое устройство."
 
-#: ../bin/src/ui_networkremotesettingspage.h:357
+#: ../bin/src/ui_networkremotesettingspage.h:455
 msgid "Convert lossless files"
 msgstr "Конвертировать файлы, сжатые без потери качества"
 
@@ -1927,7 +1956,7 @@ msgstr "Обложка задана из %1"
 msgid "Covers from %1"
 msgstr "Обложки из %1"
 
-#: core/commandlineoptions.cpp:201
+#: core/commandlineoptions.cpp:206
 msgid "Create a new playlist with files/URLs"
 msgstr "Создать новый плейлист с файлами/адресами"
 
@@ -2010,11 +2039,11 @@ msgstr "дн."
 msgid "De&fault"
 msgstr "По &умолчанию"
 
-#: core/commandlineoptions.cpp:191
+#: core/commandlineoptions.cpp:196
 msgid "Decrease the volume by 4 percent"
 msgstr "Уменьшить громкость на 4 процента"
 
-#: core/commandlineoptions.cpp:193
+#: core/commandlineoptions.cpp:198
 msgid "Decrease the volume by <value> percent"
 msgstr "Уменьшить громкость на <value> процентов"
 
@@ -2074,7 +2103,7 @@ msgstr "Удалить предустановку"
 msgid "Delete smart playlist"
 msgstr "Удалить умный плейлист"
 
-#: core/commandlineoptions.cpp:213
+#: core/commandlineoptions.cpp:218
 msgid "Delete the currently playing song"
 msgstr "Удалить активный трек"
 
@@ -2130,6 +2159,13 @@ msgstr "Свойства носителя…"
 #: ui/mainwindow.cpp:303
 msgid "Devices"
 msgstr "Носители"
+
+#. TRANSLATORS: The tooltip of "Only allow paired devices".
+#: ui/networkremotesettingspage.cpp:140
+msgid ""
+"Devices that haven't paired, and older versions of Clementine Remote, are "
+"refused while this is on."
+msgstr "Устройства, не прошедшие сопряжение, а также старые версии Clementine Remote отклоняются, пока эта функция включена."
 
 #: ../bin/src/ui_ripcddialog.h:324
 msgid "Dialog"
@@ -2194,7 +2230,7 @@ msgstr "Непрерывная передача"
 msgid "Display options"
 msgstr "Настройки вида"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:211
 msgid "Display the on-screen-display"
 msgstr "Показывать экранное уведомление"
 
@@ -2276,7 +2312,7 @@ msgctxt ""
 msgid "Download %n episodes"
 msgstr "Загрузить %n эпизодов"
 
-#: ../bin/src/ui_networkremotesettingspage.h:368
+#: ../bin/src/ui_networkremotesettingspage.h:466
 msgid "Download Clementine Remote for Android"
 msgstr "Скачать Clementine Remote для Android"
 
@@ -2301,7 +2337,7 @@ msgstr "Загружать новые эпизоды автоматически"
 msgid "Download queued"
 msgstr "Загрузка добавлена в очередь"
 
-#: ../bin/src/ui_networkremotesettingspage.h:353
+#: ../bin/src/ui_networkremotesettingspage.h:451
 msgid "Download settings"
 msgstr "Настройки загрузки"
 
@@ -2476,7 +2512,7 @@ msgstr "Введите адрес для скачивания обложки и�
 msgid "Enter a filename for exported covers (no extension):"
 msgstr "Введите имя файла для экспортируемых обложек (без расширения):"
 
-#: ui/networkremotesettingspage.cpp:374
+#: ui/networkremotesettingspage.cpp:431
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
@@ -2486,8 +2522,8 @@ msgstr "Введите сеть, например 192.168.1.0/24 или fd00::/6
 msgid "Enter a new name for this playlist"
 msgstr "Введите новое имя для этого плейлиста"
 
-#: ../bin/src/ui_networkremotesettingspage.h:339
-#: ../bin/src/ui_networkremotesettingspage.h:344
+#: ../bin/src/ui_networkremotesettingspage.h:437
+#: ../bin/src/ui_networkremotesettingspage.h:442
 msgid "Enter one of these addresses in the app to connect to Clementine."
 msgstr "Введите один из этих адресов в приложении, чтобы подключиться к Clementine."
 
@@ -2534,11 +2570,11 @@ msgstr "Информация об эпизоде"
 msgid "Equalizer"
 msgstr "Эквалайзер"
 
-#: core/commandlineoptions.cpp:209
+#: core/commandlineoptions.cpp:214
 msgid "Equivalent to --log-levels *:1"
 msgstr "Аналогично --log-levels *:1"
 
-#: core/commandlineoptions.cpp:210
+#: core/commandlineoptions.cpp:215
 msgid "Equivalent to --log-levels *:3"
 msgstr "Аналогично --log-levels *:3"
 
@@ -2835,7 +2871,7 @@ msgstr "Предпросмотр имени файла"
 msgid "Files"
 msgstr "Файлы"
 
-#: ../bin/src/ui_networkremotesettingspage.h:363
+#: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Files root folder"
 msgstr "Файлы корневой папки"
 
@@ -2879,6 +2915,12 @@ msgstr "Размер шрифта"
 msgid "Force mono encoding"
 msgstr "Принудительно кодировать в моно"
 
+#. TRANSLATORS: A button under the list of paired devices, which removes the
+#. selected one. It has to pair again to connect.
+#: ui/networkremotesettingspage.cpp:134
+msgid "Forget"
+msgstr "Забыть"
+
 #: devices/deviceview.cpp:229 devices/deviceview.cpp:349
 #: devices/deviceview.cpp:354
 msgid "Forget device"
@@ -2888,6 +2930,12 @@ msgstr "«Забыть» носитель"
 #, qt-format
 msgid "Forget pairing with %1"
 msgstr "Забыть сопряжение с %1"
+
+#. TRANSLATORS: The title of the question asked before forgetting a
+#. paired device.
+#: ui/networkremotesettingspage.cpp:675
+msgid "Forget this device?"
+msgstr "Забыть это устройство?"
 
 #: devices/deviceview.cpp:350
 msgid ""
@@ -3237,11 +3285,11 @@ msgstr "Несовместимая версия протокола Subsonic REST
 msgid "Incomplete configuration, please ensure all fields are populated."
 msgstr "Неполная конфигурация, пожалуйста, убедитесь, что все поля заполнены."
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:195
 msgid "Increase the volume by 4 percent"
 msgstr "Увеличить громкость на 4 процента"
 
-#: core/commandlineoptions.cpp:192
+#: core/commandlineoptions.cpp:197
 msgid "Increase the volume by <value> percent"
 msgstr "Увеличить громкость на <value> процентов"
 
@@ -3266,7 +3314,7 @@ msgstr "Настройки ввода"
 msgid "Insert..."
 msgstr "Вставить…"
 
-#: networkremote/outgoingdatacreator.cpp:553
+#: networkremote/outgoingdatacreator.cpp:560
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Инструментальная"
@@ -3455,7 +3503,7 @@ msgstr "Длина"
 #. TRANSLATORS: The tooltip of "Allow playing on remote devices". It's
 #. for phones running the Clementine Remote app, which can act as the
 #. speaker and choose where Clementine plays; Chromecasts don't need it.
-#: ui/networkremotesettingspage.cpp:72
+#: ui/networkremotesettingspage.cpp:81
 msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
@@ -3487,7 +3535,7 @@ msgstr "Светлая"
 msgid "Limits"
 msgstr "Ограничения"
 
-#: ../bin/src/ui_networkremotesettingspage.h:341
+#: ../bin/src/ui_networkremotesettingspage.h:439
 msgid "Listen on"
 msgstr "Прослушивать"
 
@@ -3503,7 +3551,7 @@ msgstr "Токен ListenBrainz недействителен или не авт�
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
 #. per line, of this computer's network interfaces and their addresses,
 #. such as "eth0: 192.168.1.57".
-#: ui/networkremotesettingspage.cpp:295
+#: ui/networkremotesettingspage.cpp:352
 #, qt-format
 msgid ""
 "Listens on every address this computer has:\n"
@@ -3584,7 +3632,7 @@ msgstr "Загружаются сведения о композициях"
 msgid "Loading..."
 msgstr "Загружается…"
 
-#: core/commandlineoptions.cpp:203
+#: core/commandlineoptions.cpp:208
 msgid "Loads files/URLs, replacing current playlist"
 msgstr "Загрузка файлов или ссылок с заменой текущего плейлиста"
 
@@ -3846,7 +3894,7 @@ msgstr "Музыка"
 msgid "Music Library"
 msgstr "Фонотека"
 
-#: ../bin/src/ui_networkremotesettingspage.h:367
+#: ../bin/src/ui_networkremotesettingspage.h:465
 msgid "Music extensions remotely visible"
 msgstr "Расширения музыки, видимые удалённо"
 
@@ -3877,7 +3925,7 @@ msgstr "Узкая полоса пропускания (NB)"
 msgid "Network Proxy"
 msgstr "Прокси-сервер"
 
-#: ../bin/src/ui_networkremotesettingspage.h:319
+#: ../bin/src/ui_networkremotesettingspage.h:416
 msgid "Network Remote"
 msgstr "Удалённый доступ"
 
@@ -3891,7 +3939,7 @@ msgstr "Настройки удалённого доступа…"
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
-#: ui/networkremotesettingspage.cpp:337
+#: ui/networkremotesettingspage.cpp:394
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Сеть или адрес для прослушивания, например 192.168.1.0/24 или 192.168.1.23:"
@@ -3916,6 +3964,12 @@ msgstr "Новый плейлист"
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
 msgstr "Новые альбомы"
+
+#. TRANSLATORS: A button beside the pairing code, which replaces it with a
+#. new one.
+#: ui/networkremotesettingspage.cpp:131
+msgid "New code"
+msgstr "Новый код"
 
 #: playlist/playlistlistcontainer.cpp:158
 #: playlist/playlistlistcontainer.cpp:263
@@ -3983,6 +4037,10 @@ msgstr "Нет обложек для экспорта."
 #: devices/deviceview.cpp:210
 msgid "No devices"
 msgstr "Нет устройств"
+
+#: ui/networkremotesettingspage.cpp:652
+msgid "No devices paired yet"
+msgstr "Пока нет сопряжённых устройств"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
@@ -4108,7 +4166,7 @@ msgstr "Вкл."
 msgid "OneDrive"
 msgstr "OneDrive"
 
-#: ../bin/src/ui_networkremotesettingspage.h:324
+#: ../bin/src/ui_networkremotesettingspage.h:422
 msgid ""
 "Only accept connections from clients within the ip ranges:\n"
 "10.x.x.x\n"
@@ -4119,11 +4177,16 @@ msgid ""
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
 msgstr "Принимать подключения только от клиентов в пределах диапазонов IP:\n10.x.x.x\n172.16.0.0 - 172.31.255.255\n192.168.x.x\nа также от link-local и частных IPv6-адресов.\n\nПри прослушивании выбранного адреса в 100.64.0.0/10, например адреса Tailscale, подключения из этого диапазона также считаются локальными."
 
-#: ../bin/src/ui_networkremotesettingspage.h:332
+#: ../bin/src/ui_networkremotesettingspage.h:430
 msgid "Only allow connections from the local network"
 msgstr "Разрешать соединения только из локальной сети"
 
-#: ui/networkremotesettingspage.cpp:414
+#. TRANSLATORS: A setting on the Network Remote settings page.
+#: ui/networkremotesettingspage.cpp:137
+msgid "Only allow paired devices"
+msgstr "Разрешать только сопряжённые устройства"
+
+#: ui/networkremotesettingspage.cpp:471
 #, qt-format
 msgid ""
 "Only connections from the local network are allowed, so nothing can connect "
@@ -4211,7 +4274,7 @@ msgid "Optimize for quality"
 msgstr "Оптимизировать по качеству"
 
 #: ../bin/src/ui_transcodedialog.h:234
-#: ../bin/src/ui_networkremotesettingspage.h:359
+#: ../bin/src/ui_networkremotesettingspage.h:457
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
 msgstr "Настройки…"
@@ -4255,7 +4318,7 @@ msgstr "Поддержка года выхода оригинала"
 msgid "Other"
 msgstr "Прочее"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:211
 msgid "Other options"
 msgstr "Прочие настройки"
 
@@ -4300,6 +4363,10 @@ msgstr "Владелец"
 msgid "Pair with %1..."
 msgstr "Сопряжение с %1…"
 
+#: ../bin/src/ui_networkremotesettingspage.h:418
+msgid "Paired devices"
+msgstr "Сопряжённые устройства"
+
 #: devices/udisks2lister.cpp:101
 msgid "Partition label"
 msgstr "Метка раздела"
@@ -4321,7 +4388,7 @@ msgstr "Пароль"
 msgid "Pause"
 msgstr "Пауза"
 
-#: core/commandlineoptions.cpp:185
+#: core/commandlineoptions.cpp:190
 msgid "Pause playback"
 msgstr "Приостановить воспроизведение"
 
@@ -4377,11 +4444,11 @@ msgstr "Начните играть песню, чтобы увидеть изо
 msgid "Play count"
 msgstr "Разы"
 
-#: core/commandlineoptions.cpp:205
+#: core/commandlineoptions.cpp:210
 msgid "Play given playlist"
 msgstr "Проиграть данный плейлист"
 
-#: core/commandlineoptions.cpp:184
+#: core/commandlineoptions.cpp:189
 msgid "Play if stopped, pause if playing"
 msgstr "Играть если остановлено, пауза если воспроизводится"
 
@@ -4410,7 +4477,7 @@ msgstr "Играть на другом устройстве"
 msgid "Play selected tracks next"
 msgstr "Проиграть выбранные треки следующими"
 
-#: core/commandlineoptions.cpp:204
+#: core/commandlineoptions.cpp:209
 msgid "Play the <n>th track in the playlist"
 msgstr "Играть <n> трек в плейлисте"
 
@@ -4422,7 +4489,7 @@ msgstr "Играть/пауза"
 msgid "Playback"
 msgstr "Проигрывание"
 
-#: core/commandlineoptions.cpp:182
+#: core/commandlineoptions.cpp:187
 msgid "Player options"
 msgstr "Настройки проигрывателя"
 
@@ -4455,7 +4522,7 @@ msgstr "Плейлист"
 msgid "Playlist finished"
 msgstr "Плейлист закончился"
 
-#: core/commandlineoptions.cpp:200
+#: core/commandlineoptions.cpp:205
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
 msgstr "Настройки плейлиста"
@@ -4527,7 +4594,7 @@ msgid "Popup duration"
 msgstr "Длительность отображения"
 
 #: ../bin/src/ui_networkproxysettingspage.h:162
-#: ../bin/src/ui_networkremotesettingspage.h:322
+#: ../bin/src/ui_networkremotesettingspage.h:420
 msgid "Port"
 msgstr "Порт"
 
@@ -4606,7 +4673,7 @@ msgstr "Предыдущий"
 msgid "Previous track"
 msgstr "Предыдущий трек"
 
-#: core/commandlineoptions.cpp:212
+#: core/commandlineoptions.cpp:217
 msgid "Print out version information"
 msgstr "Вывести информацию о версии"
 
@@ -4647,7 +4714,7 @@ msgstr "Перемешать порядок песен"
 msgid "Qt"
 msgstr "Qt"
 
-#: core/commandlineoptions.cpp:214
+#: core/commandlineoptions.cpp:219
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
@@ -4799,7 +4866,7 @@ msgstr "Запомнить мой выбор"
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
 #: ../bin/src/ui_transcodedialog.h:231
-#: ../bin/src/ui_networkremotesettingspage.h:347
+#: ../bin/src/ui_networkremotesettingspage.h:445
 #: ../bin/src/ui_googledrivesettingspage.h:149
 msgid "Remove"
 msgstr "Удалить"
@@ -4894,7 +4961,7 @@ msgstr "Режим нормализации"
 msgid "Repopulate"
 msgstr "Пересоздать"
 
-#: ../bin/src/ui_networkremotesettingspage.h:336
+#: ../bin/src/ui_networkremotesettingspage.h:434
 msgid "Require authentication code"
 msgstr "Требовать код аутентификации"
 
@@ -4910,7 +4977,7 @@ msgstr "Сбросить счётчики прослушивания"
 msgid "Restart song, then jump to previous if pressed again"
 msgstr "Перезапуск песни, при повторном нажатии — переход к предыдущей"
 
-#: core/commandlineoptions.cpp:198
+#: core/commandlineoptions.cpp:203
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
 msgstr "Перезапустить трек или проиграть предыдущий, если не прошло 8 секунд от начала."
@@ -4951,7 +5018,7 @@ msgstr "Извлечь данные с аудио-CD"
 msgid "Rock"
 msgstr "Рок"
 
-#: ../bin/src/ui_networkremotesettingspage.h:361
+#: ../bin/src/ui_networkremotesettingspage.h:459
 msgid "Root folder that will be browsable from the network remote"
 msgstr "Корневая папка, которая будет видна через удалённый доступ по сети"
 
@@ -5066,6 +5133,15 @@ msgstr "Профиль Scalable sampling rate (SSR)"
 #: ../bin/src/ui_albumcoverexport.h:210
 msgid "Scale size"
 msgstr "Размер масштабирования"
+
+#. TRANSLATORS: On the Network Remote settings page, beside a QR code and
+#. eight words. Clementine Remote is the app on the phone or tablet. The
+#. words are the pairing code, which works once, for 10 minutes.
+#: ui/networkremotesettingspage.cpp:124
+msgid ""
+"Scan this code with the device's camera, or type these words in Clementine "
+"Remote."
+msgstr "Отсканируйте этот код камерой устройства или введите эти слова в Clementine Remote."
 
 #: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
@@ -5182,11 +5258,11 @@ msgstr "Перемотка назад"
 msgid "Seek forward"
 msgstr "Перемотка вперёд"
 
-#: core/commandlineoptions.cpp:196
+#: core/commandlineoptions.cpp:201
 msgid "Seek the currently playing track by a relative amount"
 msgstr "Перемотать активный трек на относительную позицию"
 
-#: core/commandlineoptions.cpp:194
+#: core/commandlineoptions.cpp:199
 msgid "Seek the currently playing track to an absolute position"
 msgstr "Перемотать активный трек на абсолютную позицию"
 
@@ -5279,7 +5355,7 @@ msgstr "Установить %1 в «%2»…"
 msgid "Set target rate"
 msgstr "Указать целевую частоту"
 
-#: core/commandlineoptions.cpp:189
+#: core/commandlineoptions.cpp:194
 msgid "Set the volume to <value> percent"
 msgstr "Установить громкость в <value> процентов"
 
@@ -5296,7 +5372,7 @@ msgstr "Настроить…"
 msgid "Set value for all selected tracks..."
 msgstr "Установить значение для всех выделенных треков…"
 
-#: ../bin/src/ui_networkremotesettingspage.h:321
+#: ../bin/src/ui_networkremotesettingspage.h:419
 msgid "Settings"
 msgstr "Настройки"
 
@@ -5495,7 +5571,7 @@ msgstr "Размер:"
 msgid "Ska"
 msgstr "Ска"
 
-#: core/commandlineoptions.cpp:187
+#: core/commandlineoptions.cpp:192
 msgid "Skip backwards in playlist"
 msgstr "Перейти назад в плейлисте"
 
@@ -5507,7 +5583,7 @@ msgstr "Пропуски"
 msgid "Skip files with these extensions (comma separated, case insensitive)"
 msgstr "Пропускать файлы с этими расширениями (через запятые, регистр не учитывается)"
 
-#: core/commandlineoptions.cpp:188
+#: core/commandlineoptions.cpp:193
 msgid "Skip forwards in playlist"
 msgstr "Перейти вперёд в плейлисте"
 
@@ -5620,7 +5696,7 @@ msgstr "Оценённые альбомы"
 msgid "Start ripping"
 msgstr "Начать извлечение"
 
-#: core/commandlineoptions.cpp:183
+#: core/commandlineoptions.cpp:188
 msgid "Start the playlist currently playing"
 msgstr "Запустить проигрываемый сейчас плейлист"
 
@@ -5658,11 +5734,11 @@ msgstr "Стоп после каждого трека"
 msgid "Stop after this track"
 msgstr "Стоп после этого трека"
 
-#: core/commandlineoptions.cpp:185
+#: core/commandlineoptions.cpp:190
 msgid "Stop playback"
 msgstr "Остановить воспроизведение"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:191
 msgid "Stop playback after current track"
 msgstr "Остановить после текущего трека"
 
@@ -6040,7 +6116,7 @@ msgstr "Переключить состояние очереди"
 msgid "Toggle scrobbling"
 msgstr "Вкл./откл. скробблинг"
 
-#: core/commandlineoptions.cpp:207
+#: core/commandlineoptions.cpp:212
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "Переключить видимость модного экранного меню"
 
@@ -6129,6 +6205,12 @@ msgstr "Включить"
 msgid "Turn off"
 msgstr "Отключить"
 
+#. TRANSLATORS: Shown instead of the pairing code while the network
+#. remote isn't running.
+#: ui/networkremotesettingspage.cpp:563
+msgid "Turn on the network remote control and save to pair a device."
+msgstr "Включите сетевое удалённое управление и сохраните настройки, чтобы выполнить сопряжение устройства."
+
 #. TRANSLATORS: Below the message saying the network remote is off,
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
@@ -6155,7 +6237,7 @@ msgstr "Адрес"
 msgid "URL of its Logo:"
 msgstr "Адрес логотипа:"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "URL(s)"
 msgstr "Ссылки"
 
@@ -6255,7 +6337,7 @@ msgstr "Обновление %1%…"
 msgid "Updating library"
 msgstr "Обновление фонотеки"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "Usage"
 msgstr "Использование"
 
@@ -6288,7 +6370,7 @@ msgstr "Использовать собственный набор цветов"
 msgid "Use a custom message for notifications"
 msgstr "Использовать собственное сообщение для уведомлений"
 
-#: ../bin/src/ui_networkremotesettingspage.h:320
+#: ../bin/src/ui_networkremotesettingspage.h:417
 msgid "Use a network remote control"
 msgstr "Использовать удалённое управление по сети"
 
@@ -6792,7 +6874,7 @@ msgstr "наибольшие сначала"
 msgid "bpm"
 msgstr "bpm"
 
-#: ../bin/src/ui_networkremotesettingspage.h:365
+#: ../bin/src/ui_networkremotesettingspage.h:463
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
@@ -6899,11 +6981,11 @@ msgstr "сначала самые старые"
 msgid "on"
 msgstr "на"
 
-#: core/commandlineoptions.cpp:181
+#: core/commandlineoptions.cpp:186
 msgid "options"
 msgstr "параметры"
 
-#: ../bin/src/ui_networkremotesettingspage.h:369
+#: ../bin/src/ui_networkremotesettingspage.h:467
 msgid "or scan the QR code: "
 msgstr "или сканируйте QR-код: "
 
