@@ -599,8 +599,10 @@ TEST_F(RemotePairingTest, ClientsAreListedNewestFirst) {
 // can't be one: in TLS 1.3 it only offers PSKs for resumption.
 class PskClient {
  public:
-  PskClient(const QByteArray& identity, const QByteArray& key)
-      : identity_(identity), key_(key) {}
+  // |groups| are the key exchange groups it offers, in OpenSSL's syntax.
+  PskClient(const QByteArray& identity, const QByteArray& key,
+            const char* groups = "X25519")
+      : identity_(identity), key_(key), groups_(groups) {}
 
   ~PskClient() {
     if (ssl_) SSL_free(ssl_);
@@ -623,6 +625,13 @@ class PskClient {
   }
 
   int protocol_version() const { return ssl_ ? SSL_version(ssl_) : 0; }
+
+  // The key exchange group the handshake used, as OpenSSL names it.
+  QString group() const {
+    if (!ssl_) return QString();
+    const char* name = SSL_group_to_name(ssl_, SSL_get_negotiated_group(ssl_));
+    return name ? QString::fromLatin1(name) : QString();
+  }
 
  private:
   static int UseSession(SSL* ssl, const EVP_MD* md, const unsigned char** id,
@@ -651,6 +660,7 @@ class PskClient {
     ctx_ = SSL_CTX_new(TLS_client_method());
     SSL_CTX_set_min_proto_version(ctx_, TLS1_3_VERSION);
     SSL_CTX_set_ciphersuites(ctx_, "TLS_CHACHA20_POLY1305_SHA256");
+    if (SSL_CTX_set1_groups_list(ctx_, groups_) != 1) return false;
     ssl_ = SSL_new(ctx_);
     SSL_set_app_data(ssl_, this);
     SSL_set_psk_use_session_callback(ssl_, &PskClient::UseSession);
@@ -666,6 +676,7 @@ class PskClient {
 
   const QByteArray identity_;
   const QByteArray key_;
+  const char* groups_;
   SSL_CTX* ctx_ = nullptr;
   SSL* ssl_ = nullptr;
 };
@@ -732,6 +743,58 @@ TEST_F(RemoteTlsTest, ADeviceConnectsWithItsKey) {
   ASSERT_EQ(1, first_bytes_.size());
   EXPECT_EQ(0x16, first_bytes_[0]);
   EXPECT_EQ(TLS1_3_VERSION, client.protocol_version());
+}
+
+// Whether both this client's OpenSSL and Qt's have X25519MLKEM768, which
+// OpenSSL has from 3.5.
+bool HaveMlKem() {
+  return OpenSSL_version_num() >= 0x30500000L &&
+         QSslSocket::sslLibraryVersionNumber() >= 0x30500000L;
+}
+
+TEST_F(RemoteTlsTest, TheHybridGroupIsPreferred) {
+  if (!HaveMlKem()) GTEST_SKIP() << "OpenSSL before 3.5 has no X25519MLKEM768";
+  EXPECT_EQ("X25519MLKEM768:X25519", remotetls::Groups());
+  pairing_->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing_->Pair(Pairing(), "Pixel 9", 1, QString(), &paired));
+
+  // As the phones do, with both key shares.
+  PskClient client(remotekeys::NewDeviceIdentity(paired.secret),
+                   remotekeys::DevicePsk(paired.secret),
+                   "X25519MLKEM768:X25519");
+  ASSERT_TRUE(client.Connect(server_.serverPort()));
+  EXPECT_EQ("X25519MLKEM768", client.group());
+}
+
+TEST_F(RemoteTlsTest, X25519IsTakenFromAClientWithoutTheHybridGroup) {
+  // An OpenSSL without the hybrid group is found out, and gets x25519 alone.
+  if (QSslSocket::sslLibraryVersionNumber() < 0x30500000L) {
+    EXPECT_EQ("X25519", remotetls::Groups());
+  }
+  pairing_->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing_->Pair(Pairing(), "Pixel 9", 1, QString(), &paired));
+
+  PskClient client(remotekeys::NewDeviceIdentity(paired.secret),
+                   remotekeys::DevicePsk(paired.secret), "X25519");
+  ASSERT_TRUE(client.Connect(server_.serverPort()));
+  EXPECT_EQ(0, client.group().compare("x25519", Qt::CaseInsensitive))
+      << client.group().toStdString();
+}
+
+TEST_F(RemoteTlsTest, OtherGroupsFailTheHandshake) {
+  pairing_->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing_->Pair(Pairing(), "Pixel 9", 1, QString(), &paired));
+
+  PskClient client(remotekeys::NewDeviceIdentity(paired.secret),
+                   remotekeys::DevicePsk(paired.secret),
+                   "P-256:P-384:P-521:X448:ffdhe2048");
+  EXPECT_FALSE(client.Connect(server_.serverPort()));
+  WaitFor([this]() { return failures_ == 1; });
+  EXPECT_EQ(1, failures_);
+  EXPECT_TRUE(accepted_.isEmpty());
 }
 
 TEST_F(RemoteTlsTest, AWrongKeyFailsTheHandshake) {

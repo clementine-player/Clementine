@@ -33,8 +33,14 @@ namespace remotetls {
 // Whether this build's Qt can do it: a TLS backend with TLS 1.3 and PSK.
 bool Available();
 
+// The key exchange groups Clementine takes, in OpenSSL's syntax, most
+// preferred first: X25519MLKEM768 and x25519 where Qt's OpenSSL has the
+// hybrid group, x25519 alone where it doesn't. The first call finds out by
+// starting a handshake on a loopback connection.
+QByteArray Groups();
+
 // How Clementine's side of the connection is set up: TLS 1.3 only, no
-// certificates, SHA-256 cipher suites.
+// certificates, one cipher suite, and the key exchange groups above.
 QSslConfiguration ServerConfiguration();
 
 // A QTcpServer whose connections are QSslSockets, so that one can start TLS
