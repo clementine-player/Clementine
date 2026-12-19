@@ -1307,15 +1307,30 @@ void NetworkRemote::AcceptConnection() {
       client_socket->setProperty(kRefusedProperty, true);
     }
 
-    // Drop connections that never say anything. Once the socket has been
-    // handed on, its new owner is responsible for it.
-    QTimer::singleShot(kFirstByteTimeoutMsec, client_socket, [client_socket]() {
+    // Drop connections that never say anything, and log those that close by
+    // themselves first, as a client whose TLS gave up before its first
+    // message does. Once the socket has been handed on, its new owner is
+    // responsible for it. The address is kept for the log: a socket forgets
+    // it once the other end has gone.
+    const QString peer = client_socket->peerAddress().toString();
+    QTimer* silence = new QTimer(client_socket);
+    silence->setSingleShot(true);
+    connect(silence, &QTimer::timeout, client_socket, [client_socket, peer]() {
       if (client_socket->property(kSniffedProperty).toBool()) return;
-      qLog(Debug) << "Dropping a silent connection from"
-                  << client_socket->peerAddress().toString();
+      qLog(Debug) << "Dropping a silent connection from" << peer;
       client_socket->abort();
-      client_socket->deleteLater();
     });
+    connect(client_socket, &QTcpSocket::disconnected, client_socket,
+            [client_socket, silence, peer]() {
+              if (client_socket->property(kSniffedProperty).toBool()) return;
+              // Still running if the other end closed before the timeout.
+              if (silence->isActive()) {
+                qLog(Debug) << "A connection from" << peer
+                            << "closed without sending anything";
+              }
+              client_socket->deleteLater();
+            });
+    silence->start(kFirstByteTimeoutMsec);
     connect(client_socket, &QTcpSocket::readyRead, this,
             [this, client_socket]() { SniffProtocol(client_socket); });
     if (client_socket->bytesAvailable() > 0) SniffProtocol(client_socket);
@@ -1384,10 +1399,11 @@ void NetworkRemote::StartTls(QTcpSocket* socket) {
 
   // The handshake and the first message inside it get as long as a clear
   // connection's first byte does.
-  QTimer::singleShot(kFirstByteTimeoutMsec, ssl, [ssl]() {
+  const QString peer = ssl->peerAddress().toString();
+  QTimer::singleShot(kFirstByteTimeoutMsec, ssl, [ssl, peer]() {
     if (ssl->property(kDecryptedSniffedProperty).toBool()) return;
     qLog(Debug) << "Dropping a TLS connection that didn't get going from"
-                << ssl->peerAddress().toString();
+                << peer;
     ssl->abort();
     ssl->deleteLater();
   });
