@@ -21,7 +21,9 @@
 #include <QSslKey>
 #include <QSslPreSharedKeyAuthenticator>
 #include <QSslSocket>
+#include <memory>
 
+#include "core/lazy.h"
 #include "core/logging.h"
 #include "networkremote/pairing/remotepairing.h"
 
@@ -39,15 +41,13 @@ const char kIdentityRemovedProperty[] = "clementine_psk_removed";
 // plain Java).
 const char* kCipherSuites[] = {"TLS_CHACHA20_POLY1305_SHA256"};
 
-}  // namespace
+// The hybrid post-quantum group first, then x25519 for a client without it,
+// as docs/remote-protocol.md lists them; and x25519 alone, for an OpenSSL
+// without the hybrid group (before 3.5).
+const char kHybridGroups[] = "X25519MLKEM768:X25519";
+const char kClassicalGroups[] = "X25519";
 
-bool Available() {
-  return QSslSocket::supportsSsl() &&
-         QSslSocket::isProtocolSupported(QSsl::TlsV1_3) &&
-         QSslSocket::isFeatureSupported(QSsl::SupportedFeature::Psk);
-}
-
-QSslConfiguration ServerConfiguration() {
+QSslConfiguration ConfigurationWithGroups(const QByteArray& groups) {
   QSslConfiguration conf = QSslConfiguration::defaultConfiguration();
   conf.setProtocol(QSsl::TlsV1_3OrLater);
   conf.setPeerVerifyMode(QSslSocket::VerifyNone);
@@ -63,7 +63,54 @@ QSslConfiguration ServerConfiguration() {
     if (!cipher.isNull()) ciphers << cipher;
   }
   if (!ciphers.isEmpty()) conf.setCiphers(ciphers);
+  // Only these groups, not every one OpenSSL has.
+  conf.setBackendConfigurationOption("Groups", groups);
   return conf;
+}
+
+// Whether Qt's TLS backend takes |groups|. Qt hands them to OpenSSL as a
+// handshake starts, which fails there and then if OpenSSL doesn't know one,
+// so this starts one on a loopback connection and sees whether it failed.
+bool TakesGroups(const QByteArray& groups) {
+  SslTcpServer server;
+  if (!server.listen(QHostAddress::LocalHost)) return false;
+  QTcpSocket client;
+  client.connectToHost(QHostAddress::LocalHost, server.serverPort());
+  if (!server.waitForNewConnection(5000)) return false;
+  std::unique_ptr<QSslSocket> socket(
+      qobject_cast<QSslSocket*>(server.nextPendingConnection()));
+  if (!socket) return false;
+  socket->setParent(nullptr);
+  socket->setSslConfiguration(ConfigurationWithGroups(groups));
+  bool failed = false;
+  QObject::connect(socket.get(), &QSslSocket::errorOccurred,
+                   [&failed]() { failed = true; });
+  socket->startServerEncryption();
+  const bool taken = !failed;
+  socket->abort();
+  return taken;
+}
+
+// Found out on the first handshake, on the thread the remote runs on.
+const Lazy<QByteArray> groups([]() {
+  QByteArray* chosen = new QByteArray(
+      TakesGroups(kHybridGroups) ? kHybridGroups : kClassicalGroups);
+  qLog(Debug) << "Remote TLS key exchange groups:" << *chosen;
+  return chosen;
+});
+
+}  // namespace
+
+bool Available() {
+  return QSslSocket::supportsSsl() &&
+         QSslSocket::isProtocolSupported(QSsl::TlsV1_3) &&
+         QSslSocket::isFeatureSupported(QSsl::SupportedFeature::Psk);
+}
+
+QByteArray Groups() { return *groups; }
+
+QSslConfiguration ServerConfiguration() {
+  return ConfigurationWithGroups(Groups());
 }
 
 SslTcpServer::SslTcpServer(QObject* parent) : QTcpServer(parent) {}

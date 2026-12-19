@@ -81,7 +81,8 @@ renew.
   `x25519` is accepted for a Clementine on OpenSSL 3.0 to 3.4, such as
   Ubuntu 22.04 and 24.04 and Debian 12 ship; clients offer key shares for
   both, so such a Clementine moves to the hybrid group as soon as its OpenSSL
-  has it.
+  has it. Clementine refuses every other group, and prefers the hybrid group
+  where it has both.
 - Cipher suite: `TLS_CHACHA20_POLY1305_SHA256` only. It hashes with
   SHA-256, which every PSK here is used with, and is quick on phones without
   AES instructions and in Bouncy Castle's Java code.
