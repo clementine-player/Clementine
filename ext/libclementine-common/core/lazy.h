@@ -21,6 +21,7 @@
 #include <atomic>
 #include <functional>
 #include <mutex>
+#include <type_traits>
 #include <utility>
 
 // Helper for lazy initialisation of objects.
@@ -29,9 +30,8 @@
 // Usage2:
 //    Lazy<Foo> my_lazy_object([]() { return new Foo; },
 //                             [](Foo *foo) { delete foo; });
-// Note: the Lazy::default_deleter just deletes the object. The default
-//       unique_ptr would have a specialization for arrays. The second usage
-//       should be used with arrays.
+// An array made with new[] needs a deleter that uses delete[], as the
+// default one uses delete.
 //
 // Thread safety: every method can be called from any thread at once. The
 // first call to get(), operator* or operator-> runs the initialisation
@@ -41,6 +41,9 @@
 //
 template <typename T>
 class Lazy {
+  static_assert(!std::is_array_v<T>,
+                "Use Lazy<Foo> with a deleter that uses delete[] for an array");
+
  public:
   explicit Lazy(std::function<T*()> init,
                 std::function<void(T*)> deleter = Lazy::default_deleter)
