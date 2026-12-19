@@ -58,6 +58,24 @@ TEST(NetworkRemoteTest, AllAddressesListensOnTheWildcards) {
   EXPECT_EQ(QHostAddress(QHostAddress::AnyIPv6), addresses[1]);
 }
 
+TEST(NetworkRemoteTest, OnlyPairedDevicesRefusesTheRemoteProtocolInTheClear) {
+  EXPECT_FALSE(
+      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, true, true));
+  // Without the setting, or without encryption to pair over, it's taken.
+  EXPECT_TRUE(
+      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, true, false));
+  EXPECT_TRUE(
+      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, false, true));
+}
+
+TEST(NetworkRemoteTest, OnlyPairedDevicesStillServesSpeakersOverHttp) {
+  // Speakers can't do TLS, so their media stays on plain HTTP.
+  EXPECT_TRUE(
+      NetworkRemote::TakesInTheClear(ProtocolSniffer::Http, true, true));
+  // TLS goes on to its handshake.
+  EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Tls, true, true));
+}
+
 TEST(NetworkRemoteTest, ListensOnPresentAddressesInChosenNetworks) {
   const QList<QHostAddress> present =
       QList<QHostAddress>()

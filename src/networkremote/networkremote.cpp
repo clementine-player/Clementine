@@ -1353,9 +1353,7 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
     return;
   }
 
-  const bool clear =
-      protocol == ProtocolSniffer::Remote || protocol == ProtocolSniffer::Http;
-  if (clear && encryption_ && only_paired_remotes_) {
+  if (!TakesInTheClear(protocol, encryption_, only_paired_remotes_)) {
     Refuse(socket, protocol, cpb::remote::Not_Authenticated);
     return;
   }
@@ -1387,6 +1385,16 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
               << socket->peerAddress().toString();
   socket->abort();
   socket->deleteLater();
+}
+
+bool NetworkRemote::TakesInTheClear(ProtocolSniffer::Protocol protocol,
+                                    bool encryption, bool only_paired_remotes) {
+  // Only a remote is ever paired. Speakers and renderers fetch their media
+  // over plain HTTP, as they can't do TLS: each URL they're given works only
+  // from that speaker's address, and the media server refuses a remote's
+  // sync downloads outside its TLS by itself.
+  return protocol != ProtocolSniffer::Remote || !encryption ||
+         !only_paired_remotes;
 }
 
 void NetworkRemote::StartTls(QTcpSocket* socket) {
