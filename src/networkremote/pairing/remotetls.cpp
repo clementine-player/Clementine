@@ -34,10 +34,10 @@ const char kIdentityIdProperty[] = "clementine_psk_id";
 const char kIdentityNewSecretProperty[] = "clementine_psk_new_secret";
 const char kIdentityRemovedProperty[] = "clementine_psk_removed";
 
-// Every key is used with SHA-256, so only the suites that hash with it can be
-// negotiated.
-const char* kCipherSuites[] = {"TLS_AES_128_GCM_SHA256",
-                               "TLS_CHACHA20_POLY1305_SHA256"};
+// One suite, as the phones offer: it hashes with SHA-256, as every key is used
+// with, and is quick without AES instructions (Bouncy Castle on Android is
+// plain Java).
+const char* kCipherSuites[] = {"TLS_CHACHA20_POLY1305_SHA256"};
 
 }  // namespace
 
