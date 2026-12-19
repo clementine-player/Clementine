@@ -61,7 +61,12 @@ QSslConfiguration ConfigurationWithGroups(const QByteArray& groups) {
   conf.setPrivateKey(QSslKey());
   conf.setCaCertificates({});
   // The external PSK on every connection is what authenticates it: no
-  // tickets to resume with.
+  // tickets to resume with. In TLS 1.3, OpenSSL takes this to mean stateful
+  // tickets, and still sends them after each handshake, which Qt can't stop:
+  // it gives OpenSSL's NumTickets command no server flag. They don't resume,
+  // as Qt gives each server socket its own SSL_CTX and so its own session
+  // cache, and a resumed session would name none of our keys, which
+  // NetworkRemote refuses.
   conf.setSslOption(QSsl::SslOptionDisableSessionTickets, true);
   QList<QSslCipher> ciphers;
   for (const char* name : kCipherSuites) {

@@ -28,6 +28,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 #include <atomic>
+#include <functional>
 #include <string>
 #include <thread>
 
@@ -605,26 +606,33 @@ class PskClient {
       : identity_(identity), key_(key), groups_(groups) {}
 
   ~PskClient() {
+    if (resume_) SSL_SESSION_free(resume_);
     if (ssl_) SSL_free(ssl_);
     if (ctx_) SSL_CTX_free(ctx_);
   }
 
-  // Connects and handshakes on a worker thread, running this thread's event
-  // loop, where the server is, until it has finished or failed.
+  // Connects and handshakes, offering the external PSK, or with
+  // ResumingFrom(), only the session it was given.
   bool Connect(quint16 port) {
-    std::atomic<bool> done(false);
-    bool connected = false;
-    std::thread worker([&]() {
-      connected = Handshake(port);
-      done = true;
+    return OnWorker([this, port]() { return Handshake(port); });
+  }
+
+  // Reads one byte the server sent after the handshake, taking in the
+  // session tickets sent before it.
+  bool ReadByte() {
+    return OnWorker([this]() {
+      char byte = 0;
+      return SSL_read(ssl_, &byte, 1) == 1;
     });
-    QDeadlineTimer deadline(10000);
-    while (!done && !deadline.hasExpired()) QTest::qWait(10);
-    worker.join();
-    return connected;
+  }
+
+  // Offers |other|'s last session instead of the external PSK.
+  void ResumingFrom(const PskClient& other) {
+    if (other.ssl_) resume_ = SSL_get1_session(other.ssl_);
   }
 
   int protocol_version() const { return ssl_ ? SSL_version(ssl_) : 0; }
+  int tickets() const { return tickets_; }
 
   // The key exchange group the handshake used, as OpenSSL names it.
   QString group() const {
@@ -666,14 +674,40 @@ class PskClient {
     return 1;
   }
 
+  // Runs |work| on a worker thread, running this thread's event loop, where
+  // the server is, until it has finished or failed.
+  bool OnWorker(std::function<bool()> work) {
+    std::atomic<bool> done(false);
+    bool result = false;
+    std::thread worker([&]() {
+      result = work();
+      done = true;
+    });
+    QDeadlineTimer deadline(10000);
+    while (!done && !deadline.hasExpired()) QTest::qWait(10);
+    worker.join();
+    return result;
+  }
+
+  static int NewSession(SSL* ssl, SSL_SESSION*) {
+    ++static_cast<PskClient*>(SSL_get_app_data(ssl))->tickets_;
+    return 0;  // Not kept: SSL_get1_session() has the session.
+  }
+
   bool Handshake(quint16 port) {
     ctx_ = SSL_CTX_new(TLS_client_method());
     SSL_CTX_set_min_proto_version(ctx_, TLS1_3_VERSION);
     SSL_CTX_set_ciphersuites(ctx_, "TLS_CHACHA20_POLY1305_SHA256");
     if (SSL_CTX_set1_groups_list(ctx_, groups_) != 1) return false;
+    SSL_CTX_set_session_cache_mode(ctx_, SSL_SESS_CACHE_CLIENT);
+    SSL_CTX_sess_set_new_cb(ctx_, &PskClient::NewSession);
     ssl_ = SSL_new(ctx_);
     SSL_set_app_data(ssl_, this);
-    SSL_set_psk_use_session_callback(ssl_, &PskClient::UseSession);
+    if (resume_) {
+      SSL_set_session(ssl_, resume_);
+    } else {
+      SSL_set_psk_use_session_callback(ssl_, &PskClient::UseSession);
+    }
     SSL_set_msg_callback(ssl_, &PskClient::OnMessage);
     const std::string address = "127.0.0.1:" + std::to_string(port);
     BIO* bio = BIO_new_connect(address.c_str());
@@ -688,6 +722,8 @@ class PskClient {
   const QByteArray identity_;
   const QByteArray key_;
   const char* groups_;
+  SSL_SESSION* resume_ = nullptr;
+  std::atomic<int> tickets_{0};
   SSL_CTX* ctx_ = nullptr;
   SSL* ssl_ = nullptr;
   std::atomic<bool> received_alert_{false};
@@ -715,6 +751,8 @@ class RemoteTlsTest : public RemotePairingTest {
           QObject::connect(ssl, &QSslSocket::encrypted, ssl, [this, ssl]() {
             ssl->setProperty("accepted", true);
             accepted_ << remotetls::Identity(ssl);
+            // Something for a client to read, after any session tickets.
+            ssl->write("x", 1);
           });
           // Only failed handshakes: a client that handshook may still close
           // without saying goodbye.
@@ -922,6 +960,30 @@ TEST_F(RemoteTlsTest, AReKeyFinishesAtTheFirstHandshakeWithTheNewSecret) {
   WaitFor([this]() { return failures_ == 1; });
   EXPECT_EQ(1, failures_);
   EXPECT_EQ(new_secret, pairing_->Clients()[0].secret);
+}
+
+TEST_F(RemoteTlsTest, AResumedSessionIsRefused) {
+  pairing_->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing_->Pair(Pairing(), "Pixel 9", 1, QString(), &paired));
+
+  PskClient first(remotekeys::NewDeviceIdentity(paired.secret),
+                  remotekeys::DevicePsk(paired.secret));
+  ASSERT_TRUE(first.Connect(server_.serverPort()));
+  // Tickets come straight after the handshake, before the server's byte.
+  // OpenSSL sends them although tickets are off (see ServerConfiguration()).
+  ASSERT_TRUE(first.ReadByte());
+  WaitFor([this]() { return accepted_.size() == 1; });
+  SCOPED_TRACE(QString("%1 tickets").arg(first.tickets()).toStdString());
+
+  // A client that offers only the first connection's session, as a removed
+  // device could, without the key, gets nowhere.
+  PskClient again("", "");
+  again.ResumingFrom(first);
+  EXPECT_FALSE(again.Connect(server_.serverPort()));
+  WaitFor([this]() { return failures_ == 1; });
+  EXPECT_EQ(1, failures_);
+  EXPECT_EQ(1, accepted_.size());
 }
 
 #endif  // HAVE_OPENSSL_TEST_CLIENT
