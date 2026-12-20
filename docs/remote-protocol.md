@@ -350,11 +350,29 @@ device identity. The paths and tokens are unchanged (see
 Keeping music on the phone ([`SERVER_FEATURE_SYNC`](../ext/libclementine-remote/remotecontrolmessages.proto))
 only works over TLS with a device identity, so every sync request, and every
 change it makes in either direction, is authenticated. Clementine lists
-`SERVER_FEATURE_SYNC` and `SERVER_FEATURE_PLAY_REPORTS` only in the `INFO` it
-sends over a device identity. In the clear, `REQUEST_SYNC_SOURCES`,
-`REQUEST_SYNC_MANIFEST` and `REPORT_PLAYS` get `DISCONNECT` with
+`SERVER_FEATURE_SYNC`, `SERVER_FEATURE_PLAY_REPORTS` and
+`SERVER_FEATURE_SYNC_STATE` only in the `INFO` it sends over a device
+identity. In the clear, `REQUEST_SYNC_SOURCES`, `REQUEST_SYNC_MANIFEST`,
+`REPORT_PLAYS` and `REPORT_SYNC_STATE` get `DISCONNECT` with
 `Not_Authenticated`, and sync downloads (`/d/`) get 403. A phone that hasn't
 paired asks the user to pair before it keeps any music.
+
+### What a phone keeps
+
+With `SERVER_FEATURE_SYNC_STATE`, a phone tells Clementine what it keeps
+from it, so that Clementine can show it, such as in its Devices tab, while
+the phone isn't connected. It sends `REPORT_SYNC_STATE` after `CONNECT`, and
+again whenever that changes: a rule is made, changed or removed, or a sync
+adds or removes songs. Each report is the whole state, and replaces the last
+one; there's no reply.
+
+A report holds the phone's rules for this server, in the phone's order, each
+with an id the phone made for it (`rule_` and a UUID) and a revision that goes up each
+time the rule changes there, and the songs it keeps for it; every song it
+keeps, by `item_key` and `version`, with its size; and the free space where
+it keeps them. Songs whose item key Clementine can't look up in its library carry
+their metadata. The phone stays the owner of its rules: Clementine only
+shows the copy.
 
 ### What Clementine keeps
 
@@ -366,6 +384,11 @@ pairs again. On Linux the settings file is made readable only by the user; on
 Windows (the registry) and macOS (the preferences) the settings are the
 user's own already. They are as sensitive as a private key: whoever copies
 them can pretend to be Clementine to every paired phone.
+
+The last report each paired phone sent of what it keeps is a file of its own,
+by device id, in Clementine's config folder (`remote-sync-state`). Forgetting
+a phone deletes its file, and so does starting with the phone no longer
+paired, such as after the settings were reset.
 
 ### Only allow paired devices
 

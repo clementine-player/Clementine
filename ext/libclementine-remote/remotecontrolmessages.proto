@@ -122,6 +122,8 @@ enum MsgType {
   REQUEST_SYNC_MANIFEST = 381;
   // Behind SERVER_FEATURE_PLAY_REPORTS.
   REPORT_PLAYS = 382;
+  // Behind SERVER_FEATURE_SYNC_STATE.
+  REPORT_SYNC_STATE = 383;
   // Server -> client
   SYNC_SOURCES = 390;
   SYNC_MANIFEST = 391;
@@ -586,6 +588,10 @@ enum ServerFeature {
   // REQUEST_PAIR inside it. See docs/remote-protocol.md. Once a client has
   // seen it, it never talks to this server in the clear again.
   SERVER_FEATURE_TLS_PSK = 7;
+  // The server keeps what a client reports with REPORT_SYNC_STATE, to show
+  // what it keeps. Only over TLS with a device identity, as
+  // SERVER_FEATURE_SYNC.
+  SERVER_FEATURE_SYNC_STATE = 8;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1093,6 +1099,85 @@ message ResponseSyncManifest {
   optional string message = 5;
 }
 
+// What the client keeps, so that Clementine can show it, such as in its
+// Devices tab. The client sends REPORT_SYNC_STATE after CONNECT, and again
+// whenever what it keeps changes: a rule is made, changed or removed, or a
+// sync adds or removes songs. Each report replaces the last one. Only the
+// rules and songs from this server, by its server_id. The server doesn't
+// reply.
+
+// When a rule fetches its source's songs again.
+enum SyncRefresh {
+  SYNC_REFRESH_UNSPECIFIED = 0;
+  // Only when the rule was made: a song, album or artist.
+  SYNC_REFRESH_NEVER = 1;
+  // Each time the client connects: hand-edited playlists.
+  SYNC_REFRESH_ON_CONNECT = 2;
+  // Once refresh_interval_hours have passed: smart playlists.
+  SYNC_REFRESH_INTERVAL = 3;
+  // Once refresh_after_percent of its songs have been played on the client.
+  SYNC_REFRESH_AFTER_LISTENING = 4;
+}
+
+// One of the client's sync rules.
+message SyncRuleState {
+  // Made by the client when it makes the rule, and kept for the rule's life:
+  // "rule_" and a UUID, such as "rule_3f2c9a1e-5b7d-4c2a-9e8f-1a2b3c4d5e6f".
+  // Opaque to the server.
+  optional string rule_id = 1;
+  // Goes up each time the rule changes on the client.
+  optional int64 revision = 2;
+  optional string source_id = 3;
+  optional string title = 4;
+  optional SyncSourceKind kind = 5;
+  optional SyncRefresh refresh = 6;
+  optional int32 refresh_interval_hours = 7;
+  optional int32 refresh_after_percent = 8;
+  // Unset or 0: no limit.
+  optional int32 limit_items = 9;
+  optional int64 limit_bytes = 10;
+  // Unix milliseconds. Unset until it first syncs.
+  optional int64 last_synced_msec = 11;
+  // The item_keys of the songs it keeps, in the rule's order.
+  repeated string item_keys = 12;
+}
+
+// Why the client keeps a song.
+enum SyncItemHold {
+  SYNC_ITEM_HOLD_UNSPECIFIED = 0;
+  // Only while a rule wants it.
+  SYNC_ITEM_HOLD_RULES = 1;
+  // Pinned by the user, so it stays when no rule wants it.
+  SYNC_ITEM_HOLD_PINNED = 2;
+}
+
+// A song the client keeps, downloaded.
+message SyncItemState {
+  // As SyncItem has them.
+  optional string item_key = 1;
+  optional string version = 2;
+  optional int64 size_bytes = 3;
+  optional SyncItemHold hold = 4;
+  // Only for item keys the server can't look up in its library, such as
+  // url/..., so that it can still name the song.
+  optional SongMetadata song = 5;
+}
+
+// The space where the client keeps songs.
+message SyncStorage {
+  // Free on the volume the songs are kept on. Unset if unknown.
+  optional int64 free_bytes = 1;
+  // Taken by the songs and covers the client keeps.
+  optional int64 used_bytes = 2;
+}
+
+message RequestReportSyncState {
+  // In the client's order, which is the order rules' songs fit in the space.
+  repeated SyncRuleState rules = 1;
+  repeated SyncItemState items = 2;
+  optional SyncStorage storage = 3;
+}
+
 // How a play on the client ended.
 enum PlayOutcome {
   PLAY_OUTCOME_UNSPECIFIED = 0;
@@ -1157,7 +1242,7 @@ message ResponsePaired {
 
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 24];
+  optional int32 version = 1 [default = 25];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 
@@ -1230,4 +1315,5 @@ message Message {
   optional ResponseSmartPlaylists response_smart_playlists = 83;
   optional RequestPair request_pair = 84;
   optional ResponsePaired response_paired = 85;
+  optional RequestReportSyncState request_report_sync_state = 86;
 }

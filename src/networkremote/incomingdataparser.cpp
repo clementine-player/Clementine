@@ -255,6 +255,16 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
       }
       break;
 
+    case cpb::remote::REPORT_SYNC_STATE:
+      // Kept by device id, so only a paired remote's.
+      if (NetworkRemote::MediaSyncEnabled() && !client->device_id().isEmpty()) {
+        const std::string data =
+            msg.request_report_sync_state().SerializeAsString();
+        emit SyncStateReported(client->device_id(),
+                               QByteArray(data.data(), data.size()));
+      }
+      break;
+
     default:
       break;
   }

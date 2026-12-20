@@ -211,7 +211,8 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
   if (pairing_ && link_.kind != remotekeys::KeyKind::Device &&
       (msg.type() == cpb::remote::REQUEST_SYNC_SOURCES ||
        msg.type() == cpb::remote::REQUEST_SYNC_MANIFEST ||
-       msg.type() == cpb::remote::REPORT_PLAYS)) {
+       msg.type() == cpb::remote::REPORT_PLAYS ||
+       msg.type() == cpb::remote::REPORT_SYNC_STATE)) {
     DisconnectClient(cpb::remote::Not_Authenticated);
     return;
   }
