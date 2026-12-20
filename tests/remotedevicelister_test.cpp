@@ -19,6 +19,7 @@
 
 #include <gtest/gtest.h>
 
+#include <QLocale>
 #include <QSignalSpy>
 
 #include "remotecontrolmessages.pb.h"
@@ -72,6 +73,35 @@ TEST_F(RemoteDeviceListerTest, ListsPairedRemotes) {
   EXPECT_FALSE(lister_.IsConnected(b));
   EXPECT_EQ("Connected", lister_.DeviceStatus(a));
   EXPECT_EQ("Not connected", lister_.DeviceStatus(b));
+}
+
+TEST_F(RemoteDeviceListerTest, ReportedSongsShowUnderTheName) {
+  PairedRemote remote = Remote("a", "Pixel 9", true);
+  remote.songs = 1284;
+  remote.free_bytes = 5000;
+  remotes_ << remote;
+  lister_.Update();
+
+  const QString a = RemoteDeviceLister::UniqueId("a");
+  EXPECT_EQ(QString("Connected · %1 songs").arg(QLocale().toString(1284)),
+            lister_.DeviceStatus(a));
+  EXPECT_EQ(5000u, lister_.DeviceFreeSpace(a));
+
+  remotes_[0].connected = false;
+  remotes_[0].free_bytes = -1;
+  lister_.Update();
+  EXPECT_EQ(QString("Not connected · %1 songs").arg(QLocale().toString(1284)),
+            lister_.DeviceStatus(a));
+  EXPECT_EQ(0u, lister_.DeviceFreeSpace(a));
+}
+
+TEST_F(RemoteDeviceListerTest, ANewReportChangesTheDevice) {
+  remotes_ << Remote("a", "Pixel 9", true);
+  lister_.Update();
+
+  remotes_[0].songs = 3;
+  lister_.Update();
+  EXPECT_EQ(1, changed_.count());
 }
 
 TEST_F(RemoteDeviceListerTest, RemotesCantBeOpened) {

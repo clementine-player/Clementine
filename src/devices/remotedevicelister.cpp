@@ -110,20 +110,37 @@ QString RemoteDeviceLister::DeviceModel(const QString& id) {
 
 quint64 RemoteDeviceLister::DeviceCapacity(const QString& id) { return 0; }
 
-quint64 RemoteDeviceLister::DeviceFreeSpace(const QString& id) { return 0; }
+quint64 RemoteDeviceLister::DeviceFreeSpace(const QString& id) {
+  PairedRemote remote;
+  if (!Find(id, &remote) || remote.free_bytes < 0) return 0;
+  return remote.free_bytes;
+}
 
 QVariantMap RemoteDeviceLister::DeviceHardwareInfo(const QString& id) {
   return QVariantMap();
 }
 
 QString RemoteDeviceLister::DeviceStatus(const QString& id) {
-  return IsConnected(id)
+  PairedRemote remote;
+  if (!Find(id, &remote)) return QString();
+  if (remote.songs < 0) {
+    return remote.connected
+               // TRANSLATORS: Under a paired phone's name in the Devices tab,
+               // while it's connected to Clementine.
+               ? tr("Connected")
+               // TRANSLATORS: Under a paired phone's name in the Devices tab,
+               // while it isn't connected to Clementine.
+               : tr("Not connected");
+  }
+  return remote.connected
              // TRANSLATORS: Under a paired phone's name in the Devices tab,
-             // while it's connected to Clementine.
-             ? tr("Connected")
+             // while it's connected to Clementine. %Ln is how many songs it
+             // keeps from Clementine to play offline.
+             ? tr("Connected · %Ln songs", "", remote.songs)
              // TRANSLATORS: Under a paired phone's name in the Devices tab,
-             // while it isn't connected to Clementine.
-             : tr("Not connected");
+             // while it isn't connected to Clementine. %Ln is how many songs
+             // it keeps from Clementine to play offline, as it last said.
+             : tr("Not connected · %Ln songs", "", remote.songs);
 }
 
 QString RemoteDeviceLister::MakeFriendlyName(const QString& id) {

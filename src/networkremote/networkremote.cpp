@@ -1301,6 +1301,13 @@ PairedRemoteList NetworkRemote::PairedRemotes() const {
     remote.name = client.name;
     remote.platform = client.platform;
     remote.connected = connected_remotes_.contains(client.device_id);
+    SyncStateStore::Summary summary;
+    if (sync_states_ && sync_states_->GetSummary(client.device_id, &summary)) {
+      remote.songs = summary.songs;
+      remote.used_bytes = summary.used_bytes;
+      remote.free_bytes = summary.free_bytes;
+      remote.reported_at = summary.reported_at;
+    }
     ret << remote;
   }
   return ret;
