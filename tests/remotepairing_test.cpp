@@ -1065,9 +1065,11 @@ TEST_F(RemoteClientPairingTest, PairingRepliesWithTheDeviceKey) {
   pairing_->PairingOffer();
   RemoteClient* client = Accept(Pairing());
   EXPECT_FALSE(client->is_authenticated());
+  QSignalSpy paired(client, &RemoteClient::Paired);
 
   const cpb::remote::Message reply = Exchange(PairRequest());
   ASSERT_EQ(cpb::remote::PAIRED, reply.type());
+  EXPECT_EQ(1, paired.count());
   const QList<RemotePairing::Client> clients = pairing_->Clients();
   ASSERT_EQ(1, clients.size());
   EXPECT_EQ("Pixel 9", clients[0].name);

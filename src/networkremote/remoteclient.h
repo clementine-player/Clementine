@@ -68,6 +68,8 @@ class RemoteClient : public QObject {
   void Parse(const cpb::remote::Message& msg);
   void Disconnected(int id);
   void BytesWritten(qint64 bytes);
+  // A new remote paired over this connection, which is its own from now on.
+  void Paired();
 
  private:
   void ParseMessage(const QByteArray& data);

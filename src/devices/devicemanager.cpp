@@ -41,6 +41,8 @@
 #include "deviceinfo.h"
 #include "devicestatefiltermodel.h"
 #include "filesystemdevice.h"
+#include "networkremote/networkremote.h"
+#include "remotedevicelister.h"
 #include "ui/iconloader.h"
 
 #ifdef HAVE_AUDIOCD
@@ -110,6 +112,17 @@ DeviceManager::DeviceManager(Application* app, QObject* parent)
 #if defined(Q_OS_DARWIN) and defined(HAVE_LIBMTP)
   AddLister(new MacDeviceLister);
 #endif
+  if (NetworkRemote::MediaSyncEnabled()) {
+    // The Application deletes this before the network remote.
+    NetworkRemote* remote = app_->network_remote();
+    RemoteDeviceLister* lister =
+        new RemoteDeviceLister([remote]() { return remote->PairedRemotes(); },
+                               [remote](const QString& device_id) {
+                                 remote->ForgetPairedRemote(device_id);
+                               });
+    connect(remote, SIGNAL(PairedRemotesChanged()), lister, SLOT(Update()));
+    AddLister(lister);
+  }
 
   AddDeviceClass<FilesystemDevice>();
 
@@ -304,6 +317,13 @@ QVariant DeviceManager::data(const QModelIndex& idx, int role) const {
       if (!info->device_) return QVariant();
       return info->device_->song_count();
 
+    case Role_Status:
+      if (!info->BestBackend() || !info->BestBackend()->lister_) {
+        return QVariant();
+      }
+      return info->BestBackend()->lister_->DeviceStatus(
+          info->BestBackend()->unique_id_);
+
     default:
       return QVariant();
   }
@@ -485,7 +505,9 @@ void DeviceManager::PhysicalDeviceChanged(const QString& id) {
     return;
   }
 
-  // TODO
+  // TODO: take the new name and size too.
+  QModelIndex idx = ItemToIndex(info);
+  if (idx.isValid()) emit dataChanged(idx, idx);
 }
 
 std::shared_ptr<ConnectedDevice> DeviceManager::Connect(QModelIndex idx) {
@@ -506,6 +528,11 @@ std::shared_ptr<ConnectedDevice> DeviceManager::Connect(DeviceInfo* info) {
   if (!info->BestBackend() ||
       !info->BestBackend()->lister_)  // Not physically connected
     return ret;
+
+  if (!info->BestBackend()->lister_->CanConnect(
+          info->BestBackend()->unique_id_)) {
+    return ret;
+  }
 
   if (info->BestBackend()->lister_->DeviceNeedsMount(
           info->BestBackend()->unique_id_)) {

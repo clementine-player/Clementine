@@ -33,6 +33,7 @@ class DeviceManager;
 class DeviceProperties;
 class LibraryModel;
 class MergedProxyModel;
+class RemoteDeviceLister;
 
 class DeviceItemDelegate : public LibraryItemDelegate {
  public:
@@ -85,6 +86,9 @@ class DeviceView : public AutoExpandingTreeView {
   QModelIndex MapToLibrary(const QModelIndex& merged_model_index) const;
   QModelIndex FindParentDevice(const QModelIndex& merged_model_index) const;
   SongList GetSelectedSongs() const;
+  // Unpairs a paired remote, once the user says so.
+  void ForgetRemote(RemoteDeviceLister* remotes, const QModelIndex& device_idx,
+                    const QString& unique_id);
 
  private:
   Application* app_;

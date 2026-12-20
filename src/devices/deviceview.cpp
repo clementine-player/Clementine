@@ -37,6 +37,7 @@
 #include "library/librarydirectorymodel.h"
 #include "library/librarymodel.h"
 #include "library/libraryview.h"
+#include "remotedevicelister.h"
 #include "ui/iconloader.h"
 #include "ui/organisedialog.h"
 #include "ui/organiseerrordialog.h"
@@ -97,9 +98,14 @@ void DeviceItemDelegate::paint(QPainter* p, const QStyleOptionViewItem& opt,
       index.data(DeviceManager::Role_State).toInt());
   QVariant progress = index.data(DeviceManager::Role_UpdatingPercentage);
   QString status_text;
+  const QString lister_status =
+      index.data(DeviceManager::Role_Status).toString();
 
   if (progress.isValid()) {
     status_text = tr("Updating %1%...").arg(progress.toInt());
+  } else if (state != DeviceManager::State_Connected &&
+             !lister_status.isEmpty()) {
+    status_text = lister_status;
   } else {
     switch (state) {
       case DeviceManager::State_Remembered:
@@ -258,12 +264,18 @@ void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
   const QModelIndex library_index = MapToLibrary(menu_index_);
 
   if (device_index.isValid()) {
-    const bool is_plugged_in = app_->device_manager()->GetLister(device_index);
+    DeviceLister* lister = app_->device_manager()->GetLister(device_index);
+    const bool is_plugged_in = lister;
     const bool is_remembered =
         app_->device_manager()->GetDatabaseId(device_index) != -1;
+    // A paired remote is forgotten by unpairing it, and has nothing to eject
+    // or set.
+    const bool is_remote = qobject_cast<RemoteDeviceLister*>(lister);
 
-    forget_action_->setEnabled(is_remembered);
+    forget_action_->setEnabled(is_remembered || is_remote);
     eject_action_->setEnabled(is_plugged_in);
+    eject_action_->setVisible(!is_remote);
+    properties_action_->setVisible(!is_remote);
 
     device_menu_->popup(e->globalPos());
   } else if (library_index.isValid()) {
@@ -343,6 +355,11 @@ void DeviceView::Forget() {
   QString unique_id = app_->device_manager()
                           ->data(device_idx, DeviceManager::Role_UniqueId)
                           .toString();
+  if (RemoteDeviceLister* remotes = qobject_cast<RemoteDeviceLister*>(
+          app_->device_manager()->GetLister(device_idx))) {
+    ForgetRemote(remotes, device_idx, unique_id);
+    return;
+  }
   if (app_->device_manager()->GetLister(device_idx) &&
       app_->device_manager()->GetLister(device_idx)->AskForScan(unique_id)) {
     std::unique_ptr<QMessageBox> dialog(new QMessageBox(
@@ -358,6 +375,27 @@ void DeviceView::Forget() {
   }
 
   app_->device_manager()->Forget(device_idx);
+}
+
+void DeviceView::ForgetRemote(RemoteDeviceLister* remotes,
+                              const QModelIndex& device_idx,
+                              const QString& unique_id) {
+  const QString name = app_->device_manager()
+                           ->data(device_idx, DeviceManager::Role_FriendlyName)
+                           .toString();
+  // As the network remote's settings page asks.
+  if (QMessageBox::question(
+          this,
+          // TRANSLATORS: The title of the question asked before forgetting a
+          // paired device.
+          tr("Forget this device?"),
+          // TRANSLATORS: Asked before forgetting a paired device. %1 is its
+          // name.
+          tr("%1 will be disconnected, and has to pair again to connect.")
+              .arg(name)) != QMessageBox::Yes) {
+    return;
+  }
+  remotes->Forget(unique_id);
 }
 
 void DeviceView::Properties() {
