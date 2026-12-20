@@ -33,6 +33,7 @@ class MediaSync;
 class MediaHttpServer;
 class OutgoingDataCreator;
 class RemotePairing;
+class SyncStateStore;
 class RendererRegistry;
 class QSslSocket;
 class QTcpServer;
@@ -249,6 +250,8 @@ class NetworkRemote : public QObject {
   // Notes which paired remotes have a connection open, and emits
   // PairedRemotesChanged().
   void UpdateConnectedRemotes();
+  // Keeps what a paired remote reported it keeps.
+  void SaveSyncState(const QString& device_id, const QByteArray& state);
   // Listens on the chosen networks' addresses that have appeared since the
   // last time, such as after a new DHCP lease, and stops listening on the
   // ones that have gone.
@@ -294,6 +297,9 @@ class NetworkRemote : public QObject {
   // The device ids of the paired remotes with a connection open. Guarded by
   // remotes_mutex_.
   QSet<QString> connected_remotes_;
+  // What paired remotes reported they keep, with --media-sync. Made with
+  // pairing_.
+  std::unique_ptr<SyncStateStore> sync_states_;
   // Whether this server takes TLS: --remote-encryption, with a TLS backend
   // that can do it.
   bool encryption_;

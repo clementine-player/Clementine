@@ -57,6 +57,7 @@
 #include "networkremote/sync/mediasync.h"
 #include "networkremote/sync/serverid.h"
 #include "networkremote/sync/syncsourceid.h"
+#include "networkremote/sync/syncstatestore.h"
 #include "networkremote/zeroconf.h"
 #include "playlist/playlist.h"
 #include "playlist/playlistbackend.h"
@@ -760,6 +761,8 @@ void NetworkRemote::SetupServer() {
 
   connect(incoming_data_parser_.get(), &IncomingDataParser::SendClementineInfo,
           bridge, &RemoteBridge::QueryClementineInfo);
+  connect(incoming_data_parser_.get(), &IncomingDataParser::SyncStateReported,
+          this, &NetworkRemote::SaveSyncState);
   connect(bridge, &RemoteBridge::ClementineInfoStateReady,
           outgoing_data_creator_.get(),
           &OutgoingDataCreator::SendClementineInfo);
@@ -994,9 +997,20 @@ void NetworkRemote::StartServer() {
     std::unique_ptr<RemotePairing> pairing(
         new RemotePairing(kPairingSettingsGroup, NetworkRemoteServerId()));
     pairing->Load();
+    std::unique_ptr<SyncStateStore> sync_states;
+    if (MediaSyncEnabled()) {
+      sync_states.reset(new SyncStateStore(SyncStateStore::DefaultDir()));
+      // Such as after the settings were reset, which unpaired everyone.
+      QStringList paired;
+      for (const RemotePairing::Client& client : pairing->Clients()) {
+        paired << client.device_id;
+      }
+      sync_states->RemoveAllExcept(paired);
+    }
     {
       QMutexLocker l(&remotes_mutex_);
       pairing_ = std::move(pairing);
+      sync_states_ = std::move(sync_states);
     }
     emit PairedRemotesChanged();
   }
@@ -1267,6 +1281,14 @@ void NetworkRemote::UpdateConnectedRemotes() {
     connected_remotes_ = connected;
   }
   emit PairedRemotesChanged();
+}
+
+void NetworkRemote::SaveSyncState(const QString& device_id,
+                                  const QByteArray& state) {
+  if (!sync_states_) return;
+  cpb::remote::RequestReportSyncState report;
+  if (!report.ParseFromArray(state.constData(), state.size())) return;
+  if (sync_states_->Put(device_id, report)) emit PairedRemotesChanged();
 }
 
 PairedRemoteList NetworkRemote::PairedRemotes() const {
@@ -1544,6 +1566,7 @@ void NetworkRemote::AcceptRemote(QTcpSocket* socket,
 
 void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
   if (!pairing_ || !pairing_->Forget(device_id)) return;
+  if (sync_states_) sync_states_->Remove(device_id);
   emit PairedRemotesChanged();
   QMetaObject::invokeMethod(this, [this, device_id]() {
     for (RemoteClient* client : clients_) {
