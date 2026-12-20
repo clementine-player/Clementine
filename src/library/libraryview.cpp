@@ -762,13 +762,17 @@ void LibraryView::NewSmartPlaylist() {
 }
 
 void LibraryView::EditSmartPlaylist() {
+  // Null if the item is gone, or isn't a smart playlist any more.
+  smart_playlists::GeneratorPtr generator =
+      app_->library_model()->CreateGenerator(context_menu_index_);
+  if (!generator) return;
+
   Wizard* wizard = new Wizard(app_, app_->library_backend(), this);
   wizard->setAttribute(Qt::WA_DeleteOnClose);
   connect(wizard, SIGNAL(accepted()), SLOT(EditSmartPlaylistFinished()));
 
   wizard->show();
-  wizard->SetGenerator(
-      app_->library_model()->CreateGenerator(context_menu_index_));
+  wizard->SetGenerator(generator);
 }
 
 void LibraryView::DeleteSmartPlaylist() {
