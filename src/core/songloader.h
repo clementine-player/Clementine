@@ -31,6 +31,8 @@
 #include <QUrl>
 #include <functional>
 #include <memory>
+#include <stop_token>
+#include <utility>
 
 #include "core/tagreaderclient.h"
 #include "musicbrainz/musicbrainzclient.h"
@@ -65,6 +67,10 @@ class SongLoader : public QObject {
 
   int timeout() const { return timeout_; }
   void set_timeout(int msec) { timeout_ = msec; }
+
+  // The blocking loads below stop between files once this is stopped, leaving
+  // songs() incomplete.
+  void set_stop_token(std::stop_token stop) { stop_ = std::move(stop); }
 
   // If Success is returned the songs are fully loaded. If BlockingLoadRequired
   // is returned LoadFilenamesBlocking() needs to be called next.
@@ -155,6 +161,7 @@ class SongLoader : public QObject {
   bool remote_finished_;
   LibraryBackendInterface* library_;
   const Player* player_;
+  std::stop_token stop_;
 
   std::shared_ptr<GstElement> pipeline_;
 

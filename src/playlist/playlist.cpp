@@ -872,7 +872,8 @@ bool Playlist::dropMimeData(const QMimeData* data, Qt::DropAction action,
     }
   } else if (data->hasFormat(kCddaMimeType)) {
     SongLoaderInserter* inserter = new SongLoaderInserter(
-        task_manager_, library_, backend_->app()->player());
+        task_manager_, library_, backend_->app()->player(),
+        backend_->app()->async_song_loads());
     connect(inserter, SIGNAL(Error(QString)), SIGNAL(Error(QString)));
     inserter->LoadAudioCD(this, row, play_now, enqueue_now, enqueue_next_now);
   } else if (data->hasUrls()) {
@@ -885,8 +886,9 @@ bool Playlist::dropMimeData(const QMimeData* data, Qt::DropAction action,
 
 void Playlist::InsertUrls(const QList<QUrl>& urls, int pos, bool play_now,
                           bool enqueue, bool enqueue_next) {
-  SongLoaderInserter* inserter = new SongLoaderInserter(
-      task_manager_, library_, backend_->app()->player());
+  SongLoaderInserter* inserter =
+      new SongLoaderInserter(task_manager_, library_, backend_->app()->player(),
+                             backend_->app()->async_song_loads());
   connect(inserter, SIGNAL(Error(QString)), SIGNAL(Error(QString)));
 
   inserter->Load(this, pos, play_now, enqueue, enqueue_next, urls);

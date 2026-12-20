@@ -60,6 +60,7 @@
 #include "networkremote/networkremote.h"
 #include "networkremote/networkremotehelper.h"
 #include "networkremote/streaming/rendererregistry.h"
+#include "playlist/asyncsongloads.h"
 #include "playlist/playlistbackend.h"
 #include "playlist/playlistmanager.h"
 #include "ui/splash.h"
@@ -216,6 +217,9 @@ class ApplicationImpl {
   Lazy<RendererRegistry> renderer_registry_;
   Lazy<Scrobbler> scrobbler_;
   Lazy<ListenBrainzService> listenbrainz_;
+  // Last, so it's deleted first, before the library and the tag reader that
+  // the loads use.
+  AsyncSongLoads async_song_loads_;
 };
 
 Application::Application(QObject* parent)
@@ -248,6 +252,10 @@ Application::Application(QObject* parent)
 }
 
 Application::~Application() {
+  // Loads adding songs to playlists read the library and tags on other
+  // threads; stop them before anything they use is torn down.
+  p_->async_song_loads_.StopAndWait();
+
   // It's important that the device manager is deleted before the database.
   // Deleting the database deletes all objects that have been created in its
   // thread, including some device library backends.
@@ -452,6 +460,10 @@ SleepInhibitor* Application::sleep_inhibitor() const {
 
 TagReaderClient* Application::tag_reader_client() const {
   return p_->tag_reader_client_.get();
+}
+
+AsyncSongLoads* Application::async_song_loads() const {
+  return &p_->async_song_loads_;
 }
 
 TaskManager* Application::task_manager() const {
