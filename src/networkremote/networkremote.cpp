@@ -22,6 +22,7 @@
 #include <QDataStream>
 #include <QElapsedTimer>
 #include <QHostInfo>
+#include <QMutexLocker>
 #include <QNetworkInterface>
 #include <QNetworkProxy>
 #include <QSettings>
@@ -990,9 +991,14 @@ void NetworkRemote::StartServer() {
                      "pre-shared keys, which this Qt doesn't have";
   }
   if (encryption_ && !pairing_) {
-    pairing_.reset(
+    std::unique_ptr<RemotePairing> pairing(
         new RemotePairing(kPairingSettingsGroup, NetworkRemoteServerId()));
-    pairing_->Load();
+    pairing->Load();
+    {
+      QMutexLocker l(&remotes_mutex_);
+      pairing_ = std::move(pairing);
+    }
+    emit PairedRemotesChanged();
   }
   outgoing_data_creator_->SetEncryptionEnabled(encryption_);
 
@@ -1153,6 +1159,7 @@ void NetworkRemote::StopServer(bool flush_clients) {
     }
     delete client;
   }
+  UpdateConnectedRemotes();
   if (media_sync_) PostTo(media_sync_, &MediaSync::ClearClients);
   if (bridge_) PostTo(bridge_.data(), &RemoteBridge::SetHasClients, false);
   StopStreaming();
@@ -1246,6 +1253,35 @@ void NetworkRemote::OnClientDisconnected(int client_id) {
     PostTo(bridge_.data(), &RemoteBridge::SetHasClients, false);
   }
   emit ClientDisconnected(client_id);
+  UpdateConnectedRemotes();
+}
+
+void NetworkRemote::UpdateConnectedRemotes() {
+  QSet<QString> connected;
+  for (RemoteClient* client : clients_) {
+    const QString device_id = client->device_id();
+    if (!device_id.isEmpty() && !client->is_closing()) connected << device_id;
+  }
+  {
+    QMutexLocker l(&remotes_mutex_);
+    connected_remotes_ = connected;
+  }
+  emit PairedRemotesChanged();
+}
+
+PairedRemoteList NetworkRemote::PairedRemotes() const {
+  QMutexLocker l(&remotes_mutex_);
+  PairedRemoteList ret;
+  if (!pairing_) return ret;
+  for (const RemotePairing::Client& client : pairing_->Clients()) {
+    PairedRemote remote;
+    remote.device_id = client.device_id;
+    remote.name = client.name;
+    remote.platform = client.platform;
+    remote.connected = connected_remotes_.contains(client.device_id);
+    ret << remote;
+  }
+  return ret;
 }
 
 void NetworkRemote::HandlePreparedDownload(int client_id,
@@ -1508,6 +1544,7 @@ void NetworkRemote::AcceptRemote(QTcpSocket* socket,
 
 void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
   if (!pairing_ || !pairing_->Forget(device_id)) return;
+  emit PairedRemotesChanged();
   QMetaObject::invokeMethod(this, [this, device_id]() {
     for (RemoteClient* client : clients_) {
       if (client->device_id() == device_id) {
@@ -1636,6 +1673,9 @@ void NetworkRemote::CreateRemoteClient(QTcpSocket* client_socket,
             incoming_data_parser_.get(), SLOT(Parse(cpb::remote::Message)));
     connect(client, &RemoteClient::Disconnected, this,
             &NetworkRemote::OnClientDisconnected);
+    connect(client, &RemoteClient::Paired, this,
+            &NetworkRemote::UpdateConnectedRemotes);
+    UpdateConnectedRemotes();
   }
 }
 

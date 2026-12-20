@@ -52,6 +52,8 @@ class DeviceManager : public SimpleTreeModel<DeviceInfo> {
     Role_TranscodeMode,
     Role_TranscodeFormat,
     Role_SongCount,
+    // The lister's DeviceStatus(), if it has one.
+    Role_Status,
     LastRole,
   };
 

@@ -5,6 +5,7 @@
 #include <QImage>
 #include <QList>
 #include <QMetaObject>
+#include <QMutex>
 #include <QNetworkAddressEntry>
 #include <QObject>
 #include <QPointer>
@@ -16,6 +17,7 @@
 #include "core/song.h"
 #include "engines/enginebase.h"
 #include "globalsearch/searchprovider.h"
+#include "networkremote/pairing/pairedremote.h"
 #include "networkremote/pairing/remotekeys.h"
 #include "networkremote/protocolsniffer.h"
 #include "playlist/playlistsequence.h"
@@ -206,6 +208,10 @@ class NetworkRemote : public QObject {
   // the server has started; otherwise null.
   RemotePairing* pairing() const { return pairing_.get(); }
 
+  // The paired remotes, newest first, and whether each is connected. Empty
+  // until the server first starts with encryption enabled. Any thread.
+  PairedRemoteList PairedRemotes() const;
+
   // Whether remotes can connect with TLS and pair (from --remote-encryption).
   // Off while it's being built. Set before the server starts.
   static void SetEncryptionEnabled(bool enabled);
@@ -218,6 +224,9 @@ class NetworkRemote : public QObject {
   void AddToPlaylistSignal(QMimeData* data);
   void SetCurrentPlaylist(int id);
   void ClientDisconnected(int client_id);
+  // What PairedRemotes() returns may have changed: a remote paired or was
+  // forgotten, or one connected or disconnected.
+  void PairedRemotesChanged();
 
  public slots:
   void SetupServer();
@@ -237,6 +246,9 @@ class NetworkRemote : public QObject {
                               const QByteArray& serialized_request,
                               const Song& current_song, int current_row,
                               const SongList& playlist_songs);
+  // Notes which paired remotes have a connection open, and emits
+  // PairedRemotesChanged().
+  void UpdateConnectedRemotes();
   // Listens on the chosen networks' addresses that have appeared since the
   // last time, such as after a new DHCP lease, and stops listening on the
   // ones that have gone.
@@ -275,8 +287,13 @@ class NetworkRemote : public QObject {
   // Lives on this thread with the sockets.
   std::unique_ptr<MediaHttpServer> media_http_server_;
 
-  // With --remote-encryption, once the server first starts.
+  // With --remote-encryption, once the server first starts. Set with
+  // remotes_mutex_ held, so that PairedRemotes() can read it from any thread.
   std::unique_ptr<RemotePairing> pairing_;
+  mutable QMutex remotes_mutex_;
+  // The device ids of the paired remotes with a connection open. Guarded by
+  // remotes_mutex_.
+  QSet<QString> connected_remotes_;
   // Whether this server takes TLS: --remote-encryption, with a TLS backend
   // that can do it.
   bool encryption_;

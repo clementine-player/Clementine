@@ -165,6 +165,7 @@ set(SOURCES
   devices/deviceview.cpp
   devices/deviceviewcontainer.cpp
   devices/filesystemdevice.cpp
+  devices/remotedevicelister.cpp
   devices/deviceinfo.cpp
 
   engines/devicefinder.cpp
@@ -559,6 +560,7 @@ set(HEADERS
   devices/deviceview.h
   devices/deviceviewcontainer.h
   devices/filesystemdevice.h
+  devices/remotedevicelister.h
   devices/deviceinfo.h
 
   engines/enginebase.h

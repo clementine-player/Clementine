@@ -141,6 +141,7 @@ add_test_file(gstelementdeleter_test.cpp false)
 add_test_file(gstenginepipeline_test.cpp false)
 add_test_file(internetbrowser_test.cpp false)
 add_test_file(networkremote_test.cpp false)
+add_test_file(remotedevicelister_test.cpp false)
 add_test_file(remotepairing_test.cpp false)
 # The phones' side of the TLS handshake, which Qt can't play: its TLS 1.3
 # client only offers PSKs for resumption. Without OpenSSL's headers the TLS

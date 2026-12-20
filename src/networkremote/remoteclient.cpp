@@ -299,6 +299,7 @@ void RemoteClient::Pair(const cpb::remote::Message& msg) {
   link_.kind = remotekeys::KeyKind::Device;
   link_.id = paired.device_id;
   authenticated_ = true;
+  emit Paired();
 }
 
 void RemoteClient::Rekey() {

@@ -54,6 +54,15 @@ class DeviceLister : public QObject {
   // confirmation for scanning it? (by default yes)
   virtual bool AskForScan(const QString&) const { return true; }
 
+  // Whether the device can be opened to show its songs. One that can't is
+  // only listed.
+  virtual bool CanConnect(const QString& id) { return true; }
+
+  // What the Devices tab shows under the device's name while it isn't open,
+  // in place of how to open it. Empty for the usual text. Must be
+  // thread-safe.
+  virtual QString DeviceStatus(const QString& id) { return QString(); }
+
   virtual QString MakeFriendlyName(const QString& id) = 0;
   virtual QList<QUrl> MakeDeviceUrls(const QString& id) = 0;
 
