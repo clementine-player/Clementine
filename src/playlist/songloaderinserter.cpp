@@ -17,23 +17,24 @@
 
 #include "songloaderinserter.h"
 
-#include <QtConcurrentRun>
-
 #include "core/breadcrumbs.h"
 #include "core/logging.h"
 #include "core/songloader.h"
 #include "core/taskmanager.h"
 #include "playlist.h"
+#include "playlist/asyncsongloads.h"
 
 SongLoaderInserter::SongLoaderInserter(TaskManager* task_manager,
                                        LibraryBackendInterface* library,
-                                       const Player* player)
+                                       const Player* player,
+                                       AsyncSongLoads* async_loads)
     : task_manager_(task_manager),
       row_(-1),
       play_now_(true),
       enqueue_(false),
       library_(library),
-      player_(player) {}
+      player_(player),
+      async_loads_(async_loads) {}
 
 SongLoaderInserter::~SongLoaderInserter() { qDeleteAll(pending_); }
 
@@ -71,7 +72,9 @@ void SongLoaderInserter::Load(Playlist* destination, int row, bool play_now,
     InsertSongs();
     deleteLater();
   } else {
-    (void)QtConcurrent::run(&SongLoaderInserter::AsyncLoad, this);
+    const std::stop_token stop = async_loads_->stop_token();
+    for (SongLoader* loader : pending_) loader->set_stop_token(stop);
+    async_loads_->Run([this, stop]() { AsyncLoad(stop); });
   }
 }
 
@@ -138,7 +141,7 @@ void SongLoaderInserter::InsertSongs() {
   }
 }
 
-void SongLoaderInserter::AsyncLoad() {
+void SongLoaderInserter::AsyncLoad(std::stop_token stop) {
   // First, quick load raw songs.
   int async_progress = 0;
   int async_load_id = task_manager_->StartTask(tr("Loading tracks"));
@@ -146,6 +149,8 @@ void SongLoaderInserter::AsyncLoad() {
                                  pending_.count());
   bool first_loaded = false;
   for (int i = 0; i < pending_.count(); ++i) {
+    // Clementine is quitting: what this would add to has gone, or is going.
+    if (stop.stop_requested()) break;
     SongLoader* loader = pending_[i];
     SongLoader::Result res = loader->LoadFilenamesBlocking();
 
@@ -165,6 +170,10 @@ void SongLoaderInserter::AsyncLoad() {
     songs_ << loader->songs();
   }
   task_manager_->SetTaskFinished(async_load_id);
+  if (stop.stop_requested()) {
+    deleteLater();
+    return;
+  }
   emit PreloadFinished();
 
   // Songs are inserted in playlist, now load them completely.
@@ -173,6 +182,7 @@ void SongLoaderInserter::AsyncLoad() {
   task_manager_->SetTaskProgress(async_load_id, async_progress, songs_.count());
   SongList songs;
   for (int i = 0; i < pending_.count(); ++i) {
+    if (stop.stop_requested()) break;
     SongLoader* loader = pending_[i];
     if (i != 0) {
       // We already did this earlier for the first song.
@@ -184,7 +194,7 @@ void SongLoaderInserter::AsyncLoad() {
   task_manager_->SetTaskFinished(async_load_id);
 
   // Replace the partially-loaded items by the new ones, fully loaded.
-  emit EffectiveLoadFinished(songs);
+  if (!stop.stop_requested()) emit EffectiveLoadFinished(songs);
 
   deleteLater();
 }

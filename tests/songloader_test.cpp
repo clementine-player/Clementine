@@ -24,13 +24,17 @@
 #include <QDir>
 #include <QFile>
 #include <QTemporaryDir>
+#include <QThread>
 #include <QUrl>
+#include <atomic>
 #include <memory>
+#include <stop_token>
 
 #include "core/database.h"
 #include "gtest/gtest.h"
 #include "library/library.h"
 #include "library/librarybackend.h"
+#include "playlist/asyncsongloads.h"
 #include "tagreader_env.h"
 #include "test_utils.h"
 
@@ -129,18 +133,22 @@ TEST_F(SongLoaderTest, LoadsLocalASX) {
   EXPECT_EQ("Foo", loader_->songs()[0].title());
 }
 
-TEST_F(SongLoaderTest, LoadsLocalDirectory) {
-  QTemporaryDir dir;
-  ASSERT_TRUE(dir.isValid());
-
+// Writes |count| copies of beep.mp3 to |dir|.
+void WriteMp3s(const QTemporaryDir& dir, int count) {
   QFile resource(":/testdata/beep.mp3");
   ASSERT_TRUE(resource.open(QIODevice::ReadOnly));
   const QByteArray data(resource.readAll());
-  for (int i = 0; i < 3; ++i) {
+  for (int i = 0; i < count; ++i) {
     QFile mp3(dir.filePath(QString("%1.mp3").arg(i)));
     ASSERT_TRUE(mp3.open(QIODevice::WriteOnly));
     mp3.write(data);
   }
+}
+
+TEST_F(SongLoaderTest, LoadsLocalDirectory) {
+  QTemporaryDir dir;
+  ASSERT_TRUE(dir.isValid());
+  WriteMp3s(dir, 3);
 
   // And one file that isn't music.
   QFile something_else(dir.filePath("somethingelse.foo"));
@@ -154,6 +162,35 @@ TEST_F(SongLoaderTest, LoadsLocalDirectory) {
   for (const Song& song : loader_->songs()) {
     EXPECT_EQ("Beep mp3", song.title());
   }
+}
+
+// Quitting stops a folder being added, so it doesn't go on reading the library
+// and tags while they're torn down (CLEMENTINE-11).
+TEST_F(SongLoaderTest, StopsLoadingDirectoryWhenStopped) {
+  QTemporaryDir dir;
+  ASSERT_TRUE(dir.isValid());
+  WriteMp3s(dir, 3);
+
+  std::stop_source stop;
+  stop.request_stop();
+  loader_->set_stop_token(stop.get_token());
+
+  ASSERT_EQ(SongLoader::Success, Load(QUrl::fromLocalFile(dir.path())));
+  EXPECT_TRUE(loader_->songs().isEmpty());
+}
+
+TEST(AsyncSongLoadsTest, StopAndWaitWaitsForLoadsToStop) {
+  AsyncSongLoads loads;
+  std::atomic<bool> returned = false;
+  const std::stop_token stop = loads.stop_token();
+  // Only returns once it's asked to stop.
+  loads.Run([stop, &returned]() {
+    while (!stop.stop_requested()) QThread::msleep(1);
+    returned = true;
+  });
+
+  loads.StopAndWait();
+  EXPECT_TRUE(returned);
 }
 
 }  // namespace

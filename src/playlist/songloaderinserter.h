@@ -22,9 +22,11 @@
 #include <QObject>
 #include <QPointer>
 #include <QUrl>
+#include <stop_token>
 
 #include "core/song.h"
 
+class AsyncSongLoads;
 class LibraryBackendInterface;
 class Player;
 class Playlist;
@@ -36,8 +38,10 @@ class QModelIndex;
 class SongLoaderInserter : public QObject {
   Q_OBJECT
  public:
+  // The slow part of a load runs on |async_loads|, which can stop it.
   SongLoaderInserter(TaskManager* task_manager,
-                     LibraryBackendInterface* library, const Player* player);
+                     LibraryBackendInterface* library, const Player* player,
+                     AsyncSongLoads* async_loads);
   ~SongLoaderInserter();
 
   void Load(Playlist* destination, int row, bool play_now, bool enqueue,
@@ -56,7 +60,7 @@ class SongLoaderInserter : public QObject {
   void InsertSongs();
 
  private:
-  void AsyncLoad();
+  void AsyncLoad(std::stop_token stop);
 
  private:
   TaskManager* task_manager_;
@@ -74,6 +78,7 @@ class SongLoaderInserter : public QObject {
   QList<SongLoader*> pending_;
   LibraryBackendInterface* library_;
   const Player* player_;
+  AsyncSongLoads* async_loads_;
 };
 
 #endif  // SONGLOADERINSERTER_H

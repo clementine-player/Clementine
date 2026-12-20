@@ -30,6 +30,7 @@
 class QSettings;
 
 class AlbumCoverLoader;
+class AsyncSongLoads;
 class Appearance;
 class ApplicationImpl;
 class Console;
@@ -86,6 +87,8 @@ class Application : public QObject {
 
   AlbumCoverLoader* album_cover_loader() const;
   Appearance* appearance() const;
+  // Where playlists load songs in the background.
+  AsyncSongLoads* async_song_loads() const;
   CoverProviders* cover_providers() const;
   CurrentArtLoader* current_art_loader() const;
   Database* database() const;

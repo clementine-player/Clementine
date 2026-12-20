@@ -293,6 +293,7 @@ SongLoader::Result SongLoader::LoadLocalAsync(const QString& filename) {
 
 void SongLoader::LoadMetadataBlocking() {
   for (int i = 0; i < songs_.size(); i++) {
+    if (stop_.stop_requested()) return;
     EffectiveSongLoad(&songs_[i]);
   }
 }
@@ -334,6 +335,7 @@ void SongLoader::LoadLocalDirectory(const QString& filename) {
                   QDirIterator::Subdirectories);
 
   while (it.hasNext()) {
+    if (stop_.stop_requested()) return;
     LoadLocalPartial(it.next());
   }
 
