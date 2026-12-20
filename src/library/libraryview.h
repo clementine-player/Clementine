@@ -18,6 +18,7 @@
 #ifndef LIBRARYVIEW_H
 #define LIBRARYVIEW_H
 
+#include <QPersistentModelIndex>
 #include <QStyledItemDelegate>
 #include <memory>
 
@@ -127,7 +128,9 @@ class LibraryView : public AutoExpandingTreeView {
   QPixmap nomusic_;
 
   QMenu* context_menu_;
-  QModelIndex context_menu_index_;
+  // Persistent, so it follows the item, or becomes invalid, if the library
+  // changes while the menu or the smart playlist wizard is open.
+  QPersistentModelIndex context_menu_index_;
   QAction* load_;
   QAction* add_to_playlist_;
   QAction* add_to_playlist_enqueue_;
