@@ -61,6 +61,7 @@ QString SFSymbolForIconName(const QString& icon_name) {
       // Devices
       {"multimedia-player-ipod-mini-blue", "externaldrive"},
       {"ipodtouchicon", "iphone.radiowaves.left.and.right"},
+      {"phone", "iphone"},
       {"wiimotedev", "gamecontroller"},
       // Audio outputs, as macOS's sound settings show them
       {"audio-speakers", "speaker.wave.2.fill"},

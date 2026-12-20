@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b5f66"/>
+      <stop offset="1" stop-color="#2b2e33"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="0.55" stop-color="#f07a2a"/>
+      <stop offset="1" stop-color="#8a3d8f"/>
+    </linearGradient>
+    <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="12.5" y="2.5" width="23" height="43" rx="4.5" fill="url(#frame)" stroke="#1d1f23" stroke-width="1"/>
+  <rect x="14" y="4" width="20" height="40" rx="3.2" fill="url(#screen)"/>
+  <rect x="14" y="4" width="20" height="40" rx="3.2" fill="url(#glare)"/>
+  <circle cx="24" cy="7" r="1.1" fill="#16171a"/>
+  <rect x="19.5" y="41" width="9" height="1" rx="0.5" fill="#ffffff" fill-opacity="0.7"/>
+</svg>
