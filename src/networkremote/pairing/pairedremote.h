@@ -18,6 +18,7 @@
 #ifndef NETWORKREMOTE_PAIRING_PAIREDREMOTE_H_
 #define NETWORKREMOTE_PAIRING_PAIREDREMOTE_H_
 
+#include <QDateTime>
 #include <QList>
 #include <QString>
 
@@ -32,9 +33,19 @@ struct PairedRemote {
   // Whether it has a connection open now, made with its own key.
   bool connected = false;
 
+  // From the last report of what it keeps, with --media-sync: how many songs,
+  // the space they take and the space free beside them. songs is -1 if it
+  // hasn't reported, and free_bytes if it didn't say.
+  int songs = -1;
+  qint64 used_bytes = 0;
+  qint64 free_bytes = -1;
+  QDateTime reported_at;
+
   bool operator==(const PairedRemote& other) const {
     return device_id == other.device_id && name == other.name &&
-           platform == other.platform && connected == other.connected;
+           platform == other.platform && connected == other.connected &&
+           songs == other.songs && used_bytes == other.used_bytes &&
+           free_bytes == other.free_bytes && reported_at == other.reported_at;
   }
   bool operator!=(const PairedRemote& other) const { return !(*this == other); }
 };
