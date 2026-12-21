@@ -22,7 +22,6 @@
 #include <QDataStream>
 #include <QElapsedTimer>
 #include <QHostInfo>
-#include <QMutexLocker>
 #include <QNetworkInterface>
 #include <QNetworkProxy>
 #include <QSettings>
@@ -1007,12 +1006,9 @@ void NetworkRemote::StartServer() {
       }
       sync_states->RemoveAllExcept(paired);
     }
-    {
-      QMutexLocker l(&remotes_mutex_);
-      pairing_ = std::move(pairing);
-      sync_states_ = std::move(sync_states);
-    }
-    emit PairedRemotesChanged();
+    pairing_ = std::move(pairing);
+    sync_states_ = std::move(sync_states);
+    SendPairedRemotes();
   }
   outgoing_data_creator_->SetEncryptionEnabled(encryption_);
 
@@ -1276,23 +1272,26 @@ void NetworkRemote::UpdateConnectedRemotes() {
     const QString device_id = client->device_id();
     if (!device_id.isEmpty() && !client->is_closing()) connected << device_id;
   }
-  {
-    QMutexLocker l(&remotes_mutex_);
-    connected_remotes_ = connected;
-  }
-  emit PairedRemotesChanged();
+  connected_remotes_ = connected;
+  SendPairedRemotes();
 }
 
 void NetworkRemote::SaveSyncState(const QString& device_id,
                                   const QByteArray& state) {
+  Q_ASSERT(QThread::currentThread() == thread());
   if (!sync_states_) return;
   cpb::remote::RequestReportSyncState report;
   if (!report.ParseFromArray(state.constData(), state.size())) return;
-  if (sync_states_->Put(device_id, report)) emit PairedRemotesChanged();
+  if (sync_states_->Put(device_id, report)) SendPairedRemotes();
+}
+
+void NetworkRemote::SendPairedRemotes() {
+  Q_ASSERT(QThread::currentThread() == thread());
+  emit PairedRemotesChanged(PairedRemotes());
 }
 
 PairedRemoteList NetworkRemote::PairedRemotes() const {
-  QMutexLocker l(&remotes_mutex_);
+  Q_ASSERT(QThread::currentThread() == thread());
   PairedRemoteList ret;
   if (!pairing_) return ret;
   for (const RemotePairing::Client& client : pairing_->Clients()) {
@@ -1573,9 +1572,10 @@ void NetworkRemote::AcceptRemote(QTcpSocket* socket,
 
 void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
   if (!pairing_ || !pairing_->Forget(device_id)) return;
-  if (sync_states_) sync_states_->Remove(device_id);
-  emit PairedRemotesChanged();
-  QMetaObject::invokeMethod(this, [this, device_id]() {
+  // The rest on this object's thread, where the clients and sync states are.
+  PostTo(this, [this, device_id]() {
+    if (sync_states_) sync_states_->Remove(device_id);
+    SendPairedRemotes();
     for (RemoteClient* client : clients_) {
       if (client->device_id() == device_id) {
         client->DisconnectClient(cpb::remote::Device_Forgotten);

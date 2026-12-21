@@ -5,7 +5,6 @@
 #include <QImage>
 #include <QList>
 #include <QMetaObject>
-#include <QMutex>
 #include <QNetworkAddressEntry>
 #include <QObject>
 #include <QPointer>
@@ -202,16 +201,13 @@ class NetworkRemote : public QObject {
   static bool MediaSyncEnabled();
 
   // Forgets a paired remote, and disconnects it if it's connected. Any
-  // thread.
+  // thread: it's unpaired straight away, and the rest happens on this
+  // object's thread.
   void ForgetPairedRemote(const QString& device_id);
 
   // The paired remotes and the pairing code, while encryption is enabled and
   // the server has started; otherwise null.
   RemotePairing* pairing() const { return pairing_.get(); }
-
-  // The paired remotes, newest first, and whether each is connected. Empty
-  // until the server first starts with encryption enabled. Any thread.
-  PairedRemoteList PairedRemotes() const;
 
   // Whether remotes can connect with TLS and pair (from --remote-encryption).
   // Off while it's being built. Set before the server starts.
@@ -225,9 +221,11 @@ class NetworkRemote : public QObject {
   void AddToPlaylistSignal(QMimeData* data);
   void SetCurrentPlaylist(int id);
   void ClientDisconnected(int client_id);
-  // What PairedRemotes() returns may have changed: a remote paired or was
-  // forgotten, or one connected or disconnected.
-  void PairedRemotesChanged();
+  // The paired remotes, newest first, with whether each is connected and what
+  // it reported it keeps. Empty until the server first starts with encryption
+  // enabled. Emitted when a remote pairs or is forgotten, connects or
+  // disconnects, or reports what it keeps, and for SendPairedRemotes().
+  void PairedRemotesChanged(const PairedRemoteList& remotes);
 
  public slots:
   void SetupServer();
@@ -237,6 +235,9 @@ class NetworkRemote : public QObject {
   void AcceptConnection();
   void EnableKittens(bool aww);
   void SendKitten(quint64 id, const QImage& kitten);
+  // Emits PairedRemotesChanged() with the paired remotes as they are now, such
+  // as when the Devices tab starts.
+  void SendPairedRemotes();
 
  private slots:
   // Serialized messages from the RendererRegistry on the main thread.
@@ -258,6 +259,9 @@ class NetworkRemote : public QObject {
   void Listen();
 
  private:
+  // What PairedRemotesChanged() sends.
+  PairedRemoteList PairedRemotes() const;
+
   // Lists and plays the library's smart playlists for remotes.
   void SetupSmartPlaylists();
 
@@ -290,12 +294,9 @@ class NetworkRemote : public QObject {
   // Lives on this thread with the sockets.
   std::unique_ptr<MediaHttpServer> media_http_server_;
 
-  // With --remote-encryption, once the server first starts. Set with
-  // remotes_mutex_ held, so that PairedRemotes() can read it from any thread.
+  // With --remote-encryption, once the server first starts.
   std::unique_ptr<RemotePairing> pairing_;
-  mutable QMutex remotes_mutex_;
-  // The device ids of the paired remotes with a connection open. Guarded by
-  // remotes_mutex_.
+  // The device ids of the paired remotes with a connection open.
   QSet<QString> connected_remotes_;
   // What paired remotes reported they keep, with --media-sync. Made with
   // pairing_.

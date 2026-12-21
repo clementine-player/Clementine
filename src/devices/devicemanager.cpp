@@ -30,6 +30,7 @@
 #include "config.h"
 #include "core/application.h"
 #include "core/breadcrumbs.h"
+#include "core/closure.h"
 #include "core/concurrentrun.h"
 #include "core/database.h"
 #include "core/logging.h"
@@ -115,12 +116,15 @@ DeviceManager::DeviceManager(Application* app, QObject* parent)
   if (NetworkRemote::MediaSyncEnabled()) {
     // The Application deletes this before the network remote.
     NetworkRemote* remote = app_->network_remote();
-    RemoteDeviceLister* lister =
-        new RemoteDeviceLister([remote]() { return remote->PairedRemotes(); },
-                               [remote](const QString& device_id) {
-                                 remote->ForgetPairedRemote(device_id);
-                               });
-    connect(remote, SIGNAL(PairedRemotesChanged()), lister, SLOT(Update()));
+    RemoteDeviceLister* lister = new RemoteDeviceLister(
+        [remote]() { PostTo(remote, &NetworkRemote::SendPairedRemotes); },
+        [remote](const QString& device_id) {
+          remote->ForgetPairedRemote(device_id);
+        });
+    // Queued: the remote and the lister each have their own thread, and the
+    // list is sent by value.
+    connect(remote, &NetworkRemote::PairedRemotesChanged, lister,
+            &RemoteDeviceLister::Update);
     AddLister(lister);
   }
 

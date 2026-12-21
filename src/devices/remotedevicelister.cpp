@@ -30,9 +30,8 @@ const char kUrlScheme[] = "clementine-remote";
 }  // namespace
 
 RemoteDeviceLister::RemoteDeviceLister(
-    std::function<PairedRemoteList()> remotes,
-    std::function<void(const QString&)> forget)
-    : remotes_function_(remotes), forget_function_(forget) {}
+    std::function<void()> request, std::function<void(const QString&)> forget)
+    : request_function_(request), forget_function_(forget) {}
 
 QString RemoteDeviceLister::UniqueId(const QString& device_id) {
   return kUniqueIdPrefix + device_id;
@@ -43,11 +42,11 @@ QString RemoteDeviceLister::DeviceId(const QString& unique_id) {
   return unique_id.mid(int(sizeof(kUniqueIdPrefix)) - 1);
 }
 
-void RemoteDeviceLister::Init() { Update(); }
+void RemoteDeviceLister::Init() { request_function_(); }
 
-void RemoteDeviceLister::Update() {
+void RemoteDeviceLister::Update(const PairedRemoteList& paired) {
   QMap<QString, PairedRemote> remotes;
-  for (const PairedRemote& remote : remotes_function_()) {
+  for (const PairedRemote& remote : paired) {
     remotes.insert(UniqueId(remote.device_id), remote);
   }
 
