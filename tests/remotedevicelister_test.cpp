@@ -39,7 +39,7 @@ PairedRemote Remote(const QString& device_id, const QString& name,
 class RemoteDeviceListerTest : public ::testing::Test {
  protected:
   RemoteDeviceListerTest()
-      : lister_([this]() { return remotes_; },
+      : lister_([]() {},
                 [this](const QString& device_id) { forgotten_ << device_id; }),
         added_(&lister_, &DeviceLister::DeviceAdded),
         removed_(&lister_, &DeviceLister::DeviceRemoved),
@@ -61,7 +61,7 @@ TEST_F(RemoteDeviceListerTest, UniqueIdsNameTheDevice) {
 
 TEST_F(RemoteDeviceListerTest, ListsPairedRemotes) {
   remotes_ << Remote("a", "Pixel 9", true) << Remote("b", "iPhone 17");
-  lister_.Update();
+  lister_.Update(remotes_);
 
   ASSERT_EQ(2, added_.count());
   const QString a = RemoteDeviceLister::UniqueId("a");
@@ -80,7 +80,7 @@ TEST_F(RemoteDeviceListerTest, ReportedSongsShowUnderTheName) {
   remote.songs = 1284;
   remote.free_bytes = 5000;
   remotes_ << remote;
-  lister_.Update();
+  lister_.Update(remotes_);
 
   const QString a = RemoteDeviceLister::UniqueId("a");
   EXPECT_EQ(QString("Connected · %1 songs").arg(QLocale().toString(1284)),
@@ -89,7 +89,7 @@ TEST_F(RemoteDeviceListerTest, ReportedSongsShowUnderTheName) {
 
   remotes_[0].connected = false;
   remotes_[0].free_bytes = -1;
-  lister_.Update();
+  lister_.Update(remotes_);
   EXPECT_EQ(QString("Not connected · %1 songs").arg(QLocale().toString(1284)),
             lister_.DeviceStatus(a));
   EXPECT_EQ(0u, lister_.DeviceFreeSpace(a));
@@ -97,16 +97,16 @@ TEST_F(RemoteDeviceListerTest, ReportedSongsShowUnderTheName) {
 
 TEST_F(RemoteDeviceListerTest, ANewReportChangesTheDevice) {
   remotes_ << Remote("a", "Pixel 9", true);
-  lister_.Update();
+  lister_.Update(remotes_);
 
   remotes_[0].songs = 3;
-  lister_.Update();
+  lister_.Update(remotes_);
   EXPECT_EQ(1, changed_.count());
 }
 
 TEST_F(RemoteDeviceListerTest, RemotesCantBeOpened) {
   remotes_ << Remote("a", "Pixel 9", true);
-  lister_.Update();
+  lister_.Update(remotes_);
   const QString a = RemoteDeviceLister::UniqueId("a");
   EXPECT_FALSE(lister_.CanConnect(a));
   EXPECT_FALSE(lister_.AskForScan(a));
@@ -114,11 +114,11 @@ TEST_F(RemoteDeviceListerTest, RemotesCantBeOpened) {
 
 TEST_F(RemoteDeviceListerTest, ConnectingChangesTheDevice) {
   remotes_ << Remote("a", "Pixel 9");
-  lister_.Update();
+  lister_.Update(remotes_);
   added_.clear();
 
   remotes_[0].connected = true;
-  lister_.Update();
+  lister_.Update(remotes_);
   EXPECT_EQ(0, added_.count());
   EXPECT_EQ(0, removed_.count());
   ASSERT_EQ(1, changed_.count());
@@ -128,10 +128,10 @@ TEST_F(RemoteDeviceListerTest, ConnectingChangesTheDevice) {
 
 TEST_F(RemoteDeviceListerTest, NothingChangedEmitsNothing) {
   remotes_ << Remote("a", "Pixel 9");
-  lister_.Update();
+  lister_.Update(remotes_);
   added_.clear();
 
-  lister_.Update();
+  lister_.Update(remotes_);
   EXPECT_EQ(0, added_.count());
   EXPECT_EQ(0, removed_.count());
   EXPECT_EQ(0, changed_.count());
@@ -139,10 +139,10 @@ TEST_F(RemoteDeviceListerTest, NothingChangedEmitsNothing) {
 
 TEST_F(RemoteDeviceListerTest, UnpairedRemotesAreRemoved) {
   remotes_ << Remote("a", "Pixel 9") << Remote("b", "iPhone 17");
-  lister_.Update();
+  lister_.Update(remotes_);
 
   remotes_.removeFirst();
-  lister_.Update();
+  lister_.Update(remotes_);
   ASSERT_EQ(1, removed_.count());
   EXPECT_EQ(RemoteDeviceLister::UniqueId("a"), removed_[0][0].toString());
   EXPECT_EQ(QStringList({RemoteDeviceLister::UniqueId("b")}),
@@ -153,7 +153,7 @@ TEST_F(RemoteDeviceListerTest, UnpairedRemotesAreRemoved) {
 
 TEST_F(RemoteDeviceListerTest, ForgettingUnpairsByDeviceId) {
   remotes_ << Remote("a", "Pixel 9");
-  lister_.Update();
+  lister_.Update(remotes_);
 
   lister_.Forget(RemoteDeviceLister::UniqueId("a"));
   EXPECT_EQ(QStringList({"a"}), forgotten_);

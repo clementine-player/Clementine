@@ -33,9 +33,9 @@ class RemoteDeviceLister : public DeviceLister {
   Q_OBJECT
 
  public:
-  // |remotes| gives the paired remotes, from any thread, and |forget| unpairs
-  // one by its device id.
-  RemoteDeviceLister(std::function<PairedRemoteList()> remotes,
+  // |request| asks for the paired remotes, which come to Update(), and
+  // |forget| unpairs one by its device id.
+  RemoteDeviceLister(std::function<void()> request,
                      std::function<void(const QString&)> forget);
 
   // The unique id the Devices tab knows a remote by, and the remote's device
@@ -66,9 +66,9 @@ class RemoteDeviceLister : public DeviceLister {
   void Forget(const QString& id);
 
  public slots:
-  // Reads the paired remotes again, and emits DeviceAdded, DeviceRemoved and
-  // DeviceChanged for the differences.
-  void Update();
+  // Takes the paired remotes as they are now, and emits DeviceAdded,
+  // DeviceRemoved and DeviceChanged for the differences.
+  void Update(const PairedRemoteList& paired);
   void UpdateDeviceFreeSpace(const QString& id) override {}
 
  protected:
@@ -77,9 +77,10 @@ class RemoteDeviceLister : public DeviceLister {
  private:
   bool Find(const QString& id, PairedRemote* remote);
 
-  const std::function<PairedRemoteList()> remotes_function_;
+  const std::function<void()> request_function_;
   const std::function<void(const QString&)> forget_function_;
 
+  // The Devices tab reads the lister from the GUI thread.
   QMutex mutex_;
   // By unique id.
   QMap<QString, PairedRemote> remotes_;
