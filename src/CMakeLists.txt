@@ -135,6 +135,7 @@ set(SOURCES
   core/song.cpp
   core/songloader.cpp
   core/songpathparser.cpp
+  core/strictmode.cpp
   core/stylesheetloader.cpp
   core/tagreaderclient.cpp
   core/taskmanager.cpp

@@ -41,6 +41,7 @@
 #include "config.h"
 #include "core/application.h"
 #include "core/logging.h"
+#include "core/strictmode.h"
 #include "core/taskmanager.h"
 #include "scopedtransaction.h"
 #include "utilities.h"
@@ -73,6 +74,8 @@ Database::Database(Application* app, QObject* parent,
 }
 
 QSqlDatabase Database::Connect() {
+  strict_mode::CheckNotOnGuiThread("Database query",
+                                   __builtin_return_address(0));
   QMutexLocker l(&connect_mutex_);
 
   // Create the directory if it doesn't exist
