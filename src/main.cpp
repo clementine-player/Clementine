@@ -69,6 +69,7 @@
 #include "core/strictmode.h"
 #include "core/ubuntuunityhack.h"
 #include "core/utilities.h"
+#include "core/waylandsession.h"
 #include "engines/enginebase.h"
 #include "networkremote/networkremote.h"
 #include "playlist/playlistcontainer.h"
@@ -466,7 +467,9 @@ int main(int argc, char* argv[]) {
   // with an application ID").
   QGuiApplication::setDesktopFileName("org.clementine_player.Clementine");
 
-  QtSingleApplication a(argc, argv);
+  WaylandSession wayland_session(argc, argv);
+  QtSingleApplication a(wayland_session.argc(), wayland_session.argv());
+  wayland_session.Save();
 
   // Now that Qt has read its logging rules.
   logging::MentionDisabledDebug();
