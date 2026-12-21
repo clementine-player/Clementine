@@ -43,6 +43,49 @@ cr seek 60
 cr watch                 # print state, position and output changes
 ```
 
+## Pairing
+
+With encryption on (Clementine started with `--remote-encryption`, while
+it's being built), the tool can pair like the phones do, and then talks to
+that Clementine only inside TLS 1.3 with its own device key (see
+[`docs/remote-protocol.md`](../../docs/remote-protocol.md)). It needs
+Python 3.13 or later, for TLS pre-shared keys; uv fetches one if needed.
+
+Pair with the words from *Settings → Network Remote*, or with the link the
+QR code there holds (any QR reader shows it):
+
+```sh
+cr pair --words "mango dime prong bok canon stung clash panda"
+uv run clementine-remote pair --link 'clementine-remote://pair?v=1&host=...'
+```
+
+A link has every address Clementine listens on, and `pair` tries each until
+one completes the handshake, unless `--host` is given. `--name` sets what
+Clementine calls this device.
+
+From then on, every command to that `--host` and `--port` connects inside
+TLS with a new device identity, and `info` says so. `render` fetches its
+media inside TLS too: ffplay and httpx can't use a pre-shared key, so they
+fetch from a loopback port that carries each connection to Clementine over
+TLS of its own. (With `--absolute-urls`, Clementine sends its own address
+instead, which is fetched in the clear.)
+
+| Command | Effect |
+|---|---|
+| `pair --words WORDS` / `pair --link LINK` | Pairs, keeps the device secret, and connects with it. |
+| `pairings` | Lists the Clementines this is paired with. |
+| `rekey` | Asks the paired Clementine for a new device secret, then connects with it, which finishes the re-key. |
+| `unpair [SERVER_ID]` | Forgets the secret for `--host`/`--port`, or for a server id. Clementine still lists the device until it's removed there. |
+| `--clear` | Connects in the clear even to a Clementine this is paired with, as an unpaired client would. |
+
+The secrets are kept in `~/.config/clementine-remote-cli/pairings.json`,
+readable only by you. A failed handshake never deletes one. If Clementine
+says it removed this device, the tool forgets its secret.
+
+Python can't say which key exchange group a connection used until 3.15, so
+on 3.13 and 3.14 the tool doesn't know whether it should re-key, as the phones
+do after pairing over `x25519` alone; run `rekey` to try it.
+
 ### Renderer options
 
 | Option | Effect |
@@ -88,3 +131,6 @@ CLEMENTINE_BINARY=/path/to/build/clementine uv run pytest tools/remote-cli/tests
 
 Each test starts Clementine with a throwaway profile and its own `TMPDIR`, so
 it can't touch your library or hand off to a Clementine you're running.
+The encryption tests start it with `--remote-encryption` and a device
+already paired in its settings, since pairing needs the code its settings
+page shows.

@@ -7,7 +7,7 @@
 name = "clementine-tools"
 version = "0.1.0"
 description = "Tools for developing, releasing and controlling Clementine"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 license = "GPL-3.0-or-later"
 dependencies = [
     "cryptography>=43",
@@ -64,7 +64,7 @@ testpaths = [
 ]
 
 [tool.ruff]
-target-version = "py311"
+target-version = "py313"
 line-length = 88
 # Only these: the other scripts in dist/ aren't checked.
 include = [

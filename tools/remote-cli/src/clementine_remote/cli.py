@@ -5,19 +5,21 @@ from __future__ import annotations
 import argparse
 import asyncio
 import datetime
-import os
 import socket
+import ssl
 import sys
 import uuid
 from collections.abc import Callable, Coroutine
 from pathlib import Path
 from typing import Any
 
-from . import browse, connection
-from .connection import Connection
+from . import browse, connection, keys
+from .connection import Connection, DisconnectedError, PskSource
 from .formats import DEFAULT_FORMATS, describe, parse_format
+from .pairings import Pairing, Pairings, config_dir
 from .proto import pb
 from .renderer import Renderer
+from .tlsproxy import TlsProxy
 
 
 class Args(argparse.Namespace):
@@ -26,6 +28,7 @@ class Args(argparse.Namespace):
     host: str
     port: int
     auth_code: int | None
+    clear: bool
     func: Callable[[Args], Coroutine[Any, Any, None]]
     # use
     output_id: str
@@ -46,11 +49,19 @@ class Args(argparse.Namespace):
     gapless: bool
     absolute_urls: bool
     take_over: bool
+    # pair
+    words: str | None
+    link: str | None
+    # unpair
+    server_id: str | None
     # browse, browse-add
     path: list[str]
     wait: float
     browse_action: str
 
+
+DEFAULT_HOST = "127.0.0.1"
+DEFAULT_PORT = 5500
 
 CONTROLS: dict[str, pb.MsgType] = {
     "play": pb.PLAY,
@@ -71,8 +82,7 @@ def renderer_id(explicit: str | None) -> str:
     """A stable id per install, so Clementine recognises us on reconnect."""
     if explicit:
         return explicit
-    base = os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"
-    path = Path(base) / "clementine-remote-cli" / "renderer_id"
+    path = config_dir() / "renderer_id"
     if path.exists():
         return path.read_text().strip()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -81,17 +91,58 @@ def renderer_id(explicit: str | None) -> str:
     return value
 
 
+def device_psk(secret: bytes) -> PskSource:
+    """A new device identity for each handshake, with the device PSK."""
+    psk = keys.device_psk(secret)
+    return lambda: (keys.device_identity(secret), psk)
+
+
+def pairing_for(args: Args) -> Pairing | None:
+    """The pairing to connect with: the one last used at --host and --port,
+    unless --clear."""
+    return None if args.clear else Pairings().at(args.host, args.port)
+
+
+def removed(pairing: Pairing) -> SystemExit:
+    """Clementine said, over our own key, that it removed this device."""
+    Pairings().remove(pairing.server_id)
+    return SystemExit(
+        f"Clementine {pairing.server_id} removed this device, so its key is"
+        " forgotten. Pair again to use it."
+    )
+
+
 async def open_connection(
     args: Args, renderer: pb.RendererCapabilities | None = None
 ) -> tuple[Connection, pb.ResponseClementineInfo]:
+    """Connects with the device key held for --host and --port, if there is
+    one, and otherwise in the clear. Never falls back to the clear for a
+    Clementine it's paired with: --clear does that."""
+    pairing = pairing_for(args)
     try:
         conn, info = await connection.connect(
-            args.host, args.port, args.auth_code, renderer=renderer
+            args.host,
+            args.port,
+            args.auth_code,
+            renderer=renderer,
+            psk=device_psk(pairing.secret) if pairing else None,
         )
-    except OSError as e:
-        raise SystemExit(f"Can't connect to {args.host}:{args.port}: {e}") from e
-    except ConnectionError as e:
+    except DisconnectedError as e:
+        if pairing and e.reason == pb.Device_Forgotten:
+            raise removed(pairing) from e
         raise SystemExit(str(e)) from e
+    except ssl.SSLError as e:
+        raise SystemExit(
+            f"{args.host}:{args.port} isn't the Clementine this is paired with,"
+            f" or it refused our key ({e.reason}). Pair again, or use --clear"
+        ) from e
+    except OSError as e:
+        reason = str(e) or type(e).__name__
+        raise SystemExit(f"Can't connect to {args.host}:{args.port}: {reason}") from e
+    if pairing and info.server_id and info.server_id != pairing.server_id:
+        raise SystemExit(
+            f"Clementine answered as {info.server_id}, not {pairing.server_id}"
+        )
     return conn, info
 
 
@@ -128,6 +179,13 @@ def print_outputs(outputs: pb.ResponseOutputs) -> None:
 async def cmd_info(args: Args) -> None:
     conn, info = await open_connection(args)
     print(f"version:  {info.version}")
+    if info.server_id:
+        print(f"server id: {info.server_id}")
+    if conn.encrypted:
+        group = conn.group or "key exchange group unknown"
+        print(f"connection: encrypted, paired ({group})")
+    else:
+        print("connection: not encrypted")
     print(f"state:    {pb.EngineState.Name(info.state)}")
     print(f"downloads allowed: {info.allow_downloads}")
     features = ", ".join(pb.ServerFeature.Name(f) for f in info.features)
@@ -278,6 +336,147 @@ async def cmd_browse_add(args: Args) -> None:
     await conn.close()
 
 
+async def try_pair(
+    host: str,
+    port: int,
+    psk: PskSource,
+    name: str,
+    replaces: Pairing | None,
+) -> tuple[Connection, pb.ResponsePaired]:
+    conn = await Connection.open(host, port, psk=psk)
+    try:
+        paired = await connection.request_pair(
+            conn, name, replaces.device_id if replaces else None
+        )
+    except BaseException:
+        await conn.close()
+        raise
+    return conn, paired
+
+
+async def cmd_pair(args: Args) -> None:
+    store = Pairings()
+    expected_id: str | None = None
+    if args.link:
+        try:
+            link = keys.parse_pairing_link(args.link)
+        except keys.PairingLinkError as e:
+            raise SystemExit(str(e)) from e
+        identity, key = keys.LINK_IDENTITY, keys.link_key(link.secret)
+        expected_id = link.server_id
+        port = args.port or link.port
+        hosts = [args.host] if args.host else link.hosts
+        replaces = store.by_server_id(link.server_id)
+    else:
+        assert args.words is not None
+        try:
+            code = keys.canonical_pairing_code(args.words, keys.pairing_words())
+        except keys.PairingCodeError as e:
+            raise SystemExit(str(e)) from e
+        identity, key = keys.PAIRING_IDENTITY, keys.pairing_key(code)
+        port = args.port or DEFAULT_PORT
+        hosts = [args.host or DEFAULT_HOST]
+        replaces = store.at(hosts[0], port)
+
+    # A link lists every address Clementine listens on: pair with the first
+    # that completes the handshake. A wrong host can't answer with the key.
+    for host in hosts:
+        try:
+            conn, paired = await try_pair(
+                host, port, lambda: (identity, key), args.name, replaces
+            )
+        except DisconnectedError as e:
+            raise SystemExit(str(e)) from e
+        except ssl.SSLError as e:
+            log(
+                f"{host}:{port}: handshake failed ({e.reason}): a wrong or"
+                " expired code, or not that Clementine"
+            )
+            continue
+        except OSError as e:
+            log(f"{host}:{port}: can't connect: {e or type(e).__name__}")
+            continue
+        break
+    else:
+        raise SystemExit("Couldn't pair")
+
+    if expected_id and paired.server_id != expected_id:
+        await conn.close()
+        raise SystemExit(
+            f"Clementine paired as {paired.server_id}, not the link's"
+            f" {expected_id}; not keeping it"
+        )
+    pairing = store.put(
+        paired.server_id,
+        paired.device_id,
+        paired.device_secret,
+        host,
+        port,
+        conn.group,
+    )
+    print(f"Paired with Clementine {pairing.server_id} at {host}:{port}")
+    print(f"device id: {pairing.device_id}")
+    print(f"key exchange group: {pairing.group or 'unknown'}")
+
+    # The connection is now ours, as if made with the device key.
+    try:
+        _, info = await connection.connect(host, port, conn=conn)
+    except ConnectionError as e:
+        raise SystemExit(str(e)) from e
+    print(f"Connected to Clementine {info.version}")
+    await conn.close()
+
+
+async def cmd_rekey(args: Args) -> None:
+    pairing = pairing_for(args)
+    if not pairing:
+        raise SystemExit(f"Not paired with a Clementine at {args.host}:{args.port}")
+    conn = await Connection.open(args.host, args.port, psk=device_psk(pairing.secret))
+    try:
+        paired = await connection.request_pair(conn, "")
+    except DisconnectedError as e:
+        if e.reason == pb.Device_Forgotten:
+            raise removed(pairing) from e
+        raise SystemExit(str(e)) from e
+    finally:
+        await conn.close()
+    if paired.server_id != pairing.server_id or paired.device_id != pairing.device_id:
+        raise SystemExit("PAIRED is for a different Clementine or device")
+    Pairings().put(
+        pairing.server_id,
+        pairing.device_id,
+        paired.device_secret,
+        args.host,
+        args.port,
+        conn.group,
+    )
+    # Clementine takes the old secret until the first handshake with the new
+    # one, which finishes the re-key.
+    conn, _ = await open_connection(args)
+    await conn.close()
+    print(f"Re-keyed device {pairing.device_id}")
+
+
+async def cmd_pairings(args: Args) -> None:
+    for p in Pairings().all():
+        where = f"{p.host}:{p.port}" if p.host else "(no address)"
+        print(f"{p.server_id}  {where:24} device {p.device_id}, paired {p.paired_at}")
+
+
+async def cmd_unpair(args: Args) -> None:
+    store = Pairings()
+    if args.server_id:
+        pairing = store.by_server_id(args.server_id)
+    else:
+        pairing = store.at(args.host, args.port)
+    if not pairing or not store.remove(pairing.server_id):
+        raise SystemExit("No such pairing")
+    print(
+        f"Forgot the key for Clementine {pairing.server_id}. It still lists"
+        " this device until it's removed there."
+    )
+
+
 async def cmd_render(args: Args) -> None:
     caps = pb.RendererCapabilities(
         renderer_id=renderer_id(args.id),
@@ -302,13 +501,26 @@ async def cmd_render(args: Args) -> None:
         f" accepting {'; '.join(describe(f) for f in caps.formats)}"
     )
 
+    base_url = connection.base_url(args.host, args.port)
+    proxy: TlsProxy | None = None
+    if conn.encrypted:
+        # Media comes inside TLS too, with a device identity of its own on
+        # each connection, which the players can't make: they fetch it
+        # through a loopback port that does.
+        pairing = pairing_for(args)
+        assert pairing
+        proxy = TlsProxy(args.host, args.port, device_psk(pairing.secret))
+        await proxy.start()
+        base_url = proxy.base_url
+        log(f"fetching media over TLS through {base_url}")
+
     renderer = Renderer(
         conn,
         args.player,
         args.gapless,
         log,
         args.fail_format,
-        base_url=connection.base_url(args.host, args.port),
+        base_url=base_url,
     )
     if args.take_over:
         await conn.send(
@@ -317,15 +529,56 @@ async def cmd_render(args: Args) -> None:
                 request_set_output=pb.RequestSetOutput(output_id=caps.renderer_id),
             )
         )
-    await renderer.run()
+    try:
+        await renderer.run()
+    finally:
+        if proxy:
+            await proxy.close()
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="clementine-remote", description=__doc__)
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=5500)
+    parser.add_argument("--host", help=f"default: {DEFAULT_HOST}")
+    parser.add_argument("--port", type=int, help=f"default: {DEFAULT_PORT}")
     parser.add_argument("--auth-code", type=int, help="if Clementine asks for one")
+    parser.add_argument(
+        "--clear",
+        action="store_true",
+        help="connect in the clear, even to a Clementine this is paired with",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser(
+        "pair",
+        help="pair with Clementine, by its pairing code or the link in its QR"
+        " code, so that every connection to it is encrypted",
+    )
+    how = p.add_mutually_exclusive_group(required=True)
+    how.add_argument("--words", help="the eight words Clementine shows")
+    how.add_argument(
+        "--link",
+        help="the clementine-remote://pair link in the QR code; tries each of"
+        " its hosts unless --host is given",
+    )
+    p.add_argument(
+        "--name",
+        default=f"clementine-remote on {socket.gethostname()}",
+        help="what Clementine calls this device",
+    )
+    p.set_defaults(func=cmd_pair)
+
+    sub.add_parser(
+        "rekey", help="ask the paired Clementine for a new device secret"
+    ).set_defaults(func=cmd_rekey)
+    sub.add_parser(
+        "pairings", help="list the Clementines this is paired with"
+    ).set_defaults(func=cmd_pairings)
+    p = sub.add_parser(
+        "unpair",
+        help="forget the key for the Clementine at --host and --port, or by server id",
+    )
+    p.add_argument("server_id", nargs="?")
+    p.set_defaults(func=cmd_unpair)
 
     sub.add_parser(
         "info", help="show Clementine's version, state and features"
@@ -432,6 +685,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv, namespace=Args())
+    # pair takes its host and port from a link unless they're given.
+    if args.func is not cmd_pair:
+        args.host = args.host or DEFAULT_HOST
+        args.port = args.port or DEFAULT_PORT
     try:
         asyncio.run(args.func(args))
     except KeyboardInterrupt:
