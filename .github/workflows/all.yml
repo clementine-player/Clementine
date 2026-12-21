@@ -188,6 +188,7 @@ jobs:
             libusbmuxd-dev
             libx11-dev
             libxcb1-dev
+            mold
             protobuf-compiler
             qt6-base-dev
             qt6-base-private-dev
@@ -229,7 +230,9 @@ jobs:
         run: ccache --zero-stats
       - name: cmake
         working-directory: bin
-        run: cmake ..
+        # Most of a warm build is linking the ~80 test binaries against the
+        # static clementine_lib, which mold does faster than GNU ld.
+        run: cmake .. -DCMAKE_LINKER_TYPE=MOLD
       - name: Build tests
         working-directory: bin
         # build_tests builds every test binary without running any of them;
