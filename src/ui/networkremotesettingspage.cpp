@@ -17,6 +17,8 @@
 
 #include "networkremotesettingspage.h"
 
+#include <QApplication>
+#include <QClipboard>
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
@@ -129,6 +131,11 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
   // TRANSLATORS: A button beside the pairing code, which replaces it with a
   // new one.
   ui_->new_pairing_code->setText(tr("New code"));
+  // TRANSLATORS: A button beside the pairing code, which copies its words, so
+  // they can be pasted into Clementine Remote.
+  ui_->copy_pairing_code->setText(tr("Copy"));
+  ui_->copy_pairing_code->setIcon(
+      IconLoader::Load("edit-copy", IconLoader::Base));
   // TRANSLATORS: A button under the list of paired devices, which removes the
   // selected one. It has to pair again to connect.
   ui_->forget_phone->setText(tr("Forget"));
@@ -144,6 +151,7 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
   ui_->use_auth_code->setVisible(!pairing_offered);
   ui_->auth_code->setVisible(!pairing_offered);
   connect(ui_->new_pairing_code, SIGNAL(clicked()), SLOT(NewPairingCode()));
+  connect(ui_->copy_pairing_code, SIGNAL(clicked()), SLOT(CopyPairingCode()));
   connect(ui_->forget_phone, SIGNAL(clicked()), SLOT(ForgetPhone()));
   connect(ui_->paired_phones, &QListWidget::currentItemChanged, this,
           [this](QListWidgetItem* current) {
@@ -556,6 +564,7 @@ void NetworkRemoteSettingsPage::UpdatePairing() {
   if (!pairing) {
     // The server isn't running, or hasn't started yet.
     shown_link_.clear();
+    shown_code_.clear();
     ui_->pairing_qr->clear();
     ui_->pairing_code->setText(
         // TRANSLATORS: Shown instead of the pairing code while the network
@@ -563,9 +572,11 @@ void NetworkRemoteSettingsPage::UpdatePairing() {
         tr("Turn on the network remote control and save to pair a device."));
     ui_->pairing_hosts->clear();
     ui_->new_pairing_code->setEnabled(false);
+    ui_->copy_pairing_code->setEnabled(false);
     return;
   }
   ui_->new_pairing_code->setEnabled(true);
+  ui_->copy_pairing_code->setEnabled(true);
 
   // As the running server has them, which may not be what's on the page yet.
   QSettings s;
@@ -595,6 +606,8 @@ void NetworkRemoteSettingsPage::UpdatePairing() {
     ui_->pairing_qr->setPixmap(
         QPixmap::fromImage(pairinglink::QrCode(link, module_size)));
     QStringList words = code.split('-');
+    // On one line, which the phones split into words when it's pasted.
+    shown_code_ = words.join(' ');
     // Two lines of four, as the phones show them.
     ui_->pairing_code->setText(words.mid(0, 4).join(' ') + "\n" +
                                words.mid(4).join(' '));
@@ -660,6 +673,11 @@ void NetworkRemoteSettingsPage::NewPairingCode() {
     pairing->NewPairingOffer();
     UpdatePairing();
   }
+}
+
+void NetworkRemoteSettingsPage::CopyPairingCode() {
+  if (shown_code_.isEmpty()) return;
+  QApplication::clipboard()->setText(shown_code_);
 }
 
 void NetworkRemoteSettingsPage::ForgetPhone() {
