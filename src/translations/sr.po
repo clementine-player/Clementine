@@ -286,12 +286,12 @@ msgid ""
 "%2"
 msgstr ""
 
-#: devices/deviceview.cpp:122
+#: devices/deviceview.cpp:128
 #, qt-format
 msgid "%1 song"
 msgstr "%1 песма"
 
-#: devices/deviceview.cpp:124
+#: devices/deviceview.cpp:130
 #, qt-format
 msgid "%1 songs"
 msgstr "%1 песама"
@@ -318,7 +318,7 @@ msgstr "%1 пребачено"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -926,7 +926,7 @@ msgstr ""
 msgid "AirPlay password"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1396
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -939,7 +939,7 @@ msgstr "албум"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "албум (идеална јачина за све песме)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -1082,7 +1082,7 @@ msgstr "Изглед"
 msgid "Append files/URLs to the playlist"
 msgstr "Додај нумере/УРЛ токове у листу нумера"
 
-#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1111,7 +1111,7 @@ msgid ""
 "the songs of your library?"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1194,7 +1194,7 @@ msgstr "Просечна величина слике"
 msgid "BBC Podcasts"
 msgstr ""
 
-#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1431 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "темпо"
@@ -1251,7 +1251,7 @@ msgstr "најбољи"
 msgid "Biography"
 msgstr ""
 
-#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "битски проток"
@@ -1645,7 +1645,7 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
+#: playlist/playlist.cpp:1450 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "коментар"
@@ -1658,7 +1658,7 @@ msgstr "Попуни ознаке аутоматски"
 msgid "Complete tags automatically..."
 msgstr "Попуни ознаке аутоматски..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
@@ -1706,9 +1706,15 @@ msgstr "Подеси..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Повежи Wii даљинске користећи радње укључено/искључено"
 
-#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
+#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
 msgid "Connect device"
 msgstr "Повежи уређај"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine.
+#: devices/remotedevicelister.cpp:123
+msgid "Connected"
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1772,7 +1778,7 @@ msgstr ""
 msgid "Copy to device..."
 msgstr "Копирај на уређај...."
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Копирај у библиотеку..."
@@ -1999,11 +2005,11 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1447 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "направљен"
 
-#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "измењен"
 
@@ -2053,12 +2059,12 @@ msgstr ""
 msgid "Delete downloaded data"
 msgstr ""
 
-#: devices/deviceview.cpp:423 library/libraryview.cpp:679
+#: devices/deviceview.cpp:461 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Брисање фајлова"
 
-#: devices/deviceview.cpp:252
+#: devices/deviceview.cpp:258
 msgid "Delete from device..."
 msgstr "Обриши са уређаја..."
 
@@ -2128,7 +2134,7 @@ msgstr "Својства уређаја"
 msgid "Device name"
 msgstr "Име уређаја"
 
-#: devices/deviceview.cpp:234
+#: devices/deviceview.cpp:240
 msgid "Device properties..."
 msgstr "Својства уређаја..."
 
@@ -2190,7 +2196,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2270,7 +2276,7 @@ msgstr "Не заустављај!"
 msgid "Donate"
 msgstr ""
 
-#: devices/deviceview.cpp:114
+#: devices/deviceview.cpp:120
 msgid "Double click to open"
 msgstr "Кликните двапут да отворите"
 
@@ -2577,7 +2583,7 @@ msgstr "Грешка брисања песама"
 msgid "Error discovering %1: %2"
 msgstr ""
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
+#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:160
 #, qt-format
 msgid "Error loading %1"
 msgstr "Грешка учитавања %1"
@@ -2592,7 +2598,7 @@ msgstr "Грешка учитавања di.fm листе нумера"
 msgid "Error processing %1: %2"
 msgstr "Грешка обраде %1: %2"
 
-#: playlist/songloaderinserter.cpp:105
+#: playlist/songloaderinserter.cpp:108
 msgid "Error while loading audio CD"
 msgstr "Грешка приликом учитавања аудио ЦД-а"
 
@@ -2813,11 +2819,11 @@ msgstr "наставак фајла"
 msgid "File formats"
 msgstr "Формати фајлова"
 
-#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1437 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "име фајла"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1439
 msgid "File name (without path)"
 msgstr "име фајла (без путање)"
 
@@ -2825,11 +2831,11 @@ msgstr "име фајла (без путање)"
 msgid "File paths"
 msgstr ""
 
-#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1441 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "величина фајла"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1443
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2897,8 +2903,8 @@ msgstr "Присили моно кодирање"
 msgid "Forget"
 msgstr ""
 
-#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
-#: devices/deviceview.cpp:354
+#: devices/deviceview.cpp:235 devices/deviceview.cpp:366
+#: devices/deviceview.cpp:371
 msgid "Forget device"
 msgstr "Заборави уређај"
 
@@ -2909,11 +2915,11 @@ msgstr ""
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
 msgid "Forget this device?"
 msgstr ""
 
-#: devices/deviceview.cpp:350
+#: devices/deviceview.cpp:367
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -2998,7 +3004,7 @@ msgstr ""
 msgid "General settings"
 msgstr "Опште поставке"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -3092,7 +3098,7 @@ msgstr "жанр/албум"
 msgid "Group by Genre/Artist/Album"
 msgstr "жанр/извођач/албум"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1417
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3198,7 +3204,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3434,7 +3440,7 @@ msgstr "Широка трака"
 msgid "Last played"
 msgstr "Последњи пут пуштано"
 
-#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr ""
@@ -3471,7 +3477,7 @@ msgstr "Најмање омиљене нумере"
 msgid "Left"
 msgstr ""
 
-#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "дужина"
@@ -3593,11 +3599,11 @@ msgstr "Учитавам песме"
 msgid "Loading stream"
 msgstr "Учитавам ток"
 
-#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
+#: playlist/songloaderinserter.cpp:147 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Учитавам нумере"
 
-#: playlist/songloaderinserter.cpp:172
+#: playlist/songloaderinserter.cpp:181
 msgid "Loading tracks info"
 msgstr "Учитавам податке о нумерама"
 
@@ -3819,7 +3825,7 @@ msgstr ""
 msgid "Months"
 msgstr "месеци"
 
-#: playlist/playlist.cpp:1452
+#: playlist/playlist.cpp:1454
 msgid "Mood"
 msgstr ""
 
@@ -4010,7 +4016,7 @@ msgstr ""
 msgid "No covers to export."
 msgstr ""
 
-#: devices/deviceview.cpp:210
+#: devices/deviceview.cpp:216
 msgid "No devices"
 msgstr ""
 
@@ -4067,7 +4073,9 @@ msgstr ""
 msgid "Not available while using a dynamic playlist"
 msgstr "Није доступно док се користи промењива листа"
 
-#: devices/deviceview.cpp:106
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine.
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
 msgid "Not connected"
 msgstr "Неповезан"
 
@@ -4076,7 +4084,7 @@ msgstr "Неповезан"
 msgid "Not logged in"
 msgstr ""
 
-#: devices/deviceview.cpp:110
+#: devices/deviceview.cpp:116
 msgid "Not mounted - double click to mount"
 msgstr "Није монтиран — кликните двапут да монтирате"
 
@@ -4216,7 +4224,7 @@ msgstr ""
 msgid "Open in Google Drive"
 msgstr ""
 
-#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:251 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4372,14 +4380,14 @@ msgstr "Паузирај пуштање"
 msgid "Paused"
 msgstr "Паузирано"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr ""
 
-#: devices/deviceview.cpp:215
+#: devices/deviceview.cpp:221
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4416,7 +4424,7 @@ msgstr ""
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr ""
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "број пуштања"
 
@@ -4778,7 +4786,7 @@ msgstr "Оцени текућу песму са 4 звезде"
 msgid "Rate the current song 5 stars"
 msgstr "Оцени текућу песму са 5 звезда"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "оцена"
 
@@ -4911,7 +4919,7 @@ msgstr "Понављај листу нумера"
 msgid "Repeat track"
 msgstr "Понављај нумеру"
 
-#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:248 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -5018,7 +5026,7 @@ msgstr "СОЦКС прокси"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:227
+#: devices/deviceview.cpp:233
 msgid "Safely remove device"
 msgstr "Безбедно извади уређај"
 
@@ -5026,7 +5034,7 @@ msgstr "Безбедно извади уређај"
 msgid "Safely remove the device after copying"
 msgstr "Безбедно извади уређај после копирања"
 
-#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -5119,7 +5127,7 @@ msgid ""
 "Remote."
 msgstr ""
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "скор"
 
@@ -5551,7 +5559,7 @@ msgstr "ска"
 msgid "Skip backwards in playlist"
 msgstr "Прескочи уназад у листи нумера"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "број прескакања"
 
@@ -5647,7 +5655,7 @@ msgstr "Ређање"
 msgid "Soundtrack"
 msgstr ""
 
-#: playlist/playlist.cpp:1450
+#: playlist/playlist.cpp:1452
 msgid "Source"
 msgstr ""
 
@@ -5973,7 +5981,7 @@ msgid ""
 "deleted:"
 msgstr "Било је проблема при брисању неких песама.  Следећи фајлови нису обрисани:"
 
-#: devices/deviceview.cpp:424
+#: devices/deviceview.cpp:462
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
@@ -6025,20 +6033,20 @@ msgstr "Овај уређај мора бити повезан и отворен
 msgid "This device supports the following file formats:"
 msgstr "Овај уређај подржава следеће формате фајлова:"
 
-#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
+#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
 msgid "This device will not work properly"
 msgstr "Овај уређај неће радити исправно"
 
-#: devices/devicemanager.cpp:545
+#: devices/devicemanager.cpp:572
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Ово је МТП уређај, али ви сте компиловали Клементину без libmtp подршке."
 
-#: devices/devicemanager.cpp:557
+#: devices/devicemanager.cpp:584
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Ово је Ајпод, али ви сте компиловали Клементину без libgpod подршке."
 
-#: devices/devicemanager.cpp:270
+#: devices/devicemanager.cpp:283
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6053,7 +6061,7 @@ msgstr ""
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr ""
 
-#: devices/devicemanager.cpp:574
+#: devices/devicemanager.cpp:601
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Овај тип уређаја није подржан: %1"
@@ -6066,7 +6074,7 @@ msgstr ""
 msgid "Time step"
 msgstr ""
 
-#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -6124,7 +6132,7 @@ msgstr "Укупно направљених мрежних захтева"
 msgid "Trac&k"
 msgstr ""
 
-#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1400 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "нумера"
@@ -6304,7 +6312,7 @@ msgstr ""
 msgid "Updating %1"
 msgstr "Ажурирам %1"
 
-#: devices/deviceview.cpp:102
+#: devices/deviceview.cpp:105
 #, qt-format
 msgid "Updating %1%..."
 msgstr "Ажурирам %1%..."
@@ -6661,7 +6669,7 @@ msgstr ""
 msgid "Wrong username or password."
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1404
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6673,7 +6681,7 @@ msgstr "година"
 msgid "Year - Album"
 msgstr "година — албум"
 
-#: playlist/playlist.cpp:1404
+#: playlist/playlist.cpp:1406
 msgid "Year - original"
 msgstr ""
 

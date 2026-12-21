@@ -298,12 +298,12 @@ msgid ""
 "%2"
 msgstr "%1 请求失败：\n%2"
 
-#: devices/deviceview.cpp:122
+#: devices/deviceview.cpp:128
 #, qt-format
 msgid "%1 song"
 msgstr "%1 首歌曲"
 
-#: devices/deviceview.cpp:124
+#: devices/deviceview.cpp:130
 #, qt-format
 msgid "%1 songs"
 msgstr "%1 首歌曲"
@@ -330,7 +330,7 @@ msgstr "%1 已传输"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -938,7 +938,7 @@ msgstr ""
 msgid "AirPlay password"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1396
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -951,7 +951,7 @@ msgstr "专辑"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "专辑（所有曲目均采用理想响度）"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -1094,7 +1094,7 @@ msgstr "外观"
 msgid "Append files/URLs to the playlist"
 msgstr "将文件或 URL 追加到播放列表"
 
-#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1123,7 +1123,7 @@ msgid ""
 "the songs of your library?"
 msgstr "您确定要将歌曲统计信息写入媒体库中所有歌曲的文件吗？"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1206,7 +1206,7 @@ msgstr "平均图片大小"
 msgid "BBC Podcasts"
 msgstr "BBC 播客"
 
-#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1431 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1263,7 +1263,7 @@ msgstr "最佳"
 msgid "Biography"
 msgstr "档案"
 
-#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "比特率"
@@ -1657,7 +1657,7 @@ msgstr ""
 msgid "Command"
 msgstr ""
 
-#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
+#: playlist/playlist.cpp:1450 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "备注"
@@ -1670,7 +1670,7 @@ msgstr "自动补全标签"
 msgid "Complete tags automatically..."
 msgstr "自动补全标签…"
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
@@ -1718,9 +1718,15 @@ msgstr "配置…"
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "使用启用/停用操作连接 Wii 遥控器"
 
-#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
+#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
 msgid "Connect device"
 msgstr "连接设备"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine.
+#: devices/remotedevicelister.cpp:123
+msgid "Connected"
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1784,7 +1790,7 @@ msgstr ""
 msgid "Copy to device..."
 msgstr "复制到设备…"
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "复制到媒体库…"
@@ -2011,11 +2017,11 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1447 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "创建日期"
 
-#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "修改日期"
 
@@ -2065,12 +2071,12 @@ msgstr ""
 msgid "Delete downloaded data"
 msgstr ""
 
-#: devices/deviceview.cpp:423 library/libraryview.cpp:679
+#: devices/deviceview.cpp:461 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "删除文件"
 
-#: devices/deviceview.cpp:252
+#: devices/deviceview.cpp:258
 msgid "Delete from device..."
 msgstr "从设备删除…"
 
@@ -2140,7 +2146,7 @@ msgstr "设备属性"
 msgid "Device name"
 msgstr "设备名称"
 
-#: devices/deviceview.cpp:234
+#: devices/deviceview.cpp:240
 msgid "Device properties..."
 msgstr "设备属性…"
 
@@ -2202,7 +2208,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2282,7 +2288,7 @@ msgstr "不要停止！"
 msgid "Donate"
 msgstr ""
 
-#: devices/deviceview.cpp:114
+#: devices/deviceview.cpp:120
 msgid "Double click to open"
 msgstr "双击打开"
 
@@ -2589,7 +2595,7 @@ msgstr "删除歌曲时出错"
 msgid "Error discovering %1: %2"
 msgstr ""
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
+#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:160
 #, qt-format
 msgid "Error loading %1"
 msgstr "加载 %1 时出错"
@@ -2604,7 +2610,7 @@ msgstr "加载 di.fm 播放列表时出错"
 msgid "Error processing %1: %2"
 msgstr "处理 %1 时出错：%2"
 
-#: playlist/songloaderinserter.cpp:105
+#: playlist/songloaderinserter.cpp:108
 msgid "Error while loading audio CD"
 msgstr "加载音频 CD 时出错"
 
@@ -2825,11 +2831,11 @@ msgstr "文件扩展名"
 msgid "File formats"
 msgstr "文件格式"
 
-#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1437 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "文件名"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1439
 msgid "File name (without path)"
 msgstr "文件名（无路径）"
 
@@ -2837,11 +2843,11 @@ msgstr "文件名（无路径）"
 msgid "File paths"
 msgstr ""
 
-#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1441 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "文件大小"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1443
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2909,8 +2915,8 @@ msgstr "强制单声道编码"
 msgid "Forget"
 msgstr ""
 
-#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
-#: devices/deviceview.cpp:354
+#: devices/deviceview.cpp:235 devices/deviceview.cpp:366
+#: devices/deviceview.cpp:371
 msgid "Forget device"
 msgstr "忘记设备"
 
@@ -2921,11 +2927,11 @@ msgstr ""
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
 msgid "Forget this device?"
 msgstr ""
 
-#: devices/deviceview.cpp:350
+#: devices/deviceview.cpp:367
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3010,7 +3016,7 @@ msgstr ""
 msgid "General settings"
 msgstr "常规设置"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -3104,7 +3110,7 @@ msgstr "按流派/专辑分组"
 msgid "Group by Genre/Artist/Album"
 msgstr "按流派/音乐人/专辑分组"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1417
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3210,7 +3216,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3446,7 +3452,7 @@ msgstr "大侧边栏"
 msgid "Last played"
 msgstr "最近播放"
 
-#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr ""
@@ -3483,7 +3489,7 @@ msgstr "最不喜欢的曲目"
 msgid "Left"
 msgstr ""
 
-#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "长度"
@@ -3605,11 +3611,11 @@ msgstr "正在加载歌曲"
 msgid "Loading stream"
 msgstr "正在加载流"
 
-#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
+#: playlist/songloaderinserter.cpp:147 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "正在加载曲目"
 
-#: playlist/songloaderinserter.cpp:172
+#: playlist/songloaderinserter.cpp:181
 msgid "Loading tracks info"
 msgstr "正在加载曲目信息"
 
@@ -3831,7 +3837,7 @@ msgstr ""
 msgid "Months"
 msgstr "月"
 
-#: playlist/playlist.cpp:1452
+#: playlist/playlist.cpp:1454
 msgid "Mood"
 msgstr ""
 
@@ -4022,7 +4028,7 @@ msgstr ""
 msgid "No covers to export."
 msgstr ""
 
-#: devices/deviceview.cpp:210
+#: devices/deviceview.cpp:216
 msgid "No devices"
 msgstr ""
 
@@ -4079,7 +4085,9 @@ msgstr ""
 msgid "Not available while using a dynamic playlist"
 msgstr "使用动态播放列表时不可用"
 
-#: devices/deviceview.cpp:106
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine.
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
 msgid "Not connected"
 msgstr "未连接"
 
@@ -4088,7 +4096,7 @@ msgstr "未连接"
 msgid "Not logged in"
 msgstr ""
 
-#: devices/deviceview.cpp:110
+#: devices/deviceview.cpp:116
 msgid "Not mounted - double click to mount"
 msgstr "未挂载 - 双击即可挂载"
 
@@ -4228,7 +4236,7 @@ msgstr ""
 msgid "Open in Google Drive"
 msgstr ""
 
-#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:251 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4384,14 +4392,14 @@ msgstr "暂停播放"
 msgid "Paused"
 msgstr "已暂停"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr ""
 
-#: devices/deviceview.cpp:215
+#: devices/deviceview.cpp:221
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4428,7 +4436,7 @@ msgstr ""
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr ""
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "播放计数"
 
@@ -4790,7 +4798,7 @@ msgstr "给当前歌曲评 4 星"
 msgid "Rate the current song 5 stars"
 msgstr "给当前歌曲评 5 星"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "评级"
 
@@ -4923,7 +4931,7 @@ msgstr "播放列表重复播放"
 msgid "Repeat track"
 msgstr "重复播放单曲"
 
-#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:248 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -5030,7 +5038,7 @@ msgstr "SOCKS 代理"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:227
+#: devices/deviceview.cpp:233
 msgid "Safely remove device"
 msgstr "安全移除设备"
 
@@ -5038,7 +5046,7 @@ msgstr "安全移除设备"
 msgid "Safely remove the device after copying"
 msgstr "复制后安全移除设备"
 
-#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -5131,7 +5139,7 @@ msgid ""
 "Remote."
 msgstr ""
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "评分"
 
@@ -5563,7 +5571,7 @@ msgstr "斯卡音乐"
 msgid "Skip backwards in playlist"
 msgstr "在播放列表中快退"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "跳过计数"
 
@@ -5659,7 +5667,7 @@ msgstr "正在排序"
 msgid "Soundtrack"
 msgstr ""
 
-#: playlist/playlist.cpp:1450
+#: playlist/playlist.cpp:1452
 msgid "Source"
 msgstr ""
 
@@ -5985,7 +5993,7 @@ msgid ""
 "deleted:"
 msgstr "删除一些歌曲时出现问题。无法删除以下文件："
 
-#: devices/deviceview.cpp:424
+#: devices/deviceview.cpp:462
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
@@ -6037,20 +6045,20 @@ msgstr "必须先连接并打开此设备，Clementine 才能看到它支持的�
 msgid "This device supports the following file formats:"
 msgstr "此设备支持以下文件格式："
 
-#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
+#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
 msgid "This device will not work properly"
 msgstr "此设备将无法正常工作"
 
-#: devices/devicemanager.cpp:545
+#: devices/devicemanager.cpp:572
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "这是 MTP 设备，但您编译的 Clementine 没有 libmtp 支持。"
 
-#: devices/devicemanager.cpp:557
+#: devices/devicemanager.cpp:584
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "这是 iPod 设备，但您编译的 Clementine 没有 libgpod 支持。"
 
-#: devices/devicemanager.cpp:270
+#: devices/devicemanager.cpp:283
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6065,7 +6073,7 @@ msgstr ""
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr ""
 
-#: devices/devicemanager.cpp:574
+#: devices/devicemanager.cpp:601
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "不支持此类型的设备：%1"
@@ -6078,7 +6086,7 @@ msgstr ""
 msgid "Time step"
 msgstr ""
 
-#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -6136,7 +6144,7 @@ msgstr "发出的网络请求总数"
 msgid "Trac&k"
 msgstr ""
 
-#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1400 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "曲目"
@@ -6316,7 +6324,7 @@ msgstr ""
 msgid "Updating %1"
 msgstr "正在更新 %1"
 
-#: devices/deviceview.cpp:102
+#: devices/deviceview.cpp:105
 #, qt-format
 msgid "Updating %1%..."
 msgstr "正在更新 %1%…"
@@ -6673,7 +6681,7 @@ msgstr ""
 msgid "Wrong username or password."
 msgstr ""
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1404
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6685,7 +6693,7 @@ msgstr "年份"
 msgid "Year - Album"
 msgstr "年份 - 专辑"
 
-#: playlist/playlist.cpp:1404
+#: playlist/playlist.cpp:1406
 msgid "Year - original"
 msgstr ""
 

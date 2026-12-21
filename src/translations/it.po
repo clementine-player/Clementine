@@ -287,12 +287,12 @@ msgid ""
 "%2"
 msgstr "%1 richiesta non riuscita: \n%2"
 
-#: devices/deviceview.cpp:122
+#: devices/deviceview.cpp:128
 #, qt-format
 msgid "%1 song"
 msgstr "%1 brano"
 
-#: devices/deviceview.cpp:124
+#: devices/deviceview.cpp:130
 #, qt-format
 msgid "%1 songs"
 msgstr "%1 brani"
@@ -319,7 +319,7 @@ msgstr "%1 trasferiti"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr "%1 sarà disconnesso, e deve essere associato nuovamente per connettersi. "
@@ -927,7 +927,7 @@ msgstr "PIN di AirPlay"
 msgid "AirPlay password"
 msgstr "Password di AirPlay"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1396
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -940,7 +940,7 @@ msgstr "Album"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Album (volume ideale per tutte le tracce)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -1083,7 +1083,7 @@ msgstr "Aspetto"
 msgid "Append files/URLs to the playlist"
 msgstr "Aggiungi file/URL alla scaletta"
 
-#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1112,7 +1112,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Sei sicuro di voler scrivere le statistiche dei brani nei relativi file per tutti i brani della tua raccolta?"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1195,7 +1195,7 @@ msgstr "Dimensione immagine media"
 msgid "BBC Podcasts"
 msgstr "Podcast BBC"
 
-#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1431 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1252,7 +1252,7 @@ msgstr "Migliore"
 msgid "Biography"
 msgstr "Biografia"
 
-#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Bitrate"
@@ -1646,7 +1646,7 @@ msgstr "Elenco separato da virgole di parole preefisse da ignorare in fase di or
 msgid "Command"
 msgstr "Comando"
 
-#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
+#: playlist/playlist.cpp:1450 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Commento"
@@ -1659,7 +1659,7 @@ msgstr "Completa automaticamente i tag"
 msgid "Complete tags automatically..."
 msgstr "Completa automaticamente i tag..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
@@ -1707,9 +1707,15 @@ msgstr "Configura..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Connetti i Wii Remote utilizzando l'azione attiva/disattiva"
 
-#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
+#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
 msgid "Connect device"
 msgstr "Connetti dispositivo"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine.
+#: devices/remotedevicelister.cpp:123
+msgid "Connected"
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1773,7 +1779,7 @@ msgstr "Copia negli appunti"
 msgid "Copy to device..."
 msgstr "Copia su dispositivo..."
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Copia nella raccolta..."
@@ -2000,11 +2006,11 @@ msgstr "Rilevato un danneggiamento del database. Leggi https://github.com/clemen
 msgid "Date"
 msgstr "Data"
 
-#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1447 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Data di modifica"
 
-#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Data di creazione"
 
@@ -2054,12 +2060,12 @@ msgstr "Elimina"
 msgid "Delete downloaded data"
 msgstr "Elimina i dati scaricati"
 
-#: devices/deviceview.cpp:423 library/libraryview.cpp:679
+#: devices/deviceview.cpp:461 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Elimina i file"
 
-#: devices/deviceview.cpp:252
+#: devices/deviceview.cpp:258
 msgid "Delete from device..."
 msgstr "Elimina da dispositivo..."
 
@@ -2129,7 +2135,7 @@ msgstr "Proprietà del dispositivo"
 msgid "Device name"
 msgstr "Nome del dispositivo"
 
-#: devices/deviceview.cpp:234
+#: devices/deviceview.cpp:240
 msgid "Device properties..."
 msgstr "Proprietà del dispositivo..."
 
@@ -2191,7 +2197,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Disabilitata"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2271,7 +2277,7 @@ msgstr "Non fermare!"
 msgid "Donate"
 msgstr "Donazione"
 
-#: devices/deviceview.cpp:114
+#: devices/deviceview.cpp:120
 msgid "Double click to open"
 msgstr "Doppio clic per aprire"
 
@@ -2578,7 +2584,7 @@ msgstr "Errore durante l'eliminazione dei brani"
 msgid "Error discovering %1: %2"
 msgstr "Errore durante il rilevamento di %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
+#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:160
 #, qt-format
 msgid "Error loading %1"
 msgstr "Errore durante il caricamento di %1"
@@ -2593,7 +2599,7 @@ msgstr "Errore durante il caricamento della scaletta di.fm"
 msgid "Error processing %1: %2"
 msgstr "Errore durante l'elaborazione di %1: %2"
 
-#: playlist/songloaderinserter.cpp:105
+#: playlist/songloaderinserter.cpp:108
 msgid "Error while loading audio CD"
 msgstr "Errore nel caricamento del CD audio"
 
@@ -2814,11 +2820,11 @@ msgstr "Estensione file"
 msgid "File formats"
 msgstr "Formati dei file"
 
-#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1437 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Nome file"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1439
 msgid "File name (without path)"
 msgstr "Nome file (senza percorso)"
 
@@ -2826,11 +2832,11 @@ msgstr "Nome file (senza percorso)"
 msgid "File paths"
 msgstr "Percorsi dei file"
 
-#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1441 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Dimensione file"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1443
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2898,8 +2904,8 @@ msgstr "Forza codifica mono"
 msgid "Forget"
 msgstr "Dimentica"
 
-#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
-#: devices/deviceview.cpp:354
+#: devices/deviceview.cpp:235 devices/deviceview.cpp:366
+#: devices/deviceview.cpp:371
 msgid "Forget device"
 msgstr "Elimina dispositivo"
 
@@ -2910,11 +2916,11 @@ msgstr "Dimentica l'associazione con %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
 msgid "Forget this device?"
 msgstr "Vuoi dimenticare questo dispositivo?"
 
-#: devices/deviceview.cpp:350
+#: devices/deviceview.cpp:367
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -2999,7 +3005,7 @@ msgstr "Generale"
 msgid "General settings"
 msgstr "Impostazioni generali"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -3093,7 +3099,7 @@ msgstr "Raggruppa per genere/album"
 msgid "Group by Genre/Artist/Album"
 msgstr "Raggruppa per genere/artista/album"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1417
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3199,7 +3205,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Se abilitata, i file originali saranno rimossi. Se i file transcodificati hanno la stessa estensione e la destinazione è la stessa cartella dei file originali, i file originali saranno sostituiti."
 
-#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3435,7 +3441,7 @@ msgstr "Pannello laterale grande"
 msgid "Last played"
 msgstr "Ultima riproduzione"
 
-#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Ultima riproduzione"
@@ -3472,7 +3478,7 @@ msgstr "Tracce meno apprezzate"
 msgid "Left"
 msgstr "Sinistra"
 
-#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Durata"
@@ -3594,11 +3600,11 @@ msgstr "Caricamento brani in corso"
 msgid "Loading stream"
 msgstr "Caricamento flusso"
 
-#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
+#: playlist/songloaderinserter.cpp:147 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Caricamento delle tracce"
 
-#: playlist/songloaderinserter.cpp:172
+#: playlist/songloaderinserter.cpp:181
 msgid "Loading tracks info"
 msgstr "Caricamento informazioni della traccia"
 
@@ -3820,7 +3826,7 @@ msgstr "Riproduzione mono"
 msgid "Months"
 msgstr "Mesi"
 
-#: playlist/playlist.cpp:1452
+#: playlist/playlist.cpp:1454
 msgid "Mood"
 msgstr "Atmosfera"
 
@@ -4011,7 +4017,7 @@ msgstr "Nessuna immagine di sfondo"
 msgid "No covers to export."
 msgstr "Nessuna copertina da esportare."
 
-#: devices/deviceview.cpp:210
+#: devices/deviceview.cpp:216
 msgid "No devices"
 msgstr "Nessun dispositivo"
 
@@ -4068,7 +4074,9 @@ msgstr "Durata normale (almeno 4 minuti o metà della lunghezza della traccia)"
 msgid "Not available while using a dynamic playlist"
 msgstr "Non disponibile mentre si utilizza una scaletta dinamica"
 
-#: devices/deviceview.cpp:106
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine.
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
 msgid "Not connected"
 msgstr "Non connesso"
 
@@ -4077,7 +4085,7 @@ msgstr "Non connesso"
 msgid "Not logged in"
 msgstr "Accesso non effettuato"
 
-#: devices/deviceview.cpp:110
+#: devices/deviceview.cpp:116
 msgid "Not mounted - double click to mount"
 msgstr "Non montato - doppio clic per montare"
 
@@ -4217,7 +4225,7 @@ msgstr "Apri file..."
 msgid "Open in Google Drive"
 msgstr "Apri in Google Drive"
 
-#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:251 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4373,14 +4381,14 @@ msgstr "Sospendi riproduzione"
 msgid "Paused"
 msgstr "In pausa"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr "Musicista"
 
-#: devices/deviceview.cpp:215
+#: devices/deviceview.cpp:221
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4417,7 +4425,7 @@ msgstr "Riproduci un brano per visualizzarne il testo e le informazioni qui."
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Riproduci un brano per visualizzare qui le immagini dell'artista e la sua biografia."
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Contatore di riproduzione"
 
@@ -4779,7 +4787,7 @@ msgstr "Valuta il brano corrente con 4 stelle"
 msgid "Rate the current song 5 stars"
 msgstr "Valuta il brano corrente con 5 stelle"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Valutazione"
 
@@ -4912,7 +4920,7 @@ msgstr "Ripeti scaletta"
 msgid "Repeat track"
 msgstr "Ripeti traccia"
 
-#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:248 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -5019,7 +5027,7 @@ msgstr "Proxy SOCKS"
 msgid "SSL handshake error, verify server configuration."
 msgstr "Errore durante la negoziazione SSL; verifica la configurazione del server."
 
-#: devices/deviceview.cpp:227
+#: devices/deviceview.cpp:233
 msgid "Safely remove device"
 msgstr "Rimuovi il dispositivo in sicurezza"
 
@@ -5027,7 +5035,7 @@ msgstr "Rimuovi il dispositivo in sicurezza"
 msgid "Safely remove the device after copying"
 msgstr "Rimuovi il dispositivo in sicurezza al termine della copia"
 
-#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -5120,7 +5128,7 @@ msgid ""
 "Remote."
 msgstr "Esegui la scansione di questo codice con la fotocamera di questo dispositivo o digita queste parole in Clementine Remote."
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Punteggio"
 
@@ -5552,7 +5560,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Salta indietro nella scaletta"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Salta il conteggio"
 
@@ -5648,7 +5656,7 @@ msgstr "Ordinamento"
 msgid "Soundtrack"
 msgstr "Colonna sonora"
 
-#: playlist/playlist.cpp:1450
+#: playlist/playlist.cpp:1452
 msgid "Source"
 msgstr "Fonte"
 
@@ -5974,7 +5982,7 @@ msgid ""
 "deleted:"
 msgstr "Si sono verificati dei problemi durante l'eliminazione di alcuni brani. I seguenti file potrebbero non essere eliminati:"
 
-#: devices/deviceview.cpp:424
+#: devices/deviceview.cpp:462
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
@@ -6026,20 +6034,20 @@ msgstr "Il dispositivo deve essere collegato e aperto prima che Clementine possa
 msgid "This device supports the following file formats:"
 msgstr "Questo dispositivo utilizza i seguenti formati file:"
 
-#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
+#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
 msgid "This device will not work properly"
 msgstr "Il dispositivo non funzionerà correttamente"
 
-#: devices/devicemanager.cpp:545
+#: devices/devicemanager.cpp:572
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Questo è un dispositivo MTP, ma hai compilato Clementine senza il supporto a libmtp."
 
-#: devices/devicemanager.cpp:557
+#: devices/devicemanager.cpp:584
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Questo è un iPod, ma hai compilato Clementine senza il supporto a libgpod."
 
-#: devices/devicemanager.cpp:270
+#: devices/devicemanager.cpp:283
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6054,7 +6062,7 @@ msgstr "Questa opzione può essere modificata nelle preferenze di \"Comportament
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr "Questa sincronizzazione supera il limite di %1 brani offerti da Clementine per dispositivo remoto."
 
-#: devices/devicemanager.cpp:574
+#: devices/devicemanager.cpp:601
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Questi tipo di dispositivo non è supportato: %1"
@@ -6067,7 +6075,7 @@ msgstr "Questa versione di Clementine non può sincronizzarlo ancora."
 msgid "Time step"
 msgstr "Intervallo di tempo"
 
-#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -6125,7 +6133,7 @@ msgstr "Totale richieste di rete effettuate"
 msgid "Trac&k"
 msgstr "Trac&cia"
 
-#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1400 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Traccia"
@@ -6305,7 +6313,7 @@ msgstr "Aggiornamento"
 msgid "Updating %1"
 msgstr "Aggiornamento di %1"
 
-#: devices/deviceview.cpp:102
+#: devices/deviceview.cpp:105
 #, qt-format
 msgid "Updating %1%..."
 msgstr "Aggiornamento %1%..."
@@ -6662,7 +6670,7 @@ msgstr "Scrivi i metadati"
 msgid "Wrong username or password."
 msgstr "Nome utente o password non validi."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1404
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6674,7 +6682,7 @@ msgstr "Anno"
 msgid "Year - Album"
 msgstr "Anno - Album"
 
-#: playlist/playlist.cpp:1404
+#: playlist/playlist.cpp:1406
 msgid "Year - original"
 msgstr "Anno - originale"
 

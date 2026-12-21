@@ -306,12 +306,12 @@ msgid ""
 "%2"
 msgstr "Αποτυχία αιτήματος προς το %1:\n%2"
 
-#: devices/deviceview.cpp:122
+#: devices/deviceview.cpp:128
 #, qt-format
 msgid "%1 song"
 msgstr "%1 τραγούδι"
 
-#: devices/deviceview.cpp:124
+#: devices/deviceview.cpp:130
 #, qt-format
 msgid "%1 songs"
 msgstr "%1 τραγούδια"
@@ -338,7 +338,7 @@ msgstr "%1 μεταφέρθηκε"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -946,7 +946,7 @@ msgstr "PIN AirPlay"
 msgid "AirPlay password"
 msgstr "Κωδικός πρόσβασης AirPlay"
 
-#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1394
+#: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1396
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
 #: ../bin/src/ui_groupbydialog.h:187 ../bin/src/ui_groupbydialog.h:204
 #: ../bin/src/ui_albumcoversearcher.h:108
@@ -959,7 +959,7 @@ msgstr "Δίσκος"
 msgid "Album (ideal loudness for all tracks)"
 msgstr "Δίσκος (ιδανική ένταση για όλα τα κομμάτια)"
 
-#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1409
+#: library/savedgroupingmanager.cpp:81 playlist/playlist.cpp:1411
 #: widgets/filenameformatwidget.cpp:51 ../bin/src/ui_groupbydialog.h:172
 #: ../bin/src/ui_groupbydialog.h:189 ../bin/src/ui_groupbydialog.h:206
 #: ../bin/src/ui_edittagdialog.h:725
@@ -1102,7 +1102,7 @@ msgstr "Εμφάνιση"
 msgid "Append files/URLs to the playlist"
 msgstr "Προσάρτηση αρχείων/URLs στην λίστα αναπαραγωγής"
 
-#: devices/deviceview.cpp:239 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1131,7 +1131,7 @@ msgid ""
 "the songs of your library?"
 msgstr "Θέλετε σίγουρα να εγγράψετε τα στατιστικά στα αρχεία όλων των τραγουδιών της βιβλιοθήκης σας;"
 
-#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1392
+#: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
 #: ../bin/src/ui_groupbydialog.h:188 ../bin/src/ui_groupbydialog.h:205
 #: ../bin/src/ui_albumcoversearcher.h:104
@@ -1214,7 +1214,7 @@ msgstr "Μέσο μέγεθος εικόνας"
 msgid "BBC Podcasts"
 msgstr "Διαδικτυακές εκπομπές BBC"
 
-#: playlist/playlist.cpp:1429 widgets/filenameformatwidget.cpp:58
+#: playlist/playlist.cpp:1431 widgets/filenameformatwidget.cpp:58
 #: ../bin/src/ui_edittagdialog.h:704
 msgid "BPM"
 msgstr "BPM"
@@ -1271,7 +1271,7 @@ msgstr "Βέλτιστος"
 msgid "Biography"
 msgstr "Βιογραφία"
 
-#: playlist/playlist.cpp:1431 ../bin/src/ui_edittagdialog.h:706
+#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:706
 #: ../bin/src/ui_streamdetailsdialog.h:137
 msgid "Bit rate"
 msgstr "Ρυθμός bit"
@@ -1665,7 +1665,7 @@ msgstr "Λίστα λέξεων στην αρχή του ονόματος, δι�
 msgid "Command"
 msgstr "Εντολή"
 
-#: playlist/playlist.cpp:1448 smartplaylists/searchterm.cpp:419
+#: playlist/playlist.cpp:1450 smartplaylists/searchterm.cpp:419
 #: widgets/filenameformatwidget.cpp:62 ../bin/src/ui_edittagdialog.h:718
 msgid "Comment"
 msgstr "Σχόλια"
@@ -1678,7 +1678,7 @@ msgstr "Συμπλήρωση των ετικετών αυτόματα"
 msgid "Complete tags automatically..."
 msgstr "Συμπλήρωση των ετικετών αυτόματα..."
 
-#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1411
+#: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
 #: ../bin/src/ui_groupbydialog.h:190 ../bin/src/ui_groupbydialog.h:207
 msgid "Composer"
@@ -1726,9 +1726,15 @@ msgstr "Παραμετροποίηση..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Σύνδεση των χειριστηρίων Wii χρησιμοποιώντας την ενέργεια ενεργοποίηση/απενεργοποίηση"
 
-#: devices/devicemanager.cpp:269 devices/devicemanager.cpp:274
+#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
 msgid "Connect device"
 msgstr "Σύνδεση συσκευής"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine.
+#: devices/remotedevicelister.cpp:123
+msgid "Connected"
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1792,7 +1798,7 @@ msgstr "Αντιγραφή στο πρόχειρο"
 msgid "Copy to device..."
 msgstr "Αντιγραφή στην συσκευή..."
 
-#: devices/deviceview.cpp:249 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Αντιγραφή στην βιβλιοθήκη..."
@@ -2019,11 +2025,11 @@ msgstr "Εντοπίστηκε αλλοίωση της βάσης δεδομέν
 msgid "Date"
 msgstr "Ημερομηνία"
 
-#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:715
+#: playlist/playlist.cpp:1447 ../bin/src/ui_edittagdialog.h:715
 msgid "Date created"
 msgstr "Ημερομηνία δημιουργίας"
 
-#: playlist/playlist.cpp:1443 ../bin/src/ui_edittagdialog.h:714
+#: playlist/playlist.cpp:1445 ../bin/src/ui_edittagdialog.h:714
 msgid "Date modified"
 msgstr "Ημερομηνία τροποποίησης"
 
@@ -2073,12 +2079,12 @@ msgstr "Διαγραφή"
 msgid "Delete downloaded data"
 msgstr "Διαγραφή ληφθέντων δεδομένων"
 
-#: devices/deviceview.cpp:423 library/libraryview.cpp:679
+#: devices/deviceview.cpp:461 library/libraryview.cpp:679
 #: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Διαγραφή αρχείων"
 
-#: devices/deviceview.cpp:252
+#: devices/deviceview.cpp:258
 msgid "Delete from device..."
 msgstr "Διαγραφή από την συσκευή..."
 
@@ -2148,7 +2154,7 @@ msgstr "Ιδιότητες συσκευής"
 msgid "Device name"
 msgstr "Όνομα συσκευής"
 
-#: devices/deviceview.cpp:234
+#: devices/deviceview.cpp:240
 msgid "Device properties..."
 msgstr "Ιδιότητες συσκευής..."
 
@@ -2210,7 +2216,7 @@ msgctxt "Refers to search provider's status."
 msgid "Disabled"
 msgstr "Απενεργοποιημένο"
 
-#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1400
+#: library/savedgroupingmanager.cpp:96 playlist/playlist.cpp:1402
 #: widgets/filenameformatwidget.cpp:57 ../bin/src/ui_groupbydialog.h:181
 #: ../bin/src/ui_groupbydialog.h:198 ../bin/src/ui_groupbydialog.h:215
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
@@ -2290,7 +2296,7 @@ msgstr "Μην σταματάς!"
 msgid "Donate"
 msgstr "Δωρεά"
 
-#: devices/deviceview.cpp:114
+#: devices/deviceview.cpp:120
 msgid "Double click to open"
 msgstr "Διπλό «κλικ» για άνοιγμα"
 
@@ -2597,7 +2603,7 @@ msgstr "Σφάλμα κατά την διαγραφή τραγουδιών"
 msgid "Error discovering %1: %2"
 msgstr "Σφάλμα ανάλυσης του %1: %2"
 
-#: playlist/songloaderinserter.cpp:66 playlist/songloaderinserter.cpp:155
+#: playlist/songloaderinserter.cpp:67 playlist/songloaderinserter.cpp:160
 #, qt-format
 msgid "Error loading %1"
 msgstr "Σφάλμα φόρτωσης του %1"
@@ -2612,7 +2618,7 @@ msgstr "Σφάλμα φόρτωσης λίστας από το di.fm"
 msgid "Error processing %1: %2"
 msgstr "Σφάλμα επεξεργασίας %1: %2"
 
-#: playlist/songloaderinserter.cpp:105
+#: playlist/songloaderinserter.cpp:108
 msgid "Error while loading audio CD"
 msgstr "Σφάλμα κατά την φόρτωση CD ήχου"
 
@@ -2833,11 +2839,11 @@ msgstr "Επέκταση αρχείου"
 msgid "File formats"
 msgstr "Μορφή αρχείων"
 
-#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:716
+#: playlist/playlist.cpp:1437 ../bin/src/ui_edittagdialog.h:716
 msgid "File name"
 msgstr "Όνομα αρχείου"
 
-#: playlist/playlist.cpp:1437
+#: playlist/playlist.cpp:1439
 msgid "File name (without path)"
 msgstr "Όνομα αρχείου (χωρίς διαδρομή)"
 
@@ -2845,11 +2851,11 @@ msgstr "Όνομα αρχείου (χωρίς διαδρομή)"
 msgid "File paths"
 msgstr "Διαδρομές αρχείων"
 
-#: playlist/playlist.cpp:1439 ../bin/src/ui_edittagdialog.h:710
+#: playlist/playlist.cpp:1441 ../bin/src/ui_edittagdialog.h:710
 msgid "File size"
 msgstr "Μέγεθος αρχείου"
 
-#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1441
+#: library/savedgroupingmanager.cpp:84 playlist/playlist.cpp:1443
 #: ../bin/src/ui_groupbydialog.h:174 ../bin/src/ui_groupbydialog.h:191
 #: ../bin/src/ui_groupbydialog.h:208 ../bin/src/ui_edittagdialog.h:712
 msgid "File type"
@@ -2917,8 +2923,8 @@ msgstr "Επιβολή κωδικοποίησης mono"
 msgid "Forget"
 msgstr ""
 
-#: devices/deviceview.cpp:229 devices/deviceview.cpp:349
-#: devices/deviceview.cpp:354
+#: devices/deviceview.cpp:235 devices/deviceview.cpp:366
+#: devices/deviceview.cpp:371
 msgid "Forget device"
 msgstr "Λήθη της συσκευής"
 
@@ -2929,11 +2935,11 @@ msgstr "Διαγραφή σύζευξης με τη συσκευή %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
 msgid "Forget this device?"
 msgstr ""
 
-#: devices/deviceview.cpp:350
+#: devices/deviceview.cpp:367
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3018,7 +3024,7 @@ msgstr "Γενικά"
 msgid "General settings"
 msgstr "Γενικές ρυθμίσεις"
 
-#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1407
+#: library/savedgroupingmanager.cpp:78 playlist/playlist.cpp:1409
 #: widgets/filenameformatwidget.cpp:61 ../bin/src/ui_groupbydialog.h:175
 #: ../bin/src/ui_groupbydialog.h:192 ../bin/src/ui_groupbydialog.h:209
 #: ../bin/src/ui_ripcddialog.h:344
@@ -3112,7 +3118,7 @@ msgstr "Ομαδοποίηση κατά είδος/δίσκος"
 msgid "Group by Genre/Artist/Album"
 msgstr "Ομαδοποίηση κατά είδος/καλλιτέχνη/δίσκο"
 
-#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1415
+#: library/savedgroupingmanager.cpp:90 playlist/playlist.cpp:1417
 #: widgets/filenameformatwidget.cpp:54 ../bin/src/ui_groupbydialog.h:183
 #: ../bin/src/ui_groupbydialog.h:200 ../bin/src/ui_groupbydialog.h:217
 msgid "Grouping"
@@ -3218,7 +3224,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Αν ενεργοποιηθεί, τα αρχικά αρχεία θα αφαιρεθούν. Αν τα διακωδικοποιημένα αρχεία έχουν την ίδια επέκταση και ο κατάλογος προορισμού είναι ο ίδιος με εκείνον των αρχικών αρχείων, τα αρχικά αρχεία θα αντικατασταθούν."
 
-#: devices/devicemanager.cpp:548 devices/devicemanager.cpp:560
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3454,7 +3460,7 @@ msgstr "Μεγάλη πλευρική μπάρα"
 msgid "Last played"
 msgstr "Τελευταία εκτέλεση"
 
-#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:707
+#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
 msgid "Last played"
 msgstr "Τελευταία αναπαραγωγή"
@@ -3491,7 +3497,7 @@ msgstr "Λιγότερο αγαπημένα κομμάτια"
 msgid "Left"
 msgstr "Αριστερά"
 
-#: playlist/playlist.cpp:1396 widgets/filenameformatwidget.cpp:63
+#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:63
 #: ../bin/src/ui_edittagdialog.h:702
 msgid "Length"
 msgstr "Διάρκεια"
@@ -3613,11 +3619,11 @@ msgstr "Φόρτωση τραγουδιού"
 msgid "Loading stream"
 msgstr "Φόρτωση της ροής"
 
-#: playlist/songloaderinserter.cpp:144 ui/edittagdialog.cpp:258
+#: playlist/songloaderinserter.cpp:147 ui/edittagdialog.cpp:258
 msgid "Loading tracks"
 msgstr "Φόρτωση κομματιών"
 
-#: playlist/songloaderinserter.cpp:172
+#: playlist/songloaderinserter.cpp:181
 msgid "Loading tracks info"
 msgstr "Φόρτωση πληροφοριών κομματιού"
 
@@ -3839,7 +3845,7 @@ msgstr "Μονοφωνική αναπαραγωγή"
 msgid "Months"
 msgstr "Μήνες"
 
-#: playlist/playlist.cpp:1452
+#: playlist/playlist.cpp:1454
 msgid "Mood"
 msgstr "Διάθεση"
 
@@ -4030,7 +4036,7 @@ msgstr "Χωρίς εικόνα παρασκηνίου"
 msgid "No covers to export."
 msgstr "Δεν υπάρχουν εξώφυλλα προς εξαγωγή."
 
-#: devices/deviceview.cpp:210
+#: devices/deviceview.cpp:216
 msgid "No devices"
 msgstr ""
 
@@ -4087,7 +4093,9 @@ msgstr "Κανονική διάρκεια (τουλάχιστον 4 λεπτά �
 msgid "Not available while using a dynamic playlist"
 msgstr "Δεν είναι διαθέσιμο κατά την χρήση Δυναμικής λίστας"
 
-#: devices/deviceview.cpp:106
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine.
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
 msgid "Not connected"
 msgstr "Αποσυνδεμένο"
 
@@ -4096,7 +4104,7 @@ msgstr "Αποσυνδεμένο"
 msgid "Not logged in"
 msgstr "Δεν έχετε συνδεθεί"
 
-#: devices/deviceview.cpp:110
+#: devices/deviceview.cpp:116
 msgid "Not mounted - double click to mount"
 msgstr "Δεν είναι φορτωμένο - διπλό \"κλικ\" για φόρτωση"
 
@@ -4236,7 +4244,7 @@ msgstr "Άνοιγμα αρχείου..."
 msgid "Open in Google Drive"
 msgstr "Άνοιγμα στο Google Drive"
 
-#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:251 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4392,14 +4400,14 @@ msgstr "Παύση αναπαραγωγής"
 msgid "Paused"
 msgstr "Σταματημένο"
 
-#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1413
+#: library/savedgroupingmanager.cpp:87 playlist/playlist.cpp:1415
 #: widgets/filenameformatwidget.cpp:53 ../bin/src/ui_groupbydialog.h:182
 #: ../bin/src/ui_groupbydialog.h:199 ../bin/src/ui_groupbydialog.h:216
 #: ../bin/src/ui_edittagdialog.h:727
 msgid "Performer"
 msgstr "Εκτελεστής"
 
-#: devices/deviceview.cpp:215
+#: devices/deviceview.cpp:221
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4436,7 +4444,7 @@ msgstr "Αναπαραγάγετε ένα τραγούδι για να δείτ�
 msgid "Play a song to see pictures of its artist and their biography here."
 msgstr "Αναπαραγάγετε ένα τραγούδι για να δείτε εδώ φωτογραφίες και τη βιογραφία του καλλιτέχνη."
 
-#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:703
+#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:703
 msgid "Play count"
 msgstr "Μετρητής εκτελέσεων"
 
@@ -4798,7 +4806,7 @@ msgstr "Βαθμολογία τρέχοντος τραγουδιού με 4 ασ
 msgid "Rate the current song 5 stars"
 msgstr "Βαθμολογία τρέχοντος τραγουδιού με 5 αστέρια"
 
-#: playlist/playlist.cpp:1418 ../bin/src/ui_edittagdialog.h:711
+#: playlist/playlist.cpp:1420 ../bin/src/ui_edittagdialog.h:711
 msgid "Rating"
 msgstr "Βαθμολόγηση"
 
@@ -4931,7 +4939,7 @@ msgstr "Επανάληψη λίστας"
 msgid "Repeat track"
 msgstr "Επανάληψη κομματιού"
 
-#: devices/deviceview.cpp:242 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:248 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -5038,7 +5046,7 @@ msgstr "Διαμεσολαβητής SOCKS"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:227
+#: devices/deviceview.cpp:233
 msgid "Safely remove device"
 msgstr "Ασφαλής αφαίρεση συσκευής"
 
@@ -5046,7 +5054,7 @@ msgstr "Ασφαλής αφαίρεση συσκευής"
 msgid "Safely remove the device after copying"
 msgstr "Ασφαλής αφαίρεση συσκευής μετά την αντιγραφή"
 
-#: playlist/playlist.cpp:1433 ../bin/src/ui_edittagdialog.h:708
+#: playlist/playlist.cpp:1435 ../bin/src/ui_edittagdialog.h:708
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
@@ -5139,7 +5147,7 @@ msgid ""
 "Remote."
 msgstr ""
 
-#: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:709
+#: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
 msgstr "Βαθμός"
 
@@ -5571,7 +5579,7 @@ msgstr "Ska"
 msgid "Skip backwards in playlist"
 msgstr "Παράλειψη προς τα πίσω στη λίστα"
 
-#: playlist/playlist.cpp:1422 ../bin/src/ui_edittagdialog.h:705
+#: playlist/playlist.cpp:1424 ../bin/src/ui_edittagdialog.h:705
 msgid "Skip count"
 msgstr "Μετρητής παραλήψεων"
 
@@ -5667,7 +5675,7 @@ msgstr "Ταξινόμηση"
 msgid "Soundtrack"
 msgstr "Κινηματογραφική μουσική"
 
-#: playlist/playlist.cpp:1450
+#: playlist/playlist.cpp:1452
 msgid "Source"
 msgstr "Πηγή"
 
@@ -5993,7 +6001,7 @@ msgid ""
 "deleted:"
 msgstr "Υπήρξαν προβλήματα κατά την διαγραφή κάποιων τραγουδιών. Τα ακόλουθα αρχεία δεν μπόρεσαν να διαγραφούν:"
 
-#: devices/deviceview.cpp:424
+#: devices/deviceview.cpp:462
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
@@ -6045,20 +6053,20 @@ msgstr "Η συσκευή αυτή πρέπει να συνδεθεί και ν�
 msgid "This device supports the following file formats:"
 msgstr "Η συσκευή αυτή υποστηρίζει τις ακόλουθες μορφές:"
 
-#: devices/devicemanager.cpp:544 devices/devicemanager.cpp:556
+#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
 msgid "This device will not work properly"
 msgstr "Η συσκευή αυτή δεν θα λειτουργήσει σωστά"
 
-#: devices/devicemanager.cpp:545
+#: devices/devicemanager.cpp:572
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Αυτή είναι μία συσκευή MTP, αλλά φτιάξατε τον Clementine χωρίς υποστήριξη της libmtp."
 
-#: devices/devicemanager.cpp:557
+#: devices/devicemanager.cpp:584
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Αυτό είναι iPod, αλλά φτιάξατε τον Clementine χωρίς υποστήριξη της libgpod."
 
-#: devices/devicemanager.cpp:270
+#: devices/devicemanager.cpp:283
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6073,7 +6081,7 @@ msgstr "Η επιλογή αυτή μπορεί να αλλάξει από τι�
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr ""
 
-#: devices/devicemanager.cpp:574
+#: devices/devicemanager.cpp:601
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Αυτού του τύπου η συσκευή δεν υποστηρίζετε %1"
@@ -6086,7 +6094,7 @@ msgstr "Αυτή η έκδοση του Clementine δεν μπορεί ακόμ�
 msgid "Time step"
 msgstr "Βήμα χρόνου"
 
-#: playlist/playlist.cpp:1390 widgets/filenameformatwidget.cpp:47
+#: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
@@ -6144,7 +6152,7 @@ msgstr "Συνολικές αιτήσεις δικτύου που πραγματ
 msgid "Trac&k"
 msgstr "Κο&μμάτι"
 
-#: playlist/playlist.cpp:1398 widgets/filenameformatwidget.cpp:56
+#: playlist/playlist.cpp:1400 widgets/filenameformatwidget.cpp:56
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "Κομμάτι"
@@ -6324,7 +6332,7 @@ msgstr "Ενημέρωση"
 msgid "Updating %1"
 msgstr "Ενημέρωση %1"
 
-#: devices/deviceview.cpp:102
+#: devices/deviceview.cpp:105
 #, qt-format
 msgid "Updating %1%..."
 msgstr "Ενημέρωση %1%..."
@@ -6681,7 +6689,7 @@ msgstr "Εγγραφή μεταδεδομένων"
 msgid "Wrong username or password."
 msgstr "Λανθασμένο όνομα χρήστη ή κωδικός πρόσβασης."
 
-#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1402
+#: library/savedgroupingmanager.cpp:72 playlist/playlist.cpp:1404
 #: widgets/filenameformatwidget.cpp:59 ../bin/src/ui_groupbydialog.h:176
 #: ../bin/src/ui_groupbydialog.h:193 ../bin/src/ui_groupbydialog.h:210
 #: ../bin/src/ui_trackselectiondialog.h:211 ../bin/src/ui_ripcddialog.h:340
@@ -6693,7 +6701,7 @@ msgstr "Έτος"
 msgid "Year - Album"
 msgstr "Έτος - Δίσκος"
 
-#: playlist/playlist.cpp:1404
+#: playlist/playlist.cpp:1406
 msgid "Year - original"
 msgstr "Έτος - αρχικό"
 
