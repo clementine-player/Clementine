@@ -35,6 +35,8 @@ target_link_libraries(libclementine-common
   Qt6::Network
   ${TAGLIB_LIBRARIES}
   ${CMAKE_THREAD_LIBS_INIT}
+  # dladdr(), for stack traces.
+  ${CMAKE_DL_LIBS}
 )
 
 find_package(Backtrace)
