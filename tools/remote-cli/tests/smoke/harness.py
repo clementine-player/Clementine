@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import base64
 import os
 import shutil
 import socket
@@ -16,19 +17,30 @@ from typing import Self, TypeVar
 
 import httpx
 
-from clementine_remote import connection
-from clementine_remote.connection import Connection
+from clementine_remote import connection, keys
+from clementine_remote.connection import Connection, PskSource
 from clementine_remote.events import Event, Fetched
 from clementine_remote.formats import DEFAULT_FORMATS, parse_format
 from clementine_remote.players import NullPlayer
 from clementine_remote.proto import pb
 from clementine_remote.renderer import Renderer
+from clementine_remote.tlsproxy import TlsProxy
 
-T = TypeVar("T")
 E = TypeVar("E", bound=Event)
 
 HOST = "127.0.0.1"
 TIMEOUT = 20.0
+
+# The device a Clementine with encryption on has paired already.
+SERVER_ID = "srv_smoke-0b5c2f3e-7a41-4d8e-9c1f-2a6b8d4e0f13"
+DEVICE_ID = "c21va2UtZGV2aWNlLWlk"
+DEVICE_SECRET = bytes(range(32))
+
+
+def device_psk(secret: bytes = DEVICE_SECRET) -> PskSource:
+    """A new device identity for each handshake, as a paired client makes."""
+    psk = keys.device_psk(secret)
+    return lambda: (keys.device_identity(secret), psk)
 
 
 def free_port() -> int:
@@ -51,7 +63,9 @@ class Clementine:
     """A Clementine with a throwaway profile, listening on 127.0.0.1 only.
 
     Remote streaming is allowed in its settings if |streaming| is set, and
-    remotes have to give |auth_code| if it's set.
+    remotes have to give |auth_code| if it's set. With |encryption|, it takes
+    TLS (--remote-encryption), with DEVICE_SECRET paired already, as
+    removed if |device_removed|.
     """
 
     def __init__(
@@ -62,6 +76,8 @@ class Clementine:
         extra_config: str = "",
         auth_code: int | None = None,
         files_root: Path | None = None,
+        encryption: bool = False,
+        device_removed: bool = False,
     ) -> None:
         self.binary = binary
         self.root = root
@@ -72,6 +88,8 @@ class Clementine:
         # The Files tab's folder: a remote may add files from there, and
         # from the library, but nowhere else.
         self.files_root = files_root
+        self.encryption = encryption
+        self.device_removed = device_removed
         self.port = free_port()
         self.log_path = root / "clementine.log"
         self.process: subprocess.Popen[bytes] | None = None
@@ -96,13 +114,31 @@ listen_addresses={HOST}
 use_auth_code={str(self.auth_code is not None).lower()}
 auth_code={self.auth_code or 0}
 files_root_folder={self.files_root or ""}
+server_id={SERVER_ID}
 
 [GstEngine]
 sink={sink}
 
+{self.pairing_config() if self.encryption else ""}
 {self.extra_config}
 """
         )
+
+    def pairing_config(self) -> str:
+        removed = (
+            "clients\\1\\removed_at=2026-12-01T00:00:00Z\n"
+            if self.device_removed
+            else ""
+        )
+        return f"""[NetworkRemotePairing]
+version=1
+clients\\1\\device_id={DEVICE_ID}
+clients\\1\\secret={base64.b64encode(DEVICE_SECRET).decode()}
+clients\\1\\name=Smoke device
+clients\\1\\platform=0
+clients\\1\\paired_at=2026-12-01T00:00:00Z
+{removed}clients\\size=1
+"""
 
     def start(self) -> None:
         self.write_config()
@@ -117,7 +153,12 @@ sink={sink}
             DBUS_SESSION_BUS_ADDRESS="disabled:",
         )
         self.process = subprocess.Popen(
-            [str(self.binary), "--log-levels", "*:3"],
+            [
+                str(self.binary),
+                "--log-levels",
+                "*:3",
+                *(["--remote-encryption"] if self.encryption else []),
+            ],
             env=env,
             stdout=self.log_path.open("wb"),
             stderr=subprocess.STDOUT,
@@ -154,7 +195,7 @@ sink={sink}
         return "\n".join(text[-lines:])
 
 
-async def eventually(
+async def eventually[T](
     predicate: Callable[[], T], within: float = TIMEOUT, what: str = "condition"
 ) -> T:
     """Waits until predicate() returns something truthy, and returns it."""
@@ -261,7 +302,9 @@ class Controller:
 
 
 class TestRenderer:
-    """The CLI's renderer with its null player, recording every event."""
+    """The CLI's renderer with its null player, recording every event. With
+    |psk|, it connects inside TLS, and fetches media inside TLS through the
+    CLI's loopback proxy, as the CLI does once paired."""
 
     __test__ = False  # Not a pytest test class.
 
@@ -274,8 +317,11 @@ class TestRenderer:
         gapless: bool = False,
         local_address: str | None = None,
         relative_urls: bool = True,
+        psk: PskSource | None = None,
     ) -> None:
         self.port = port
+        self.psk = psk
+        self.proxy: TlsProxy | None = None
         self.relative_urls = relative_urls
         # What a path as a render URL is relative to.
         self.base_url = connection.base_url(HOST, port)
@@ -308,9 +354,18 @@ class TestRenderer:
             features=features,
         )
         self._conn, info = await connection.connect(
-            HOST, self.port, renderer=caps, local_address=self.local_address
+            HOST,
+            self.port,
+            renderer=caps,
+            local_address=self.local_address,
+            psk=self.psk,
         )
         assert pb.SERVER_FEATURE_RENDERING in info.features
+        if self.psk:
+            assert self._conn.encrypted
+            self.proxy = TlsProxy(HOST, self.port, self.psk)
+            await self.proxy.start()
+            self.base_url = self.proxy.base_url
         self.renderer = Renderer(
             self._conn,
             "null",
@@ -339,6 +394,9 @@ class TestRenderer:
         if self._conn:
             await self._conn.close()
             self._conn = None
+        if self.proxy:
+            await self.proxy.close()
+            self.proxy = None
 
     async def take_over(self, controller: Controller) -> None:
         # Registration reaches Clementine's main thread asynchronously; wait

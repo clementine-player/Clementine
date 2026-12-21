@@ -5,24 +5,29 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import functools
+import json
 import socket
 from collections.abc import AsyncIterator, Callable, Coroutine
 from pathlib import Path
-from typing import Any, ParamSpec
+from typing import Any
 
 import httpx
 import pytest
 
-from clementine_remote import browse, connection
+from clementine_remote import browse, cli, connection, keys
 from clementine_remote.events import Ended, Failed, Loaded, Preloaded, Stopped
 from clementine_remote.proto import pb
 
 from .harness import (
+    DEVICE_ID,
+    DEVICE_SECRET,
     HOST,
+    SERVER_ID,
     Clementine,
     Controller,
     TestRenderer,
     decoded_seconds,
+    device_psk,
     eventually,
     has_gst_element,
 )
@@ -30,10 +35,8 @@ from .harness import (
 # Encoders can pad or trim a little at either end.
 LENGTH_TOLERANCE = 0.35
 
-P = ParamSpec("P")
 
-
-def run_async(
+def run_async[**P](
     test: Callable[P, Coroutine[Any, Any, None]],
 ) -> Callable[P, None]:
     """Lets pytest run an async test without a plugin."""
@@ -611,3 +614,104 @@ async def test_guessing_the_auth_code_is_limited(
     except OSError:
         pytest.skip("can't connect from 127.0.0.2 here")
     assert answer == "INFO"
+
+
+# Encryption: the CLI paired with Clementine. Pairing itself needs the code
+# Clementine shows, so these start with the device paired already.
+
+
+def _hold_pairing(
+    config_home: Path, port: int, monkeypatch: pytest.MonkeyPatch
+) -> Path:
+    """Gives the CLI the device secret Clementine was started with."""
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(config_home))
+    path = config_home / "clementine-remote-cli" / "pairings.json"
+    path.parent.mkdir(parents=True)
+    entry = {
+        "server_id": SERVER_ID,
+        "device_id": DEVICE_ID,
+        "device_secret": keys.to_base64url(DEVICE_SECRET),
+        "host": HOST,
+        "port": port,
+        "paired_at": "2026-12-01T00:00:00+00:00",
+    }
+    path.write_text(json.dumps({"pairings": [entry]}))
+    return path
+
+
+def test_the_cli_connects_inside_tls_once_paired(
+    clementine_with_encryption: Clementine,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    port = clementine_with_encryption.port
+    _hold_pairing(tmp_path / "config", port, monkeypatch)
+    cli.main(["--host", HOST, "--port", str(port), "info"])
+    out = capsys.readouterr().out
+    assert "connection: encrypted, paired" in out
+    assert f"server id: {SERVER_ID}" in out
+    assert "SERVER_FEATURE_TLS_PSK" in out
+
+    cli.main(["--host", HOST, "--port", str(port), "--clear", "info"])
+    out = capsys.readouterr().out
+    assert "connection: not encrypted" in out
+
+
+def test_rekeying_moves_the_cli_to_a_new_secret(
+    clementine_with_encryption: Clementine,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    port = clementine_with_encryption.port
+    path = _hold_pairing(tmp_path / "config", port, monkeypatch)
+    cli.main(["--host", HOST, "--port", str(port), "rekey"])
+
+    secret = json.loads(path.read_text())["pairings"][0]["device_secret"]
+    assert keys.from_base64url(secret) != DEVICE_SECRET
+    # The new secret works, and the old one doesn't any more.
+    cli.main(["--host", HOST, "--port", str(port), "info"])
+
+    async def old_secret() -> None:
+        await connection.connect(HOST, port, psk=device_psk(DEVICE_SECRET))
+
+    with pytest.raises(OSError):
+        asyncio.run(old_secret())
+
+
+def test_a_removed_device_is_told_so(
+    clementine_that_removed_the_device: Clementine,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    port = clementine_that_removed_the_device.port
+    path = _hold_pairing(tmp_path / "config", port, monkeypatch)
+    with pytest.raises(SystemExit, match="removed this device"):
+        cli.main(["--host", HOST, "--port", str(port), "info"])
+    assert json.loads(path.read_text())["pairings"] == []
+
+
+@run_async
+async def test_a_paired_renderer_plays_inside_tls(
+    clementine_with_encryption: Clementine, music: dict[str, Path]
+) -> None:
+    port = clementine_with_encryption.port
+    track = music["tone.mp3"]
+    async with (
+        Controller(port) as controller,
+        TestRenderer(port, psk=device_psk()) as renderer,
+    ):
+        await renderer.take_over(controller)
+        await controller.add(track)
+
+        item = (await renderer.wait(Loaded)).item
+        response = await renderer.fetched(item.url)
+        assert response.status == 200
+        assert response.body == track.read_bytes()
+
+        async with renderer.client() as client:
+            ranged = await client.get(item.url, headers={"Range": "bytes=100-199"})
+        assert ranged.status_code == 206
+        assert ranged.content == track.read_bytes()[100:200]
+
+        await renderer.wait(Ended, where=lambda e: e.item_id == item.item_id)
