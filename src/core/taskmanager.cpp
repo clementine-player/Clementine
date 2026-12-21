@@ -20,7 +20,9 @@
 
 #include "taskmanager.h"
 
-TaskManager::TaskManager(QObject* parent) : QObject(parent), next_task_id_(1) {}
+#include <utility>
+
+TaskManager::TaskManager(QObject* parent) : QObject(parent) {}
 
 int TaskManager::StartTask(const QString& name) {
   Task t;
@@ -30,9 +32,9 @@ int TaskManager::StartTask(const QString& name) {
   t.blocks_library_scans = false;
 
   {
-    QMutexLocker l(&mutex_);
-    t.id = next_task_id_++;
-    tasks_[t.id] = t;
+    auto state = state_.Lock();
+    t.id = state->next_task_id++;
+    state->tasks[t.id] = t;
   }
 
   emit TasksChanged();
@@ -40,23 +42,15 @@ int TaskManager::StartTask(const QString& name) {
 }
 
 QList<TaskManager::Task> TaskManager::GetTasks() {
-  QList<TaskManager::Task> ret;
-
-  {
-    QMutexLocker l(&mutex_);
-    ret = tasks_.values();
-  }
-
-  return ret;
+  return state_.Lock()->tasks.values();
 }
 
 void TaskManager::SetTaskBlocksLibraryScans(int id) {
   {
-    QMutexLocker l(&mutex_);
-    if (!tasks_.contains(id)) return;
-
-    Task& t = tasks_[id];
-    t.blocks_library_scans = true;
+    auto state = state_.Lock();
+    auto it = state->tasks.find(id);
+    if (it == state->tasks.end()) return;
+    it->blocks_library_scans = true;
   }
 
   emit TasksChanged();
@@ -65,12 +59,11 @@ void TaskManager::SetTaskBlocksLibraryScans(int id) {
 
 void TaskManager::SetTaskProgress(int id, int progress, int max) {
   {
-    QMutexLocker l(&mutex_);
-    if (!tasks_.contains(id)) return;
-
-    Task& t = tasks_[id];
-    t.progress = progress;
-    if (max) t.progress_max = max;
+    auto state = state_.Lock();
+    auto it = state->tasks.find(id);
+    if (it == state->tasks.end()) return;
+    it->progress = progress;
+    if (max) it->progress_max = max;
   }
 
   emit TasksChanged();
@@ -78,12 +71,11 @@ void TaskManager::SetTaskProgress(int id, int progress, int max) {
 
 void TaskManager::IncreaseTaskProgress(int id, int progress, int max) {
   {
-    QMutexLocker l(&mutex_);
-    if (!tasks_.contains(id)) return;
-
-    Task& t = tasks_[id];
-    t.progress += progress;
-    if (max) t.progress_max = max;
+    auto state = state_.Lock();
+    auto it = state->tasks.find(id);
+    if (it == state->tasks.end()) return;
+    it->progress += progress;
+    if (max) it->progress_max = max;
   }
 
   emit TasksChanged();
@@ -93,12 +85,13 @@ void TaskManager::SetTaskFinished(int id) {
   bool resume_library_watchers = false;
 
   {
-    QMutexLocker l(&mutex_);
-    if (!tasks_.contains(id)) return;
+    auto state = state_.Lock();
+    auto it = state->tasks.constFind(id);
+    if (it == state->tasks.constEnd()) return;
 
-    if (tasks_[id].blocks_library_scans) {
+    if (it->blocks_library_scans) {
       resume_library_watchers = true;
-      for (const Task& task : tasks_.values()) {
+      for (const Task& task : std::as_const(state->tasks)) {
         if (task.id != id && task.blocks_library_scans) {
           resume_library_watchers = false;
           break;
@@ -106,7 +99,7 @@ void TaskManager::SetTaskFinished(int id) {
       }
     }
 
-    tasks_.remove(id);
+    state->tasks.remove(id);
   }
 
   emit TasksChanged();
@@ -114,9 +107,7 @@ void TaskManager::SetTaskFinished(int id) {
 }
 
 int TaskManager::GetTaskProgress(int id) {
-  {
-    QMutexLocker l(&mutex_);
-    if (!tasks_.contains(id)) return 0;
-    return tasks_[id].progress;
-  }
+  auto state = state_.Lock();
+  auto it = state->tasks.constFind(id);
+  return it == state->tasks.constEnd() ? 0 : it->progress;
 }

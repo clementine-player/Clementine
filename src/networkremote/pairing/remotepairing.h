@@ -24,10 +24,10 @@
 #include <QHostAddress>
 #include <QList>
 #include <QMap>
-#include <QMutex>
 #include <QString>
 #include <functional>
 
+#include "core/synchronized.h"
 #include "networkremote/pairing/remotekeys.h"
 
 // The remotes paired with this Clementine, each with its own device secret,
@@ -130,23 +130,29 @@ class RemotePairing {
   Offer NewPairingOffer();
 
  private:
-  bool OfferAcceptedLocked() const;
-  Offer NewPairingOfferLocked();
+  // Everything that changes, which any thread may read or change.
+  struct State {
+    QMap<QString, Client> clients;
+    Offer offer;
+    QDateTime offer_made;
+    // Recent failed pairing handshakes, by address.
+    QHash<QHostAddress, QList<QDateTime>> pairing_failures;
+  };
+
+  bool OfferAccepted(const State& state) const;
+  Offer MakeOffer(State* state) const;
+  // Forgets failures that no longer count, and returns whether |peer| may try
+  // pairing now.
+  bool PairingAllowed(const QHostAddress& peer, State* state) const;
   // Drops removed records older than kRemovedRecordLifetimeDays.
-  void DropExpiredLocked();
-  bool SaveLocked();
+  void DropExpired(State* state) const;
+  bool Save(State* state) const;
 
   const QString settings_group_;
   const std::function<QDateTime()> now_;
   const QString server_id_;
 
-  mutable QMutex mutex_;
-  QMap<QString, Client> clients_;
-
-  Offer offer_;
-  QDateTime offer_made_;
-  // Recent failed pairing handshakes, by address.
-  QHash<QHostAddress, QList<QDateTime>> pairing_failures_;
+  Synchronized<State> state_;
 };
 
 #endif  // NETWORKREMOTE_PAIRING_REMOTEPAIRING_H_
