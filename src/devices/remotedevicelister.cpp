@@ -122,6 +122,18 @@ QVariantMap RemoteDeviceLister::DeviceHardwareInfo(const QString& id) {
 QString RemoteDeviceLister::DeviceStatus(const QString& id) {
   PairedRemote remote;
   if (!Find(id, &remote)) return QString();
+  QString status = ConnectionStatus(remote);
+  if (remote.waiting_edits > 0) {
+    status += " · " +
+              // TRANSLATORS: Under a paired phone's name in the Devices tab,
+              // after whether it's connected. %Ln is how many changes to the
+              // music it keeps are waiting for it to make.
+              tr("%Ln changes waiting", "", remote.waiting_edits);
+  }
+  return status;
+}
+
+QString RemoteDeviceLister::ConnectionStatus(const PairedRemote& remote) {
   if (remote.songs < 0) {
     return remote.connected
                // TRANSLATORS: Under a paired phone's name in the Devices tab,

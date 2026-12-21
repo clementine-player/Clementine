@@ -65,6 +65,8 @@ class DeviceView : public AutoExpandingTreeView {
   void Unmount();
   void Forget();
   void Properties();
+  // For a paired remote.
+  void SyncedMusic();
 
   // Library menu actions
   void Load();
@@ -102,6 +104,8 @@ class DeviceView : public AutoExpandingTreeView {
   QAction* eject_action_;
   QAction* forget_action_;
   QAction* properties_action_;
+  QAction* synced_music_action_;
+  QAction* synced_music_separator_;
 
   QMenu* library_menu_;
   QAction* load_action_;

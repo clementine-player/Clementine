@@ -1291,7 +1291,10 @@ void NetworkRemote::SaveSyncState(int client_id, const QString& device_id,
   if (!sync_states_) return;
   cpb::remote::RequestReportSyncState report;
   if (!report.ParseFromArray(state.constData(), state.size())) return;
-  if (sync_states_->Put(device_id, report)) SendPairedRemotes();
+  if (sync_states_->Put(device_id, report)) {
+    SendPairedRemotes();
+    SendSyncedMusic(device_id);
+  }
 
   for (const int feature : report.features()) {
     if (feature == cpb::remote::CLIENT_SYNC_FEATURE_EDITS) {
@@ -1310,7 +1313,10 @@ void NetworkRemote::TakeSyncEditsResult(int client_id, const QString& device_id,
   if (!sync_edits_) return;
   cpb::remote::RequestReportSyncEditsResult report;
   if (!report.ParseFromArray(results.constData(), results.size())) return;
-  if (sync_edits_->TakeResults(device_id, report)) SendPairedRemotes();
+  if (sync_edits_->TakeResults(device_id, report)) {
+    SendPairedRemotes();
+    SendSyncedMusic(device_id);
+  }
 }
 
 void NetworkRemote::SendSyncEdits(const QString& device_id) {
@@ -1342,6 +1348,7 @@ void NetworkRemote::QueueSyncEdit(const QString& device_id,
     if (!sync_edits_ || !pairing_) return;
     if (sync_edits_->Add(device_id, edit).isEmpty()) return;
     SendPairedRemotes();
+    SendSyncedMusic(device_id);
     SendSyncEdits(device_id);
   });
 }
@@ -1351,8 +1358,36 @@ void NetworkRemote::CancelSyncEdit(const QString& device_id,
   PostTo(this, [this, device_id, edit_id]() {
     if (sync_edits_ && sync_edits_->Cancel(device_id, edit_id)) {
       SendPairedRemotes();
+      SendSyncedMusic(device_id);
     }
   });
+}
+
+void NetworkRemote::ClearNotAppliedSyncEdits(const QString& device_id) {
+  PostTo(this, [this, device_id]() {
+    if (!sync_edits_ || sync_edits_->NotAppliedEdits(device_id).isEmpty()) {
+      return;
+    }
+    sync_edits_->ClearNotApplied(device_id);
+    SendSyncedMusic(device_id);
+  });
+}
+
+void NetworkRemote::SendSyncedMusic(const QString& device_id) {
+  Q_ASSERT(QThread::currentThread() == thread());
+  if (!sync_states_ || !pairing_) return;
+  RemoteSyncedMusic kept;
+  kept.device_id = device_id;
+  kept.reported = sync_states_->Get(device_id, &kept.state);
+  SyncStateStore::Summary summary;
+  if (kept.reported && sync_states_->GetSummary(device_id, &summary)) {
+    kept.reported_at = summary.reported_at;
+  }
+  if (sync_edits_) {
+    kept.pending = sync_edits_->Pending(device_id);
+    kept.not_applied = sync_edits_->NotAppliedEdits(device_id);
+  }
+  emit SyncedMusicChanged(kept);
 }
 
 void NetworkRemote::SendPairedRemotes() {

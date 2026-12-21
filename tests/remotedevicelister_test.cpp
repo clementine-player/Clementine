@@ -95,6 +95,17 @@ TEST_F(RemoteDeviceListerTest, ReportedSongsShowUnderTheName) {
   EXPECT_EQ(0u, lister_.DeviceFreeSpace(a));
 }
 
+TEST_F(RemoteDeviceListerTest, WaitingChangesShowUnderTheName) {
+  PairedRemote remote = Remote("a", "Pixel 9");
+  remote.songs = 12;
+  remote.waiting_edits = 2;
+  remotes_ << remote;
+  lister_.Update(remotes_);
+
+  EXPECT_EQ("Not connected · 12 songs · 2 changes waiting",
+            lister_.DeviceStatus(RemoteDeviceLister::UniqueId("a")));
+}
+
 TEST_F(RemoteDeviceListerTest, ANewReportChangesTheDevice) {
   remotes_ << Remote("a", "Pixel 9", true);
   lister_.Update(remotes_);
