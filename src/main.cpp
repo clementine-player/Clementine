@@ -66,6 +66,7 @@
 #include "core/player.h"
 #include "core/potranslator.h"
 #include "core/song.h"
+#include "core/strictmode.h"
 #include "core/ubuntuunityhack.h"
 #include "core/utilities.h"
 #include "engines/enginebase.h"
@@ -469,6 +470,8 @@ int main(int argc, char* argv[]) {
 
   // Now that Qt has read its logging rules.
   logging::MentionDisabledDebug();
+
+  strict_mode::StartIfEnabled();
 
   LastFmWs::api_key = LastFMService::kApiKey;
   LastFmWs::shared_secret = LastFMService::kSecret;
