@@ -18,7 +18,6 @@
 #include "networkremote/pairing/remotepairing.h"
 
 #include <QFile>
-#include <QMutexLocker>
 #include <QSettings>
 #include <algorithm>
 
@@ -93,8 +92,8 @@ bool RemotePairing::Load() {
     return false;
   }
 
-  QMutexLocker l(&mutex_);
-  clients_.clear();
+  auto state = state_.Lock();
+  state->clients.clear();
   const int count = s.beginReadArray("clients");
   for (int i = 0; i < count; ++i) {
     s.setArrayIndex(i);
@@ -109,22 +108,22 @@ bool RemotePairing::Load() {
     client.removed_at =
         QDateTime::fromString(s.value("removed_at").toString(), Qt::ISODate);
     if (client.device_id.isEmpty() || client.secret.isEmpty()) continue;
-    clients_[client.device_id] = client;
+    state->clients[client.device_id] = client;
   }
   s.endArray();
-  DropExpiredLocked();
+  DropExpired(state.get());
   return true;
 }
 
 QString RemotePairing::server_id() const { return server_id_; }
 
 QByteArray RemotePairing::KeyFor(Identity* identity) {
-  QMutexLocker l(&mutex_);
+  auto state = state_.Lock();
   switch (identity->kind) {
     case KeyKind::Device:
       // Every client is tried, so how long this takes doesn't say which.
       // Removed ones are too, so that they can be told.
-      for (const Client& client : clients_) {
+      for (const Client& client : state->clients) {
         const bool current =
             remotekeys::IdentityMatches(*identity, client.secret);
         const bool upcoming =
@@ -138,16 +137,17 @@ QByteArray RemotePairing::KeyFor(Identity* identity) {
       }
       if (identity->id.isEmpty()) return QByteArray();
       {
-        const Client& client = clients_[identity->id];
+        const Client& client = state->clients[identity->id];
         return remotekeys::DevicePsk(identity->new_secret ? client.new_secret
                                                           : client.secret);
       }
     case KeyKind::Pairing:
-      return OfferAcceptedLocked() ? remotekeys::PairingKey(offer_.code)
+      return OfferAccepted(*state) ? remotekeys::PairingKey(state->offer.code)
                                    : QByteArray();
     case KeyKind::Link:
-      return OfferAcceptedLocked() ? remotekeys::LinkKey(offer_.link_secret)
-                                   : QByteArray();
+      return OfferAccepted(*state)
+                 ? remotekeys::LinkKey(state->offer.link_secret)
+                 : QByteArray();
     case KeyKind::Unknown:
       break;
   }
@@ -156,79 +156,64 @@ QByteArray RemotePairing::KeyFor(Identity* identity) {
 
 void RemotePairing::HandshakeSucceeded(const Identity& identity) {
   if (identity.kind != KeyKind::Device || !identity.new_secret) return;
-  QMutexLocker l(&mutex_);
-  auto it = clients_.find(identity.id);
-  if (it == clients_.end() || it->new_secret.isEmpty() ||
+  auto state = state_.Lock();
+  auto it = state->clients.find(identity.id);
+  if (it == state->clients.end() || it->new_secret.isEmpty() ||
       it->removed_at.isValid()) {
     return;
   }
   const Client before = *it;
   it->secret = it->new_secret;
   it->new_secret.clear();
-  if (!SaveLocked()) *it = before;
+  if (!Save(state.get())) *it = before;
 }
 
 bool RemotePairing::PairingAllowedFrom(const QHostAddress& peer) {
-  QMutexLocker l(&mutex_);
-  const QDateTime now = now_();
-  // Forget failures that no longer count, so the table stays small.
-  for (auto it = pairing_failures_.begin(); it != pairing_failures_.end();) {
-    QList<QDateTime>* failures = &it.value();
-    while (!failures->isEmpty() &&
-           failures->first().secsTo(now) >= kPairingFailureWindowSecs) {
-      failures->removeFirst();
-    }
-    if (failures->isEmpty()) {
-      it = pairing_failures_.erase(it);
-    } else {
-      ++it;
-    }
-  }
-  return pairing_failures_.value(peer).size() < kPairingFailuresAllowed;
+  return PairingAllowed(peer, state_.Lock().get());
 }
 
 void RemotePairing::PairingHandshakeFailed(const QHostAddress& peer) {
+  auto state = state_.Lock();
   // A handshake refused because of earlier failures wasn't a guess, so it
   // doesn't make the wait longer.
-  if (!PairingAllowedFrom(peer)) return;
-  QMutexLocker l(&mutex_);
-  pairing_failures_[peer] << now_();
+  if (!PairingAllowed(peer, state.get())) return;
+  state->pairing_failures[peer] << now_();
 }
 
 bool RemotePairing::Pair(const Identity& via, const QString& name, int platform,
                          const QString& replaces_device_id, Client* paired) {
-  QMutexLocker l(&mutex_);
-  if (!remotekeys::IsPairing(via.kind) || !OfferAcceptedLocked()) {
+  auto state = state_.Lock();
+  if (!remotekeys::IsPairing(via.kind) || !OfferAccepted(*state)) {
     return false;
   }
 
-  const QMap<QString, Client> before = clients_;
-  clients_.remove(replaces_device_id);
+  const QMap<QString, Client> before = state->clients;
+  state->clients.remove(replaces_device_id);
   Client client;
   client.device_id = remotekeys::NewDeviceId();
   client.secret = remotekeys::NewDeviceSecret();
   client.name = CleanName(name);
   client.platform = platform;
   client.paired_at = now_();
-  clients_[client.device_id] = client;
+  state->clients[client.device_id] = client;
 
-  if (!SaveLocked()) {
-    clients_ = before;
+  if (!Save(state.get())) {
+    state->clients = before;
     return false;
   }
   // An offer pairs one client: the next one to show is new.
-  offer_ = Offer();
+  state->offer = Offer();
   *paired = client;
   return true;
 }
 
 bool RemotePairing::Rekey(const QString& device_id, QByteArray* new_secret) {
-  QMutexLocker l(&mutex_);
-  auto it = clients_.find(device_id);
-  if (it == clients_.end() || it->removed_at.isValid()) return false;
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->removed_at.isValid()) return false;
   const Client before = *it;
   it->new_secret = remotekeys::NewDeviceSecret();
-  if (!SaveLocked()) {
+  if (!Save(state.get())) {
     *it = before;
     return false;
   }
@@ -237,24 +222,26 @@ bool RemotePairing::Rekey(const QString& device_id, QByteArray* new_secret) {
 }
 
 bool RemotePairing::Forget(const QString& device_id) {
-  QMutexLocker l(&mutex_);
-  auto it = clients_.find(device_id);
-  if (it == clients_.end() || it->removed_at.isValid()) return false;
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->removed_at.isValid()) return false;
   const Client before = *it;
   it->removed_at = now_();
   it->new_secret.clear();
-  if (!SaveLocked()) {
-    clients_[device_id] = before;
+  if (!Save(state.get())) {
+    state->clients[device_id] = before;
     return false;
   }
   return true;
 }
 
 QList<RemotePairing::Client> RemotePairing::Clients() const {
-  QMutexLocker l(&mutex_);
   QList<Client> ret;
-  for (const Client& client : clients_) {
-    if (!client.removed_at.isValid()) ret << client;
+  {
+    auto state = state_.Lock();
+    for (const Client& client : state->clients) {
+      if (!client.removed_at.isValid()) ret << client;
+    }
   }
   std::stable_sort(ret.begin(), ret.end(),
                    [](const Client& a, const Client& b) {
@@ -264,51 +251,70 @@ QList<RemotePairing::Client> RemotePairing::Clients() const {
 }
 
 RemotePairing::Offer RemotePairing::PairingOffer() {
-  QMutexLocker l(&mutex_);
-  if (OfferAcceptedLocked()) return offer_;
-  return NewPairingOfferLocked();
+  auto state = state_.Lock();
+  if (OfferAccepted(*state)) return state->offer;
+  return MakeOffer(state.get());
 }
 
 RemotePairing::Offer RemotePairing::NewPairingOffer() {
-  QMutexLocker l(&mutex_);
-  return NewPairingOfferLocked();
+  return MakeOffer(state_.Lock().get());
 }
 
-bool RemotePairing::OfferAcceptedLocked() const {
-  return !offer_.code.isEmpty() &&
-         offer_made_.secsTo(now_()) < kPairingCodeLifetimeSecs;
+bool RemotePairing::OfferAccepted(const State& state) const {
+  return !state.offer.code.isEmpty() &&
+         state.offer_made.secsTo(now_()) < kPairingCodeLifetimeSecs;
 }
 
-RemotePairing::Offer RemotePairing::NewPairingOfferLocked() {
-  offer_.code = remotekeys::NewPairingCode();
-  offer_.link_secret = remotekeys::NewLinkSecret();
-  offer_made_ = now_();
-  return offer_;
+RemotePairing::Offer RemotePairing::MakeOffer(State* state) const {
+  state->offer.code = remotekeys::NewPairingCode();
+  state->offer.link_secret = remotekeys::NewLinkSecret();
+  state->offer_made = now_();
+  return state->offer;
 }
 
-void RemotePairing::DropExpiredLocked() {
+bool RemotePairing::PairingAllowed(const QHostAddress& peer,
+                                   State* state) const {
   const QDateTime now = now_();
-  for (auto it = clients_.begin(); it != clients_.end();) {
+  // Forget failures that no longer count, so the table stays small.
+  for (auto it = state->pairing_failures.begin();
+       it != state->pairing_failures.end();) {
+    QList<QDateTime>* failures = &it.value();
+    while (!failures->isEmpty() &&
+           failures->first().secsTo(now) >= kPairingFailureWindowSecs) {
+      failures->removeFirst();
+    }
+    if (failures->isEmpty()) {
+      it = state->pairing_failures.erase(it);
+    } else {
+      ++it;
+    }
+  }
+  return state->pairing_failures.value(peer).size() < kPairingFailuresAllowed;
+}
+
+void RemotePairing::DropExpired(State* state) const {
+  const QDateTime now = now_();
+  for (auto it = state->clients.begin(); it != state->clients.end();) {
     if (it->removed_at.isValid() &&
         it->removed_at.daysTo(now) >= kRemovedRecordLifetimeDays) {
-      it = clients_.erase(it);
+      it = state->clients.erase(it);
     } else {
       ++it;
     }
   }
 }
 
-bool RemotePairing::SaveLocked() {
-  DropExpiredLocked();
+bool RemotePairing::Save(State* state) const {
+  DropExpired(state);
   QSettings s;
   // Before the keys are written, in case the file is already there.
   RestrictToUser(s);
   s.beginGroup(settings_group_);
   s.remove("");
   s.setValue("version", kSettingsVersion);
-  s.beginWriteArray("clients", clients_.size());
+  s.beginWriteArray("clients", state->clients.size());
   int i = 0;
-  for (const Client& client : clients_) {
+  for (const Client& client : state->clients) {
     s.setArrayIndex(i++);
     s.setValue("device_id", client.device_id);
     s.setValue("secret", SecretTo(client.secret));

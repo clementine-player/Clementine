@@ -22,8 +22,9 @@
 #define CORE_TASKMANAGER_H_
 
 #include <QMap>
-#include <QMutex>
 #include <QObject>
+
+#include "core/synchronized.h"
 
 class TaskManager : public QObject {
   Q_OBJECT
@@ -70,9 +71,11 @@ class TaskManager : public QObject {
   void ResumeLibraryWatchers();
 
  private:
-  QMutex mutex_;
-  QMap<int, Task> tasks_;
-  int next_task_id_;
+  struct State {
+    QMap<int, Task> tasks;
+    int next_task_id = 1;
+  };
+  Synchronized<State> state_;
 
   Q_DISABLE_COPY(TaskManager)
 };
