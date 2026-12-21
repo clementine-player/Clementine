@@ -416,16 +416,13 @@ class Playlist : public QAbstractListModel {
   void SongSaveComplete(bool success, TagReaderReply* reply,
                         const QPersistentModelIndex& index);
   void ItemReloadComplete(const QPersistentModelIndex& index);
-  // Written as the fully expanded type rather than the PlaylistItemList
-  // typedef: QMetaMethod::invoke() (used by NewClosure(), see
-  // core/closure.h) needs this signature's text to match
-  // QMetaType::fromType<>().name()'s canonical (alias-resolved) form of the
-  // argument's actual type, or the invoke silently fails - this wasn't an
-  // issue under Qt5, which didn't validate the name.
-  void ItemsLoaded(PlaylistItemList items);
   void SongInsertVetoListenerDestroyed();
 
  private:
+  // What Restore() reads from the database on a worker thread.
+  struct Restored;
+  void ItemsLoaded(const Restored& restored);
+
   bool is_loading_;
   PlaylistFilter* proxy_;
   Queue* queue_;

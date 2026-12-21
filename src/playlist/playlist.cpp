@@ -1575,6 +1575,11 @@ void Playlist::Save() const {
                               dynamic_playlist_);
 }
 
+struct Playlist::Restored {
+  PlaylistItemList items;
+  PlaylistBackend::Playlist playlist;
+};
+
 void Playlist::Restore() {
   if (!backend_) return;
 
@@ -1583,13 +1588,22 @@ void Playlist::Restore() {
   library_items_by_id_.clear();
 
   cancel_restore_ = false;
-  QFuture<QList<PlaylistItemPtr>> future =
-      QtConcurrent::run(&PlaylistBackend::GetPlaylistItems, backend_, id_);
+  // The playlist's own row is read here too, rather than in ItemsLoaded(),
+  // so the GUI thread doesn't wait for the database.
+  QFuture<Restored> future =
+      QtConcurrent::run([backend = backend_, id = id_]() {
+        Restored ret;
+        ret.items = backend->GetPlaylistItems(id);
+        ret.playlist = backend->GetPlaylist(id);
+        return ret;
+      });
   NewClosure(future, this, &Playlist::ItemsLoaded);
 }
 
-void Playlist::ItemsLoaded(PlaylistItemList items) {
+void Playlist::ItemsLoaded(const Restored& restored) {
   if (cancel_restore_) return;
+
+  PlaylistItemList items = restored.items;
 
   // backend returns empty elements for library items which it couldn't
   // match (because they got deleted); we don't need those
@@ -1606,7 +1620,7 @@ void Playlist::ItemsLoaded(PlaylistItemList items) {
   InsertItems(items, 0);
   is_loading_ = false;
 
-  PlaylistBackend::Playlist p = backend_->GetPlaylist(id_);
+  const PlaylistBackend::Playlist& p = restored.playlist;
 
   // the newly loaded list of items might be shorter than it was before so
   // look out for a bad last_played index
