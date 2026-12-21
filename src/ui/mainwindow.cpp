@@ -60,6 +60,7 @@
 #include "core/taskmanager.h"
 #include "core/timeconstants.h"
 #include "core/utilities.h"
+#include "core/waylandsession.h"
 #include "devices/devicemanager.h"
 #include "devices/devicestatefiltermodel.h"
 #include "devices/deviceview.h"
@@ -1521,6 +1522,14 @@ void MainWindow::closeEvent(QCloseEvent* event) {
     Exit();
 
   QMainWindow::closeEvent(event);
+}
+
+void MainWindow::setVisible(bool visible) {
+  // Before showing makes the window: the name the Wayland compositor keeps
+  // its place under (see WaylandSession). No other window has a role, since
+  // each needs its own.
+  if (visible && !isVisible()) setWindowRole(WaylandSession::MainWindowRole());
+  QMainWindow::setVisible(visible);
 }
 
 void MainWindow::hideEvent(QHideEvent* event) {

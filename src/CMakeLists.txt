@@ -141,6 +141,7 @@ set(SOURCES
   core/thread.cpp
   core/urlhandler.cpp
   core/utilities.cpp
+  core/waylandsession.cpp
 
   covers/albumcoverexporter.cpp
   covers/albumcoverfetcher.cpp

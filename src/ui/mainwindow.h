@@ -97,6 +97,8 @@ class MainWindow : public QMainWindow, public PlatformInterface {
              const CommandlineOptions& options, QWidget* parent = nullptr);
   ~MainWindow();
 
+  void setVisible(bool visible) override;
+
   static const char* kSettingsGroup;
   static const char* kAllFilesFilterSpec;
 

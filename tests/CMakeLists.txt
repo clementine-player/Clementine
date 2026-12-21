@@ -183,6 +183,7 @@ add_test_file(breadcrumbs_test.cpp false)
 add_test_file(crashreporting_test.cpp false)
 add_test_file(zeroconf_test.cpp false)
 add_test_file(sqlite_test.cpp false)
+add_test_file(waylandsession_test.cpp false)
 
 if(APPLE)
   # A GUI test: QApplication runs the main thread's Cocoa run loop, as the
