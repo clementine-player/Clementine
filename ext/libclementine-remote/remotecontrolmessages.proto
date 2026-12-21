@@ -124,10 +124,13 @@ enum MsgType {
   REPORT_PLAYS = 382;
   // Behind SERVER_FEATURE_SYNC_STATE.
   REPORT_SYNC_STATE = 383;
+  // Behind SERVER_FEATURE_SYNC_EDITS.
+  REPORT_SYNC_EDITS_RESULT = 384;
   // Server -> client
   SYNC_SOURCES = 390;
   SYNC_MANIFEST = 391;
   REPORT_PLAYS_RESULT = 392;
+  SYNC_EDITS = 393;
 
   // The library's smart playlists, behind SERVER_FEATURE_SMART_PLAYLISTS.
   // Client -> server
@@ -592,6 +595,10 @@ enum ServerFeature {
   // what it keeps. Only over TLS with a device identity, as
   // SERVER_FEATURE_SYNC.
   SERVER_FEATURE_SYNC_STATE = 8;
+  // The server may send SYNC_EDITS, to a client whose REPORT_SYNC_STATE says
+  // it takes them (CLIENT_SYNC_FEATURE_EDITS). Only over TLS with a device
+  // identity, as SERVER_FEATURE_SYNC.
+  SERVER_FEATURE_SYNC_EDITS = 9;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1171,11 +1178,88 @@ message SyncStorage {
   optional int64 used_bytes = 2;
 }
 
+// What a client can do with what it keeps, beyond reporting it.
+enum ClientSyncFeature {
+  CLIENT_SYNC_FEATURE_UNSPECIFIED = 0;
+  // Takes SYNC_EDITS, and answers with REPORT_SYNC_EDITS_RESULT.
+  CLIENT_SYNC_FEATURE_EDITS = 1;
+}
+
 message RequestReportSyncState {
   // In the client's order, which is the order rules' songs fit in the space.
   repeated SyncRuleState rules = 1;
   repeated SyncItemState items = 2;
   optional SyncStorage storage = 3;
+  repeated ClientSyncFeature features = 4;
+}
+
+// Changes to the client's rules made on the server, such as in its Devices
+// tab. The client stays the owner of its rules: the server queues edits for
+// it, and sends them with SYNC_EDITS once the client's REPORT_SYNC_STATE says
+// it takes them, and again as more are made while it's connected. The client
+// applies them in order, answers with REPORT_SYNC_EDITS_RESULT, reports its
+// state again, and syncs.
+
+enum SyncEditKind {
+  SYNC_EDIT_KIND_UNSPECIFIED = 0;
+  // Keep a new source: rule has its source_id, title, kind and settings.
+  SYNC_EDIT_KIND_ADD_RULE = 1;
+  // Change how rule_id refreshes and how much it keeps: rule has refresh,
+  // refresh_interval_hours, refresh_after_percent, limit_items and
+  // limit_bytes. Its source stays the same.
+  SYNC_EDIT_KIND_CHANGE_RULE = 2;
+  // Stop keeping rule_id, as removing it on the client does.
+  SYNC_EDIT_KIND_REMOVE_RULE = 3;
+}
+
+message SyncEdit {
+  // Made by the server: "edit_" and a UUID. The client answers an edit it
+  // has already applied, such as one sent again after the connection dropped
+  // before its answer arrived, with the same outcome, and doesn't apply it
+  // twice.
+  optional string edit_id = 1;
+  optional SyncEditKind kind = 2;
+  // For changing and removing: the rule, and its revision when the server
+  // last saw it. The client doesn't apply the edit if the rule's revision has
+  // changed since.
+  optional string rule_id = 3;
+  optional int64 base_revision = 4;
+  // For adding and changing. rule_id, revision, last_synced_msec and
+  // item_keys are unset.
+  optional SyncRuleState rule = 5;
+}
+
+// SYNC_EDITS: in the order they were made.
+message ResponseSyncEdits {
+  repeated SyncEdit edits = 1;
+}
+
+enum SyncEditOutcome {
+  SYNC_EDIT_OUTCOME_UNSPECIFIED = 0;
+  SYNC_EDIT_OUTCOME_APPLIED = 1;
+  // Not applied: the rule changed on the client since the server saw it.
+  SYNC_EDIT_OUTCOME_CHANGED_ON_CLIENT = 2;
+  // Not applied: the client no longer has the rule.
+  SYNC_EDIT_OUTCOME_RULE_GONE = 3;
+  // Not applied: the client already keeps the source being added.
+  SYNC_EDIT_OUTCOME_ALREADY_KEPT = 4;
+  // Not applied: the edit doesn't make sense to the client, such as an
+  // unknown kind or a missing field.
+  SYNC_EDIT_OUTCOME_REFUSED = 5;
+}
+
+message SyncEditResult {
+  optional string edit_id = 1;
+  optional SyncEditOutcome outcome = 2;
+  // The rule the edit applied to, or, when adding, the one the client made
+  // or already had.
+  optional string rule_id = 3;
+}
+
+// REPORT_SYNC_EDITS_RESULT: one result for each edit in the SYNC_EDITS it
+// answers.
+message RequestReportSyncEditsResult {
+  repeated SyncEditResult results = 1;
 }
 
 // How a play on the client ended.
@@ -1242,7 +1326,7 @@ message ResponsePaired {
 
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 25];
+  optional int32 version = 1 [default = 26];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 
@@ -1316,4 +1400,6 @@ message Message {
   optional RequestPair request_pair = 84;
   optional ResponsePaired response_paired = 85;
   optional RequestReportSyncState request_report_sync_state = 86;
+  optional ResponseSyncEdits response_sync_edits = 87;
+  optional RequestReportSyncEditsResult request_report_sync_edits_result = 88;
 }

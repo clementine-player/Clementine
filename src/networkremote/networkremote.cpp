@@ -55,6 +55,7 @@
 #include "networkremote/streaming/rendererregistry.h"
 #include "networkremote/sync/mediasync.h"
 #include "networkremote/sync/serverid.h"
+#include "networkremote/sync/synceditqueue.h"
 #include "networkremote/sync/syncsourceid.h"
 #include "networkremote/sync/syncstatestore.h"
 #include "networkremote/zeroconf.h"
@@ -762,6 +763,9 @@ void NetworkRemote::SetupServer() {
           bridge, &RemoteBridge::QueryClementineInfo);
   connect(incoming_data_parser_.get(), &IncomingDataParser::SyncStateReported,
           this, &NetworkRemote::SaveSyncState);
+  connect(incoming_data_parser_.get(),
+          &IncomingDataParser::SyncEditsResultReported, this,
+          &NetworkRemote::TakeSyncEditsResult);
   connect(bridge, &RemoteBridge::ClementineInfoStateReady,
           outgoing_data_creator_.get(),
           &OutgoingDataCreator::SendClementineInfo);
@@ -997,17 +1001,21 @@ void NetworkRemote::StartServer() {
         new RemotePairing(kPairingSettingsGroup, NetworkRemoteServerId()));
     pairing->Load();
     std::unique_ptr<SyncStateStore> sync_states;
+    std::unique_ptr<SyncEditQueue> sync_edits;
     if (MediaSyncEnabled()) {
       sync_states.reset(new SyncStateStore(SyncStateStore::DefaultDir()));
+      sync_edits.reset(new SyncEditQueue(SyncStateStore::DefaultDir()));
       // Such as after the settings were reset, which unpaired everyone.
       QStringList paired;
       for (const RemotePairing::Client& client : pairing->Clients()) {
         paired << client.device_id;
       }
       sync_states->RemoveAllExcept(paired);
+      sync_edits->RemoveAllExcept(paired);
     }
     pairing_ = std::move(pairing);
     sync_states_ = std::move(sync_states);
+    sync_edits_ = std::move(sync_edits);
     SendPairedRemotes();
   }
   outgoing_data_creator_->SetEncryptionEnabled(encryption_);
@@ -1262,6 +1270,7 @@ void NetworkRemote::OnClientDisconnected(int client_id) {
   if (clients_.isEmpty() && bridge_) {
     PostTo(bridge_.data(), &RemoteBridge::SetHasClients, false);
   }
+  sync_edits_sent_.remove(client_id);
   emit ClientDisconnected(client_id);
   UpdateConnectedRemotes();
 }
@@ -1276,13 +1285,74 @@ void NetworkRemote::UpdateConnectedRemotes() {
   SendPairedRemotes();
 }
 
-void NetworkRemote::SaveSyncState(const QString& device_id,
+void NetworkRemote::SaveSyncState(int client_id, const QString& device_id,
                                   const QByteArray& state) {
   Q_ASSERT(QThread::currentThread() == thread());
   if (!sync_states_) return;
   cpb::remote::RequestReportSyncState report;
   if (!report.ParseFromArray(state.constData(), state.size())) return;
   if (sync_states_->Put(device_id, report)) SendPairedRemotes();
+
+  for (const int feature : report.features()) {
+    if (feature == cpb::remote::CLIENT_SYNC_FEATURE_EDITS) {
+      // Keeps what it's been sent if it already said so.
+      sync_edits_sent_[client_id];
+      SendSyncEdits(device_id);
+      break;
+    }
+  }
+}
+
+void NetworkRemote::TakeSyncEditsResult(int client_id, const QString& device_id,
+                                        const QByteArray& results) {
+  Q_ASSERT(QThread::currentThread() == thread());
+  Q_UNUSED(client_id);
+  if (!sync_edits_) return;
+  cpb::remote::RequestReportSyncEditsResult report;
+  if (!report.ParseFromArray(results.constData(), results.size())) return;
+  if (sync_edits_->TakeResults(device_id, report)) SendPairedRemotes();
+}
+
+void NetworkRemote::SendSyncEdits(const QString& device_id) {
+  Q_ASSERT(QThread::currentThread() == thread());
+  if (!sync_edits_) return;
+  const QList<cpb::remote::SyncEdit> pending = sync_edits_->Pending(device_id);
+  if (pending.isEmpty()) return;
+  for (RemoteClient* client : clients_) {
+    if (client->device_id() != device_id || client->is_closing()) continue;
+    auto sent = sync_edits_sent_.find(client->id());
+    if (sent == sync_edits_sent_.end()) continue;
+
+    cpb::remote::Message msg;
+    msg.set_type(cpb::remote::SYNC_EDITS);
+    cpb::remote::ResponseSyncEdits* edits = msg.mutable_response_sync_edits();
+    for (const cpb::remote::SyncEdit& edit : pending) {
+      const QString edit_id = QString::fromStdString(edit.edit_id());
+      if (sent->contains(edit_id)) continue;
+      *edits->add_edits() = edit;
+      sent->insert(edit_id);
+    }
+    if (edits->edits_size() > 0) client->SendData(&msg);
+  }
+}
+
+void NetworkRemote::QueueSyncEdit(const QString& device_id,
+                                  const cpb::remote::SyncEdit& edit) {
+  PostTo(this, [this, device_id, edit]() {
+    if (!sync_edits_ || !pairing_) return;
+    if (sync_edits_->Add(device_id, edit).isEmpty()) return;
+    SendPairedRemotes();
+    SendSyncEdits(device_id);
+  });
+}
+
+void NetworkRemote::CancelSyncEdit(const QString& device_id,
+                                   const QString& edit_id) {
+  PostTo(this, [this, device_id, edit_id]() {
+    if (sync_edits_ && sync_edits_->Cancel(device_id, edit_id)) {
+      SendPairedRemotes();
+    }
+  });
 }
 
 void NetworkRemote::SendPairedRemotes() {
@@ -1306,6 +1376,9 @@ PairedRemoteList NetworkRemote::PairedRemotes() const {
       remote.used_bytes = summary.used_bytes;
       remote.free_bytes = summary.free_bytes;
       remote.reported_at = summary.reported_at;
+    }
+    if (sync_edits_) {
+      remote.waiting_edits = sync_edits_->Pending(client.device_id).size();
     }
     ret << remote;
   }
@@ -1575,6 +1648,7 @@ void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
   // The rest on this object's thread, where the clients and sync states are.
   PostTo(this, [this, device_id]() {
     if (sync_states_) sync_states_->Remove(device_id);
+    if (sync_edits_) sync_edits_->Remove(device_id);
     SendPairedRemotes();
     for (RemoteClient* client : clients_) {
       if (client->device_id() == device_id) {

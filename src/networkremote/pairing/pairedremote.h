@@ -40,12 +40,15 @@ struct PairedRemote {
   qint64 used_bytes = 0;
   qint64 free_bytes = -1;
   QDateTime reported_at;
+  // Changes to its rules made here that it hasn't taken yet.
+  int waiting_edits = 0;
 
   bool operator==(const PairedRemote& other) const {
     return device_id == other.device_id && name == other.name &&
            platform == other.platform && connected == other.connected &&
            songs == other.songs && used_bytes == other.used_bytes &&
-           free_bytes == other.free_bytes && reported_at == other.reported_at;
+           free_bytes == other.free_bytes && reported_at == other.reported_at &&
+           waiting_edits == other.waiting_edits;
   }
   bool operator!=(const PairedRemote& other) const { return !(*this == other); }
 };

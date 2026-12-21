@@ -2,6 +2,7 @@ include_directories(${PROTOBUF_INCLUDE_DIRS})
 
 set(MESSAGES
   remotecontrolmessages.proto
+  synceditqueue.proto
 )
 
 add_library(libclementine-remote STATIC

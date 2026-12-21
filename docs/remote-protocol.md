@@ -350,10 +350,11 @@ device identity. The paths and tokens are unchanged (see
 Keeping music on the phone ([`SERVER_FEATURE_SYNC`](../ext/libclementine-remote/remotecontrolmessages.proto))
 only works over TLS with a device identity, so every sync request, and every
 change it makes in either direction, is authenticated. Clementine lists
-`SERVER_FEATURE_SYNC`, `SERVER_FEATURE_PLAY_REPORTS` and
-`SERVER_FEATURE_SYNC_STATE` only in the `INFO` it sends over a device
-identity. In the clear, `REQUEST_SYNC_SOURCES`, `REQUEST_SYNC_MANIFEST`,
-`REPORT_PLAYS` and `REPORT_SYNC_STATE` get `DISCONNECT` with
+`SERVER_FEATURE_SYNC`, `SERVER_FEATURE_PLAY_REPORTS`,
+`SERVER_FEATURE_SYNC_STATE` and `SERVER_FEATURE_SYNC_EDITS` only in the
+`INFO` it sends over a device identity, and sends `SYNC_EDITS` only there. In
+the clear, `REQUEST_SYNC_SOURCES`, `REQUEST_SYNC_MANIFEST`, `REPORT_PLAYS`,
+`REPORT_SYNC_STATE` and `REPORT_SYNC_EDITS_RESULT` get `DISCONNECT` with
 `Not_Authenticated`, and sync downloads (`/d/`) get 403. A phone that hasn't
 paired asks the user to pair before it keeps any music.
 
@@ -374,6 +375,34 @@ it keeps them. Songs whose item key Clementine can't look up in its library carr
 their metadata. The phone stays the owner of its rules: Clementine only
 shows the copy.
 
+### Changes from Clementine
+
+With `SERVER_FEATURE_SYNC_EDITS`, Clementine can change what a phone keeps:
+keep a new source, change how a rule refreshes and how much it keeps, or stop
+keeping a rule. The phone stays the owner of its rules, and Clementine can't
+reach it, so Clementine queues the changes for each phone and sends them when
+the phone is there to take them.
+
+A phone that takes changes says so in each `REPORT_SYNC_STATE`
+(`CLIENT_SYNC_FEATURE_EDITS`). Then Clementine sends what's queued for it in
+`SYNC_EDITS`, in the order the changes were made, and sends again as more are
+made while the phone is connected, each edit once per connection. An older
+phone never says so, and its queue waits.
+
+Each edit has an id Clementine made for it (`edit_` and a UUID). Changing or
+removing a rule names the rule and the revision Clementine last saw of it,
+from the phone's last report. If the phone's rule has a different revision,
+it was changed on the phone since, and the phone leaves it as it is. The
+phone applies the edits in order, then answers with
+`REPORT_SYNC_EDITS_RESULT`, an outcome for each edit, reports its state
+again, and syncs. An edit it has applied before, such as one sent again after
+the connection dropped before the answer arrived, gets the same outcome again
+and isn't applied twice.
+
+Clementine takes an edit off the queue once the phone has answered it,
+whatever the outcome, and shows the ones that weren't applied. An edit the
+phone hasn't answered is sent again when it next connects.
+
 ### What Clementine keeps
 
 Clementine keeps its paired clients (device id, device secret, name,
@@ -386,9 +415,10 @@ user's own already. They are as sensitive as a private key: whoever copies
 them can pretend to be Clementine to every paired phone.
 
 The last report each paired phone sent of what it keeps is a file of its own,
-by device id, in Clementine's config folder (`remote-sync-state`). Forgetting
-a phone deletes its file, and so does starting with the phone no longer
-paired, such as after the settings were reset.
+by device id, in Clementine's config folder (`remote-sync-state`), and so are
+the changes queued for it. Forgetting a phone deletes its files, and so does
+starting with the phone no longer paired, such as after the settings were
+reset.
 
 ### Only allow paired devices
 

@@ -1192,7 +1192,8 @@ TEST_F(RemoteClientPairingTest, PairingInTheClearIsRefused) {
 TEST_F(RemoteClientPairingTest, MediaSyncInTheClearIsRefused) {
   for (const cpb::remote::MsgType type :
        {cpb::remote::REQUEST_SYNC_SOURCES, cpb::remote::REQUEST_SYNC_MANIFEST,
-        cpb::remote::REPORT_PLAYS, cpb::remote::REPORT_SYNC_STATE}) {
+        cpb::remote::REPORT_PLAYS, cpb::remote::REPORT_SYNC_STATE,
+        cpb::remote::REPORT_SYNC_EDITS_RESULT}) {
     SCOPED_TRACE(type);
     Accept(Identity());
     cpb::remote::Message msg;
