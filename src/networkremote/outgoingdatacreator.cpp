@@ -193,6 +193,7 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
   // Kept by device id, so only for paired remotes.
   if (sync_enabled_ && client && !client->device_id().isEmpty()) {
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_STATE);
+    info->add_features(cpb::remote::SERVER_FEATURE_SYNC_EDITS);
   }
   if (encryption_enabled_) {
     info->add_features(cpb::remote::SERVER_FEATURE_TLS_PSK);

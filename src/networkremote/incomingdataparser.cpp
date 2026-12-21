@@ -260,8 +260,17 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
       if (NetworkRemote::MediaSyncEnabled() && !client->device_id().isEmpty()) {
         const std::string data =
             msg.request_report_sync_state().SerializeAsString();
-        emit SyncStateReported(client->device_id(),
+        emit SyncStateReported(client->id(), client->device_id(),
                                QByteArray(data.data(), data.size()));
+      }
+      break;
+
+    case cpb::remote::REPORT_SYNC_EDITS_RESULT:
+      if (NetworkRemote::MediaSyncEnabled() && !client->device_id().isEmpty()) {
+        const std::string data =
+            msg.request_report_sync_edits_result().SerializeAsString();
+        emit SyncEditsResultReported(client->id(), client->device_id(),
+                                     QByteArray(data.data(), data.size()));
       }
       break;
 

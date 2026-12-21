@@ -89,7 +89,12 @@ class IncomingDataParser : public QObject {
                    const QByteArray& data);
   // A paired remote reported what it keeps, as a serialized
   // RequestReportSyncState. Only with --media-sync.
-  void SyncStateReported(const QString& device_id, const QByteArray& state);
+  void SyncStateReported(int client_id, const QString& device_id,
+                         const QByteArray& state);
+  // A paired remote answered changes to its rules, as a serialized
+  // RequestReportSyncEditsResult. Only with --media-sync.
+  void SyncEditsResultReported(int client_id, const QString& device_id,
+                               const QByteArray& results);
 
  private:
   Application* app_;

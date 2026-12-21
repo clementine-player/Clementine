@@ -297,6 +297,7 @@ set(SOURCES
   networkremote/sync/syncresolver.cpp
   networkremote/sync/syncsong.cpp
   networkremote/sync/syncsourceid.cpp
+  networkremote/sync/synceditqueue.cpp
   networkremote/sync/syncstatestore.cpp
   networkremote/zeroconf.cpp
 
