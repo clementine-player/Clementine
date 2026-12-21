@@ -17,21 +17,28 @@
 #include <cxxabi.h>
 
 #include <QtGlobal>
+
 #include "conf_backtrace.h"
+
+#ifdef Backtrace_FOUND
+#include <dlfcn.h>
+#endif
 
 #include <glib.h>
 
 #include <QBuffer>
 #include <QCoreApplication>
 #include <QDateTime>
+#include <QFile>
+#include <QFileInfo>
 #include <QLoggingCategory>
-#include <QRegularExpression>
 #include <QStringList>
 #include <QTextStream>
 #include <QtMessageHandler>
 #include <iostream>
 #include <memory>
 
+#include "arraysize.h"
 #include "logging.h"
 
 namespace logging {
@@ -344,62 +351,53 @@ static T CreateLogger(Level level, const QString& class_name, int line,
   return ret.space();
 }
 
-QString CXXDemangle(const QString& mangled_function) {
+QString CXXDemangle(const char* mangled_function) {
   int status;
-  char* demangled_function = abi::__cxa_demangle(
-      mangled_function.toLatin1().constData(), nullptr, nullptr, &status);
+  char* demangled_function =
+      abi::__cxa_demangle(mangled_function, nullptr, nullptr, &status);
   if (status == 0) {
     QString ret = QString::fromLatin1(demangled_function);
     free(demangled_function);
     return ret;
   }
-  return mangled_function;  // Probably not a C++ function.
-}
-
-QString DarwinDemangle(const QString& symbol) {
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 14, 0))
-  QStringList split = symbol.split(' ', Qt::SkipEmptyParts);
-#else
-  // This split method is deprecated in Qt 5.14
-  QStringList split = symbol.split(' ', Qt::SkipEmptyParts);
-#endif
-  QString mangled_function = split[3];
-  return CXXDemangle(mangled_function);
-}
-
-QString LinuxDemangle(const QString& symbol) {
-  static const QRegularExpression regex("\\(([^+]+)");
-  QRegularExpressionMatch match = regex.match(symbol);
-  if (!match.hasMatch()) {
-    return symbol;
-  }
-  QString mangled_function = match.captured(1);
-  return CXXDemangle(mangled_function);
-}
-
-QString DemangleSymbol(const QString& symbol) {
-#ifdef Q_OS_DARWIN
-  return DarwinDemangle(symbol);
-#elif defined(Q_OS_LINUX)
-  return LinuxDemangle(symbol);
-#else
-  return symbol;
-#endif
+  return QString::fromLatin1(mangled_function);  // Probably not C++.
 }
 
 void DumpStackTrace() {
 #ifdef Backtrace_FOUND
   void* callstack[128];
-  int callstack_size =
-      backtrace(reinterpret_cast<void**>(&callstack), sizeof(callstack));
-  char** symbols =
-      backtrace_symbols(reinterpret_cast<void**>(&callstack), callstack_size);
+  const int callstack_size = backtrace(callstack, arraysize(callstack));
   // Start from 1 to skip ourself.
   for (int i = 1; i < callstack_size; ++i) {
-    std::cerr << DemangleSymbol(QString::fromLatin1(symbols[i])).toStdString()
-              << std::endl;
+    // Each frame is printed with the file it's in and its offset there, such
+    // as "clementine+0x90ec4d", even when the function's name is known.
+    // Clementine's own functions often aren't: on Linux the executable
+    // doesn't export its symbols, and dladdr() only sees exported ones.  The
+    // offset is what addr2line takes to find the function and line from the
+    // debug symbols:
+    //
+    //   addr2line -Cfipe path/to/clementine 0x90ec4d
+    //
+    // Frames are return addresses, so the offset is one byte back, inside
+    // the call instruction, to give the line of the call rather than the
+    // line after it.
+    const uintptr_t address = reinterpret_cast<uintptr_t>(callstack[i]) - 1;
+    QString line = QString("#%1  ").arg(i - 1, -2);
+
+    Dl_info info;
+    if (dladdr(callstack[i], &info) && info.dli_fname) {
+      if (info.dli_sname) {
+        line += CXXDemangle(info.dli_sname) + "  ";
+      }
+      const uintptr_t base = reinterpret_cast<uintptr_t>(info.dli_fbase);
+      line += QString("(%1+0x%2)")
+                  .arg(QFileInfo(QFile::decodeName(info.dli_fname)).fileName())
+                  .arg(address - base, 0, 16);
+    } else {
+      line += QString("0x%1").arg(address, 0, 16);
+    }
+    std::cerr << line.toStdString() << std::endl;
   }
-  free(symbols);
 #else
   qLog(Debug) << "FIXME: Implement printing stack traces on this platform";
 #endif
