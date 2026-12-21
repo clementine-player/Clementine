@@ -166,6 +166,7 @@ set(SOURCES
   devices/devicestatefiltermodel.cpp
   devices/deviceview.cpp
   devices/deviceviewcontainer.cpp
+  devices/syncedmusicdialog.cpp
   devices/filesystemdevice.cpp
   devices/remotedevicelister.cpp
   devices/deviceinfo.cpp
@@ -563,6 +564,7 @@ set(HEADERS
   devices/devicestatefiltermodel.h
   devices/deviceview.h
   devices/deviceviewcontainer.h
+  devices/syncedmusicdialog.h
   devices/filesystemdevice.h
   devices/remotedevicelister.h
   devices/deviceinfo.h

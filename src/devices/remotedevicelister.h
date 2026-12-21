@@ -76,6 +76,8 @@ class RemoteDeviceLister : public DeviceLister {
 
  private:
   bool Find(const QString& id, PairedRemote* remote);
+  // Whether |remote| is connected, and how many songs it keeps.
+  static QString ConnectionStatus(const PairedRemote& remote);
 
   const std::function<void()> request_function_;
   const std::function<void(const QString&)> forget_function_;

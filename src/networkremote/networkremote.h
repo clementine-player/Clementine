@@ -20,6 +20,7 @@
 #include "networkremote/pairing/pairedremote.h"
 #include "networkremote/pairing/remotekeys.h"
 #include "networkremote/protocolsniffer.h"
+#include "networkremote/sync/remotesyncedmusic.h"
 #include "playlist/playlistsequence.h"
 #include "remotecontrolmessages.pb.h"
 
@@ -215,6 +216,9 @@ class NetworkRemote : public QObject {
                      const cpb::remote::SyncEdit& edit);
   // Takes a change that hasn't been sent yet off the queue. Any thread.
   void CancelSyncEdit(const QString& device_id, const QString& edit_id);
+  // Forgets the changes a paired remote didn't apply, once they've been
+  // shown. Any thread.
+  void ClearNotAppliedSyncEdits(const QString& device_id);
 
   // The paired remotes and the pairing code, while encryption is enabled and
   // the server has started; otherwise null.
@@ -237,6 +241,10 @@ class NetworkRemote : public QObject {
   // enabled. Emitted when a remote pairs or is forgotten, connects or
   // disconnects, or reports what it keeps, and for SendPairedRemotes().
   void PairedRemotesChanged(const PairedRemoteList& remotes);
+  // What a paired remote keeps and the changes to it, with --media-sync:
+  // emitted when it reports what it keeps, when a change is queued, taken
+  // back or answered, and for SendSyncedMusic().
+  void SyncedMusicChanged(const RemoteSyncedMusic& kept);
 
  public slots:
   void SetupServer();
@@ -249,6 +257,9 @@ class NetworkRemote : public QObject {
   // Emits PairedRemotesChanged() with the paired remotes as they are now, such
   // as when the Devices tab starts.
   void SendPairedRemotes();
+  // Emits SyncedMusicChanged() for |device_id| as it is now, such as when the
+  // Synced music dialog opens.
+  void SendSyncedMusic(const QString& device_id);
 
  private slots:
   // Serialized messages from the RendererRegistry on the main thread.

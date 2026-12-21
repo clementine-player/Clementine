@@ -38,6 +38,7 @@
 #include "library/librarymodel.h"
 #include "library/libraryview.h"
 #include "remotedevicelister.h"
+#include "syncedmusicdialog.h"
 #include "ui/iconloader.h"
 #include "ui/organisedialog.h"
 #include "ui/organiseerrordialog.h"
@@ -228,6 +229,12 @@ void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
     library_menu_ = new QMenu(this);
 
     // Device menu
+    // TRANSLATORS: In the menu for a paired phone in the Devices tab: shows
+    // the music it keeps to play offline.
+    synced_music_action_ = device_menu_->addAction(
+        IconLoader::Load("view-media-playlist", IconLoader::Base),
+        tr("Synced music..."), this, SLOT(SyncedMusic()));
+    synced_music_separator_ = device_menu_->addSeparator();
     eject_action_ = device_menu_->addAction(
         IconLoader::Load("media-eject", IconLoader::Base),
         tr("Safely remove device"), this, SLOT(Unmount()));
@@ -276,6 +283,8 @@ void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
     eject_action_->setEnabled(is_plugged_in);
     eject_action_->setVisible(!is_remote);
     properties_action_->setVisible(!is_remote);
+    synced_music_action_->setVisible(is_remote);
+    synced_music_separator_->setVisible(is_remote);
 
     device_menu_->popup(e->globalPos());
   } else if (library_index.isValid()) {
@@ -398,6 +407,26 @@ void DeviceView::ForgetRemote(RemoteDeviceLister* remotes,
   remotes->Forget(unique_id);
 }
 
+void DeviceView::SyncedMusic() {
+  const QModelIndex device_idx = MapToDevice(menu_index_);
+  if (!qobject_cast<RemoteDeviceLister*>(
+          app_->device_manager()->GetLister(device_idx))) {
+    return;
+  }
+  const QString device_id = RemoteDeviceLister::DeviceId(
+      app_->device_manager()
+          ->data(device_idx, DeviceManager::Role_UniqueId)
+          .toString());
+  const QString name = app_->device_manager()
+                           ->data(device_idx, DeviceManager::Role_FriendlyName)
+                           .toString();
+  if (device_id.isEmpty()) return;
+  // Deletes itself when it's closed.
+  SyncedMusicDialog* dialog =
+      new SyncedMusicDialog(app_->network_remote(), device_id, name, this);
+  dialog->show();
+}
+
 void DeviceView::Properties() {
   properties_dialog_->ShowDevice(MapToDevice(menu_index_));
 }
@@ -408,8 +437,11 @@ void DeviceView::mouseDoubleClickEvent(QMouseEvent* event) {
   QModelIndex merged_index = indexAt(event->pos());
   QModelIndex device_index = MapToDevice(merged_index);
   if (device_index.isValid()) {
-    if (!app_->device_manager()->GetConnectedDevice(device_index)) {
-      menu_index_ = merged_index;
+    menu_index_ = merged_index;
+    if (qobject_cast<RemoteDeviceLister*>(
+            app_->device_manager()->GetLister(device_index))) {
+      SyncedMusic();
+    } else if (!app_->device_manager()->GetConnectedDevice(device_index)) {
       Connect();
     }
   }
