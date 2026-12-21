@@ -49,6 +49,7 @@ class NetworkRemoteSettingsPage : public SettingsPage {
   void AddNetwork();
   void RemoveNetwork();
   void NewPairingCode();
+  void CopyPairingCode();
   void ForgetPhone();
 
  private:
@@ -80,6 +81,8 @@ class NetworkRemoteSettingsPage : public SettingsPage {
   QTimer* pairing_timer_;
   // What UpdatePairing last showed, so it only redraws on a change.
   QString shown_link_;
+  // The pairing code shown, as words separated by spaces.
+  QString shown_code_;
   QStringList shown_phones_;
 };
 
