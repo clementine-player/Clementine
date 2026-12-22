@@ -36,6 +36,20 @@ const QSize FancyTabWidget::IconSize_SmallSidebar = QSize(22, 22);
 
 const QSize FancyTabWidget::TabSize_LargeSidebar = QSize(70, 47);
 
+namespace {
+
+// Marks the pages addSpacer adds, so SetMode can find them.
+const char kSpacerProperty[] = "fancytabwidget_spacer";
+
+// The sidebars paint their own tabs, where a spacer is a gap between groups.
+// The other modes leave it to QTabBar, which would draw it as an empty tab.
+bool ModeShowsSpacers(FancyTabWidget::Mode mode) {
+  return mode == FancyTabWidget::Mode_LargeSidebar ||
+         mode == FancyTabWidget::Mode_SmallSidebar;
+}
+
+}  // namespace
+
 class FancyTabBar : public QTabBar {
  private:
   int mouseHoverTabIndex = -1;
@@ -254,6 +268,8 @@ void FancyTabWidget::addSpacer() {
   QWidget* spacer = new QWidget();
   const int index = addTab(spacer, QIcon(), QString());
   setTabEnabled(index, false);
+  widget(index)->setProperty(kSpacerProperty, true);
+  setTabVisible(index, ModeShowsSpacers(mode_));
 }
 
 void FancyTabWidget::setBackgroundPixmap(const QPixmap& pixmap) {
@@ -427,6 +443,12 @@ void FancyTabWidget::SetMode(FancyTabWidget::Mode mode) {
     setTabPosition(QTabWidget::North);
   } else {
     setTabPosition(QTabWidget::West);
+  }
+
+  for (int i = 0; i < count(); ++i) {
+    if (widget(i)->property(kSpacerProperty).toBool()) {
+      setTabVisible(i, ModeShowsSpacers(mode));
+    }
   }
 
   tabBar()->updateGeometry();

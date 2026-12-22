@@ -69,4 +69,34 @@ TEST_F(FancyTabWidgetTest, SetCurrentWidgetIgnoresOtherWidgets) {
   EXPECT_EQ(1, tabs_.currentIndex());
 }
 
+// Only the sidebars draw spacers as gaps. The other modes leave the tabs to
+// QTabBar, which would draw a spacer as an empty tab.
+TEST_F(FancyTabWidgetTest, SpacersShowOnlyInTheSidebars) {
+  tabs_.addSpacer();
+  const int spacer = tabs_.count() - 1;
+
+  for (FancyTabWidget::Mode mode :
+       {FancyTabWidget::Mode_LargeSidebar, FancyTabWidget::Mode_SmallSidebar}) {
+    tabs_.SetMode(mode);
+    EXPECT_TRUE(tabs_.isTabVisible(spacer)) << mode;
+  }
+  for (FancyTabWidget::Mode mode :
+       {FancyTabWidget::Mode_Tabs, FancyTabWidget::Mode_IconOnlyTabs,
+        FancyTabWidget::Mode_PlainSidebar}) {
+    tabs_.SetMode(mode);
+    EXPECT_FALSE(tabs_.isTabVisible(spacer)) << mode;
+    EXPECT_TRUE(tabs_.isTabVisible(0)) << mode;
+  }
+}
+
+// A spacer added in a mode without them stays hidden until a sidebar mode.
+TEST_F(FancyTabWidgetTest, SpacerAddedInTabsModeIsHidden) {
+  tabs_.SetMode(FancyTabWidget::Mode_Tabs);
+  tabs_.addSpacer();
+  EXPECT_FALSE(tabs_.isTabVisible(tabs_.count() - 1));
+
+  tabs_.SetMode(FancyTabWidget::Mode_LargeSidebar);
+  EXPECT_TRUE(tabs_.isTabVisible(tabs_.count() - 1));
+}
+
 }  // namespace
