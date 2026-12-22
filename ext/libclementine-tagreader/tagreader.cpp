@@ -411,6 +411,17 @@ void TagReader::ReadFile(const QString& filename,
         disc = TStringToQString(TagLib::String::number(item.toIntPair().first));
       }
 
+      // tmpo is an integer atom, unlike the text atoms around it.
+      item = mp4_tag->item("tmpo");
+      if (item.isValid() && item.toInt() > 0) {
+        song->set_bpm(item.toInt());
+      }
+
+      item = mp4_tag->item("cpil");
+      if (item.isValid()) {
+        compilation = item.toBool() ? "1" : "0";
+      }
+
       item = mp4_tag->item(kMP4_FMPS_Rating_ID);
       if (item.isValid()) {
         float rating =
@@ -890,10 +901,13 @@ bool TagReader::SaveFile(const QString& filename,
     TagLib::MP4::Tag* tag = file->tag();
     tag->setItem("disk",
                  TagLib::MP4::Item(song.disc() <= 0 - 1 ? 0 : song.disc(), 0));
-    tag->setItem("tmpo",
-                 TagLib::StringList(song.bpm() <= 0 - 1
-                                        ? "0"
-                                        : TagLib::String::number(song.bpm())));
+    // tmpo and cpil are an integer and a boolean atom. TagLib writes them
+    // from the item's number, so a text item would be saved as 0 or false.
+    if (song.bpm() > 0) {
+      tag->setItem("tmpo", TagLib::MP4::Item(qRound(song.bpm())));
+    } else {
+      tag->removeItem("tmpo");
+    }
     tag->setItem("\251wrt",
                  TagLib::StringList(StdStringToTaglibString(song.composer())));
     tag->setItem("\251grp",
@@ -902,7 +916,7 @@ bool TagReader::SaveFile(const QString& filename,
                  TagLib::StringList(StdStringToTaglibString(song.lyrics())));
     tag->setItem("aART", TagLib::StringList(
                              StdStringToTaglibString(song.albumartist())));
-    tag->setItem("cpil", TagLib::StringList(song.compilation() ? "1" : "0"));
+    tag->setItem("cpil", TagLib::MP4::Item(song.compilation()));
   } else if (TagLib::APE::File* file =
                  dynamic_cast<TagLib::APE::File*>(fileref->file())) {
     saveApeTag(file->APETag(true));
