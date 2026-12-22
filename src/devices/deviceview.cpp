@@ -28,6 +28,7 @@
 
 #include "connecteddevice.h"
 #include "core/application.h"
+#include "core/closure.h"
 #include "core/deletefiles.h"
 #include "core/mergedproxymodel.h"
 #include "core/mimedata.h"
@@ -37,7 +38,9 @@
 #include "library/librarydirectorymodel.h"
 #include "library/librarymodel.h"
 #include "library/libraryview.h"
+#include "networkremote/networkremote.h"
 #include "remotedevicelister.h"
+#include "remotesongsmodel.h"
 #include "syncedmusicdialog.h"
 #include "ui/iconloader.h"
 #include "ui/organisedialog.h"
@@ -176,6 +179,10 @@ void DeviceView::SetApplication(Application* app) {
   connect(app_->device_manager(), SIGNAL(DeviceDisconnected(QModelIndex)),
           SLOT(DeviceDisconnected(QModelIndex)));
 
+  // Before the models below hear of it, so that a remote's songs go first.
+  connect(app_->device_manager(), &QAbstractItemModel::rowsAboutToBeRemoved,
+          this, &DeviceView::DevicesAboutToBeRemoved);
+
   sort_model_ = new QSortFilterProxyModel(this);
   sort_model_->setSourceModel(app_->device_manager());
   sort_model_->setDynamicSortFilter(true);
@@ -191,6 +198,17 @@ void DeviceView::SetApplication(Application* app) {
 
   setModel(merged_model_);
   properties_dialog_->SetDeviceManager(app_->device_manager());
+
+  if (NetworkRemote::MediaSyncEnabled()) {
+    // Queued: the remote has its own thread, and sends what it has by value.
+    connect(app_->network_remote(), &NetworkRemote::SyncedMusicChanged, this,
+            &DeviceView::SyncedMusicChanged);
+    // After the models above, which need the device's row first.
+    connect(app_->device_manager(), &QAbstractItemModel::rowsInserted, this,
+            &DeviceView::DevicesAdded);
+    DevicesAdded(QModelIndex(), 0,
+                 app_->device_manager()->rowCount(QModelIndex()) - 1);
+  }
 
   organise_dialog_.reset(new OrganiseDialog(app_->task_manager()));
   organise_dialog_->SetDestinationModel(app_->directory_model());
@@ -263,6 +281,10 @@ void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
     delete_action_ = library_menu_->addAction(
         IconLoader::Load("edit-delete", IconLoader::Base),
         tr("Delete from device..."), this, SLOT(Delete()));
+    // TRANSLATORS: In the menu for songs a paired phone keeps, in the Devices
+    // tab: a submenu of the albums, artists and playlists it keeps them for.
+    synced_by_menu_ = library_menu_->addMenu(
+        IconLoader::Load("phone", IconLoader::Base), tr("Synced by"));
   }
 
   menu_index_ = currentIndex();
@@ -289,6 +311,17 @@ void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
     device_menu_->popup(e->globalPos());
   } else if (library_index.isValid()) {
     const QModelIndex parent_device_index = FindParentDevice(menu_index_);
+    const RemoteSongsModel* remote_songs =
+        qobject_cast<const RemoteSongsModel*>(library_index.model());
+    // Its songs come and go by its sync rules, and are already in the library.
+    organise_action_->setVisible(!remote_songs);
+    delete_action_->setVisible(!remote_songs);
+    synced_by_menu_->menuAction()->setVisible(false);
+    if (remote_songs) {
+      // Nothing can be done with the songs Clementine can't name.
+      if (remote_songs->Songs({library_index}).isEmpty()) return;
+      FillSyncedByMenu(remote_songs, parent_device_index);
+    }
 
     bool is_filesystem_device = false;
     if (parent_device_index.isValid()) {
@@ -407,23 +440,104 @@ void DeviceView::ForgetRemote(RemoteDeviceLister* remotes,
   remotes->Forget(unique_id);
 }
 
-void DeviceView::SyncedMusic() {
-  const QModelIndex device_idx = MapToDevice(menu_index_);
+QString DeviceView::RemoteDeviceId(const QModelIndex& device_idx) const {
   if (!qobject_cast<RemoteDeviceLister*>(
           app_->device_manager()->GetLister(device_idx))) {
-    return;
+    return QString();
   }
-  const QString device_id = RemoteDeviceLister::DeviceId(
+  return RemoteDeviceLister::DeviceId(
       app_->device_manager()
           ->data(device_idx, DeviceManager::Role_UniqueId)
           .toString());
+}
+
+void DeviceView::DevicesAdded(const QModelIndex& parent, int first, int last) {
+  if (parent.isValid()) return;
+  for (int row = first; row <= last; ++row) {
+    const QModelIndex device_idx = app_->device_manager()->index(row, 0);
+    const QString device_id = RemoteDeviceId(device_idx);
+    if (device_id.isEmpty() || remote_songs_.contains(device_id)) continue;
+
+    RemoteSongsModel* songs =
+        new RemoteSongsModel(app_->library_backend(), app_, this);
+    QSortFilterProxyModel* sorted = new QSortFilterProxyModel(songs);
+    sorted->setSourceModel(songs);
+    sorted->setSortRole(LibraryModel::Role_SortText);
+    sorted->setDynamicSortFilter(true);
+    sorted->sort(0);
+    const QModelIndex sort_idx = sort_model_->mapFromSource(device_idx);
+    merged_model_->AddSubModel(sort_idx, sorted);
+
+    remote_songs_.insert(device_id, {songs, sort_idx});
+    PostTo(app_->network_remote(), &NetworkRemote::SendSyncedMusic, device_id);
+  }
+}
+
+void DeviceView::DevicesAboutToBeRemoved(const QModelIndex& parent, int first,
+                                         int last) {
+  if (parent.isValid()) return;
+  for (int row = first; row <= last; ++row) {
+    const QModelIndex device_idx = app_->device_manager()->index(row, 0);
+    const QModelIndex sort_idx = sort_model_->mapFromSource(device_idx);
+    // Its backend, and so its id, can have gone already.
+    for (const QString& device_id : remote_songs_.keys()) {
+      if (remote_songs_[device_id].device != sort_idx) continue;
+      RemoteSongsModel* songs = remote_songs_.take(device_id).songs;
+      // Rows first, so that the view hears of each one going.
+      songs->removeRows(0, songs->rowCount());
+      merged_model_->RemoveSubModel(sort_idx);
+      delete songs;
+    }
+  }
+}
+
+void DeviceView::SyncedMusicChanged(const RemoteSyncedMusic& music) {
+  const auto it = remote_songs_.constFind(music.device_id);
+  if (it != remote_songs_.constEnd()) it->songs->SetMusic(music);
+}
+
+void DeviceView::FillSyncedByMenu(const RemoteSongsModel* songs,
+                                  const QModelIndex& device_idx) {
+  QModelIndexList selected;
+  for (const QModelIndex& merged_index : selectionModel()->selectedRows()) {
+    const QModelIndex index = MapToLibrary(merged_index);
+    if (index.model() == songs) selected << index;
+  }
+
+  synced_by_menu_->clear();
+  const RemoteSongsModel::Reasons reasons = songs->ReasonsFor(selected);
+  const QPersistentModelIndex device(device_idx);
+  for (const RemoteSongsModel::Rule& rule : reasons.rules) {
+    QString title = rule.title;
+    synced_by_menu_->addAction(
+        IconLoader::Load("view-media-playlist", IconLoader::Base),
+        title.replace('&', "&&"), this, [this, device, rule_id = rule.id]() {
+          ShowSyncedMusic(device, rule_id);
+        });
+  }
+  if (reasons.downloaded_there) {
+    // TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
+    // the user downloaded them on the phone itself.
+    synced_by_menu_->addAction(tr("Downloaded on the device"))
+        ->setEnabled(false);
+  }
+  synced_by_menu_->menuAction()->setVisible(!synced_by_menu_->isEmpty());
+}
+
+void DeviceView::SyncedMusic() {
+  ShowSyncedMusic(MapToDevice(menu_index_), QString());
+}
+
+void DeviceView::ShowSyncedMusic(const QModelIndex& device_idx,
+                                 const QString& rule_id) {
+  const QString device_id = RemoteDeviceId(device_idx);
+  if (device_id.isEmpty()) return;
   const QString name = app_->device_manager()
                            ->data(device_idx, DeviceManager::Role_FriendlyName)
                            .toString();
-  if (device_id.isEmpty()) return;
   // Deletes itself when it's closed.
-  SyncedMusicDialog* dialog =
-      new SyncedMusicDialog(app_->network_remote(), device_id, name, this);
+  SyncedMusicDialog* dialog = new SyncedMusicDialog(
+      app_->network_remote(), device_id, name, rule_id, this);
   dialog->show();
 }
 

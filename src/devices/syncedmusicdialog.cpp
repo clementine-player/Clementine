@@ -203,11 +203,14 @@ bool TakesSyncEdits(const RemoteSyncedMusic& kept) {
 
 SyncedMusicDialog::SyncedMusicDialog(NetworkRemote* remote,
                                      const QString& device_id,
-                                     const QString& name, QWidget* parent)
+                                     const QString& name,
+                                     const QString& select_rule_id,
+                                     QWidget* parent)
     : QDialog(parent),
       remote_(remote),
       device_id_(device_id),
       name_(name),
+      select_rule_id_(select_rule_id),
       summary_(new QLabel(this)),
       waiting_(new QLabel(this)),
       not_applied_box_(new QWidget(this)),
@@ -301,7 +304,10 @@ void SyncedMusicDialog::SyncedMusicChanged(const RemoteSyncedMusic& kept) {
 
   QString selected_rule;
   QString selected_edit;
-  if (const SyncedMusicRow* row = SelectedRow()) {
+  if (!select_rule_id_.isEmpty()) {
+    selected_rule = select_rule_id_;
+    select_rule_id_.clear();
+  } else if (const SyncedMusicRow* row = SelectedRow()) {
     selected_rule = row->rule_id;
     selected_edit = row->edit_id;
   }

@@ -18,6 +18,7 @@
 #define NETWORKREMOTE_SYNC_SYNCSONG_H_
 
 #include <QString>
+#include <QUrl>
 
 #include "core/urlhandler.h"
 
@@ -35,6 +36,12 @@ UrlHandler::Downloadability Downloadability(const Song& song,
 // The song's identity across manifests: "library/<id>" for a library song,
 // otherwise its percent-encoded URL. Empty for songs that can't be synced.
 QString ItemKey(const Song& song);
+
+// The library song an item key is for, or -1 if it's for another kind.
+int LibraryIdFromItemKey(const QString& item_key);
+
+// The URL of the song an item key is for, if it isn't a library song's.
+QUrl UrlFromItemKey(const QString& item_key);
 
 // Changes when the bytes a remote would get change: when the file changes,
 // or when it's to be converted with another |preset| (empty for the

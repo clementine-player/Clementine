@@ -74,8 +74,10 @@ class SyncedMusicDialog : public QDialog {
   Q_OBJECT
 
  public:
+  // Selects the rule |select_rule_id| once it's listed, if it's given.
   SyncedMusicDialog(NetworkRemote* remote, const QString& device_id,
-                    const QString& name, QWidget* parent = nullptr);
+                    const QString& name, const QString& select_rule_id,
+                    QWidget* parent = nullptr);
 
  private slots:
   void SyncedMusicChanged(const RemoteSyncedMusic& kept);
@@ -92,6 +94,9 @@ class SyncedMusicDialog : public QDialog {
   NetworkRemote* remote_;
   const QString device_id_;
   const QString name_;
+
+  // Empty once it's been selected.
+  QString select_rule_id_;
 
   RemoteSyncedMusic kept_;
   QList<SyncedMusicRow> rows_;
