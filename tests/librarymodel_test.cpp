@@ -21,6 +21,7 @@
 #include <QSortFilterProxyModel>
 #include <QThread>
 #include <QtDebug>
+#include <atomic>
 #include <memory>
 
 #include "core/database.h"
@@ -344,6 +345,50 @@ TEST_F(LibraryModelTest, RemoveEmptyArtists) {
 }
 
 }  // namespace
+
+TEST_F(LibraryModelTest, ALaterResetReplacesOnesStillRunning) {
+  AddSong("Title", "Artist", "Album", 123);
+  QSignalSpy reset(model_.get(), &LibraryModel::modelReset);
+
+  // The queries run one at a time, in order, so once the last one's reset has
+  // happened the others have finished too.
+  model_->SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Artist));
+  model_->SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Genre));
+  model_->Init(false);
+  EXPECT_EQ(1, reset.count());
+  model_->SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Album));
+  ASSERT_TRUE(reset.wait());
+  EXPECT_EQ(2, reset.count());
+}
+
+// Counts the queries it runs.
+class CountingBackend : public LibraryBackend {
+ public:
+  bool ExecQuery(LibraryQuery* q) override {
+    ++queries;
+    return LibraryBackend::ExecQuery(q);
+  }
+
+  std::atomic<int> queries = 0;
+};
+
+TEST_F(LibraryModelTest, AReplacedResetDoesNotQuery) {
+  auto backend = std::make_shared<CountingBackend>();
+  backend->Init(database_.get(), Library::kSongsTable, Library::kDirsTable,
+                Library::kSubdirsTable, Library::kFtsTable);
+  LibraryModel model(backend, nullptr);
+  QSignalSpy reset(&model, &LibraryModel::modelReset);
+  {
+    // Nothing can query until all three have been asked for.
+    QMutexLocker l(database_->Mutex());
+    model.SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Genre));
+    model.SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Composer));
+    model.SetGroupBy(LibraryModel::Grouping(LibraryModel::GroupBy_Album));
+  }
+  ASSERT_TRUE(reset.wait());
+  EXPECT_EQ(1, reset.count());
+  EXPECT_EQ(1, backend->queries);
+}
 
 // Fills |model|, grouped by |grouping|. SetGroupBy queries on another thread,
 // which has an empty MemoryDatabase of its own, so this waits for that to

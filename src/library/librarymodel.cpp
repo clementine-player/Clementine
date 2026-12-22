@@ -94,6 +94,8 @@ LibraryModel::LibraryModel(std::shared_ptr<LibraryBackend> backend,
       show_dividers_(true) {
   root_->lazy_loaded = true;
   thread_pool_.setObjectName("Library query");
+  // The queries take turns with the database anyway.
+  thread_pool_.setMaxThreadCount(1);
 
   group_by_[0] = GroupBy_AlbumArtist;
   group_by_[1] = GroupBy_Album;
@@ -134,6 +136,7 @@ LibraryModel::LibraryModel(std::shared_ptr<LibraryBackend> backend,
 }
 
 LibraryModel::~LibraryModel() {
+  reset_stop_.request_stop();
   thread_pool_.waitForDone();
   delete root_;
 }
@@ -709,8 +712,6 @@ bool LibraryModel::HasCompilations(const LibraryQuery& query) {
 }
 
 LibraryModel::QueryResult LibraryModel::RunQuery(LibraryItem* parent) {
-  QueryResult result;
-
   // Information about what we want the children to be
   int child_level = parent == root_ ? 0 : parent->container_level + 1;
   GroupBy child_type = child_level >= 3 ? GroupBy_None : group_by_[child_level];
@@ -727,10 +728,21 @@ LibraryModel::QueryResult LibraryModel::RunQuery(LibraryItem* parent) {
     p = p->parent;
   }
 
+  return ExecuteQuery(q, child_type, show_various_artists_, std::stop_token());
+}
+
+LibraryModel::QueryResult LibraryModel::ExecuteQuery(LibraryQuery q,
+                                                     GroupBy child_type,
+                                                     bool show_various_artists,
+                                                     std::stop_token stop) {
+  QueryResult result;
+  result.stop = stop;
+  if (stop.stop_requested()) return result;
+
   // Artists GroupBy is special - we don't want compilation albums appearing
   if (IsArtistGroupBy(child_type)) {
     // Add the special Various artists node
-    if (show_various_artists_ && HasCompilations(q)) {
+    if (show_various_artists && HasCompilations(q)) {
       result.create_va = true;
     }
 
@@ -740,9 +752,10 @@ LibraryModel::QueryResult LibraryModel::RunQuery(LibraryItem* parent) {
 
   // Execute the query
   QMutexLocker l(backend_->db()->Mutex());
-  if (!backend_->ExecQuery(&q)) return result;
+  // It can have been stopped while waiting for the database.
+  if (stop.stop_requested() || !backend_->ExecQuery(&q)) return result;
 
-  while (q.Next()) {
+  while (!stop.stop_requested() && q.Next()) {
     result.rows << SqlRow(q);
   }
   return result;
@@ -782,21 +795,35 @@ void LibraryModel::LazyPopulate(LibraryItem* parent, bool signal) {
 }
 
 void LibraryModel::ResetAsync() {
-  QFuture<LibraryModel::QueryResult> future =
-      QtConcurrent::run(&thread_pool_, &LibraryModel::RunQuery, this, root_);
+  // The query works from copies: this thread can change the settings, or reset
+  // the model and delete its items, while it runs.
+  reset_stop_.request_stop();
+  reset_stop_ = std::stop_source();
+  QFuture<LibraryModel::QueryResult> future = QtConcurrent::run(
+      &thread_pool_, [this, options = query_options_, type = group_by_[0],
+                      show_various_artists = show_various_artists_,
+                      stop = reset_stop_.get_token()]() {
+        LibraryQuery q(options);
+        InitQuery(type, &q);
+        return ExecuteQuery(q, type, show_various_artists, stop);
+      });
   NewClosure(future, this, &LibraryModel::ResetAsyncQueryFinished);
 }
 
 void LibraryModel::ResetAsyncQueryFinished(const QueryResult& result) {
-  BeginReset();
-  root_->lazy_loaded = true;
-
-  PostQuery(root_, result, false);
-
   if (init_task_id_ != -1) {
     app_->task_manager()->SetTaskFinished(init_task_id_);
     init_task_id_ = -1;
   }
+
+  // A later reset replaces this one, and may be for another grouping, which
+  // these rows wouldn't fit.
+  if (result.stop.stop_requested()) return;
+
+  BeginReset();
+  root_->lazy_loaded = true;
+
+  PostQuery(root_, result, false);
 
   endResetModel();
 }
@@ -823,6 +850,8 @@ void LibraryModel::BeginReset() {
 }
 
 void LibraryModel::Reset() {
+  // Drops the result of a ResetAsync that hasn't finished.
+  reset_stop_.request_stop();
   BeginReset();
 
   // Populate top level
