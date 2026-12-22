@@ -25,11 +25,15 @@
 #include <QRegularExpression>
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
+#include <algorithm>
 #include <iostream>
 
 #include "core/application.h"
 #include "core/logging.h"
 #include "core/player.h"
+#include "devices/synctodevicemenu.h"
+#include "networkremote/networkremote.h"
+#include "networkremote/sync/syncsourceid.h"
 #include "playlist.h"
 #include "playlistlistmodel.h"
 #include "playlistmanager.h"
@@ -257,6 +261,10 @@ void PlaylistListContainer::SetApplication(Application* app) {
        app->playlist_backend()->GetAllFavoritePlaylists()) {
     AddPlaylist(p.id, p.name, true, &p.ui_path);
   }
+
+  if (NetworkRemote::MediaSyncEnabled()) {
+    sync_to_device_menu_ = new SyncToDeviceMenu(app_->network_remote(), this);
+  }
 }
 
 void PlaylistListContainer::NewFolderClicked() {
@@ -473,8 +481,40 @@ void PlaylistListContainer::contextMenuEvent(QContextMenuEvent* e) {
     menu_->addAction(action_remove_);
     menu_->addSeparator();
     menu_->addAction(action_save_playlist_);
+    if (sync_to_device_menu_) menu_->addMenu(sync_to_device_menu_);
+  }
+  if (sync_to_device_menu_) {
+    sync_to_device_menu_->Prepare(!SelectedPlaylists().isEmpty(),
+                                  [this]() { return SelectedSyncSources(); });
   }
   menu_->popup(e->globalPos());
+}
+
+QList<int> PlaylistListContainer::SelectedPlaylists() const {
+  QSet<int> ids;
+  for (const QModelIndex& proxy_index :
+       ui_->tree->selectionModel()->selectedRows(0)) {
+    RecursivelyFindPlaylists(proxy_->mapToSource(proxy_index), &ids);
+  }
+  QList<int> ret(ids.begin(), ids.end());
+  std::sort(ret.begin(), ret.end());
+  return ret;
+}
+
+QList<cpb::remote::SyncSource> PlaylistListContainer::SelectedSyncSources()
+    const {
+  QList<cpb::remote::SyncSource> ret;
+  for (int id : SelectedPlaylists()) {
+    const QStandardItem* item = model_->PlaylistById(id);
+    if (!item) continue;
+    cpb::remote::SyncSource source;
+    source.set_source_id(
+        SyncSourceId::ForPlaylist(id).ToString().toStdString());
+    source.set_title(item->text().toStdString());
+    source.set_kind(cpb::remote::SYNC_SOURCE_KIND_PLAYLIST);
+    ret << source;
+  }
+  return ret;
 }
 
 void PlaylistListContainer::ActivePlaying() {

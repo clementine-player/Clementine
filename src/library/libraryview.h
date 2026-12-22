@@ -23,13 +23,14 @@
 #include <memory>
 
 #include "core/song.h"
-#include "networkremote/pairing/pairedremote.h"
+#include "remotecontrolmessages.pb.h"
 #include "ui/edittagdialog.h"
 #include "widgets/autoexpandingtreeview.h"
 
 class Application;
 class LibraryFilterWidget;
 class OrganiseDialog;
+class SyncToDeviceMenu;
 
 class QMimeData;
 
@@ -114,12 +115,10 @@ class LibraryView : public AutoExpandingTreeView {
 
   void DeleteFinished(const SongList& songs_with_errors);
 
-  // With --media-sync.
-  void PairedRemotesChanged(const PairedRemoteList& remotes);
-  void SyncToDevice(const QString& device_id);
-
  private:
   void RecheckIsEmpty();
+  // What a paired remote would keep for the selection.
+  QList<cpb::remote::SyncSource> SelectedSyncSources() const;
   void ShowInVarious(bool on);
   bool RestoreLevelFocus(const QModelIndex& parent = QModelIndex());
   void SaveContainerPath(const QModelIndex& child);
@@ -143,9 +142,8 @@ class LibraryView : public AutoExpandingTreeView {
   QAction* open_in_new_playlist_;
   QAction* organise_;
   QAction* copy_to_device_;
-  // Paired remotes that take changes to what they keep, with --media-sync.
-  QMenu* sync_to_device_menu_;
-  QAction* sync_to_device_;
+  // Null without --media-sync.
+  SyncToDeviceMenu* sync_to_device_menu_ = nullptr;
   QAction* delete_;
   QAction* edit_track_;
   QAction* edit_tracks_;
@@ -158,9 +156,6 @@ class LibraryView : public AutoExpandingTreeView {
   QAction* new_smart_playlist_;
   QAction* edit_smart_playlist_;
   QAction* delete_smart_playlist_;
-
-  // As the network remote last sent them, with --media-sync.
-  PairedRemoteList paired_remotes_;
 
   std::unique_ptr<OrganiseDialog> organise_dialog_;
   std::unique_ptr<EditTagDialog> edit_tag_dialog_;

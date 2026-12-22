@@ -30,7 +30,6 @@
 #include <algorithm>
 
 #include "core/application.h"
-#include "core/closure.h"
 #include "core/deletefiles.h"
 #include "core/logging.h"
 #include "core/mimedata.h"
@@ -38,6 +37,7 @@
 #include "core/utilities.h"
 #include "devices/devicemanager.h"
 #include "devices/devicestatefiltermodel.h"
+#include "devices/synctodevicemenu.h"
 #include "librarybackend.h"
 #include "librarydirectorymodel.h"
 #include "libraryfilterwidget.h"
@@ -326,42 +326,19 @@ void LibraryView::SetApplication(Application* app) {
   ReloadSettings();
 
   if (NetworkRemote::MediaSyncEnabled()) {
-    NetworkRemote* remote = app_->network_remote();
-    // Queued: the network remote has its own thread.
-    connect(remote, &NetworkRemote::PairedRemotesChanged, this,
-            &LibraryView::PairedRemotesChanged);
-    PostTo(remote, &NetworkRemote::SendPairedRemotes);
+    sync_to_device_menu_ = new SyncToDeviceMenu(app_->network_remote(), this);
   }
 }
 
-void LibraryView::PairedRemotesChanged(const PairedRemoteList& remotes) {
-  paired_remotes_ = remotes;
-}
-
-void LibraryView::SyncToDevice(const QString& device_id) {
-  const QModelIndexList indexes =
-      qobject_cast<QSortFilterProxyModel*>(model())
-          ->mapSelectionToSource(selectionModel()->selection())
-          .indexes();
-
-  QSet<QString> queued;
-  for (const QModelIndex& index : indexes) {
-    for (const cpb::remote::SyncSource& source :
-         LibrarySyncSources(*app_->library_model(), index)) {
-      const QString source_id = QString::fromStdString(source.source_id());
-      if (queued.contains(source_id)) continue;
-      queued << source_id;
-
-      // The remote chooses how it updates and how much it keeps, as when it's
-      // added there.
-      cpb::remote::SyncEdit edit;
-      edit.set_kind(cpb::remote::SYNC_EDIT_KIND_ADD_RULE);
-      edit.mutable_rule()->set_source_id(source.source_id());
-      edit.mutable_rule()->set_title(source.title());
-      edit.mutable_rule()->set_kind(source.kind());
-      app_->network_remote()->QueueSyncEdit(device_id, edit);
-    }
+QList<cpb::remote::SyncSource> LibraryView::SelectedSyncSources() const {
+  QList<cpb::remote::SyncSource> ret;
+  for (const QModelIndex& index :
+       qobject_cast<QSortFilterProxyModel*>(model())
+           ->mapSelectionToSource(selectionModel()->selection())
+           .indexes()) {
+    ret << LibrarySyncSources(*app_->library_model(), index);
   }
+  return ret;
 }
 
 void LibraryView::SetFilter(LibraryFilterWidget* filter) { filter_ = filter; }
@@ -458,11 +435,7 @@ void LibraryView::contextMenuEvent(QContextMenuEvent* e) {
     copy_to_device_ = context_menu_->addAction(
         IconLoader::Load("multimedia-player-ipod-mini-blue", IconLoader::Base),
         tr("Copy to device..."), this, SLOT(CopyToDevice()));
-    // TRANSLATORS: In the library's right-click menu: a submenu of the paired
-    // phones, to have one keep the selected music to play offline.
-    sync_to_device_menu_ = new QMenu(tr("Sync to device"), context_menu_);
-    sync_to_device_menu_->setIcon(IconLoader::Load("phone", IconLoader::Base));
-    sync_to_device_ = context_menu_->addMenu(sync_to_device_menu_);
+    if (sync_to_device_menu_) context_menu_->addMenu(sync_to_device_menu_);
     delete_ = context_menu_->addAction(
         IconLoader::Load("edit-delete", IconLoader::Base),
         tr("Delete from disk..."), this, SLOT(Delete()));
@@ -576,25 +549,17 @@ void LibraryView::contextMenuEvent(QContextMenuEvent* e) {
   show_in_various_->setVisible(regular_elements_only);
   no_show_in_various_->setVisible(regular_elements_only);
 
-  // Paired remotes that take changes, for whatever of the selection they can
-  // keep.
-  const bool any_syncable =
-      !paired_remotes_.isEmpty() &&
-      std::any_of(
-          selected_indexes.begin(), selected_indexes.end(),
-          [this](const QModelIndex& index) {
-            return !LibrarySyncSources(*app_->library_model(), index).isEmpty();
-          });
-  sync_to_device_menu_->clear();
-  if (any_syncable) {
-    for (const PairedRemote& remote : paired_remotes_) {
-      if (!remote.takes_sync_edits) continue;
-      const QString device_id = remote.device_id;
-      sync_to_device_menu_->addAction(
-          remote.name, this, [this, device_id]() { SyncToDevice(device_id); });
-    }
+  if (sync_to_device_menu_) {
+    const bool syncable =
+        sync_to_device_menu_->HasDevices() &&
+        std::any_of(selected_indexes.begin(), selected_indexes.end(),
+                    [this](const QModelIndex& index) {
+                      return !LibrarySyncSources(*app_->library_model(), index)
+                                  .isEmpty();
+                    });
+    sync_to_device_menu_->Prepare(syncable,
+                                  [this]() { return SelectedSyncSources(); });
   }
-  sync_to_device_->setVisible(!sync_to_device_menu_->isEmpty());
 
   // only when a single container or one song is selected exclusively
   search_for_this_->setVisible(one_container_only || one_regular_song_only);
