@@ -407,6 +407,32 @@ TEST_F(SongTest, StatisticsMP4) {
   EXPECT_EQ(87, new_song.score());
 }
 
+TEST_F(SongTest, TagsMP4) {
+  TemporaryResource r(":/testdata/beep.m4a");
+  {
+    Song song = ReadSongFromFile(r.fileName());
+    song.set_bpm(120);
+    song.set_compilation(true);
+
+    WriteSongToFile(song, r.fileName());
+  }
+
+  Song new_song = ReadSongFromFile(r.fileName());
+  EXPECT_FLOAT_EQ(120, new_song.bpm());
+  EXPECT_TRUE(new_song.is_compilation());
+
+  // A song without a BPM leaves none in the file, rather than 0.
+  {
+    new_song.set_bpm(-1);
+    new_song.set_compilation(false);
+    WriteSongToFile(new_song, r.fileName());
+  }
+
+  Song cleared_song = ReadSongFromFile(r.fileName());
+  EXPECT_FLOAT_EQ(-1, cleared_song.bpm());
+  EXPECT_FALSE(cleared_song.is_compilation());
+}
+
 TEST_F(SongTest, MergeUserSetDataTest) {
   // Suppose we have songs from files and from the DB
   // Songs from files are the ones that will be imported in the DB after being
