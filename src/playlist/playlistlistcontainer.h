@@ -21,6 +21,7 @@
 #include <QWidget>
 
 #include "playlistbackend.h"
+#include "remotecontrolmessages.pb.h"
 
 class QMenu;
 class QSortFilterProxyModel;
@@ -29,6 +30,7 @@ class QStandardItemModel;
 class Application;
 class Playlist;
 class PlaylistListModel;
+class SyncToDeviceMenu;
 class Ui_PlaylistListContainer;
 
 class PlaylistListFilterProxyModel;
@@ -80,11 +82,18 @@ class PlaylistListContainer : public QWidget {
   void RecursivelyFindPlaylists(const QModelIndex& parent,
                                 QSet<int>* ids) const;
 
+  // The selected playlists, with the ones in the selected folders.
+  QList<int> SelectedPlaylists() const;
+  // What a paired remote would keep for them.
+  QList<cpb::remote::SyncSource> SelectedSyncSources() const;
+
   void UpdateActiveIcon(int id, const QIcon& icon);
 
   Application* app_;
   Ui_PlaylistListContainer* ui_;
   QMenu* menu_;
+  // Null without --media-sync.
+  SyncToDeviceMenu* sync_to_device_menu_ = nullptr;
 
   QAction* action_new_folder_;
   QAction* action_remove_;
