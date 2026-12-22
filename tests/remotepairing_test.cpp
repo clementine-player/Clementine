@@ -36,6 +36,7 @@
 #include "networkremote/pairing/pairinglink.h"
 #include "networkremote/pairing/remotekeys.h"
 #include "networkremote/pairing/remotetls.h"
+#include "networkremote/push/pushnudge.h"
 #include "networkremote/remoteclient.h"
 #include "remotecontrolmessages.pb.h"
 
@@ -116,6 +117,47 @@ TEST(RemoteKeysTest, DeviceKeysComeFromTheSecret) {
   EXPECT_EQ(Bytes(32, 16), identity.nonce);
   EXPECT_TRUE(remotekeys::IdentityMatches(identity, secret));
   EXPECT_FALSE(remotekeys::IdentityMatches(identity, Bytes(1, 32)));
+}
+
+// The example in docs/remote-protocol.md, which was worked out with Python's
+// cryptography package.
+TEST(PushNudgeTest, SealsAsDocumented) {
+  const QByteArray key = remotekeys::PushKey(Bytes(0, 32));
+  EXPECT_EQ(
+      FromHex(
+          "17a9699cce139a386243938d8c2e2d4bd78bfa1c5c42f13c36a7af4fe4922c61"),
+      key);
+
+  cpb::remote::PushNudge nudge;
+  nudge.set_count(1);
+  nudge.set_reason(cpb::remote::PUSH_REASON_SYNC_EDITS);
+  const QByteArray sealed = pushnudge::Seal(key, Bytes(32, 12), nudge);
+  EXPECT_EQ(FromHex("202122232425262728292a2b4008b910e8bd3d542a0f12e474b72db9e4"
+                    "cd57f53c85219e269faf"),
+            sealed);
+
+  cpb::remote::PushNudge opened;
+  ASSERT_TRUE(pushnudge::Open(key, sealed, &opened));
+  EXPECT_EQ(1, opened.count());
+  EXPECT_EQ(cpb::remote::PUSH_REASON_SYNC_EDITS, opened.reason());
+}
+
+TEST(PushNudgeTest, OnlyTheRightKeyOpensIt) {
+  const QByteArray key = remotekeys::PushKey(Bytes(0, 32));
+  cpb::remote::PushNudge nudge;
+  nudge.set_count(1);
+  const QByteArray sealed = pushnudge::Seal(key, nudge);
+  EXPECT_NE(sealed, pushnudge::Seal(key, nudge));
+
+  cpb::remote::PushNudge opened;
+  EXPECT_TRUE(pushnudge::Open(key, sealed, &opened));
+  EXPECT_FALSE(
+      pushnudge::Open(remotekeys::PushKey(Bytes(1, 32)), sealed, &opened));
+  QByteArray changed = sealed;
+  changed[pushnudge::kNonceSize] = char(changed[pushnudge::kNonceSize] ^ 1);
+  EXPECT_FALSE(pushnudge::Open(key, changed, &opened));
+  EXPECT_FALSE(pushnudge::Open(key, sealed.left(8), &opened));
+  EXPECT_FALSE(pushnudge::Open(key, sealed.left(20), &opened));
 }
 
 TEST(RemoteKeysTest, LinkKeyComesFromTheLinkSecret) {
@@ -402,6 +444,82 @@ TEST_F(RemotePairingTest, ReKeyingKeepsTheOldSecretUntilTheNewOneIsUsed) {
   EXPECT_EQ(new_secret, loaded->Clients()[0].secret);
   EXPECT_TRUE(loaded->Clients()[0].new_secret.isEmpty());
   EXPECT_TRUE(KeyFor(loaded.get(), DeviceOf(paired.secret)).isEmpty());
+}
+
+TEST_F(RemotePairingTest, PushesAreCountedAndGoWhereTheClientSaid) {
+  auto pairing = Make();
+  pairing->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing->Pair(Pairing(), "iPhone", 2, QString(), &paired));
+
+  RemotePairing::Push push;
+  EXPECT_FALSE(pairing->NextPush(paired.device_id, &push));
+  const QByteArray token = Bytes(100, 32);
+  ASSERT_TRUE(pairing->SetPushRegistration(
+      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, token));
+  ASSERT_TRUE(pairing->NextPush(paired.device_id, &push));
+  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, push.service);
+  EXPECT_EQ(token, push.token);
+  EXPECT_EQ(remotekeys::PushKey(paired.secret), push.key);
+  EXPECT_EQ(1, push.count);
+
+  // The count carries on after a restart, and after the token changes.
+  auto loaded = Make();
+  ASSERT_TRUE(loaded->Load());
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_EQ(token, push.token);
+  EXPECT_EQ(2, push.count);
+  ASSERT_TRUE(loaded->SetPushRegistration(paired.device_id, 0, QByteArray()));
+  EXPECT_FALSE(loaded->NextPush(paired.device_id, &push));
+  ASSERT_TRUE(loaded->SetPushRegistration(
+      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_SANDBOX, token));
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_SANDBOX, push.service);
+  EXPECT_EQ(3, push.count);
+
+  // A client that's re-keying is sure to have only the old secret.
+  QByteArray new_secret;
+  ASSERT_TRUE(loaded->Rekey(paired.device_id, &new_secret));
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_EQ(remotekeys::PushKey(paired.secret), push.key);
+  loaded->HandshakeSucceeded(Found(loaded.get(), DeviceOf(new_secret)));
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_EQ(remotekeys::PushKey(new_secret), push.key);
+}
+
+TEST_F(RemotePairingTest, PushesCountOnFromTheLastTheClientTook) {
+  auto pairing = Make();
+  pairing->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing->Pair(Pairing(), "iPhone", 2, QString(), &paired));
+  ASSERT_TRUE(pairing->SetPushRegistration(
+      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, "token"));
+  pairing->RaisePushCount(paired.device_id, 40);
+  // Never back.
+  pairing->RaisePushCount(paired.device_id, 3);
+
+  auto loaded = Make();
+  ASSERT_TRUE(loaded->Load());
+  RemotePairing::Push push;
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_EQ(41, push.count);
+}
+
+TEST_F(RemotePairingTest, RemovedClientsAreNotPushedTo) {
+  auto pairing = Make();
+  pairing->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing->Pair(Pairing(), "iPhone", 2, QString(), &paired));
+  const int service = cpb::remote::PUSH_SERVICE_APNS_PRODUCTION;
+  ASSERT_TRUE(
+      pairing->SetPushRegistration(paired.device_id, service, Bytes(0, 32)));
+  ASSERT_TRUE(pairing->Forget(paired.device_id));
+
+  RemotePairing::Push push;
+  EXPECT_FALSE(pairing->NextPush(paired.device_id, &push));
+  EXPECT_FALSE(
+      pairing->SetPushRegistration(paired.device_id, service, Bytes(0, 32)));
+  EXPECT_FALSE(pairing->NextPush("unknown", &push));
 }
 
 TEST_F(RemotePairingTest, AnInterruptedReKeyIsKept) {
@@ -1193,7 +1311,8 @@ TEST_F(RemoteClientPairingTest, MediaSyncInTheClearIsRefused) {
   for (const cpb::remote::MsgType type :
        {cpb::remote::REQUEST_SYNC_SOURCES, cpb::remote::REQUEST_SYNC_MANIFEST,
         cpb::remote::REPORT_PLAYS, cpb::remote::REPORT_SYNC_STATE,
-        cpb::remote::REPORT_SYNC_EDITS_RESULT}) {
+        cpb::remote::REPORT_SYNC_EDITS_RESULT,
+        cpb::remote::REPORT_PUSH_REGISTRATION}) {
     SCOPED_TRACE(type);
     Accept(Identity());
     cpb::remote::Message msg;

@@ -126,6 +126,8 @@ enum MsgType {
   REPORT_SYNC_STATE = 383;
   // Behind SERVER_FEATURE_SYNC_EDITS.
   REPORT_SYNC_EDITS_RESULT = 384;
+  // Behind SERVER_FEATURE_PUSH.
+  REPORT_PUSH_REGISTRATION = 385;
   // Server -> client
   SYNC_SOURCES = 390;
   SYNC_MANIFEST = 391;
@@ -615,6 +617,10 @@ enum ServerFeature {
   SERVER_FEATURE_COVERS = 10;
   // The server answers REQUEST_ARTIST_IMAGES.
   SERVER_FEATURE_ARTIST_IMAGES = 11;
+  // The server keeps what a client reports with REPORT_PUSH_REGISTRATION, to
+  // wake it with a push when there's something for it. Only over TLS with a
+  // device identity, as SERVER_FEATURE_SYNC.
+  SERVER_FEATURE_PUSH = 12;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1307,6 +1313,46 @@ message ResponseReportPlays {
   optional int32 accepted = 1;
 }
 
+// Waking a paired client. See "Waking a phone" in docs/remote-protocol.md.
+
+// Who delivers a client's pushes.
+enum PushService {
+  PUSH_SERVICE_UNSPECIFIED = 0;
+  // Apple's, for builds from the App Store and TestFlight.
+  PUSH_SERVICE_APNS_PRODUCTION = 1;
+  // Apple's, for builds run from Xcode.
+  PUSH_SERVICE_APNS_SANDBOX = 2;
+}
+
+// Where to send this client's pushes, replacing what it reported before.
+// Without a service or token, it takes no more pushes. There's no reply.
+message RequestReportPushRegistration {
+  optional PushService service = 1;
+  // The device token, as APNs gave it to the app.
+  optional bytes token = 2;
+  // The highest count of a nudge from this server that the client has taken.
+  // The server's next is higher, even if its settings went back to an older
+  // copy.
+  optional uint64 last_count = 6;
+}
+
+// Why the client was woken.
+enum PushReason {
+  PUSH_REASON_UNSPECIFIED = 0;
+  // SYNC_EDITS are waiting for it.
+  PUSH_REASON_SYNC_EDITS = 1;
+}
+
+// What a push carries, sealed so that only the client can read it. It has no
+// library or sync data: the client connects to get that.
+message PushNudge {
+  // Goes up with each push to this client, which ignores one that isn't higher
+  // than the last. Always 8 bytes, so that the size of a push says nothing.
+  optional fixed64 count = 1;
+  // One a client doesn't know still wakes it.
+  optional PushReason reason = 2;
+}
+
 // Pairing. See "Encryption" in docs/remote-protocol.md.
 
 enum ClientPlatform {
@@ -1430,7 +1476,7 @@ message ResponseArtistImage {
 
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 27];
+  optional int32 version = 1 [default = 28];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 
@@ -1514,4 +1560,7 @@ message Message {
   // Artist images
   optional RequestArtistImages request_artist_images = 91;
   optional ResponseArtistImage response_artist_image = 92;
+
+  // Pushes
+  optional RequestReportPushRegistration request_report_push_registration = 93;
 }

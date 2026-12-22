@@ -287,6 +287,17 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
       }
       break;
 
+    case cpb::remote::REPORT_PUSH_REGISTRATION:
+      if (NetworkRemote::MediaSyncEnabled() && !client->device_id().isEmpty()) {
+        const cpb::remote::RequestReportPushRegistration& registration =
+            msg.request_report_push_registration();
+        emit PushRegistrationReported(
+            client->device_id(), registration.service(),
+            QByteArray::fromStdString(registration.token()),
+            registration.last_count());
+      }
+      break;
+
     default:
       break;
   }

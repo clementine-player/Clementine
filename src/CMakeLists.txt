@@ -282,6 +282,7 @@ set(SOURCES
   networkremote/pairing/remotekeys.cpp
   networkremote/pairing/remotepairing.cpp
   networkremote/pairing/remotetls.cpp
+  networkremote/push/pushnudge.cpp
   networkremote/remoteartistimages.cpp
   networkremote/remoteclient.cpp
   networkremote/remotecovers.cpp

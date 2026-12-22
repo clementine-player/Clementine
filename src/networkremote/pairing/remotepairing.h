@@ -73,6 +73,12 @@ class RemotePairing {
     QDateTime paired_at;
     // When it was removed from the paired phones, or null if it wasn't.
     QDateTime removed_at;
+    // Where its pushes go: a cpb::remote::PushService and the token it gave
+    // the client. The token is empty if it takes no pushes.
+    int push_service = 0;
+    QByteArray push_token;
+    // How many pushes it's been sent.
+    quint64 push_count = 0;
   };
 
   // Kept in |settings_group| of the default QSettings. |now| is for tests.
@@ -119,6 +125,31 @@ class RemotePairing {
   // Removes a client from the paired phones, keeping its record for
   // kRemovedRecordLifetimeDays. Returns false if it wasn't paired.
   bool Forget(const QString& device_id);
+
+  // Keeps where |device_id|'s pushes go, or that it takes none if |token| is
+  // empty. Returns false if there's no such client, it was removed, or the
+  // settings can't be written.
+  bool SetPushRegistration(const QString& device_id, int service,
+                           const QByteArray& token);
+
+  // Has |device_id|'s next push count higher than |last_count|, the last it
+  // took. It ignores lower ones, and ours is lower if the settings were
+  // restored from an older copy.
+  void RaisePushCount(const QString& device_id, quint64 last_count);
+
+  // What it takes to push to a client once.
+  struct Push {
+    // A cpb::remote::PushService and its token.
+    int service = 0;
+    QByteArray token;
+    // What to seal the nudge with, and its count.
+    QByteArray key;
+    quint64 count = 0;
+  };
+  // Counts a push to |device_id| and fills in |push| for it. Returns false if
+  // there's no such client, it was removed or takes no pushes, or the
+  // settings can't be written.
+  bool NextPush(const QString& device_id, Push* push);
 
   // The paired clients, newest first, without removed ones.
   QList<Client> Clients() const;

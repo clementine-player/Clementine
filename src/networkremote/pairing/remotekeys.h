@@ -88,6 +88,8 @@ QByteArray ZeroconfTag(const QString& server_id);
 // The device PSK and identity key derived from a device secret.
 QByteArray DevicePsk(const QByteArray& secret);
 QByteArray IdentityKey(const QByteArray& secret);
+// The key pushes to a device are sealed with, derived from its secret.
+QByteArray PushKey(const QByteArray& secret);
 // The tag of a device identity: the first kIdentityPartSize bytes of
 // HMAC-SHA256(|identity_key|, |nonce|).
 QByteArray IdentityTag(const QByteArray& identity_key, const QByteArray& nonce);

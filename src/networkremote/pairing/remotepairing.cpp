@@ -36,6 +36,8 @@ namespace {
 const int kSettingsVersion = 1;
 // Longer names are cut.
 const int kMaxNameLength = 100;
+// Apple's are 32 bytes today, and it says not to count on that.
+const int kMaxPushTokenSize = 256;
 
 // |name| as a client sent it, without control characters or ones that change
 // the direction of the text around it.
@@ -107,6 +109,10 @@ bool RemotePairing::Load() {
         QDateTime::fromString(s.value("paired_at").toString(), Qt::ISODate);
     client.removed_at =
         QDateTime::fromString(s.value("removed_at").toString(), Qt::ISODate);
+    client.push_service = s.value("push_service").toInt();
+    client.push_token =
+        QByteArray::fromBase64(s.value("push_token").toString().toLatin1());
+    client.push_count = s.value("push_count").toULongLong();
     if (client.device_id.isEmpty() || client.secret.isEmpty()) continue;
     state->clients[client.device_id] = client;
   }
@@ -228,10 +234,62 @@ bool RemotePairing::Forget(const QString& device_id) {
   const Client before = *it;
   it->removed_at = now_();
   it->new_secret.clear();
+  it->push_token.clear();
   if (!Save(state.get())) {
     state->clients[device_id] = before;
     return false;
   }
+  return true;
+}
+
+bool RemotePairing::SetPushRegistration(const QString& device_id, int service,
+                                        const QByteArray& token) {
+  if (token.size() > kMaxPushTokenSize) return false;
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->removed_at.isValid()) return false;
+  // Clients report it each time they connect, mostly unchanged.
+  if (it->push_service == service && it->push_token == token) return true;
+  const Client before = *it;
+  it->push_service = service;
+  it->push_token = token;
+  if (!Save(state.get())) {
+    state->clients[device_id] = before;
+    return false;
+  }
+  return true;
+}
+
+void RemotePairing::RaisePushCount(const QString& device_id,
+                                   quint64 last_count) {
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->push_count >= last_count) return;
+  // If that can't be saved, the client only reports it again.
+  it->push_count = last_count;
+  Save(state.get());
+}
+
+bool RemotePairing::NextPush(const QString& device_id, Push* push) {
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->removed_at.isValid() ||
+      it->push_token.isEmpty()) {
+    return false;
+  }
+  // Saved before it's used, so that no count is used twice.
+  ++it->push_count;
+  const Client client = *it;
+  if (!Save(state.get())) {
+    --state->clients[device_id].push_count;
+    return false;
+  }
+  push->service = client.push_service;
+  push->token = client.push_token;
+  // While it re-keys, the client still has the old secret, and may not have
+  // got the new one.
+  push->key = remotekeys::PushKey(client.secret);
+  push->count = client.push_count;
   return true;
 }
 
@@ -327,6 +385,12 @@ bool RemotePairing::Save(State* state) const {
     if (client.removed_at.isValid()) {
       s.setValue("removed_at", client.removed_at.toString(Qt::ISODate));
     }
+    if (!client.push_token.isEmpty()) {
+      s.setValue("push_service", client.push_service);
+      s.setValue("push_token",
+                 QString::fromLatin1(client.push_token.toBase64()));
+    }
+    if (client.push_count > 0) s.setValue("push_count", client.push_count);
   }
   s.endArray();
   s.endGroup();
