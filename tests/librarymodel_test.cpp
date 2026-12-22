@@ -27,6 +27,8 @@
 #include "gtest/gtest.h"
 #include "library/library.h"
 #include "library/librarybackend.h"
+#include "library/librarysyncsource.h"
+#include "networkremote/sync/syncsourceid.h"
 #include "test_utils.h"
 
 namespace {
@@ -70,6 +72,19 @@ class LibraryModelTest : public ::testing::Test {
     Song song;
     song.Init(title, artist, album, length);
     return AddSong(song);
+  }
+
+  // The child of |parent| shown as |text|, fetching its children.
+  QModelIndex Child(const QModelIndex& parent, const QString& text) {
+    model_->fetchMore(parent);
+    for (int i = 0; i < model_->rowCount(parent); ++i) {
+      const QModelIndex index = model_->index(i, 0, parent);
+      if (index.data().toString() == text) {
+        model_->fetchMore(index);
+        return index;
+      }
+    }
+    return QModelIndex();
   }
 
   std::unique_ptr<Database> database_;
@@ -329,3 +344,100 @@ TEST_F(LibraryModelTest, RemoveEmptyArtists) {
 }
 
 }  // namespace
+
+// Fills |model|, grouped by |grouping|. SetGroupBy queries on another thread,
+// which has an empty MemoryDatabase of its own, so this waits for that to
+// finish before querying again from this one.
+void InitGroupedBy(LibraryModel* model,
+                   const LibraryModel::Grouping& grouping) {
+  QSignalSpy reset(model, &LibraryModel::modelReset);
+  model->SetGroupBy(grouping);
+  ASSERT_TRUE(reset.wait());
+  model->Init(false);
+}
+
+// The source ids LibrarySyncSources gives for |index|.
+QStringList SourceIds(const LibraryModel& model, const QModelIndex& index) {
+  QStringList ret;
+  for (const cpb::remote::SyncSource& source :
+       LibrarySyncSources(model, index)) {
+    ret << QString::fromStdString(source.source_id());
+  }
+  ret.sort();
+  return ret;
+}
+
+TEST_F(LibraryModelTest, AlbumArtistsAreSyncedAsTheirAlbums) {
+  Song song;
+  song.Init("One", "Guest", "First", 123);
+  song.set_albumartist("Band");
+  song.set_url(QUrl("file:///tmp/1"));
+  AddSong(song);
+  song.Init("Two", "Band", "Second", 123);
+  song.set_url(QUrl("file:///tmp/2"));
+  AddSong(song);
+  model_->Init(false);
+
+  const QModelIndex artist = Child(QModelIndex(), "Band");
+  ASSERT_TRUE(artist.isValid());
+  EXPECT_EQ(
+      QStringList({"library/album/Band/First", "library/album/Band/Second"}),
+      SourceIds(*model_, artist));
+
+  const QModelIndex album = Child(artist, "First");
+  ASSERT_TRUE(album.isValid());
+  const QList<cpb::remote::SyncSource> sources =
+      LibrarySyncSources(*model_, album);
+  ASSERT_EQ(1, sources.size());
+  EXPECT_EQ("library/album/Band/First", sources[0].source_id());
+  EXPECT_EQ("First", sources[0].title());
+  EXPECT_EQ(cpb::remote::SYNC_SOURCE_KIND_ALBUM, sources[0].kind());
+
+  const QModelIndex track = model_->index(0, 0, album);
+  const SongList songs = model_->GetChildSongs(track);
+  ASSERT_EQ(1, songs.size());
+  EXPECT_EQ(QStringList(SyncSourceId::ForSong(songs[0].id()).ToString()),
+            SourceIds(*model_, track));
+}
+
+TEST_F(LibraryModelTest, ArtistsAreSyncedByName) {
+  AddSong("Title", "Pixies", "Doolittle", 123);
+  InitGroupedBy(model_.get(),
+                LibraryModel::Grouping(LibraryModel::GroupBy_Artist,
+                                       LibraryModel::GroupBy_Album));
+  EXPECT_EQ(QStringList("library/artist/Pixies"),
+            SourceIds(*model_, Child(QModelIndex(), "Pixies")));
+}
+
+TEST_F(LibraryModelTest, AnAlbumNameSharedByArtistsIsEachAlbum) {
+  Song song;
+  song.Init("One", "Queen", "Greatest Hits", 123);
+  song.set_url(QUrl("file:///tmp/1"));
+  AddSong(song);
+  song.Init("Two", "ABBA", "Greatest Hits", 123);
+  song.set_url(QUrl("file:///tmp/2"));
+  AddSong(song);
+  InitGroupedBy(model_.get(),
+                LibraryModel::Grouping(LibraryModel::GroupBy_Album));
+  EXPECT_EQ(QStringList({"library/album/ABBA/Greatest%20Hits",
+                         "library/album/Queen/Greatest%20Hits"}),
+            SourceIds(*model_, Child(QModelIndex(), "Greatest Hits")));
+}
+
+TEST_F(LibraryModelTest, VariousArtistsAndDividersCantBeSynced) {
+  Song song;
+  song.Init("Title", "Artist", "Album", 123);
+  song.set_compilation(true);
+  AddSong(song);
+  AddSong("Title", "Band", "Album", 123);
+  model_->Init(false);
+
+  const QModelIndex various = Child(QModelIndex(), "Various artists");
+  ASSERT_TRUE(various.isValid());
+  EXPECT_TRUE(LibrarySyncSources(*model_, various).isEmpty());
+
+  const QModelIndex divider = Child(QModelIndex(), "B");
+  ASSERT_TRUE(divider.isValid());
+  EXPECT_TRUE(LibrarySyncSources(*model_, divider).isEmpty());
+  EXPECT_TRUE(LibrarySyncSources(*model_, QModelIndex()).isEmpty());
+}

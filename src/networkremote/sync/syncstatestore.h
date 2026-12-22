@@ -43,6 +43,8 @@ class SyncStateStore {
     qint64 free_bytes = -1;
     // When it was reported.
     QDateTime reported_at;
+    // Whether it takes changes to its rules made here.
+    bool takes_edits = false;
   };
 
   // Keeps the files in |dir|, which is made if it isn't there.
