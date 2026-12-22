@@ -279,6 +279,9 @@ class NetworkRemote : public QObject {
   // waiting for it if it takes them.
   void SaveSyncState(int client_id, const QString& device_id,
                      const QByteArray& state);
+  // A paired remote said where its pushes go, and the last one it took.
+  void SavePushRegistration(const QString& device_id, int service,
+                            const QByteArray& token, quint64 last_count);
   // Takes the changes a paired remote answered off its queue.
   void TakeSyncEditsResult(int client_id, const QString& device_id,
                            const QByteArray& results);

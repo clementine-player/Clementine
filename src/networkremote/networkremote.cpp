@@ -778,6 +778,9 @@ void NetworkRemote::SetupServer() {
   connect(incoming_data_parser_.get(),
           &IncomingDataParser::SyncEditsResultReported, this,
           &NetworkRemote::TakeSyncEditsResult);
+  connect(incoming_data_parser_.get(),
+          &IncomingDataParser::PushRegistrationReported, this,
+          &NetworkRemote::SavePushRegistration);
   connect(bridge, &RemoteBridge::ClementineInfoStateReady,
           outgoing_data_creator_.get(),
           &OutgoingDataCreator::SendClementineInfo);
@@ -1345,6 +1348,20 @@ void NetworkRemote::SaveSyncState(int client_id, const QString& device_id,
       break;
     }
   }
+}
+
+void NetworkRemote::SavePushRegistration(const QString& device_id, int service,
+                                         const QByteArray& token,
+                                         quint64 last_count) {
+  Q_ASSERT(QThread::currentThread() == thread());
+  if (!pairing_) return;
+  // Without a service it knows, there's nowhere to send them.
+  const bool takes_pushes = service != cpb::remote::PUSH_SERVICE_UNSPECIFIED;
+  if (!pairing_->SetPushRegistration(device_id, service,
+                                     takes_pushes ? token : QByteArray())) {
+    qLog(Warning) << "Couldn't keep where to push to" << device_id;
+  }
+  pairing_->RaisePushCount(device_id, last_count);
 }
 
 void NetworkRemote::TakeSyncEditsResult(int client_id, const QString& device_id,

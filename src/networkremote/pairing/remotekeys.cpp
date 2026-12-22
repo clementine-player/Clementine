@@ -37,6 +37,7 @@ const char kZeroconfSalt[] = "clementine-remote-zeroconf-v1";
 constexpr int kZeroconfTagSize = 12;
 const char kDevicePskSalt[] = "clementine-remote-device-psk-v1";
 const char kIdentityKeySalt[] = "clementine-remote-device-identity-v1";
+const char kPushKeySalt[] = "clementine-remote-device-push-v1";
 // 16 bytes in unpadded base64url.
 constexpr int kBase64PartLength = 22;
 
@@ -147,6 +148,10 @@ QByteArray DevicePsk(const QByteArray& secret) {
 
 QByteArray IdentityKey(const QByteArray& secret) {
   return Hkdf(kIdentityKeySalt, secret, kKeySize);
+}
+
+QByteArray PushKey(const QByteArray& secret) {
+  return Hkdf(kPushKeySalt, secret, kKeySize);
 }
 
 QByteArray IdentityTag(const QByteArray& identity_key,

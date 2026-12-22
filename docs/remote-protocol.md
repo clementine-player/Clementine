@@ -108,11 +108,11 @@ use has its own key, derived from it with its own salt:
 | --- | --- | --- |
 | Device PSK | HKDF(salt `clementine-remote-device-psk-v1`, IKM the device secret) | The TLS PSK on every connection by a paired client |
 | Identity key | HKDF(salt `clementine-remote-device-identity-v1`, IKM the device secret) | Making the client's PSK identity, below |
+| Push key | HKDF(salt `clementine-remote-device-push-v1`, IKM the device secret) | Sealing what a push says, in [Waking a phone](#waking-a-phone) |
 | Pairing PSK | HKDF(salt `clementine-remote-pairing-v1`, IKM the pairing code) | The TLS PSK while a new client pairs with the words |
 | Link PSK | HKDF(salt `clementine-remote-pairing-link-v1`, IKM the link secret) | The TLS PSK while a new client pairs from the QR code |
 
-Later keys, such as the ones the push relay will need to seal messages it
-can't read, get salts of their own, so they never share a key with TLS.
+Any later key gets a salt of its own too, so it never shares a key with TLS.
 
 A client sends one of three kinds of PSK identity, as ASCII:
 
@@ -389,10 +389,11 @@ Keeping music on the phone ([`SERVER_FEATURE_SYNC`](../ext/libclementine-remote/
 only works over TLS with a device identity, so every sync request, and every
 change it makes in either direction, is authenticated. Clementine lists
 `SERVER_FEATURE_SYNC`, `SERVER_FEATURE_PLAY_REPORTS`,
-`SERVER_FEATURE_SYNC_STATE` and `SERVER_FEATURE_SYNC_EDITS` only in the
-`INFO` it sends over a device identity, and sends `SYNC_EDITS` only there. In
-the clear, `REQUEST_SYNC_SOURCES`, `REQUEST_SYNC_MANIFEST`, `REPORT_PLAYS`,
-`REPORT_SYNC_STATE` and `REPORT_SYNC_EDITS_RESULT` get `DISCONNECT` with
+`SERVER_FEATURE_SYNC_STATE`, `SERVER_FEATURE_SYNC_EDITS` and
+`SERVER_FEATURE_PUSH` only in the `INFO` it sends over a device identity, and
+sends `SYNC_EDITS` only there. In the clear, `REQUEST_SYNC_SOURCES`,
+`REQUEST_SYNC_MANIFEST`, `REPORT_PLAYS`, `REPORT_SYNC_STATE`,
+`REPORT_SYNC_EDITS_RESULT` and `REPORT_PUSH_REGISTRATION` get `DISCONNECT` with
 `Not_Authenticated`, and sync downloads (`/d/`) get 403. A phone that hasn't
 paired asks the user to pair before it keeps any music.
 
@@ -441,10 +442,47 @@ Clementine takes an edit off the queue once the phone has answered it,
 whatever the outcome, and shows the ones that weren't applied. An edit the
 phone hasn't answered is sent again when it next connects.
 
+### Waking a phone
+
+A phone that isn't connected finds out about queued changes only when it next
+connects. With `SERVER_FEATURE_PUSH`, it can have Clementine wake it with a
+push. After each `CONNECT`, and when it changes, the phone sends
+`REPORT_PUSH_REGISTRATION` with the service that delivers its pushes and the
+token that service gave it. An empty one stops them. Clementine keeps the
+latest, and there's no reply. Clementine doesn't send pushes yet.
+
+A push carries only a **nudge**: a `PushNudge` message with a count and a
+reason. The phone then connects and gets what's waiting as usual. The nudge is
+sealed, so the services that pass it on can't read it, or make one the phone
+would take:
+
+- Its key is the push key, from the phone's current device secret. While a
+  phone re-keys, that's the old secret until it has connected with the new
+  one, so it keeps both until then and tries each.
+- The sealed nudge is a 12-byte nonce, new and random for each push, then the
+  message encrypted with ChaCha20-Poly1305
+  ([RFC 8439](https://www.rfc-editor.org/rfc/rfc8439)) without additional
+  data, then the 16-byte tag.
+- It doesn't say which Clementine sent it. A phone paired with several tries
+  the push key of each.
+- The count goes up with each push to that phone. The phone ignores a nudge
+  that no key opens, or whose count isn't higher than the last one from that
+  Clementine, so an old push can't be used to wake it again. The count carries
+  on when the phone re-keys, and starts again when it pairs again. The phone
+  sends the last count it took (`last_count`) with its registration, and
+  Clementine carries on from there if its own is lower, such as after its
+  settings were restored from a backup.
+
+For a device secret of the bytes 0 to 31, the push key is
+`17a9699cce139a386243938d8c2e2d4bd78bfa1c5c42f13c36a7af4fe4922c61`.
+With a nonce of the bytes 32 to 43, a nudge with count 1 and reason
+`PUSH_REASON_SYNC_EDITS` seals to
+`202122232425262728292a2b4008b910e8bd3d542a0f12e474b72db9e4cd57f53c85219e269faf`.
+
 ### What Clementine keeps
 
 Clementine keeps its paired clients (device id, device secret, name,
-platform, and when it paired) in its settings, beside the server id. So
+platform, when it paired, and where to push to it) in its settings, beside the server id. So
 resetting the settings, or deleting them along with the rest of Clementine's
 data, unpairs every phone and gives Clementine a new server id, and each phone
 pairs again. On Linux the settings file is made readable only by the user; on

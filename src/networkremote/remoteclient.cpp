@@ -213,7 +213,8 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
        msg.type() == cpb::remote::REQUEST_SYNC_MANIFEST ||
        msg.type() == cpb::remote::REPORT_PLAYS ||
        msg.type() == cpb::remote::REPORT_SYNC_STATE ||
-       msg.type() == cpb::remote::REPORT_SYNC_EDITS_RESULT)) {
+       msg.type() == cpb::remote::REPORT_SYNC_EDITS_RESULT ||
+       msg.type() == cpb::remote::REPORT_PUSH_REGISTRATION)) {
     DisconnectClient(cpb::remote::Not_Authenticated);
     return;
   }

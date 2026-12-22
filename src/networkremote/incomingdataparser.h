@@ -105,6 +105,10 @@ class IncomingDataParser : public QObject {
   // RequestReportSyncEditsResult. Only with --media-sync.
   void SyncEditsResultReported(int client_id, const QString& device_id,
                                const QByteArray& results);
+  // A paired remote said where its pushes go: a cpb::remote::PushService and
+  // the token it gave it, and the last push it took. Only with --media-sync.
+  void PushRegistrationReported(const QString& device_id, int service,
+                                const QByteArray& token, quint64 last_count);
 
  private:
   Application* app_;
