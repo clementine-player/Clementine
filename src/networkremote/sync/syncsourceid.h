@@ -36,6 +36,10 @@ class SyncSourceId {
     InternetNode,
   };
 
+  // The backend part of the library's smart playlists' ids:
+  // "smart/library/<uuid>".
+  static const char* const kLibrarySmartPlaylists;
+
   SyncSourceId() = default;
 
   static SyncSourceId ForSong(int song_id);

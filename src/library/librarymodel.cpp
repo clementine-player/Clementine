@@ -656,6 +656,13 @@ QVariant LibraryModel::data(const LibraryItem* item, int role) const {
     case Role_Artist:
       return item->metadata.artist();
 
+    case Role_SmartPlaylistUuid:
+      return item->smart_playlist_uuid;
+
+    case Role_IsCompilationArtist:
+      return item->type == LibraryItem::Type_Container && item->parent &&
+             IsCompilationArtistNode(item);
+
     case Role_Editable:
       if (!item->lazy_loaded) {
         const_cast<LibraryModel*>(this)->LazyPopulate(

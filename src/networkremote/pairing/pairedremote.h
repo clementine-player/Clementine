@@ -40,6 +40,8 @@ struct PairedRemote {
   qint64 used_bytes = 0;
   qint64 free_bytes = -1;
   QDateTime reported_at;
+  // Whether it said it takes changes to its rules made here.
+  bool takes_sync_edits = false;
   // Changes to its rules made here that it hasn't taken yet.
   int waiting_edits = 0;
 
@@ -48,6 +50,7 @@ struct PairedRemote {
            platform == other.platform && connected == other.connected &&
            songs == other.songs && used_bytes == other.used_bytes &&
            free_bytes == other.free_bytes && reported_at == other.reported_at &&
+           takes_sync_edits == other.takes_sync_edits &&
            waiting_edits == other.waiting_edits;
   }
   bool operator!=(const PairedRemote& other) const { return !(*this == other); }

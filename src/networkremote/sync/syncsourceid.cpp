@@ -37,6 +37,12 @@ const Prefix kPrefixes[] = {
     {SyncSourceId::Kind::InternetNode, "browse", 2, false},
 };
 
+}  // namespace
+
+const char* const SyncSourceId::kLibrarySmartPlaylists = "library";
+
+namespace {
+
 const Prefix* PrefixFor(SyncSourceId::Kind kind) {
   for (const Prefix& prefix : kPrefixes) {
     if (prefix.kind == kind) return &prefix;

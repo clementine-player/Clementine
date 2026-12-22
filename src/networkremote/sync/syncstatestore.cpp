@@ -72,6 +72,11 @@ SyncStateStore::Summary SyncStateStore::Summarize(
     summary.free_bytes = state.storage().free_bytes();
   }
   summary.reported_at = reported_at;
+  for (const int feature : state.features()) {
+    if (feature == cpb::remote::CLIENT_SYNC_FEATURE_EDITS) {
+      summary.takes_edits = true;
+    }
+  }
   return summary;
 }
 

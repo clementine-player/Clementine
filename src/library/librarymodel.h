@@ -71,6 +71,10 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
     Role_Artist,
     Role_IsDivider,
     Role_Editable,
+    // A smart playlist's uuid.
+    Role_SmartPlaylistUuid,
+    // Whether a container is the Various artists one under an artist grouping.
+    Role_IsCompilationArtist,
     LastRole
   };
 

@@ -254,6 +254,7 @@ set(SOURCES
   library/librarydirectorymodel.cpp
   library/libraryfilterwidget.cpp
   library/librarymodel.cpp
+  library/librarysyncsource.cpp
   library/libraryplaylistitem.cpp
   library/libraryquery.cpp
   library/librarysettingspage.cpp

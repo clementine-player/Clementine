@@ -93,10 +93,6 @@ const char* kPairingSettingsGroup = "NetworkRemotePairing";
 // listening on everything, 100.x clients stay public, as before.
 const char* kSharedSubnets[] = {"100.64.0.0/10", "::ffff:100.64.0.0/106"};
 
-// The backend part of the library's smart playlists' sync source ids:
-// "smart/library/<uuid>".
-const char* kLibrarySmartPlaylists = "library";
-
 // From --remote-name; empty for the host name.
 QString sRemoteName;
 
@@ -872,10 +868,10 @@ void NetworkRemote::SetupSmartPlaylists() {
     for (const LibraryModel::SmartPlaylist& smart :
          app->library_model()->SmartPlaylists()) {
       cpb::remote::SmartPlaylist item;
-      item.set_id(
-          SyncSourceId::ForSmartPlaylist(kLibrarySmartPlaylists, smart.uuid)
-              .ToString()
-              .toStdString());
+      item.set_id(SyncSourceId::ForSmartPlaylist(
+                      SyncSourceId::kLibrarySmartPlaylists, smart.uuid)
+                      .ToString()
+                      .toStdString());
       item.set_name(smart.name.toStdString());
       list << item;
     }
@@ -884,7 +880,7 @@ void NetworkRemote::SetupSmartPlaylists() {
   hooks.generator = [app](const QString& id) {
     const SyncSourceId source = SyncSourceId::Parse(id);
     if (source.kind() != SyncSourceId::Kind::SmartPlaylist ||
-        source.parts().value(0) != kLibrarySmartPlaylists) {
+        source.parts().value(0) != SyncSourceId::kLibrarySmartPlaylists) {
       return smart_playlists::GeneratorPtr();
     }
     return app->library_model()->CreateGenerator(source.parts().value(1));
@@ -919,7 +915,7 @@ void NetworkRemote::SetupMediaSync() {
                                           const QString& uuid) {
     // Only the library's: services that have them are synced through the
     // Internet tab.
-    if (backend != kLibrarySmartPlaylists) {
+    if (backend != SyncSourceId::kLibrarySmartPlaylists) {
       return smart_playlists::GeneratorPtr();
     }
     return app->library_model()->CreateGenerator(uuid);
@@ -938,10 +934,10 @@ void NetworkRemote::SetupMediaSync() {
     for (const LibraryModel::SmartPlaylist& smart :
          app->library_model()->SmartPlaylists()) {
       cpb::remote::SyncSource source;
-      source.set_source_id(
-          SyncSourceId::ForSmartPlaylist(kLibrarySmartPlaylists, smart.uuid)
-              .ToString()
-              .toStdString());
+      source.set_source_id(SyncSourceId::ForSmartPlaylist(
+                               SyncSourceId::kLibrarySmartPlaylists, smart.uuid)
+                               .ToString()
+                               .toStdString());
       source.set_title(smart.name.toStdString());
       source.set_kind(cpb::remote::SYNC_SOURCE_KIND_SMART_PLAYLIST);
       sources << source;
@@ -1411,6 +1407,7 @@ PairedRemoteList NetworkRemote::PairedRemotes() const {
       remote.used_bytes = summary.used_bytes;
       remote.free_bytes = summary.free_bytes;
       remote.reported_at = summary.reported_at;
+      remote.takes_sync_edits = summary.takes_edits;
     }
     if (sync_edits_) {
       remote.waiting_edits = sync_edits_->Pending(client.device_id).size();
