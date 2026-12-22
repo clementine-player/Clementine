@@ -456,10 +456,10 @@ TEST_F(RemotePairingTest, PushesAreCountedAndGoWhereTheClientSaid) {
   EXPECT_FALSE(pairing->NextPush(paired.device_id, &push));
   const QByteArray token = Bytes(100, 32);
   ASSERT_TRUE(pairing->SetPushRegistration(
-      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, token));
+      paired.device_id, {cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, token}));
   ASSERT_TRUE(pairing->NextPush(paired.device_id, &push));
-  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, push.service);
-  EXPECT_EQ(token, push.token);
+  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, push.to.service);
+  EXPECT_EQ(token, push.to.token);
   EXPECT_EQ(remotekeys::PushKey(paired.secret), push.key);
   EXPECT_EQ(1, push.count);
 
@@ -467,14 +467,14 @@ TEST_F(RemotePairingTest, PushesAreCountedAndGoWhereTheClientSaid) {
   auto loaded = Make();
   ASSERT_TRUE(loaded->Load());
   ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
-  EXPECT_EQ(token, push.token);
+  EXPECT_EQ(token, push.to.token);
   EXPECT_EQ(2, push.count);
-  ASSERT_TRUE(loaded->SetPushRegistration(paired.device_id, 0, QByteArray()));
+  ASSERT_TRUE(loaded->SetPushRegistration(paired.device_id, {}));
   EXPECT_FALSE(loaded->NextPush(paired.device_id, &push));
   ASSERT_TRUE(loaded->SetPushRegistration(
-      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_SANDBOX, token));
+      paired.device_id, {cpb::remote::PUSH_SERVICE_APNS_SANDBOX, token}));
   ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
-  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_SANDBOX, push.service);
+  EXPECT_EQ(cpb::remote::PUSH_SERVICE_APNS_SANDBOX, push.to.service);
   EXPECT_EQ(3, push.count);
 
   // A client that's re-keying is sure to have only the old secret.
@@ -493,7 +493,7 @@ TEST_F(RemotePairingTest, PushesCountOnFromTheLastTheClientTook) {
   RemotePairing::Client paired;
   ASSERT_TRUE(pairing->Pair(Pairing(), "iPhone", 2, QString(), &paired));
   ASSERT_TRUE(pairing->SetPushRegistration(
-      paired.device_id, cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, "token"));
+      paired.device_id, {cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, "token"}));
   pairing->RaisePushCount(paired.device_id, 40);
   // Never back.
   pairing->RaisePushCount(paired.device_id, 3);
@@ -505,20 +505,54 @@ TEST_F(RemotePairingTest, PushesCountOnFromTheLastTheClientTook) {
   EXPECT_EQ(41, push.count);
 }
 
+TEST_F(RemotePairingTest, WebPushSubscriptionsAndTheirKeyAreKept) {
+  auto pairing = Make();
+  pairing->PairingOffer();
+  RemotePairing::Client paired;
+  ASSERT_TRUE(pairing->Pair(Pairing(), "Pixel 9", 1, QString(), &paired));
+  const RemotePairing::PushRegistration registration{
+      cpb::remote::PUSH_SERVICE_WEB_PUSH,
+      "https://push.example.com/1",
+      Bytes(0, 65),
+      Bytes(65, 16),
+      cpb::remote::PUSH_ENCRYPTION_ALGORITHM_P256_AES128GCM,
+      cpb::remote::PUSH_SIGNATURE_ALGORITHM_ES256};
+  ASSERT_TRUE(pairing->SetPushRegistration(paired.device_id, registration));
+  const QByteArray key = pairing->WebPushEs256Key(paired.device_id);
+  EXPECT_EQ(32, key.size());
+  EXPECT_EQ(key, pairing->WebPushEs256Key(paired.device_id));
+  // Another phone's is different.
+  pairing->PairingOffer();
+  RemotePairing::Client other;
+  ASSERT_TRUE(pairing->Pair(Pairing(), "Pixel 8", 1, QString(), &other));
+  EXPECT_EQ(32, pairing->WebPushEs256Key(other.device_id).size());
+  EXPECT_NE(key, pairing->WebPushEs256Key(other.device_id));
+  EXPECT_TRUE(pairing->WebPushEs256Key("unknown").isEmpty());
+
+  auto loaded = Make();
+  ASSERT_TRUE(loaded->Load());
+  EXPECT_EQ(key, loaded->WebPushEs256Key(paired.device_id));
+  RemotePairing::Push push;
+  ASSERT_TRUE(loaded->NextPush(paired.device_id, &push));
+  EXPECT_TRUE(registration == push.to);
+  EXPECT_EQ(key, push.web_push_es256_key);
+  ASSERT_TRUE(loaded->Forget(paired.device_id));
+  EXPECT_TRUE(loaded->WebPushEs256Key(paired.device_id).isEmpty());
+}
+
 TEST_F(RemotePairingTest, RemovedClientsAreNotPushedTo) {
   auto pairing = Make();
   pairing->PairingOffer();
   RemotePairing::Client paired;
   ASSERT_TRUE(pairing->Pair(Pairing(), "iPhone", 2, QString(), &paired));
-  const int service = cpb::remote::PUSH_SERVICE_APNS_PRODUCTION;
-  ASSERT_TRUE(
-      pairing->SetPushRegistration(paired.device_id, service, Bytes(0, 32)));
+  const RemotePairing::PushRegistration registration{
+      cpb::remote::PUSH_SERVICE_APNS_PRODUCTION, Bytes(0, 32)};
+  ASSERT_TRUE(pairing->SetPushRegistration(paired.device_id, registration));
   ASSERT_TRUE(pairing->Forget(paired.device_id));
 
   RemotePairing::Push push;
   EXPECT_FALSE(pairing->NextPush(paired.device_id, &push));
-  EXPECT_FALSE(
-      pairing->SetPushRegistration(paired.device_id, service, Bytes(0, 32)));
+  EXPECT_FALSE(pairing->SetPushRegistration(paired.device_id, registration));
   EXPECT_FALSE(pairing->NextPush("unknown", &push));
 }
 

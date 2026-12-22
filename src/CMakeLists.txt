@@ -284,6 +284,7 @@ set(SOURCES
   networkremote/pairing/remotetls.cpp
   networkremote/push/pushnudge.cpp
   networkremote/push/pushsender.cpp
+  networkremote/push/webpush.cpp
   networkremote/remoteartistimages.cpp
   networkremote/remoteclient.cpp
   networkremote/remotecovers.cpp
@@ -1463,6 +1464,7 @@ target_link_libraries(clementine_lib
   cast_channel
   mini-gmp
   monocypher
+  OpenSSL::Crypto
   qrcodegen
   libclementine-common
   libclementine-tagreader

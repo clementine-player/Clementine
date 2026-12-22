@@ -447,25 +447,55 @@ phone hasn't answered is sent again when it next connects.
 A phone that isn't connected finds out about queued changes only when it next
 connects. With `SERVER_FEATURE_PUSH`, it can have Clementine wake it with a
 push. After each `CONNECT`, and when it changes, the phone sends
-`REPORT_PUSH_REGISTRATION` with the service that delivers its pushes and the
-token that service gave it. An empty one stops them. Clementine keeps the
-latest, and there's no reply.
+`REPORT_PUSH_REGISTRATION` with the service that delivers its pushes and what
+that service needs. An empty one stops them. Clementine keeps the latest, and
+there's no reply.
 
 When changes are waiting for a phone that isn't connected, Clementine waits ten
 seconds for any more, then pushes once. That's when one is made, and also when
-the phone disconnects without answering them, and when Clementine starts. Only
-the project may hold the key Apple takes pushes to the app with, so Clementine
-posts the token and the sealed message below to
-`https://data.clementine-player.org/push`, which passes them on and keeps
-neither (App Engine's request log there does have Clementine's address and the
-time). If the token doesn't reach the app any more, Clementine forgets it. A
-push that fails is tried again after 5, 10, 20 and 40 minutes.
+the phone disconnects without answering them, and when Clementine starts. How
+depends on the service:
+
+- **APNs**, for iPhones. The phone sends its device token. Only the project may
+  hold the key Apple takes pushes to the app with, so Clementine posts the
+  token and the sealed message below to
+  `https://data.clementine-player.org/push`, which passes them on and keeps
+  neither (App Engine's request log there does have Clementine's address and
+  the time).
+- **Web Push** ([RFC 8030](https://www.rfc-editor.org/rfc/rfc8030)), for
+  Android phones. Clementine makes a key pair for each phone and sends it the
+  public key in `INFO` (`push_signing_keys`). The phone subscribes with that as
+  the VAPID key, apart from any other Clementine it's paired with, and sends
+  the subscription's endpoint, which has to be https, and its keys. Clementine
+  encrypts the sealed message to it
+  ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291)), signs the request with
+  the phone's key pair ([RFC 8292](https://www.rfc-editor.org/rfc/rfc8292)), and
+  posts it straight to the endpoint. No two phones share a key, so a push
+  service can't tell by it that they belong together. The key is new when the
+  phone pairs again, so the phone subscribes again if it changes.
+
+  Each key comes with its algorithm, so that others can be added when push
+  services take them. Today there's one for signing
+  (`PUSH_SIGNATURE_ALGORITHM_ES256`) and one for encryption
+  (`PUSH_ENCRYPTION_ALGORITHM_P256_AES128GCM`), which are all that Web Push
+  has. Clementine will list a signing key for each algorithm it has, best
+  first. The phone takes the first that it and its push service support, skips
+  any it doesn't know, and says which it used. When a better one appears, the
+  phone subscribes again with that.
+
+If the service says a token or endpoint doesn't reach the app any more,
+Clementine forgets it. A push that fails is tried again after 5, 10, 20 and 40
+minutes.
 
 Until the phone has answered every change, Clementine doesn't push to it again
 for 20 minutes, twice that after the next push, and so on up to about a day. So
 a phone that a push has woken should send `REPORT_SYNC_EDITS_RESULT` for each
 change before it disconnects, whatever the outcome. A phone may not get a push
 at all, so it also takes changes whenever it connects for another reason.
+
+Web Push messages are sent as urgent, to wake a phone that's dozing. Google's
+service may stop treating an app's messages that way if they often don't lead
+to a notification, so the Android app shows one while it syncs.
 
 A push carries only a **nudge**: a `PushNudge` message with a count and a
 reason. The phone then connects and gets what's waiting as usual. The nudge is
@@ -498,7 +528,8 @@ With a nonce of the bytes 32 to 43, a nudge with count 1 and reason
 ### What Clementine keeps
 
 Clementine keeps its paired clients (device id, device secret, name,
-platform, when it paired, and where to push to it) in its settings, beside the server id. So
+platform, when it paired, and where to push to it), and the key it signs Web
+Push with, in its settings, beside the server id. So
 resetting the settings, or deleting them along with the rest of Clementine's
 data, unpairs every phone and gives Clementine a new server id, and each phone
 pairs again. On Linux the settings file is made readable only by the user; on

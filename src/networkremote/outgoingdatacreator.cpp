@@ -199,6 +199,13 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_STATE);
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_EDITS);
     info->add_features(cpb::remote::SERVER_FEATURE_PUSH);
+    const QByteArray es256_key =
+        push_es256_keys_ ? push_es256_keys_(client->device_id()) : QByteArray();
+    if (!es256_key.isEmpty()) {
+      cpb::remote::PushSigningKey* key = info->add_push_signing_keys();
+      key->set_algorithm(cpb::remote::PUSH_SIGNATURE_ALGORITHM_ES256);
+      key->set_public_key(es256_key.toStdString());
+    }
   }
   if (encryption_enabled_) {
     info->add_features(cpb::remote::SERVER_FEATURE_TLS_PSK);

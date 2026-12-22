@@ -22,6 +22,7 @@
 #include <algorithm>
 
 #include "core/logging.h"
+#include "networkremote/push/webpush.h"
 
 using remotekeys::Identity;
 using remotekeys::KeyKind;
@@ -36,8 +37,9 @@ namespace {
 const int kSettingsVersion = 1;
 // Longer names are cut.
 const int kMaxNameLength = 100;
-// Apple's are 32 bytes today, and it says not to count on that.
-const int kMaxPushTokenSize = 256;
+// Apple's tokens are 32 bytes today, and it says not to count on that. Web Push
+// endpoints are URLs of a few hundred.
+const int kMaxPushTokenSize = 2048;
 
 // |name| as a client sent it, without control characters or ones that change
 // the direction of the text around it.
@@ -53,13 +55,17 @@ QString CleanName(const QString& name) {
   return clean.trimmed().left(kMaxNameLength);
 }
 
+QByteArray BytesFrom(const QVariant& value) {
+  return QByteArray::fromBase64(value.toString().toLatin1());
+}
+
 QByteArray SecretFrom(const QVariant& value) {
-  const QByteArray secret = QByteArray::fromBase64(value.toString().toLatin1());
+  const QByteArray secret = BytesFrom(value);
   return secret.size() == remotekeys::kKeySize ? secret : QByteArray();
 }
 
-QString SecretTo(const QByteArray& secret) {
-  return QString::fromLatin1(secret.toBase64());
+QString BytesTo(const QByteArray& bytes) {
+  return QString::fromLatin1(bytes.toBase64());
 }
 
 // The keys let anyone holding them in as that phone, so only this user may
@@ -109,9 +115,15 @@ bool RemotePairing::Load() {
         QDateTime::fromString(s.value("paired_at").toString(), Qt::ISODate);
     client.removed_at =
         QDateTime::fromString(s.value("removed_at").toString(), Qt::ISODate);
-    client.push_service = s.value("push_service").toInt();
-    client.push_token =
-        QByteArray::fromBase64(s.value("push_token").toString().toLatin1());
+    client.push.service = s.value("push_service").toInt();
+    client.push.token = BytesFrom(s.value("push_token"));
+    client.push.public_key = BytesFrom(s.value("push_public_key"));
+    client.push.auth_secret = BytesFrom(s.value("push_auth_secret"));
+    client.push.encryption_algorithm =
+        s.value("push_encryption_algorithm").toInt();
+    client.push.signature_algorithm =
+        s.value("push_signature_algorithm").toInt();
+    client.web_push_es256_key = SecretFrom(s.value("web_push_es256_key"));
     client.push_count = s.value("push_count").toULongLong();
     if (client.device_id.isEmpty() || client.secret.isEmpty()) continue;
     state->clients[client.device_id] = client;
@@ -234,7 +246,8 @@ bool RemotePairing::Forget(const QString& device_id) {
   const Client before = *it;
   it->removed_at = now_();
   it->new_secret.clear();
-  it->push_token.clear();
+  it->push = PushRegistration();
+  it->web_push_es256_key.clear();
   if (!Save(state.get())) {
     state->clients[device_id] = before;
     return false;
@@ -242,19 +255,18 @@ bool RemotePairing::Forget(const QString& device_id) {
   return true;
 }
 
-bool RemotePairing::SetPushRegistration(const QString& device_id, int service,
-                                        const QByteArray& token) {
-  if (token.size() > kMaxPushTokenSize) return false;
+bool RemotePairing::SetPushRegistration(const QString& device_id,
+                                        const PushRegistration& registration) {
+  if (registration.token.size() > kMaxPushTokenSize) return false;
   auto state = state_.Lock();
   auto it = state->clients.find(device_id);
   if (it == state->clients.end() || it->removed_at.isValid()) return false;
   // Clients report it each time they connect, mostly unchanged.
-  if (it->push_service == service && it->push_token == token) return true;
-  const Client before = *it;
-  it->push_service = service;
-  it->push_token = token;
+  if (it->push == registration) return true;
+  const PushRegistration before = it->push;
+  it->push = registration;
   if (!Save(state.get())) {
-    state->clients[device_id] = before;
+    state->clients[device_id].push = before;
     return false;
   }
   return true;
@@ -274,9 +286,9 @@ void RemotePairing::ForgetPushToken(const QString& device_id,
                                     const QByteArray& token) {
   auto state = state_.Lock();
   auto it = state->clients.find(device_id);
-  if (it == state->clients.end() || it->push_token != token) return;
+  if (it == state->clients.end() || it->push.token != token) return;
   // If that can't be saved, the token is only found to be gone again.
-  it->push_token.clear();
+  it->push = PushRegistration();
   Save(state.get());
 }
 
@@ -284,7 +296,7 @@ bool RemotePairing::NextPush(const QString& device_id, Push* push) {
   auto state = state_.Lock();
   auto it = state->clients.find(device_id);
   if (it == state->clients.end() || it->removed_at.isValid() ||
-      it->push_token.isEmpty()) {
+      it->push.token.isEmpty()) {
     return false;
   }
   // Saved before it's used, so that no count is used twice.
@@ -294,13 +306,28 @@ bool RemotePairing::NextPush(const QString& device_id, Push* push) {
     --state->clients[device_id].push_count;
     return false;
   }
-  push->service = client.push_service;
-  push->token = client.push_token;
+  push->to = client.push;
+  push->web_push_es256_key = client.web_push_es256_key;
   // While it re-keys, the client still has the old secret, and may not have
   // got the new one.
   push->key = remotekeys::PushKey(client.secret);
   push->count = client.push_count;
   return true;
+}
+
+QByteArray RemotePairing::WebPushEs256Key(const QString& device_id) {
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->removed_at.isValid()) {
+    return QByteArray();
+  }
+  if (it->web_push_es256_key.isEmpty()) {
+    it->web_push_es256_key = webpush::NewPrivateKey();
+    if (it->web_push_es256_key.isEmpty() || !Save(state.get())) {
+      state->clients[device_id].web_push_es256_key.clear();
+    }
+  }
+  return state->clients[device_id].web_push_es256_key;
 }
 
 QList<RemotePairing::Client> RemotePairing::Clients() const {
@@ -385,9 +412,9 @@ bool RemotePairing::Save(State* state) const {
   for (const Client& client : state->clients) {
     s.setArrayIndex(i++);
     s.setValue("device_id", client.device_id);
-    s.setValue("secret", SecretTo(client.secret));
+    s.setValue("secret", BytesTo(client.secret));
     if (!client.new_secret.isEmpty()) {
-      s.setValue("new_secret", SecretTo(client.new_secret));
+      s.setValue("new_secret", BytesTo(client.new_secret));
     }
     s.setValue("name", client.name);
     s.setValue("platform", client.platform);
@@ -395,10 +422,19 @@ bool RemotePairing::Save(State* state) const {
     if (client.removed_at.isValid()) {
       s.setValue("removed_at", client.removed_at.toString(Qt::ISODate));
     }
-    if (!client.push_token.isEmpty()) {
-      s.setValue("push_service", client.push_service);
-      s.setValue("push_token",
-                 QString::fromLatin1(client.push_token.toBase64()));
+    if (!client.push.token.isEmpty()) {
+      s.setValue("push_service", client.push.service);
+      s.setValue("push_token", BytesTo(client.push.token));
+      if (!client.push.public_key.isEmpty()) {
+        s.setValue("push_public_key", BytesTo(client.push.public_key));
+        s.setValue("push_auth_secret", BytesTo(client.push.auth_secret));
+        s.setValue("push_encryption_algorithm",
+                   client.push.encryption_algorithm);
+        s.setValue("push_signature_algorithm", client.push.signature_algorithm);
+      }
+    }
+    if (!client.web_push_es256_key.isEmpty()) {
+      s.setValue("web_push_es256_key", BytesTo(client.web_push_es256_key));
     }
     if (client.push_count > 0) s.setValue("push_count", client.push_count);
   }

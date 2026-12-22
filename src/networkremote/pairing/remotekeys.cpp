@@ -115,12 +115,14 @@ bool IdentityMatches(const Identity& identity, const QByteArray& secret) {
   return difference == 0;
 }
 
-QByteArray Hkdf(const QByteArray& salt, const QByteArray& ikm, int length) {
+QByteArray Hkdf(const QByteArray& salt, const QByteArray& ikm, int length,
+                const QByteArray& info) {
   const QByteArray prk =
       QMessageAuthenticationCode::hash(ikm, salt, QCryptographicHash::Sha256);
   QByteArray okm;
   QByteArray block;
   for (char counter = 1; okm.size() < length; ++counter) {
+    block.append(info);
     block.append(counter);
     block = QMessageAuthenticationCode::hash(block, prk,
                                              QCryptographicHash::Sha256);

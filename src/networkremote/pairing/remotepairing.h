@@ -58,6 +58,24 @@ class RemotePairing {
     QByteArray link_secret;
   };
 
+  // Where a client's pushes go, as it reported.
+  struct PushRegistration {
+    // A cpb::remote::PushService.
+    int service = 0;
+    // The token APNs gave it, or its Web Push endpoint. Empty if it takes no
+    // pushes.
+    QByteArray token;
+    // For Web Push, the subscription's keys.
+    QByteArray public_key;
+    QByteArray auth_secret;
+    // And how messages to it are encrypted and signed: a
+    // cpb::remote::PushEncryptionAlgorithm and PushSignatureAlgorithm.
+    int encryption_algorithm = 0;
+    int signature_algorithm = 0;
+
+    bool operator==(const PushRegistration& other) const = default;
+  };
+
   struct Client {
     // Names the record. Only sent in PAIRED.
     QString device_id;
@@ -73,10 +91,10 @@ class RemotePairing {
     QDateTime paired_at;
     // When it was removed from the paired phones, or null if it wasn't.
     QDateTime removed_at;
-    // Where its pushes go: a cpb::remote::PushService and the token it gave
-    // the client. The token is empty if it takes no pushes.
-    int push_service = 0;
-    QByteArray push_token;
+    PushRegistration push;
+    // The private key Web Push messages to it are signed with, or empty if it
+    // hasn't needed one.
+    QByteArray web_push_es256_key;
     // How many pushes it's been sent.
     quint64 push_count = 0;
   };
@@ -126,11 +144,11 @@ class RemotePairing {
   // kRemovedRecordLifetimeDays. Returns false if it wasn't paired.
   bool Forget(const QString& device_id);
 
-  // Keeps where |device_id|'s pushes go, or that it takes none if |token| is
-  // empty. Returns false if there's no such client, it was removed, or the
-  // settings can't be written.
-  bool SetPushRegistration(const QString& device_id, int service,
-                           const QByteArray& token);
+  // Keeps where |device_id|'s pushes go, or that it takes none if
+  // |registration| has no token. Returns false if it's too long, there's no
+  // such client, it was removed, or the settings can't be written.
+  bool SetPushRegistration(const QString& device_id,
+                           const PushRegistration& registration);
 
   // Has |device_id|'s next push count higher than |last_count|, the last it
   // took. It ignores lower ones, and ours is lower if the settings were
@@ -143,9 +161,9 @@ class RemotePairing {
 
   // What it takes to push to a client once.
   struct Push {
-    // A cpb::remote::PushService and its token.
-    int service = 0;
-    QByteArray token;
+    PushRegistration to;
+    // What to sign a Web Push message with.
+    QByteArray web_push_es256_key;
     // What to seal the nudge with, and its count.
     QByteArray key;
     quint64 count = 0;
@@ -154,6 +172,13 @@ class RemotePairing {
   // there's no such client, it was removed or takes no pushes, or the
   // settings can't be written.
   bool NextPush(const QString& device_id, Push* push);
+
+  // The private key Web Push messages to |device_id| are signed with, which is
+  // made and saved the first time. Its subscription only takes messages signed
+  // with it. Each client has its own, so that push services can't tell by it
+  // which are paired with the same Clementine. Empty if there's no such
+  // client, or it can't be made or saved.
+  QByteArray WebPushEs256Key(const QString& device_id);
 
   // The paired clients, newest first, without removed ones.
   QList<Client> Clients() const;

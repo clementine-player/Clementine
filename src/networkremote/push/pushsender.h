@@ -27,16 +27,17 @@
 #include <QUrl>
 #include <functional>
 
+#include "networkremote/pairing/remotepairing.h"
 #include "remotecontrolmessages.pb.h"
 
 class QNetworkAccessManager;
 class QNetworkReply;
-class RemotePairing;
 
 // Wakes paired remotes that aren't connected, so that they connect and get
-// what's waiting for them. Pushes go through the project's relay, since only
-// the project may hold the key Apple takes them with. See "Waking a phone" in
-// docs/remote-protocol.md.
+// what's waiting for them. Pushes to iPhones go through the project's relay,
+// since only the project may hold the key Apple takes them with. Pushes to
+// Android phones go straight to their push services, as Web Push. See "Waking
+// a phone" in docs/remote-protocol.md.
 //
 // Pushes are best effort: one that fails is tried again only a few times, as
 // the remote gets what's waiting whenever it next connects.
@@ -63,6 +64,11 @@ class PushSender : public QObject {
   PushSender(RemotePairing* pairing, QNetworkAccessManager* network,
              const QUrl& relay = QUrl(kRelayUrl), int delay_msec = kDelayMsec,
              std::function<qint64()> now = nullptr, QObject* parent = nullptr);
+
+  // What |report| says to keep, which has no token if pushes can't be sent to
+  // it.
+  static RemotePairing::PushRegistration Registration(
+      const cpb::remote::RequestReportPushRegistration& report);
 
   // Pushes to |device_id| after the delay, if it takes pushes, or later if it
   // was pushed to recently and hasn't answered.
@@ -96,9 +102,14 @@ class PushSender : public QObject {
   // Has the timer fire when the next push is due.
   void Schedule();
   void Send(const QString& device_id, cpb::remote::PushReason reason);
+  // Each posts |nudge|, sealed. Null if it can't.
+  QNetworkReply* PostToRelay(const RemotePairing::Push& push,
+                             const QByteArray& nudge);
+  QNetworkReply* PostWebPush(const RemotePairing::Push& push,
+                             const QByteArray& nudge);
   void Finished(QNetworkReply* reply, const QString& device_id,
-                const QByteArray& token, cpb::remote::PushReason reason,
-                int number);
+                const RemotePairing::PushRegistration& to,
+                cpb::remote::PushReason reason, int number);
 
   RemotePairing* pairing_;
   QNetworkAccessManager* network_;

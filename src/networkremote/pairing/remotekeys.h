@@ -74,8 +74,9 @@ QByteArray NewDeviceIdentity(const QByteArray& secret);
 // Whether |identity|'s tag was made with |secret|, compared in constant time.
 bool IdentityMatches(const Identity& identity, const QByteArray& secret);
 
-// HKDF-SHA256 (RFC 5869) with empty info.
-QByteArray Hkdf(const QByteArray& salt, const QByteArray& ikm, int length);
+// HKDF-SHA256 (RFC 5869). Every key here is made with empty info.
+QByteArray Hkdf(const QByteArray& salt, const QByteArray& ikm, int length,
+                const QByteArray& info = QByteArray());
 
 // The pairing PSK for the pairing code |canonical_code|.
 QByteArray PairingKey(const QString& canonical_code);
