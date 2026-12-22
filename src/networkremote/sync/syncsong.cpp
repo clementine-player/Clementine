@@ -20,6 +20,13 @@
 
 #include "core/song.h"
 
+namespace {
+
+const char kLibraryPrefix[] = "library/";
+const char kUrlPrefix[] = "url/";
+
+}  // namespace
+
 namespace SyncSong {
 
 UrlHandler::Downloadability Downloadability(const Song& song,
@@ -35,10 +42,24 @@ UrlHandler::Downloadability Downloadability(const Song& song,
 }
 
 QString ItemKey(const Song& song) {
-  if (song.is_library_song()) return "library/" + QString::number(song.id());
+  if (song.is_library_song())
+    return kLibraryPrefix + QString::number(song.id());
   if (song.url().isEmpty()) return QString();
-  return "url/" + QString::fromLatin1(QUrl::toPercentEncoding(
-                      song.url().toString(QUrl::FullyEncoded)));
+  return kUrlPrefix + QString::fromLatin1(QUrl::toPercentEncoding(
+                          song.url().toString(QUrl::FullyEncoded)));
+}
+
+int LibraryIdFromItemKey(const QString& item_key) {
+  if (!item_key.startsWith(kLibraryPrefix)) return -1;
+  bool ok = false;
+  const int id = item_key.mid(int(sizeof(kLibraryPrefix)) - 1).toInt(&ok);
+  return ok ? id : -1;
+}
+
+QUrl UrlFromItemKey(const QString& item_key) {
+  if (!item_key.startsWith(kUrlPrefix)) return QUrl();
+  return QUrl::fromEncoded(QByteArray::fromPercentEncoding(
+      item_key.mid(int(sizeof(kUrlPrefix)) - 1).toLatin1()));
 }
 
 QString ItemVersion(const Song& song, const QString& preset) {

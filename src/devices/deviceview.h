@@ -18,6 +18,8 @@
 #ifndef DEVICEVIEW_H
 #define DEVICEVIEW_H
 
+#include <QHash>
+#include <QPersistentModelIndex>
 #include <memory>
 
 #include "core/song.h"
@@ -34,6 +36,8 @@ class DeviceProperties;
 class LibraryModel;
 class MergedProxyModel;
 class RemoteDeviceLister;
+class RemoteSongsModel;
+struct RemoteSyncedMusic;
 
 class DeviceItemDelegate : public LibraryItemDelegate {
  public:
@@ -78,12 +82,26 @@ class DeviceView : public AutoExpandingTreeView {
   void DeviceConnected(QModelIndex idx);
   void DeviceDisconnected(QModelIndex idx);
 
+  // Paired remotes list their songs whether or not they're connected.
+  void DevicesAdded(const QModelIndex& parent, int first, int last);
+  void DevicesAboutToBeRemoved(const QModelIndex& parent, int first, int last);
+  void SyncedMusicChanged(const RemoteSyncedMusic& music);
+
   void DeleteFinished(const SongList& songs_with_errors);
 
   // AutoExpandingTreeView
   bool CanRecursivelyExpand(const QModelIndex& index) const;
 
  private:
+  // The device id of the paired remote at |device_idx|, or empty if it isn't
+  // one.
+  QString RemoteDeviceId(const QModelIndex& device_idx) const;
+  // Opens the Synced music dialog, with |rule_id| selected if it's given.
+  void ShowSyncedMusic(const QModelIndex& device_idx, const QString& rule_id);
+  // Lists why the remote keeps the selected songs.
+  void FillSyncedByMenu(const RemoteSongsModel* songs,
+                        const QModelIndex& device_idx);
+
   QModelIndex MapToDevice(const QModelIndex& merged_model_index) const;
   QModelIndex MapToLibrary(const QModelIndex& merged_model_index) const;
   QModelIndex FindParentDevice(const QModelIndex& merged_model_index) const;
@@ -113,6 +131,15 @@ class DeviceView : public AutoExpandingTreeView {
   QAction* open_in_new_playlist_;
   QAction* organise_action_;
   QAction* delete_action_;
+  QMenu* synced_by_menu_;
+
+  struct RemoteSongs {
+    RemoteSongsModel* songs = nullptr;
+    // The remote's row in |sort_model_|.
+    QPersistentModelIndex device;
+  };
+  // By device id.
+  QHash<QString, RemoteSongs> remote_songs_;
 
   QModelIndex menu_index_;
 };
