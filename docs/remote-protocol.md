@@ -449,7 +449,23 @@ connects. With `SERVER_FEATURE_PUSH`, it can have Clementine wake it with a
 push. After each `CONNECT`, and when it changes, the phone sends
 `REPORT_PUSH_REGISTRATION` with the service that delivers its pushes and the
 token that service gave it. An empty one stops them. Clementine keeps the
-latest, and there's no reply. Clementine doesn't send pushes yet.
+latest, and there's no reply.
+
+When changes are waiting for a phone that isn't connected, Clementine waits ten
+seconds for any more, then pushes once. That's when one is made, and also when
+the phone disconnects without answering them, and when Clementine starts. Only
+the project may hold the key Apple takes pushes to the app with, so Clementine
+posts the token and the sealed message below to
+`https://data.clementine-player.org/push`, which passes them on and keeps
+neither (App Engine's request log there does have Clementine's address and the
+time). If the token doesn't reach the app any more, Clementine forgets it. A
+push that fails is tried again after 5, 10, 20 and 40 minutes.
+
+Until the phone has answered every change, Clementine doesn't push to it again
+for 20 minutes, twice that after the next push, and so on up to about a day. So
+a phone that a push has woken should send `REPORT_SYNC_EDITS_RESULT` for each
+change before it disconnects, whatever the outcome. A phone may not get a push
+at all, so it also takes changes whenever it connects for another reason.
 
 A push carries only a **nudge**: a `PushNudge` message with a count and a
 reason. The phone then connects and gets what's waiting as usual. The nudge is

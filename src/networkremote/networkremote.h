@@ -35,6 +35,8 @@ class RemoteSmartPlaylists;
 class MediaSync;
 class MediaHttpServer;
 class OutgoingDataCreator;
+class PushSender;
+class QNetworkAccessManager;
 class RemotePairing;
 class SyncEditQueue;
 class SyncStateStore;
@@ -294,6 +296,10 @@ class NetworkRemote : public QObject {
   // What PairedRemotesChanged() sends.
   PairedRemoteList PairedRemotes() const;
 
+  // Pushes to |device_id| if changes are waiting for it, it isn't connected,
+  // and there's a server for it to connect to.
+  void WakeForSyncEdits(const QString& device_id);
+
   // Sends |device_id|'s connections that take changes the changes waiting
   // for it that they haven't been sent yet.
   void SendSyncEdits(const QString& device_id);
@@ -344,6 +350,10 @@ class NetworkRemote : public QObject {
   // Changes to paired remotes' rules waiting for them. Made with
   // sync_states_.
   std::unique_ptr<SyncEditQueue> sync_edits_;
+  // Wakes paired remotes there are changes waiting for. Made with
+  // sync_edits_, on this thread.
+  std::unique_ptr<QNetworkAccessManager> push_network_;
+  std::unique_ptr<PushSender> push_sender_;
   // The connections whose remote takes changes, by client id, with the edit
   // ids each has been sent. Each change goes once a connection: a remote
   // that doesn't answer gets it again when it next connects.

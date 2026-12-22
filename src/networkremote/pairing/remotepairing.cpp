@@ -270,6 +270,16 @@ void RemotePairing::RaisePushCount(const QString& device_id,
   Save(state.get());
 }
 
+void RemotePairing::ForgetPushToken(const QString& device_id,
+                                    const QByteArray& token) {
+  auto state = state_.Lock();
+  auto it = state->clients.find(device_id);
+  if (it == state->clients.end() || it->push_token != token) return;
+  // If that can't be saved, the token is only found to be gone again.
+  it->push_token.clear();
+  Save(state.get());
+}
+
 bool RemotePairing::NextPush(const QString& device_id, Push* push) {
   auto state = state_.Lock();
   auto it = state->clients.find(device_id);
