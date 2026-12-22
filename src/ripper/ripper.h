@@ -82,7 +82,7 @@ class Ripper : public QObject {
                               bool success);
   void AllTranscodingJobsComplete();
   void LogLine(const QString& message);
-  void FileTagged(bool success, TagReaderReply* reply);
+  void FileTagged();
 
  private:
   struct TrackInformation {
