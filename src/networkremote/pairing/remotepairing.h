@@ -137,6 +137,10 @@ class RemotePairing {
   // restored from an older copy.
   void RaisePushCount(const QString& device_id, quint64 last_count);
 
+  // Stops pushes to |device_id|, unless it has given another token than
+  // |token| since.
+  void ForgetPushToken(const QString& device_id, const QByteArray& token);
+
   // What it takes to push to a client once.
   struct Push {
     // A cpb::remote::PushService and its token.

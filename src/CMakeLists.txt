@@ -283,6 +283,7 @@ set(SOURCES
   networkremote/pairing/remotepairing.cpp
   networkremote/pairing/remotetls.cpp
   networkremote/push/pushnudge.cpp
+  networkremote/push/pushsender.cpp
   networkremote/remoteartistimages.cpp
   networkremote/remoteclient.cpp
   networkremote/remotecovers.cpp
@@ -660,6 +661,7 @@ set(HEADERS
   networkremote/internetbrowser.h
   networkremote/outgoingdatacreator.h
   networkremote/pairing/remotetls.h
+  networkremote/push/pushsender.h
   networkremote/remoteartistimages.h
   networkremote/remoteclient.h
   networkremote/remotecovers.h

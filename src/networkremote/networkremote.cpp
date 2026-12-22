@@ -35,6 +35,7 @@
 #include "core/closure.h"
 #include "core/logging.h"
 #include "core/mergedproxymodel.h"
+#include "core/network.h"
 #include "core/player.h"
 #include "covers/albumcoverloader.h"
 #include "covers/currentartloader.h"
@@ -52,6 +53,7 @@
 #include "networkremote/pairing/remotepairing.h"
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
+#include "networkremote/push/pushsender.h"
 #include "networkremote/remoteartistimages.h"
 #include "networkremote/remotecovers.h"
 #include "networkremote/remotesmartplaylists.h"
@@ -76,6 +78,8 @@ namespace {
 const int kFirstByteTimeoutMsec = 10000;
 // How often to check whether the chosen networks' addresses have changed.
 const int kAddressCheckMsec = 30000;
+// How long the push relay gets to answer.
+const int kPushTimeoutMsec = 30000;
 const int kMaxPendingSockets = 32;
 const int kMaxRemoteClients = 32;
 const int kPlaylistUpdateCoalesceMsec = 50;
@@ -1060,6 +1064,10 @@ void NetworkRemote::StartServer() {
     pairing_ = std::move(pairing);
     sync_states_ = std::move(sync_states);
     sync_edits_ = std::move(sync_edits);
+    if (sync_edits_) {
+      push_network_.reset(new NetworkAccessManager(kPushTimeoutMsec));
+      push_sender_.reset(new PushSender(pairing_.get(), push_network_.get()));
+    }
     SendPairedRemotes();
   }
   outgoing_data_creator_->SetEncryptionEnabled(encryption_);
@@ -1085,6 +1093,13 @@ void NetworkRemote::StartServer() {
   }
   Advertise();
   if (!listen_on_all_addresses_) address_check_->start();
+
+  // Changes may have been waiting since before Clementine last quit.
+  if (pairing_) {
+    for (const RemotePairing::Client& client : pairing_->Clients()) {
+      WakeForSyncEdits(client.device_id);
+    }
+  }
 }
 
 void NetworkRemote::Listen() {
@@ -1222,6 +1237,8 @@ void NetworkRemote::StopServer(bool flush_clients) {
     delete client;
   }
   UpdateConnectedRemotes();
+  // There's nothing for a remote to connect to now.
+  if (push_sender_) push_sender_->CancelAll();
   if (media_sync_) PostTo(media_sync_, &MediaSync::ClearClients);
   if (bridge_) PostTo(bridge_.data(), &RemoteBridge::SetHasClients, false);
   StopStreaming();
@@ -1325,7 +1342,14 @@ void NetworkRemote::UpdateConnectedRemotes() {
     const QString device_id = client->device_id();
     if (!device_id.isEmpty() && !client->is_closing()) connected << device_id;
   }
+  const QSet<QString> disconnected = connected_remotes_ - connected;
   connected_remotes_ = connected;
+  if (push_sender_) {
+    for (const QString& device_id : connected) push_sender_->Cancel(device_id);
+    // One that went out of range while it was being sent changes hasn't
+    // answered them.
+    for (const QString& device_id : disconnected) WakeForSyncEdits(device_id);
+  }
   SendPairedRemotes();
 }
 
@@ -1372,9 +1396,20 @@ void NetworkRemote::TakeSyncEditsResult(int client_id, const QString& device_id,
   cpb::remote::RequestReportSyncEditsResult report;
   if (!report.ParseFromArray(results.constData(), results.size())) return;
   if (sync_edits_->TakeResults(device_id, report)) {
+    if (sync_edits_->Pending(device_id).isEmpty()) {
+      push_sender_->Answered(device_id);
+    }
     SendPairedRemotes();
     SendSyncedMusic(device_id);
   }
+}
+
+void NetworkRemote::WakeForSyncEdits(const QString& device_id) {
+  if (!push_sender_ || !running_ || connected_remotes_.contains(device_id) ||
+      sync_edits_->Pending(device_id).isEmpty()) {
+    return;
+  }
+  push_sender_->Wake(device_id, cpb::remote::PUSH_REASON_SYNC_EDITS);
 }
 
 void NetworkRemote::SendSyncEdits(const QString& device_id) {
@@ -1408,6 +1443,7 @@ void NetworkRemote::QueueSyncEdit(const QString& device_id,
     SendPairedRemotes();
     SendSyncedMusic(device_id);
     SendSyncEdits(device_id);
+    WakeForSyncEdits(device_id);
   });
 }
 
@@ -1415,6 +1451,9 @@ void NetworkRemote::CancelSyncEdit(const QString& device_id,
                                    const QString& edit_id) {
   PostTo(this, [this, device_id, edit_id]() {
     if (sync_edits_ && sync_edits_->Cancel(device_id, edit_id)) {
+      if (sync_edits_->Pending(device_id).isEmpty()) {
+        push_sender_->Cancel(device_id);
+      }
       SendPairedRemotes();
       SendSyncedMusic(device_id);
     }
@@ -1743,6 +1782,7 @@ void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
   PostTo(this, [this, device_id]() {
     if (sync_states_) sync_states_->Remove(device_id);
     if (sync_edits_) sync_edits_->Remove(device_id);
+    if (push_sender_) push_sender_->Answered(device_id);
     SendPairedRemotes();
     for (RemoteClient* client : clients_) {
       if (client->device_id() == device_id) {
