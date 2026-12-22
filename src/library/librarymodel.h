@@ -25,6 +25,7 @@
 #include <QSet>
 #include <QThreadPool>
 #include <memory>
+#include <stop_token>
 
 #include "core/simpletreemodel.h"
 #include "core/song.h"
@@ -117,6 +118,8 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
 
     SqlRowList rows;
     bool create_va;
+    // Stopped once a later reset has replaced the one it's for.
+    std::stop_token stop;
   };
 
   LibraryBackend* backend() const { return backend_.get(); }
@@ -226,6 +229,11 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
   // This gets called a lot when filtering the playlist, so it's nice to be
   // able to do it in a background thread.
   QueryResult RunQuery(LibraryItem* parent);
+  // The part of RunQuery that uses the database. Safe to call from any thread,
+  // so it mustn't use the model's items or settings. Returns early, without all
+  // the rows, once |stop| is stopped.
+  QueryResult ExecuteQuery(LibraryQuery q, GroupBy child_type,
+                           bool show_various_artists, std::stop_token stop);
   void PostQuery(LibraryItem* parent, const QueryResult& result, bool signal);
 
   bool HasCompilations(const LibraryQuery& query);
@@ -312,6 +320,9 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
   QThreadPool thread_pool_;
 
   int init_task_id_;
+
+  // Stops the newest ResetAsync's query.
+  std::stop_source reset_stop_;
 
   bool use_pretty_covers_;
   bool show_dividers_;
