@@ -8,6 +8,7 @@
 #include <QQueue>
 #include <QTcpSocket>
 #include <QTimer>
+#include <functional>
 #include <memory>
 
 #include "core/application.h"
@@ -43,6 +44,11 @@ class OutgoingDataCreator : public QObject {
   void SetStreamingEnabled(bool enabled) { streaming_enabled_ = enabled; }
   void SetSyncEnabled(bool enabled) { sync_enabled_ = enabled; }
   void SetEncryptionEnabled(bool enabled) { encryption_enabled_ = enabled; }
+  // |keys| gives the public ES256 key Web Push messages to the paired remote
+  // with a device id are signed with.
+  void SetPushEs256Keys(std::function<QByteArray(const QString&)> keys) {
+    push_es256_keys_ = std::move(keys);
+  }
   void SendDataToClients(cpb::remote::Message* msg);
   static void CreateSong(const Song& song, const QImage& art, const int index,
                          cpb::remote::SongMetadata* song_metadata);
@@ -114,6 +120,7 @@ class OutgoingDataCreator : public QObject {
   bool streaming_enabled_;
   bool sync_enabled_;
   bool encryption_enabled_;
+  std::function<QByteArray(const QString&)> push_es256_keys_;
 
   LyricsFetcher* lyrics_fetcher_;
   QHash<int, int> lyrics_requests_;

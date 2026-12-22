@@ -311,6 +311,12 @@ message ResponseClementineInfo {
   // Stable per install (a UUID), so a client can tell this Clementine from
   // another, and find it again when its address changes.
   optional string server_id = 7;
+  // The keys this server can sign Web Push messages to this client with, one
+  // for each algorithm, best first. The client gives its push service the first
+  // that they both support as the VAPID key, and says which in its
+  // WebPushSubscription. Each client gets its own keys.
+  // Sent with SERVER_FEATURE_PUSH.
+  repeated PushSigningKey push_signing_keys = 8;
 }
 
 // The current song played
@@ -1322,14 +1328,57 @@ enum PushService {
   PUSH_SERVICE_APNS_PRODUCTION = 1;
   // Apple's, for builds run from Xcode.
   PUSH_SERVICE_APNS_SANDBOX = 2;
+  // Any that takes Web Push (RFC 8030), such as Google's or a UnifiedPush
+  // distributor's.
+  PUSH_SERVICE_WEB_PUSH = 3;
+}
+
+// How a Web Push message is signed, to say which server sent it.
+enum PushSignatureAlgorithm {
+  PUSH_SIGNATURE_ALGORITHM_UNSPECIFIED = 0;
+  // VAPID as in RFC 8292: ECDSA on P-256 with SHA-256. The public key is an
+  // uncompressed point (65 bytes).
+  PUSH_SIGNATURE_ALGORITHM_ES256 = 1;
+}
+
+// How a Web Push message is encrypted to its subscription.
+enum PushEncryptionAlgorithm {
+  PUSH_ENCRYPTION_ALGORITHM_UNSPECIFIED = 0;
+  // RFC 8291: ECDH on P-256, then AES-128-GCM. The public key is an
+  // uncompressed point (65 bytes), and the authentication secret 16 bytes.
+  PUSH_ENCRYPTION_ALGORITHM_P256_AES128GCM = 1;
+}
+
+// A key the server signs Web Push messages with. A client skips one whose
+// algorithm it doesn't know.
+message PushSigningKey {
+  optional PushSignatureAlgorithm algorithm = 1;
+  // In the form the algorithm says.
+  optional bytes public_key = 2;
+}
+
+// A client's subscription with its Web Push service.
+message WebPushSubscription {
+  // An https URL.
+  optional string endpoint = 1;
+  // What to encrypt messages to it with.
+  optional PushEncryptionAlgorithm encryption_algorithm = 2;
+  optional bytes public_key = 3;
+  optional bytes auth_secret = 4;
+  // Which of the server's push_signing_keys it was made with. The push service
+  // only takes messages signed with that one.
+  optional PushSignatureAlgorithm signature_algorithm = 5;
 }
 
 // Where to send this client's pushes, replacing what it reported before.
-// Without a service or token, it takes no more pushes. There's no reply.
+// Without a service, or what that service needs below, it takes no more pushes.
+// There's no reply.
 message RequestReportPushRegistration {
   optional PushService service = 1;
-  // The device token, as APNs gave it to the app.
+  // For APNs: the device token, as it gave it to the app.
   optional bytes token = 2;
+  // For Web Push. One with an algorithm the server doesn't know isn't kept.
+  optional WebPushSubscription web_push = 3;
   // The highest count of a nudge from this server that the client has taken.
   // The server's next is higher, even if its settings went back to an older
   // copy.
@@ -1476,7 +1525,7 @@ message ResponseArtistImage {
 
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 28];
+  optional int32 version = 1 [default = 29];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 

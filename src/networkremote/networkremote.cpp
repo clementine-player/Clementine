@@ -54,6 +54,7 @@
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
 #include "networkremote/push/pushsender.h"
+#include "networkremote/push/webpush.h"
 #include "networkremote/remoteartistimages.h"
 #include "networkremote/remotecovers.h"
 #include "networkremote/remotesmartplaylists.h"
@@ -1067,6 +1068,10 @@ void NetworkRemote::StartServer() {
     if (sync_edits_) {
       push_network_.reset(new NetworkAccessManager(kPushTimeoutMsec));
       push_sender_.reset(new PushSender(pairing_.get(), push_network_.get()));
+      outgoing_data_creator_->SetPushEs256Keys(
+          [this](const QString& device_id) {
+            return webpush::PublicKey(pairing_->WebPushEs256Key(device_id));
+          });
     }
     SendPairedRemotes();
   }
@@ -1374,18 +1379,19 @@ void NetworkRemote::SaveSyncState(int client_id, const QString& device_id,
   }
 }
 
-void NetworkRemote::SavePushRegistration(const QString& device_id, int service,
-                                         const QByteArray& token,
-                                         quint64 last_count) {
+void NetworkRemote::SavePushRegistration(const QString& device_id,
+                                         const QByteArray& registration) {
   Q_ASSERT(QThread::currentThread() == thread());
   if (!pairing_) return;
-  // Without a service it knows, there's nowhere to send them.
-  const bool takes_pushes = service != cpb::remote::PUSH_SERVICE_UNSPECIFIED;
-  if (!pairing_->SetPushRegistration(device_id, service,
-                                     takes_pushes ? token : QByteArray())) {
+  cpb::remote::RequestReportPushRegistration report;
+  if (!report.ParseFromArray(registration.constData(), registration.size())) {
+    return;
+  }
+  if (!pairing_->SetPushRegistration(device_id,
+                                     PushSender::Registration(report))) {
     qLog(Warning) << "Couldn't keep where to push to" << device_id;
   }
-  pairing_->RaisePushCount(device_id, last_count);
+  pairing_->RaisePushCount(device_id, report.last_count());
 }
 
 void NetworkRemote::TakeSyncEditsResult(int client_id, const QString& device_id,

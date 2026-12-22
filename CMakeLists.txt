@@ -93,6 +93,17 @@ pkg_check_modules(TAGLIB taglib)
 
 find_package(ZLIB REQUIRED)
 
+# The remote encrypts and signs its pushes to Android phones with it. On a Mac,
+# use the one Homebrew's Qt links, of the several Homebrew has, so that the app
+# doesn't load or bundle two.
+if(APPLE AND NOT OPENSSL_ROOT_DIR)
+  execute_process(
+    COMMAND sh -c "brew --prefix $(brew deps --direct qtbase | grep '^openssl')"
+    OUTPUT_VARIABLE OPENSSL_ROOT_DIR
+    OUTPUT_STRIP_TRAILING_WHITESPACE)
+endif()
+find_package(OpenSSL 3.0 REQUIRED COMPONENTS Crypto)
+
 find_path(SPARSEHASH_INCLUDE_DIRS google/sparsetable)
 
 # QT

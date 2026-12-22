@@ -17,6 +17,7 @@
 
 #include "networkremote/push/pushsender.h"
 
+#include <QDateTime>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
@@ -28,8 +29,8 @@
 #include "core/logging.h"
 #include "core/network.h"
 #include "networkremote/pairing/remotekeys.h"
-#include "networkremote/pairing/remotepairing.h"
 #include "networkremote/push/pushnudge.h"
+#include "networkremote/push/webpush.h"
 
 const char PushSender::kRelayUrl[] = "https://data.clementine-player.org/push";
 const int PushSender::kDelayMsec = 10 * 1000;
@@ -40,8 +41,9 @@ const int PushSender::kMaxRetries = 4;
 
 namespace {
 
-// The relay's answer when a token doesn't reach the app any more, such as
-// after it was removed from the phone.
+// The answers when a token or endpoint doesn't reach the app any more, such as
+// after it was removed from the phone. Only Web Push services give the first.
+const int kStatusNotFound = 404;
 const int kStatusGone = 410;
 const int kStatusTooManyRequests = 429;
 
@@ -53,6 +55,12 @@ const int kMaxAnswerSize = 16 * 1024;
 bool MayWorkLater(int status) {
   return status == 0 || status == kStatusTooManyRequests || status >= 500;
 }
+
+// How long a push service keeps a push for a phone it can't reach.
+const int kTtlSecs = 24 * 60 * 60;
+// How long a push's signature is good for. A push service takes 24 hours at
+// most, and this leaves room for a clock that's wrong.
+const int kSignatureLifetimeSecs = 12 * 60 * 60;
 
 }  // namespace
 
@@ -72,6 +80,41 @@ PushSender::PushSender(RemotePairing* pairing, QNetworkAccessManager* network,
   }
   timer_.setSingleShot(true);
   connect(&timer_, &QTimer::timeout, this, &PushSender::SendDue);
+}
+
+RemotePairing::PushRegistration PushSender::Registration(
+    const cpb::remote::RequestReportPushRegistration& report) {
+  RemotePairing::PushRegistration ret;
+  switch (report.service()) {
+    case cpb::remote::PUSH_SERVICE_APNS_PRODUCTION:
+    case cpb::remote::PUSH_SERVICE_APNS_SANDBOX:
+      ret.token = QByteArray::fromStdString(report.token());
+      break;
+    case cpb::remote::PUSH_SERVICE_WEB_PUSH: {
+      const cpb::remote::WebPushSubscription& web_push = report.web_push();
+      const QByteArray endpoint =
+          QByteArray::fromStdString(web_push.endpoint());
+      if (web_push.encryption_algorithm() !=
+              cpb::remote::PUSH_ENCRYPTION_ALGORITHM_P256_AES128GCM ||
+          web_push.signature_algorithm() !=
+              cpb::remote::PUSH_SIGNATURE_ALGORITHM_ES256 ||
+          !webpush::IsEndpoint(QUrl::fromEncoded(endpoint)) ||
+          web_push.public_key().size() != size_t(webpush::kPublicKeySize) ||
+          web_push.auth_secret().size() != size_t(webpush::kAuthSize)) {
+        return ret;
+      }
+      ret.token = endpoint;
+      ret.public_key = QByteArray::fromStdString(web_push.public_key());
+      ret.auth_secret = QByteArray::fromStdString(web_push.auth_secret());
+      ret.encryption_algorithm = web_push.encryption_algorithm();
+      ret.signature_algorithm = web_push.signature_algorithm();
+      break;
+    }
+    default:
+      return ret;
+  }
+  ret.service = report.service();
+  return ret;
 }
 
 void PushSender::Wake(const QString& device_id,
@@ -137,43 +180,77 @@ void PushSender::Send(const QString& device_id,
   RemotePairing::Push push;
   if (!pairing_->NextPush(device_id, &push)) return;
 
-  QJsonObject body;
-  switch (push.service) {
-    case cpb::remote::PUSH_SERVICE_APNS_PRODUCTION:
-      body["sandbox"] = false;
-      break;
-    case cpb::remote::PUSH_SERVICE_APNS_SANDBOX:
-      body["sandbox"] = true;
-      break;
-    default:
-      // One a later version of the remote has.
-      return;
-  }
   cpb::remote::PushNudge nudge;
   nudge.set_count(push.count);
   nudge.set_reason(reason);
-  body["token"] = QString::fromLatin1(push.token.toHex());
-  body["nudge"] = QString::fromLatin1(
-      remotekeys::ToBase64Url(pushnudge::Seal(push.key, nudge)));
-
-  QNetworkRequest request(relay_);
-  request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-  QNetworkReply* reply = network_->post(
-      request, QJsonDocument(body).toJson(QJsonDocument::Compact));
+  const QByteArray sealed = pushnudge::Seal(push.key, nudge);
+  QNetworkReply* reply = push.to.service == cpb::remote::PUSH_SERVICE_WEB_PUSH
+                             ? PostWebPush(push, sealed)
+                             : PostToRelay(push, sealed);
+  if (!reply) {
+    qLog(Warning) << "Couldn't make a push to" << device_id;
+    return;
+  }
   Device* device = &devices_[device_id];
   device->not_before = now_() + (qint64(kRepeatMsec) << std::min(
                                      device->unanswered, kMaxRepeatDoublings));
   device->sending = ++last_number_;
   LimitReplySize(reply, kMaxAnswerSize);
   connect(reply, &QNetworkReply::finished, this,
-          [this, reply, device_id, token = push.token, reason,
+          [this, reply, device_id, to = push.to, reason,
            number = device->sending]() {
-            Finished(reply, device_id, token, reason, number);
+            Finished(reply, device_id, to, reason, number);
           });
 }
 
+QNetworkReply* PushSender::PostToRelay(const RemotePairing::Push& push,
+                                       const QByteArray& nudge) {
+  const RemotePairing::PushRegistration& to = push.to;
+  QJsonObject body;
+  body["sandbox"] = to.service == cpb::remote::PUSH_SERVICE_APNS_SANDBOX;
+  body["token"] = QString::fromLatin1(to.token.toHex());
+  body["nudge"] = QString::fromLatin1(remotekeys::ToBase64Url(nudge));
+  QNetworkRequest request(relay_);
+  request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+  return network_->post(request,
+                        QJsonDocument(body).toJson(QJsonDocument::Compact));
+}
+
+QNetworkReply* PushSender::PostWebPush(const RemotePairing::Push& push,
+                                       const QByteArray& nudge) {
+  const RemotePairing::PushRegistration& to = push.to;
+  // Such as ones a later version kept.
+  if (to.encryption_algorithm !=
+          cpb::remote::PUSH_ENCRYPTION_ALGORITHM_P256_AES128GCM ||
+      to.signature_algorithm != cpb::remote::PUSH_SIGNATURE_ALGORITHM_ES256) {
+    return nullptr;
+  }
+  const QUrl endpoint = QUrl::fromEncoded(to.token);
+  const QByteArray body =
+      webpush::Encrypt(nudge, to.public_key, to.auth_secret);
+  const QByteArray authorization = webpush::Authorization(
+      endpoint, push.web_push_es256_key,
+      QDateTime::currentDateTimeUtc().addSecs(kSignatureLifetimeSecs));
+  if (body.isEmpty() || authorization.isEmpty()) return nullptr;
+
+  QNetworkRequest request(endpoint);
+  request.setHeader(QNetworkRequest::ContentTypeHeader,
+                    "application/octet-stream");
+  request.setRawHeader("Content-Encoding", "aes128gcm");
+  request.setRawHeader("Authorization", authorization);
+  request.setRawHeader("TTL", QByteArray::number(kTtlSecs));
+  // Wakes a phone that's dozing.
+  request.setRawHeader("Urgency", "high");
+  // Replaces one the phone hasn't got yet, as the latest is enough.
+  request.setRawHeader("Topic", "nudge");
+  // The signature is only for this endpoint.
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
+  return network_->post(request, body);
+}
+
 void PushSender::Finished(QNetworkReply* reply, const QString& device_id,
-                          const QByteArray& token,
+                          const RemotePairing::PushRegistration& to,
                           cpb::remote::PushReason reason, int number) {
   reply->deleteLater();
   const int status =
@@ -183,16 +260,18 @@ void PushSender::Finished(QNetworkReply* reply, const QString& device_id,
   const bool current = it != devices_.end() && it->sending == number;
   if (current) it->sending = 0;
 
-  if (status == 200) {
+  if (status >= 200 && status < 300) {
     if (current) {
       it->failures = 0;
       ++it->unanswered;
     }
     return;
   }
-  if (status == kStatusGone) {
+  if (status == kStatusGone ||
+      (status == kStatusNotFound &&
+       to.service == cpb::remote::PUSH_SERVICE_WEB_PUSH)) {
     qLog(Info) << "Push token gone for" << device_id;
-    pairing_->ForgetPushToken(device_id, token);
+    pairing_->ForgetPushToken(device_id, to.token);
     return;
   }
   // Not errorString(), which has the URL in it.
