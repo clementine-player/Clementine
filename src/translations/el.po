@@ -99,7 +99,7 @@ msgstr " τραγούδια"
 #. a network this computer isn't connected to now, such as a home
 #. network while it's at work. %1 is the network, such as
 #. "192.168.1.0/24".
-#: ui/networkremotesettingspage.cpp:375
+#: ui/networkremotesettingspage.cpp:383
 #, qt-format
 msgid ""
 "%1\n"
@@ -110,7 +110,7 @@ msgstr "%1\nΔεν υπάρχει σύνδεση αυτήν τη στιγμή. �
 #. a network that was added by hand. %1 is the network, such as
 #. "192.168.1.0/24", and %2 this computer's addresses in it, such
 #. as "192.168.1.57", separated by commas.
-#: ui/networkremotesettingspage.cpp:382
+#: ui/networkremotesettingspage.cpp:390
 #, qt-format
 msgid ""
 "%1\n"
@@ -119,7 +119,7 @@ msgstr "%1\nΗ διεύθυνση αυτού του υπολογιστή είν�
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, %2 Android or iOS, and %3 when it paired.
-#: ui/networkremotesettingspage.cpp:643
+#: ui/networkremotesettingspage.cpp:656
 #, qt-format
 msgid "%1 (%2), paired %3"
 msgstr ""
@@ -338,7 +338,7 @@ msgstr "%1 μεταφέρθηκε"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:696
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -348,7 +348,7 @@ msgstr ""
 #. networks, such as "192.168.1.0/24", separated by commas, and %3
 #. this computer's addresses on them, such as "192.168.1.57",
 #. separated by commas.
-#: ui/networkremotesettingspage.cpp:337
+#: ui/networkremotesettingspage.cpp:345
 #, qt-format
 msgid ""
 "%1  %2\n"
@@ -357,7 +357,7 @@ msgstr "%1  %2\nΗ διεύθυνση αυτού του υπολογιστή ε�
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, and %2 when it paired.
-#: ui/networkremotesettingspage.cpp:640
+#: ui/networkremotesettingspage.cpp:653
 #, qt-format
 msgid "%1, paired %2"
 msgstr ""
@@ -618,7 +618,7 @@ msgid ""
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
 msgstr "<p>Τα αναγνωριστικά αρχίζουν με %, για παράδειγμα:%καλλιτέχνης %δίσκος %τίτλος</p>\n\n<p>Αν εσωκλείσετε ένα κείμενο που περιέχει ένα αναγνωριστικό σε άγκιστρα {}, το τμήμα αυτό δεν θα είναι ορατό αν λείπει το αναγνωριστικό</p>"
 
-#: ../bin/src/ui_networkremotesettingspage.h:432
+#: ../bin/src/ui_networkremotesettingspage.h:438
 msgid "A client can connect only, if the correct code was entered."
 msgstr "Ένας πελάτης μπορεί να συνδεθεί, μόνο αν έχει εισαχθεί ο σωστός κωδικός."
 
@@ -743,7 +743,7 @@ msgstr "Προσθήκη άλλης ροής..."
 msgid "Add directory..."
 msgstr "Προσθήκη καταλόγου..."
 
-#: ui/mainwindow.cpp:2214
+#: ui/mainwindow.cpp:2223
 msgid "Add file"
 msgstr "Προσθήκη αρχείου"
 
@@ -767,7 +767,7 @@ msgstr "Προσθήκη αρχείων για επανακωδικοποίησ�
 msgid "Add files..."
 msgstr "Προσθήκη αρχείων..."
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2250
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Προσθήκη φακέλου"
@@ -776,11 +776,11 @@ msgstr "Προσθήκη φακέλου"
 msgid "Add folder..."
 msgstr "Προσθήκη φακέλου..."
 
-#: ui/networkremotesettingspage.cpp:399
+#: ui/networkremotesettingspage.cpp:407
 msgid "Add network or address"
 msgstr "Προσθήκη δικτύου ή διεύθυνσης"
 
-#: ../bin/src/ui_networkremotesettingspage.h:444
+#: ../bin/src/ui_networkremotesettingspage.h:450
 msgid "Add network or address..."
 msgstr "Προσθήκη δικτύου ή διεύθυνσης..."
 
@@ -872,7 +872,7 @@ msgstr "Προσθήκη ετικέτας χρονολογίας τραγουδ�
 msgid "Add stream..."
 msgstr "Προσθήκη ροής..."
 
-#: ui/mainwindow.cpp:2003
+#: ui/mainwindow.cpp:2012
 msgid "Add to another playlist"
 msgstr "Προσθήκη σε άλλη λίστα"
 
@@ -921,7 +921,7 @@ msgstr "Προστέθηκε εντός τριών μηνών"
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
 #. port number.
-#: ui/networkremotesettingspage.cpp:605
+#: ui/networkremotesettingspage.cpp:618
 #, qt-format
 msgid "Addresses in the code: %1, port %2"
 msgstr ""
@@ -982,7 +982,7 @@ msgstr "Δίσκοι χωρίς εξώφυλλα"
 msgid "All"
 msgstr "Όλα"
 
-#: ui/mainwindow.cpp:162
+#: ui/mainwindow.cpp:163
 msgid "All Files (*)"
 msgstr "Όλα τα αρχεία (*)"
 
@@ -1003,7 +1003,7 @@ msgstr "Όλοι οι καλλιτέχνες"
 msgid "All files (*)"
 msgstr "Όλα τα αρχεία (*)"
 
-#: ../bin/src/ui_networkremotesettingspage.h:440
+#: ../bin/src/ui_networkremotesettingspage.h:446
 msgid "All networks"
 msgstr "Όλα τα δίκτυα"
 
@@ -1028,11 +1028,11 @@ msgstr "Όλα τα κομμάτια"
 msgid "Allow %1 on %2 to play there"
 msgstr "Επιτρέψτε στο %1 την αναπαραγωγή στη συσκευή %2"
 
-#: ../bin/src/ui_networkremotesettingspage.h:447
+#: ../bin/src/ui_networkremotesettingspage.h:453
 msgid "Allow a client to download music from this computer."
 msgstr "Να επιτρέπεται σε έναν πελάτη η λήψη μουσικής από αυτόν τον υπολογιστή."
 
-#: ../bin/src/ui_networkremotesettingspage.h:449
+#: ../bin/src/ui_networkremotesettingspage.h:455
 msgid "Allow downloads"
 msgstr "Να επιτρέπονται λήψεις"
 
@@ -1046,7 +1046,7 @@ msgstr "Επιτρέψτε τις λήψεις στις ρυθμίσεις το�
 msgid "Allow mid/side encoding"
 msgstr "Επιτρέψτε μέση/πλάγια κωδικοποίηση"
 
-#: ../bin/src/ui_networkremotesettingspage.h:450
+#: ../bin/src/ui_networkremotesettingspage.h:456
 msgid "Allow playing on remote devices"
 msgstr "Να επιτρέπεται η αναπαραγωγή σε απομακρυσμένες συσκευές"
 
@@ -1140,7 +1140,7 @@ msgstr "Θέλετε σίγουρα να εγγράψετε τα στατιστ�
 msgid "Artist"
 msgstr "Καλλιτέχνης"
 
-#: ui/mainwindow.cpp:310
+#: ui/mainwindow.cpp:311
 msgid "Artist info"
 msgstr "Πληρ. καλλιτέχνη"
 
@@ -1153,7 +1153,7 @@ msgid "As&k when saving"
 msgstr "Ε&ρώτηση κατά την αποθήκευση"
 
 #: ../bin/src/ui_transcodedialog.h:233
-#: ../bin/src/ui_networkremotesettingspage.h:456
+#: ../bin/src/ui_networkremotesettingspage.h:462
 #: ../bin/src/ui_ripcddialog.h:347
 msgid "Audio format"
 msgstr "Μορφή ήχου"
@@ -1235,7 +1235,7 @@ msgstr "Εικόνα παρασκηνίου"
 msgid "Background opacity"
 msgstr "Αδιαφάνεια παρασκηνίου"
 
-#: core/database.cpp:674
+#: core/database.cpp:677
 msgid "Backing up database"
 msgstr "Δημιουργία αντιγράφου ασφαλείας της βάσης δεδομένων"
 
@@ -1422,7 +1422,7 @@ msgstr "Έλεγχος για νέα επεισόδια"
 msgid "Check for updates"
 msgstr "Έλεγχος για ενημερώσεις"
 
-#: ui/mainwindow.cpp:867
+#: ui/mainwindow.cpp:868
 msgid "Check for updates..."
 msgstr "Έλεγχος για ενημερώσεις..."
 
@@ -1477,7 +1477,7 @@ msgstr "Επιλέξτε ποια αρχεία μπορεί να βλέπει τ
 #. can play on, download the audio from Clementine through the network
 #. remote, so they only work while it's on, listening on an address in
 #. the device's network.
-#: ui/networkremotesettingspage.cpp:74
+#: ui/networkremotesettingspage.cpp:76
 msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
@@ -1704,7 +1704,7 @@ msgstr "Διαμόρφωση του Subsonic..."
 msgid "Configure global search..."
 msgstr "Διαμόρφωση καθολικής αναζήτησης..."
 
-#: ui/mainwindow.cpp:700
+#: ui/mainwindow.cpp:701
 msgid "Configure library..."
 msgstr "Διαμόρφωση της βιβλιοθήκης..."
 
@@ -1726,13 +1726,13 @@ msgstr "Παραμετροποίηση..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "Σύνδεση των χειριστηρίων Wii χρησιμοποιώντας την ενέργεια ενεργοποίηση/απενεργοποίηση"
 
-#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
+#: devices/devicemanager.cpp:286 devices/devicemanager.cpp:291
 msgid "Connect device"
 msgstr "Σύνδεση συσκευής"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
-#: devices/remotedevicelister.cpp:123
+#: devices/remotedevicelister.cpp:129
 msgid "Connected"
 msgstr ""
 
@@ -1740,6 +1740,15 @@ msgstr ""
 #, qt-format
 msgid "Connected to %1."
 msgstr "Έγινε σύνδεση στο %1."
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine. %Ln is how many songs it
+#. keeps from Clementine to play offline.
+#: devices/remotedevicelister.cpp:138
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "Connected  %Ln songs"
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:186
 #, qt-format
@@ -1781,24 +1790,30 @@ msgstr "Μετατροπή όλης της μουσικής"
 msgid "Convert any music that the device can't play"
 msgstr "Μετατροπή κάθε μουσικής που η συσκευή δεν μπορεί να αναπαράγει"
 
-#: ../bin/src/ui_networkremotesettingspage.h:453
+#: ../bin/src/ui_networkremotesettingspage.h:459
 msgid "Convert lossless audiofiles before sending them to the remote."
 msgstr "Μετατροπή αρχείων ήχου μορφής χωρίς απώλειες πριν από την αποστολή τους στην απομακρυσμένη συσκευή."
 
-#: ../bin/src/ui_networkremotesettingspage.h:455
+#: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Convert lossless files"
 msgstr "Μετατροπή αρχείων μορφής χωρίς απώλειες"
+
+#. TRANSLATORS: A button beside the pairing code, which copies its words, so
+#. they can be pasted into Clementine Remote.
+#: ui/networkremotesettingspage.cpp:136
+msgid "Copy"
+msgstr ""
 
 #: internet/core/internetservice.cpp:82
 msgid "Copy to clipboard"
 msgstr "Αντιγραφή στο πρόχειρο"
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Αντιγραφή στην συσκευή..."
 
-#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:751
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Αντιγραφή στην βιβλιοθήκη..."
@@ -2014,7 +2029,7 @@ msgstr "Σκούρο"
 msgid "Database"
 msgstr "Βάση δεδομένων"
 
-#: core/database.cpp:627
+#: core/database.cpp:630
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -2080,7 +2095,7 @@ msgid "Delete downloaded data"
 msgstr "Διαγραφή ληφθέντων δεδομένων"
 
 #: devices/deviceview.cpp:461 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Διαγραφή αρχείων"
 
@@ -2088,7 +2103,7 @@ msgstr "Διαγραφή αρχείων"
 msgid "Delete from device..."
 msgstr "Διαγραφή από την συσκευή..."
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:764
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Διαγραφή από τον δίσκο..."
@@ -2121,11 +2136,11 @@ msgstr "Γίνεται διαγραφή αρχείων"
 msgid "Depth"
 msgstr "Βάθος"
 
-#: ui/mainwindow.cpp:1912
+#: ui/mainwindow.cpp:1921
 msgid "Dequeue selected tracks"
 msgstr "Αφαίρεση των επιλεγμένων κομματιών από την λίστα αναμονής"
 
-#: ui/mainwindow.cpp:1910
+#: ui/mainwindow.cpp:1919
 msgid "Dequeue track"
 msgstr "Αφαίρεση του κομματιού από την λίστα αναμονής"
 
@@ -2158,12 +2173,12 @@ msgstr "Όνομα συσκευής"
 msgid "Device properties..."
 msgstr "Ιδιότητες συσκευής..."
 
-#: ui/mainwindow.cpp:303
+#: ui/mainwindow.cpp:304
 msgid "Devices"
 msgstr "Συσκευές"
 
 #. TRANSLATORS: The tooltip of "Only allow paired devices".
-#: ui/networkremotesettingspage.cpp:140
+#: ui/networkremotesettingspage.cpp:147
 msgid ""
 "Devices that haven't paired, and older versions of Clementine Remote, are "
 "refused while this is on."
@@ -2314,7 +2329,7 @@ msgctxt ""
 msgid "Download %n episodes"
 msgstr "Λήψη %n επεισοδίων"
 
-#: ../bin/src/ui_networkremotesettingspage.h:466
+#: ../bin/src/ui_networkremotesettingspage.h:472
 msgid "Download Clementine Remote for Android"
 msgstr "Λήψη του Clementine Remote για Android"
 
@@ -2339,7 +2354,7 @@ msgstr "Αυτόματη λήψη νέων επεισοδίων"
 msgid "Download queued"
 msgstr "Η λήψη μπήκε στην αναμονή"
 
-#: ../bin/src/ui_networkremotesettingspage.h:451
+#: ../bin/src/ui_networkremotesettingspage.h:457
 msgid "Download settings"
 msgstr "Ρυθμίσεις λήψεων"
 
@@ -2417,7 +2432,7 @@ msgstr "Δυναμική τυχαία ανάμιξη"
 msgid "Edit smart playlist..."
 msgstr "Τροποποίηση της έξυπνης λίστας εκτέλεσης..."
 
-#: ui/mainwindow.cpp:1962
+#: ui/mainwindow.cpp:1971
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Τροποποίηση ετικέτας \"%1\"..."
@@ -2514,7 +2529,7 @@ msgstr "Εισάγετε μία διεύθυνση για να μεταφορτ�
 msgid "Enter a filename for exported covers (no extension):"
 msgstr "Εισαγάγετε όνομα αρχείου για τα εξαγόμενα εξώφυλλα (χωρίς επέκταση):"
 
-#: ui/networkremotesettingspage.cpp:431
+#: ui/networkremotesettingspage.cpp:439
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
@@ -2524,8 +2539,8 @@ msgstr "Εισαγάγετε ένα δίκτυο, όπως 192.168.1.0/24 ή fd0
 msgid "Enter a new name for this playlist"
 msgstr "Εισαγωγή νέου ονόματος για την λίστα αναπαραγωγής"
 
-#: ../bin/src/ui_networkremotesettingspage.h:437
-#: ../bin/src/ui_networkremotesettingspage.h:442
+#: ../bin/src/ui_networkremotesettingspage.h:443
+#: ../bin/src/ui_networkremotesettingspage.h:448
 msgid "Enter one of these addresses in the app to connect to Clementine."
 msgstr "Εισαγάγετε μία από αυτές τις διευθύνσεις στην εφαρμογή για να συνδεθείτε στο Clementine."
 
@@ -2581,7 +2596,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "Ισοδύναμο με --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Σφάλμα"
@@ -2869,11 +2884,11 @@ msgstr "Όνομα αρχείου"
 msgid "Filename Preview"
 msgstr "Προεπισκόπηση ονόματος αρχείου"
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:294
 msgid "Files"
 msgstr "Αρχεία"
 
-#: ../bin/src/ui_networkremotesettingspage.h:461
+#: ../bin/src/ui_networkremotesettingspage.h:467
 msgid "Files root folder"
 msgstr "Ριζικός φάκελος αρχείων"
 
@@ -2919,7 +2934,7 @@ msgstr "Επιβολή κωδικοποίησης mono"
 
 #. TRANSLATORS: A button under the list of paired devices, which removes the
 #. selected one. It has to pair again to connect.
-#: ui/networkremotesettingspage.cpp:134
+#: ui/networkremotesettingspage.cpp:141
 msgid "Forget"
 msgstr ""
 
@@ -2935,7 +2950,7 @@ msgstr "Διαγραφή σύζευξης με τη συσκευή %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:693
 msgid "Forget this device?"
 msgstr ""
 
@@ -3224,7 +3239,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr "Αν ενεργοποιηθεί, τα αρχικά αρχεία θα αφαιρεθούν. Αν τα διακωδικοποιημένα αρχεία έχουν την ίδια επέκταση και ο κατάλογος προορισμού είναι ο ίδιος με εκείνον των αρχικών αρχείων, τα αρχικά αρχεία θα αντικατασταθούν."
 
-#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
+#: devices/devicemanager.cpp:579 devices/devicemanager.cpp:591
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3316,16 +3331,16 @@ msgstr "Επιλογές εισόδου"
 msgid "Insert..."
 msgstr "Εισαγωγή..."
 
-#: networkremote/outgoingdatacreator.cpp:560
+#: networkremote/outgoingdatacreator.cpp:565
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Ορχηστρική"
 
-#: core/database.cpp:611
+#: core/database.cpp:614
 msgid "Integrity check"
 msgstr "Έλεγχος ακεραιότητας"
 
-#: ui/mainwindow.cpp:299
+#: ui/mainwindow.cpp:300
 msgid "Internet"
 msgstr "Διαδίκτυο"
 
@@ -3505,14 +3520,14 @@ msgstr "Διάρκεια"
 #. TRANSLATORS: The tooltip of "Allow playing on remote devices". It's
 #. for phones running the Clementine Remote app, which can act as the
 #. speaker and choose where Clementine plays; Chromecasts don't need it.
-#: ui/networkremotesettingspage.cpp:81
+#: ui/networkremotesettingspage.cpp:83
 msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
 " audio to the device."
 msgstr "Χρησιμοποιήστε ως ηχείο ένα τηλέφωνο ή tablet που εκτελεί το Clementine Remote και επιλέξτε πού θα αναπαράγει μουσική το Clementine: το Clementine διατηρεί τη λίστα αναπαραγωγής και μεταδίδει τον ήχο στη συσκευή."
 
-#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Βιβλιοθήκη"
@@ -3521,7 +3536,7 @@ msgstr "Βιβλιοθήκη"
 msgid "Library advanced grouping"
 msgstr "Προχωρημένη ομαδοποίηση βιβλιοθήκης"
 
-#: ui/mainwindow.cpp:2879
+#: ui/mainwindow.cpp:2888
 msgid "Library rescan notice"
 msgstr "Ειδοποίηση σάρωσης βιβλιοθήκης"
 
@@ -3537,7 +3552,7 @@ msgstr "Ανοιχτό"
 msgid "Limits"
 msgstr "Όρια"
 
-#: ../bin/src/ui_networkremotesettingspage.h:439
+#: ../bin/src/ui_networkremotesettingspage.h:445
 msgid "Listen on"
 msgstr "Ακρόαση σε"
 
@@ -3553,7 +3568,7 @@ msgstr ""
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
 #. per line, of this computer's network interfaces and their addresses,
 #. such as "eth0: 192.168.1.57".
-#: ui/networkremotesettingspage.cpp:352
+#: ui/networkremotesettingspage.cpp:360
 #, qt-format
 msgid ""
 "Listens on every address this computer has:\n"
@@ -3879,7 +3894,7 @@ msgstr "Σημεία προσάρτησης"
 msgid "Move down"
 msgstr "Μετακίνηση κάτω"
 
-#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:754 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Μετακίνηση στην βιβλιοθήκη..."
 
@@ -3888,7 +3903,7 @@ msgstr "Μετακίνηση στην βιβλιοθήκη..."
 msgid "Move up"
 msgstr "Μετακίνηση πάνω"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2225
 msgid "Music"
 msgstr "Μουσική"
 
@@ -3896,7 +3911,7 @@ msgstr "Μουσική"
 msgid "Music Library"
 msgstr "Μουσική βιβλιοθήκη"
 
-#: ../bin/src/ui_networkremotesettingspage.h:465
+#: ../bin/src/ui_networkremotesettingspage.h:471
 msgid "Music extensions remotely visible"
 msgstr "Επεκτάσεις αρχείων μουσικής ορατές από απομακρυσμένες συσκευές"
 
@@ -3927,7 +3942,7 @@ msgstr "Στενή ζώνη (NB)"
 msgid "Network Proxy"
 msgstr "Διαμεσολαβητής δικτύου"
 
-#: ../bin/src/ui_networkremotesettingspage.h:416
+#: ../bin/src/ui_networkremotesettingspage.h:422
 msgid "Network Remote"
 msgstr "Τηλεχειριστήριο δικτύου"
 
@@ -3941,7 +3956,7 @@ msgstr "Ρυθμίσεις τηλεχειριστηρίου δικτύου..."
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
-#: ui/networkremotesettingspage.cpp:394
+#: ui/networkremotesettingspage.cpp:402
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Δίκτυο ή διεύθυνση ακρόασης, όπως 192.168.1.0/24 ή 192.168.1.23:"
@@ -3959,7 +3974,7 @@ msgstr "Δεν έπαιξαν ποτέ"
 msgid "Never start playing"
 msgstr "Να μην ξεκινά ποτέ η αναπαραγωγή"
 
-#: networkremote/incomingdataparser.cpp:445
+#: networkremote/incomingdataparser.cpp:464
 msgid "New Playlist"
 msgstr ""
 
@@ -3969,7 +3984,7 @@ msgstr "Νέοι δίσκοι"
 
 #. TRANSLATORS: A button beside the pairing code, which replaces it with a
 #. new one.
-#: ui/networkremotesettingspage.cpp:131
+#: ui/networkremotesettingspage.cpp:133
 msgid "New code"
 msgstr ""
 
@@ -3979,7 +3994,7 @@ msgstr ""
 msgid "New folder"
 msgstr "Νέος φάκελος"
 
-#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2029 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Νέα λίστα"
 
@@ -4040,7 +4055,7 @@ msgstr "Δεν υπάρχουν εξώφυλλα προς εξαγωγή."
 msgid "No devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:652
+#: ui/networkremotesettingspage.cpp:665
 msgid "No devices paired yet"
 msgstr ""
 
@@ -4073,7 +4088,7 @@ msgstr "Όχι μικρές πλοκάδες"
 msgid "None"
 msgstr "Κανένα"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Κανένα από τα επιλεγμένα τραγούδια δεν ήταν κατάλληλο για αντιγραφή σε μία συσκευή"
 
@@ -4095,9 +4110,18 @@ msgstr "Δεν είναι διαθέσιμο κατά την χρήση Δυνα
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine.
-#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:132
 msgid "Not connected"
 msgstr "Αποσυνδεμένο"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine. %Ln is how many songs
+#. it keeps from Clementine to play offline, as it last said.
+#: devices/remotedevicelister.cpp:142
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "Not connected  %Ln songs"
+msgstr ""
 
 #: globalsearch/globalsearchsettingspage.cpp:123
 #: globalsearch/searchproviderstatuswidget.cpp:48
@@ -4170,7 +4194,7 @@ msgstr "Ενεργοποίηση"
 msgid "OneDrive"
 msgstr "OneDrive"
 
-#: ../bin/src/ui_networkremotesettingspage.h:422
+#: ../bin/src/ui_networkremotesettingspage.h:428
 msgid ""
 "Only accept connections from clients within the ip ranges:\n"
 "10.x.x.x\n"
@@ -4181,16 +4205,16 @@ msgid ""
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
 msgstr "Αποδοχή συνδέσεων μόνο από πελάτες εντός των περιοχών διευθύνσεων IP:\n10.x.x.x\n172.16.0.0 - 172.31.255.255\n192.168.x.x\nκαι από τοπικές διευθύνσεις ζεύξης και ιδιωτικές διευθύνσεις IPv6.\n\nΚατά την ακρόαση σε επιλεγμένη διεύθυνση εντός του 100.64.0.0/10, όπως μια διεύθυνση Tailscale, οι συνδέσεις από αυτήν την περιοχή θεωρούνται επίσης τοπικές."
 
-#: ../bin/src/ui_networkremotesettingspage.h:430
+#: ../bin/src/ui_networkremotesettingspage.h:436
 msgid "Only allow connections from the local network"
 msgstr "Να επιτρέπονται μόνο συνδέσεις από το τοπικό δίκτυο"
 
 #. TRANSLATORS: A setting on the Network Remote settings page.
-#: ui/networkremotesettingspage.cpp:137
+#: ui/networkremotesettingspage.cpp:144
 msgid "Only allow paired devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:471
+#: ui/networkremotesettingspage.cpp:479
 #, qt-format
 msgid ""
 "Only connections from the local network are allowed, so nothing can connect "
@@ -4278,7 +4302,7 @@ msgid "Optimize for quality"
 msgstr "Βελτιστοποίηση για ποιότητα"
 
 #: ../bin/src/ui_transcodedialog.h:234
-#: ../bin/src/ui_networkremotesettingspage.h:457
+#: ../bin/src/ui_networkremotesettingspage.h:463
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
 msgstr "Επιλογές..."
@@ -4291,7 +4315,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Οργάνωση αρχείων"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:757
 msgid "Organise files..."
 msgstr "Οργάνωση αρχείων..."
 
@@ -4367,7 +4391,7 @@ msgstr "Ιδιοκτήτης"
 msgid "Pair with %1..."
 msgstr "Σύζευξη με τη συσκευή %1..."
 
-#: ../bin/src/ui_networkremotesettingspage.h:418
+#: ../bin/src/ui_networkremotesettingspage.h:424
 msgid "Paired devices"
 msgstr ""
 
@@ -4387,7 +4411,7 @@ msgstr "Πάρτι"
 msgid "Password"
 msgstr "Συνθηματικό"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Παύση"
@@ -4429,8 +4453,8 @@ msgstr "Εικονοστοιχείο"
 msgid "Plain sidebar"
 msgstr "Απλή πλευρική μπάρα"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
-#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
+#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4461,7 +4485,7 @@ msgstr "Αναπαραγωγή αν είναι σταματημένο, αλλι�
 msgid "Play if there is nothing already playing"
 msgstr "Αναπαραγωγή εάν δεν παίζει κάτι άλλο"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1932
 msgid "Play next"
 msgstr "Αναπαραγωγή στη συνέχεια"
 
@@ -4477,7 +4501,7 @@ msgstr "Αναπαραγωγή στη συσκευή %1"
 msgid "Play on another device"
 msgstr "Αναπαραγωγή σε άλλη συσκευή"
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1930
 msgid "Play selected tracks next"
 msgstr "Αναπαραγωγή των επιλεγμένων κομματιών στη συνέχεια"
 
@@ -4535,7 +4559,7 @@ msgstr "Επιλογές λίστας αναπαραγωγής"
 msgid "Playlist type"
 msgstr "Τύπος λίστας αναπαραγωγής"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:297
 msgid "Playlists"
 msgstr "Λίστες αναπαραγωγής"
 
@@ -4598,7 +4622,7 @@ msgid "Popup duration"
 msgstr "Διάρκεια αναδυόμενου μηνύματος"
 
 #: ../bin/src/ui_networkproxysettingspage.h:162
-#: ../bin/src/ui_networkremotesettingspage.h:420
+#: ../bin/src/ui_networkremotesettingspage.h:426
 msgid "Port"
 msgstr "Πόρτα"
 
@@ -4740,12 +4764,12 @@ msgstr "Ερώτηση συσκευής..."
 msgid "Queue Manager"
 msgstr "Διαχειριστής λίστας αναμονής"
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1925
 msgid "Queue selected tracks"
 msgstr "Τοποθέτηση στη λίστας αναμονής τα επιλεγμένα κομμάτια"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1914
+#: ui/mainwindow.cpp:1923
 msgid "Queue track"
 msgstr "Τοποθέτηση στη λίστας αναμονής του κομματιού"
 
@@ -4870,7 +4894,7 @@ msgstr "Απομνημόνευση της επιλογής μου"
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
 #: ../bin/src/ui_transcodedialog.h:231
-#: ../bin/src/ui_networkremotesettingspage.h:445
+#: ../bin/src/ui_networkremotesettingspage.h:451
 #: ../bin/src/ui_googledrivesettingspage.h:149
 msgid "Remove"
 msgstr "Αφαίρεση"
@@ -4965,7 +4989,7 @@ msgstr "Λειτουργία Replay Gain"
 msgid "Repopulate"
 msgstr "Επανασυμπλήρωση"
 
-#: ../bin/src/ui_networkremotesettingspage.h:434
+#: ../bin/src/ui_networkremotesettingspage.h:440
 msgid "Require authentication code"
 msgstr "Απαίτηση κωδικού επαλήθευσης"
 
@@ -5022,7 +5046,7 @@ msgstr "Αντιγραφή CD ήχου"
 msgid "Rock"
 msgstr "Rock"
 
-#: ../bin/src/ui_networkremotesettingspage.h:459
+#: ../bin/src/ui_networkremotesettingspage.h:465
 msgid "Root folder that will be browsable from the network remote"
 msgstr "Ριζικός φάκελος προσβάσιμος μέσω του τηλεχειριστηρίου δικτύου"
 
@@ -5141,7 +5165,7 @@ msgstr "Κλιμάκωση μεγέθους"
 #. TRANSLATORS: On the Network Remote settings page, beside a QR code and
 #. eight words. Clementine Remote is the app on the phone or tablet. The
 #. words are the pairing code, which works once, for 10 minutes.
-#: ui/networkremotesettingspage.cpp:124
+#: ui/networkremotesettingspage.cpp:126
 msgid ""
 "Scan this code with the device's camera, or type these words in Clementine "
 "Remote."
@@ -5170,7 +5194,7 @@ msgstr "Seafile"
 msgid "Search"
 msgstr "Αναζήτηση"
 
-#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:288 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -5203,7 +5227,7 @@ msgstr "Αναζήτηση στο Subsonic"
 msgid "Search automatically"
 msgstr "Αυτόματη αναζήτηση"
 
-#: ui/mainwindow.cpp:737
+#: ui/mainwindow.cpp:738
 msgid "Search for album"
 msgstr "Αναζήτηση για δίσκο"
 
@@ -5216,7 +5240,7 @@ msgstr "Αναζήτηση για εξώφυλλα του δίσκου..."
 msgid "Search for anything"
 msgstr "Αναζήτηση για οτιδήποτε"
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:735
 msgid "Search for artist"
 msgstr "Αναζήτηση για καλλιτέχνη"
 
@@ -5349,7 +5373,7 @@ msgstr "URL διακομιστή"
 msgid "Server details"
 msgstr "Λεπτομέρειες διακομιστή"
 
-#: ui/mainwindow.cpp:1961
+#: ui/mainwindow.cpp:1970
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Δώσε %1 στο \"%2\"..."
@@ -5376,7 +5400,7 @@ msgstr ""
 msgid "Set value for all selected tracks..."
 msgstr "Δώσε τιμή σε όλα τα επιλεγμένα κομμάτια..."
 
-#: ../bin/src/ui_networkremotesettingspage.h:419
+#: ../bin/src/ui_networkremotesettingspage.h:425
 msgid "Settings"
 msgstr "Ρυθμίσεις"
 
@@ -5443,7 +5467,7 @@ msgstr "Εμφάνισε ένα όμορφο OSD"
 msgid "Show above status bar"
 msgstr "Εμφάνιση πάνω από την μπάρα κατάστασης"
 
-#: ui/mainwindow.cpp:684
+#: ui/mainwindow.cpp:685
 msgid "Show all songs"
 msgstr "Εμφάνιση όλων των τραγουδιών"
 
@@ -5463,12 +5487,12 @@ msgstr "Εμφάνιση διαχωριστών"
 msgid "Show fullsize..."
 msgstr "Εμφάνισε σε πλήρες μέγεθος..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:767
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Εμφάνιση στον περιηγητή αρχείων..."
 
-#: ui/mainwindow.cpp:768
+#: ui/mainwindow.cpp:769
 msgid "Show in library..."
 msgstr "Εμφάνιση στην βιβλιοθήκη..."
 
@@ -5480,11 +5504,11 @@ msgstr "Εμφάνιση στους διάφορους καλλιτέχνες"
 msgid "Show moodbar"
 msgstr "Εμφάνιση της γραμμής διάθεσης"
 
-#: ui/mainwindow.cpp:686
+#: ui/mainwindow.cpp:687
 msgid "Show only duplicates"
 msgstr "Εμφάνιση μόνο διπλότυπων"
 
-#: ui/mainwindow.cpp:688
+#: ui/mainwindow.cpp:689
 msgid "Show only untagged"
 msgstr "Εμφάνιση μόνο μη επισημασμένων"
 
@@ -5591,7 +5615,7 @@ msgstr "Παράλειψη αρχείων με αυτές τις επεκτάσ�
 msgid "Skip forwards in playlist"
 msgstr "Παράλειψη προς τα μπροστά στη λίστα"
 
-#: ui/mainwindow.cpp:1932
+#: ui/mainwindow.cpp:1941
 msgid "Skip selected tracks"
 msgstr "Παράλειψη επιλεγμένων κομματιών"
 
@@ -5599,7 +5623,7 @@ msgstr "Παράλειψη επιλεγμένων κομματιών"
 msgid "Skip to the next album"
 msgstr "Μετάβαση στον επόμενο δίσκο"
 
-#: ui/mainwindow.cpp:1930
+#: ui/mainwindow.cpp:1939
 msgid "Skip track"
 msgstr "Παράλειψη κομματιού"
 
@@ -5639,7 +5663,7 @@ msgstr "Πληρ. τραγουδιού"
 msgid "Song Metadata"
 msgstr "Μεταδεδομένα τραγουδιού"
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:308
 msgid "Song info"
 msgstr "Πληρ. τραγουδιού"
 
@@ -5734,7 +5758,7 @@ msgstr "Σταμάτημα μετά από κάθε κομμάτι"
 msgid "Stop after every track"
 msgstr "Σταμάτημα μετά από κάθε κομμάτι"
 
-#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:722 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Σταμάτημα μετά από αυτό το κομμάτι"
 
@@ -5961,7 +5985,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr "Η δοκιμαστική περίοδος του διακομιστή Subsonic έληξε. Κάντε μια δωρεά για να λάβετε κλειδί άδειας χρήσης. Επισκεφτείτε το subsonic.org για λεπτομέρειες."
 
-#: ui/mainwindow.cpp:2870
+#: ui/mainwindow.cpp:2879
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -6007,7 +6031,7 @@ msgid ""
 "continue?"
 msgstr "Αυτά τα αρχεία θα διαγραφούν από την συσκευή, θέλετε σίγουρα να συνεχίσετε;"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6053,20 +6077,20 @@ msgstr "Η συσκευή αυτή πρέπει να συνδεθεί και ν�
 msgid "This device supports the following file formats:"
 msgstr "Η συσκευή αυτή υποστηρίζει τις ακόλουθες μορφές:"
 
-#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid "This device will not work properly"
 msgstr "Η συσκευή αυτή δεν θα λειτουργήσει σωστά"
 
-#: devices/devicemanager.cpp:572
+#: devices/devicemanager.cpp:576
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "Αυτή είναι μία συσκευή MTP, αλλά φτιάξατε τον Clementine χωρίς υποστήριξη της libmtp."
 
-#: devices/devicemanager.cpp:584
+#: devices/devicemanager.cpp:588
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "Αυτό είναι iPod, αλλά φτιάξατε τον Clementine χωρίς υποστήριξη της libgpod."
 
-#: devices/devicemanager.cpp:283
+#: devices/devicemanager.cpp:287
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6081,7 +6105,7 @@ msgstr "Η επιλογή αυτή μπορεί να αλλάξει από τι�
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr ""
 
-#: devices/devicemanager.cpp:601
+#: devices/devicemanager.cpp:605
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "Αυτού του τύπου η συσκευή δεν υποστηρίζετε %1"
@@ -6112,7 +6136,7 @@ msgstr "Εναλλαγή Όμορφου OSD"
 msgid "Toggle fullscreen"
 msgstr "Εναλλαγή πλήρης οθόνης"
 
-#: ui/mainwindow.cpp:1918
+#: ui/mainwindow.cpp:1927
 msgid "Toggle queue status"
 msgstr "Εναλλαγή της κατάστασης της λίστας αναμονής"
 
@@ -6211,7 +6235,7 @@ msgstr "Απενεργοποίηση"
 
 #. TRANSLATORS: Shown instead of the pairing code while the network
 #. remote isn't running.
-#: ui/networkremotesettingspage.cpp:563
+#: ui/networkremotesettingspage.cpp:572
 msgid "Turn on the network remote control and save to pair a device."
 msgstr ""
 
@@ -6294,11 +6318,11 @@ msgstr "Άγνωστος τύπος αρχείου: %1"
 msgid "Unset cover"
 msgstr "Αφαίρεση εξώφυλλου"
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1937
 msgid "Unskip selected tracks"
 msgstr "Κατάργηση παράλειψης επιλεγμένων κομματιών"
 
-#: ui/mainwindow.cpp:1926
+#: ui/mainwindow.cpp:1935
 msgid "Unskip track"
 msgstr "Κατάργηση παράλειψης κομματιού"
 
@@ -6374,7 +6398,7 @@ msgstr "Χρήση προσαρμοσμένου συνόλου χρωμάτων"
 msgid "Use a custom message for notifications"
 msgstr "Χρήση προσαρμοσμένου μηνύματος για τις ειδοποιήσεις"
 
-#: ../bin/src/ui_networkremotesettingspage.h:417
+#: ../bin/src/ui_networkremotesettingspage.h:423
 msgid "Use a network remote control"
 msgstr "Χρήση τηλεχειριστηρίου δικτύου"
 
@@ -6673,7 +6697,7 @@ msgid ""
 "well?"
 msgstr "Θέλετε να μετακινήσετε και τα υπόλοιπα τραγούδια αυτού του δίσκου στην κατηγορία «Διάφοροι καλλιτέχνες»;"
 
-#: ui/mainwindow.cpp:2877
+#: ui/mainwindow.cpp:2886
 msgid "Would you like to run a full rescan right now?"
 msgstr "Θέλετε να εκτελέσετε μία πλήρη επανασάρωση αμέσως τώρα;"
 
@@ -6878,7 +6902,7 @@ msgstr "το μεγαλύτερο πρώτα"
 msgid "bpm"
 msgstr "bpm"
 
-#: ../bin/src/ui_networkremotesettingspage.h:463
+#: ../bin/src/ui_networkremotesettingspage.h:469
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
@@ -6989,7 +7013,7 @@ msgstr "σε"
 msgid "options"
 msgstr "επιλογές"
 
-#: ../bin/src/ui_networkremotesettingspage.h:467
+#: ../bin/src/ui_networkremotesettingspage.h:473
 msgid "or scan the QR code: "
 msgstr "ή σαρώστε τον κωδικό QR: "
 

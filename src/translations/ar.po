@@ -83,7 +83,7 @@ msgstr "المقاطع"
 #. a network this computer isn't connected to now, such as a home
 #. network while it's at work. %1 is the network, such as
 #. "192.168.1.0/24".
-#: ui/networkremotesettingspage.cpp:375
+#: ui/networkremotesettingspage.cpp:383
 #, qt-format
 msgid ""
 "%1\n"
@@ -94,7 +94,7 @@ msgstr ""
 #. a network that was added by hand. %1 is the network, such as
 #. "192.168.1.0/24", and %2 this computer's addresses in it, such
 #. as "192.168.1.57", separated by commas.
-#: ui/networkremotesettingspage.cpp:382
+#: ui/networkremotesettingspage.cpp:390
 #, qt-format
 msgid ""
 "%1\n"
@@ -103,7 +103,7 @@ msgstr ""
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, %2 Android or iOS, and %3 when it paired.
-#: ui/networkremotesettingspage.cpp:643
+#: ui/networkremotesettingspage.cpp:656
 #, qt-format
 msgid "%1 (%2), paired %3"
 msgstr ""
@@ -322,7 +322,7 @@ msgstr "%1 منقولة"
 
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:678
+#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:696
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -332,7 +332,7 @@ msgstr ""
 #. networks, such as "192.168.1.0/24", separated by commas, and %3
 #. this computer's addresses on them, such as "192.168.1.57",
 #. separated by commas.
-#: ui/networkremotesettingspage.cpp:337
+#: ui/networkremotesettingspage.cpp:345
 #, qt-format
 msgid ""
 "%1  %2\n"
@@ -341,7 +341,7 @@ msgstr ""
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, and %2 when it paired.
-#: ui/networkremotesettingspage.cpp:640
+#: ui/networkremotesettingspage.cpp:653
 #, qt-format
 msgid "%1, paired %2"
 msgstr ""
@@ -602,7 +602,7 @@ msgid ""
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
 msgstr "<p>النطاقات تبدأ بـ %، مثلا: %artist %album %title </p>\n<p>إن استخدمت معقوفات للإحاطة بقطعة نص تحتوي على نطاق ما، سيتم إخفاء تلك القطعة النصية إن كان النطاق فارغا.</p>"
 
-#: ../bin/src/ui_networkremotesettingspage.h:432
+#: ../bin/src/ui_networkremotesettingspage.h:438
 msgid "A client can connect only, if the correct code was entered."
 msgstr ""
 
@@ -727,7 +727,7 @@ msgstr "إضافة Stream أخر"
 msgid "Add directory..."
 msgstr "أضف مجلد..."
 
-#: ui/mainwindow.cpp:2214
+#: ui/mainwindow.cpp:2223
 msgid "Add file"
 msgstr ""
 
@@ -751,7 +751,7 @@ msgstr "أضف ملفات للتحويل"
 msgid "Add files..."
 msgstr ""
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2241
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2250
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "إضافة مجلد"
@@ -760,11 +760,11 @@ msgstr "إضافة مجلد"
 msgid "Add folder..."
 msgstr "إضافة مجلد..."
 
-#: ui/networkremotesettingspage.cpp:399
+#: ui/networkremotesettingspage.cpp:407
 msgid "Add network or address"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:444
+#: ../bin/src/ui_networkremotesettingspage.h:450
 msgid "Add network or address..."
 msgstr ""
 
@@ -856,7 +856,7 @@ msgstr "أضف وسم سنة المقطع"
 msgid "Add stream..."
 msgstr "أضف رابط انترنت..."
 
-#: ui/mainwindow.cpp:2003
+#: ui/mainwindow.cpp:2012
 msgid "Add to another playlist"
 msgstr "أضف إلى قائمة تشغيل أخرى"
 
@@ -905,7 +905,7 @@ msgstr "أُضيفَ خلال ثلاثة أشهر"
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
 #. port number.
-#: ui/networkremotesettingspage.cpp:605
+#: ui/networkremotesettingspage.cpp:618
 #, qt-format
 msgid "Addresses in the code: %1, port %2"
 msgstr ""
@@ -966,7 +966,7 @@ msgstr "ألبومات بدون غلاف"
 msgid "All"
 msgstr ""
 
-#: ui/mainwindow.cpp:162
+#: ui/mainwindow.cpp:163
 msgid "All Files (*)"
 msgstr "جميع الملفات (*)"
 
@@ -987,7 +987,7 @@ msgstr "كل الفنانين"
 msgid "All files (*)"
 msgstr "كل الملفات (*)"
 
-#: ../bin/src/ui_networkremotesettingspage.h:440
+#: ../bin/src/ui_networkremotesettingspage.h:446
 msgid "All networks"
 msgstr ""
 
@@ -1012,11 +1012,11 @@ msgstr "كل المقطوعات"
 msgid "Allow %1 on %2 to play there"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:447
+#: ../bin/src/ui_networkremotesettingspage.h:453
 msgid "Allow a client to download music from this computer."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:449
+#: ../bin/src/ui_networkremotesettingspage.h:455
 msgid "Allow downloads"
 msgstr ""
 
@@ -1030,7 +1030,7 @@ msgstr ""
 msgid "Allow mid/side encoding"
 msgstr "اسمح بترميز mid/side"
 
-#: ../bin/src/ui_networkremotesettingspage.h:450
+#: ../bin/src/ui_networkremotesettingspage.h:456
 msgid "Allow playing on remote devices"
 msgstr ""
 
@@ -1124,7 +1124,7 @@ msgstr ""
 msgid "Artist"
 msgstr "الفنان"
 
-#: ui/mainwindow.cpp:310
+#: ui/mainwindow.cpp:311
 msgid "Artist info"
 msgstr "معلومات الفنان"
 
@@ -1137,7 +1137,7 @@ msgid "As&k when saving"
 msgstr ""
 
 #: ../bin/src/ui_transcodedialog.h:233
-#: ../bin/src/ui_networkremotesettingspage.h:456
+#: ../bin/src/ui_networkremotesettingspage.h:462
 #: ../bin/src/ui_ripcddialog.h:347
 msgid "Audio format"
 msgstr "صيغة الصوت"
@@ -1219,7 +1219,7 @@ msgstr ""
 msgid "Background opacity"
 msgstr "شفافية الخلفية"
 
-#: core/database.cpp:674
+#: core/database.cpp:677
 msgid "Backing up database"
 msgstr ""
 
@@ -1406,7 +1406,7 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: ui/mainwindow.cpp:867
+#: ui/mainwindow.cpp:868
 msgid "Check for updates..."
 msgstr "التمس التحديثات"
 
@@ -1461,7 +1461,7 @@ msgstr ""
 #. can play on, download the audio from Clementine through the network
 #. remote, so they only work while it's on, listening on an address in
 #. the device's network.
-#: ui/networkremotesettingspage.cpp:74
+#: ui/networkremotesettingspage.cpp:76
 msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
@@ -1688,7 +1688,7 @@ msgstr ""
 msgid "Configure global search..."
 msgstr ""
 
-#: ui/mainwindow.cpp:700
+#: ui/mainwindow.cpp:701
 msgid "Configure library..."
 msgstr "إعدادات المكتبة"
 
@@ -1710,19 +1710,28 @@ msgstr "إعدادات..."
 msgid "Connect Wii Remotes using active/deactive action"
 msgstr "أوصل بأداة التحكم عن بعد لـ Wii بواسطة عملية التفعيل/إلغاء التفعيل"
 
-#: devices/devicemanager.cpp:282 devices/devicemanager.cpp:287
+#: devices/devicemanager.cpp:286 devices/devicemanager.cpp:291
 msgid "Connect device"
 msgstr "وصل الجهاز"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
-#: devices/remotedevicelister.cpp:123
+#: devices/remotedevicelister.cpp:129
 msgid "Connected"
 msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
 msgid "Connected to %1."
+msgstr ""
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it's connected to Clementine. %Ln is how many songs it
+#. keeps from Clementine to play offline.
+#: devices/remotedevicelister.cpp:138
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "Connected  %Ln songs"
 msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:186
@@ -1765,12 +1774,18 @@ msgstr "حول جميع المقاطع"
 msgid "Convert any music that the device can't play"
 msgstr "حول جميع المقاطع التي لا يستطيع الجهاز تشغيلها"
 
-#: ../bin/src/ui_networkremotesettingspage.h:453
+#: ../bin/src/ui_networkremotesettingspage.h:459
 msgid "Convert lossless audiofiles before sending them to the remote."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:455
+#: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Convert lossless files"
+msgstr ""
+
+#. TRANSLATORS: A button beside the pairing code, which copies its words, so
+#. they can be pasted into Clementine Remote.
+#: ui/networkremotesettingspage.cpp:136
+msgid "Copy"
 msgstr ""
 
 #: internet/core/internetservice.cpp:82
@@ -1778,11 +1793,11 @@ msgid "Copy to clipboard"
 msgstr ""
 
 #: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:760 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "نسخ إلى جهاز..."
 
-#: devices/deviceview.cpp:255 ui/mainwindow.cpp:750
+#: devices/deviceview.cpp:255 ui/mainwindow.cpp:751
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "نسخ إلى المكتبة..."
@@ -1998,7 +2013,7 @@ msgstr ""
 msgid "Database"
 msgstr ""
 
-#: core/database.cpp:627
+#: core/database.cpp:630
 msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
@@ -2064,7 +2079,7 @@ msgid "Delete downloaded data"
 msgstr ""
 
 #: devices/deviceview.cpp:461 library/libraryview.cpp:679
-#: ui/mainwindow.cpp:2600 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "احذف الملفات"
 
@@ -2072,7 +2087,7 @@ msgstr "احذف الملفات"
 msgid "Delete from device..."
 msgstr "احذف من الجهاز"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:763
+#: library/libraryview.cpp:421 ui/mainwindow.cpp:764
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "احذف من القرص..."
@@ -2105,11 +2120,11 @@ msgstr "حذف الملفات"
 msgid "Depth"
 msgstr ""
 
-#: ui/mainwindow.cpp:1912
+#: ui/mainwindow.cpp:1921
 msgid "Dequeue selected tracks"
 msgstr "أزل المختارة من لائحة الانتظار"
 
-#: ui/mainwindow.cpp:1910
+#: ui/mainwindow.cpp:1919
 msgid "Dequeue track"
 msgstr "أزل المقطع من لائحة الانتظار"
 
@@ -2142,12 +2157,12 @@ msgstr "اسم الجهاز"
 msgid "Device properties..."
 msgstr "خصائص الجهاز..."
 
-#: ui/mainwindow.cpp:303
+#: ui/mainwindow.cpp:304
 msgid "Devices"
 msgstr "أجهزة"
 
 #. TRANSLATORS: The tooltip of "Only allow paired devices".
-#: ui/networkremotesettingspage.cpp:140
+#: ui/networkremotesettingspage.cpp:147
 msgid ""
 "Devices that haven't paired, and older versions of Clementine Remote, are "
 "refused while this is on."
@@ -2298,7 +2313,7 @@ msgctxt ""
 msgid "Download %n episodes"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:466
+#: ../bin/src/ui_networkremotesettingspage.h:472
 msgid "Download Clementine Remote for Android"
 msgstr ""
 
@@ -2323,7 +2338,7 @@ msgstr ""
 msgid "Download queued"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:451
+#: ../bin/src/ui_networkremotesettingspage.h:457
 msgid "Download settings"
 msgstr ""
 
@@ -2401,7 +2416,7 @@ msgstr "مزج عشوائي تلقائيا"
 msgid "Edit smart playlist..."
 msgstr "حرر قائمة التشغيل الذكية"
 
-#: ui/mainwindow.cpp:1962
+#: ui/mainwindow.cpp:1971
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "حرر الوسم \"%1\""
@@ -2498,7 +2513,7 @@ msgstr "أدخل رابطا لتحميل الغلاف من الانترنت"
 msgid "Enter a filename for exported covers (no extension):"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:431
+#: ui/networkremotesettingspage.cpp:439
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
@@ -2508,8 +2523,8 @@ msgstr ""
 msgid "Enter a new name for this playlist"
 msgstr "أدخل اسما جديدا لهذه القائمة"
 
-#: ../bin/src/ui_networkremotesettingspage.h:437
-#: ../bin/src/ui_networkremotesettingspage.h:442
+#: ../bin/src/ui_networkremotesettingspage.h:443
+#: ../bin/src/ui_networkremotesettingspage.h:448
 msgid "Enter one of these addresses in the app to connect to Clementine."
 msgstr ""
 
@@ -2565,7 +2580,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "يكافئ --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2553 ui/mainwindow.cpp:2736
+#: library/libraryview.cpp:673 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "خطأ"
@@ -2853,11 +2868,11 @@ msgstr "اسم الملف"
 msgid "Filename Preview"
 msgstr ""
 
-#: ui/mainwindow.cpp:293
+#: ui/mainwindow.cpp:294
 msgid "Files"
 msgstr "الملفات"
 
-#: ../bin/src/ui_networkremotesettingspage.h:461
+#: ../bin/src/ui_networkremotesettingspage.h:467
 msgid "Files root folder"
 msgstr ""
 
@@ -2903,7 +2918,7 @@ msgstr "أجبر ترميز مونو"
 
 #. TRANSLATORS: A button under the list of paired devices, which removes the
 #. selected one. It has to pair again to connect.
-#: ui/networkremotesettingspage.cpp:134
+#: ui/networkremotesettingspage.cpp:141
 msgid "Forget"
 msgstr ""
 
@@ -2919,7 +2934,7 @@ msgstr ""
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:675
+#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:693
 msgid "Forget this device?"
 msgstr ""
 
@@ -3208,7 +3223,7 @@ msgid ""
 "original files, the original files will be replaced."
 msgstr ""
 
-#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
+#: devices/devicemanager.cpp:579 devices/devicemanager.cpp:591
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
@@ -3300,16 +3315,16 @@ msgstr ""
 msgid "Insert..."
 msgstr "إدارج..."
 
-#: networkremote/outgoingdatacreator.cpp:560
+#: networkremote/outgoingdatacreator.cpp:565
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr ""
 
-#: core/database.cpp:611
+#: core/database.cpp:614
 msgid "Integrity check"
 msgstr ""
 
-#: ui/mainwindow.cpp:299
+#: ui/mainwindow.cpp:300
 msgid "Internet"
 msgstr "انترنت"
 
@@ -3489,14 +3504,14 @@ msgstr "المدة"
 #. TRANSLATORS: The tooltip of "Allow playing on remote devices". It's
 #. for phones running the Clementine Remote app, which can act as the
 #. speaker and choose where Clementine plays; Chromecasts don't need it.
-#: ui/networkremotesettingspage.cpp:81
+#: ui/networkremotesettingspage.cpp:83
 msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:275 ui/mainwindow.cpp:290
+#: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "المكتبة"
@@ -3505,7 +3520,7 @@ msgstr "المكتبة"
 msgid "Library advanced grouping"
 msgstr "إعدادات متقدمة لتجميع المكتبة"
 
-#: ui/mainwindow.cpp:2879
+#: ui/mainwindow.cpp:2888
 msgid "Library rescan notice"
 msgstr "إشعار إعادة فحص المكتبة"
 
@@ -3521,7 +3536,7 @@ msgstr ""
 msgid "Limits"
 msgstr "الحدود"
 
-#: ../bin/src/ui_networkremotesettingspage.h:439
+#: ../bin/src/ui_networkremotesettingspage.h:445
 msgid "Listen on"
 msgstr ""
 
@@ -3537,7 +3552,7 @@ msgstr ""
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
 #. per line, of this computer's network interfaces and their addresses,
 #. such as "eth0: 192.168.1.57".
-#: ui/networkremotesettingspage.cpp:352
+#: ui/networkremotesettingspage.cpp:360
 #, qt-format
 msgid ""
 "Listens on every address this computer has:\n"
@@ -3863,7 +3878,7 @@ msgstr "نقط الوصل"
 msgid "Move down"
 msgstr "أسفل"
 
-#: ui/mainwindow.cpp:753 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:754 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "انقل إلى المكتبة"
 
@@ -3872,7 +3887,7 @@ msgstr "انقل إلى المكتبة"
 msgid "Move up"
 msgstr "أعلى"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2216
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2225
 msgid "Music"
 msgstr ""
 
@@ -3880,7 +3895,7 @@ msgstr ""
 msgid "Music Library"
 msgstr "مكتبة الصوتيات"
 
-#: ../bin/src/ui_networkremotesettingspage.h:465
+#: ../bin/src/ui_networkremotesettingspage.h:471
 msgid "Music extensions remotely visible"
 msgstr ""
 
@@ -3911,7 +3926,7 @@ msgstr "Narrow band (NB)"
 msgid "Network Proxy"
 msgstr "شبكة بروكسي"
 
-#: ../bin/src/ui_networkremotesettingspage.h:416
+#: ../bin/src/ui_networkremotesettingspage.h:422
 msgid "Network Remote"
 msgstr ""
 
@@ -3925,7 +3940,7 @@ msgstr ""
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
-#: ui/networkremotesettingspage.cpp:394
+#: ui/networkremotesettingspage.cpp:402
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr ""
@@ -3943,7 +3958,7 @@ msgstr "لم تشغل أبدا"
 msgid "Never start playing"
 msgstr "لم يبدأ تشغيلها أبدا"
 
-#: networkremote/incomingdataparser.cpp:445
+#: networkremote/incomingdataparser.cpp:464
 msgid "New Playlist"
 msgstr ""
 
@@ -3953,7 +3968,7 @@ msgstr ""
 
 #. TRANSLATORS: A button beside the pairing code, which replaces it with a
 #. new one.
-#: ui/networkremotesettingspage.cpp:131
+#: ui/networkremotesettingspage.cpp:133
 msgid "New code"
 msgstr ""
 
@@ -3963,7 +3978,7 @@ msgstr ""
 msgid "New folder"
 msgstr ""
 
-#: ui/mainwindow.cpp:2020 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2029 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "قائمة تشغيل جديدة"
 
@@ -4024,7 +4039,7 @@ msgstr ""
 msgid "No devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:652
+#: ui/networkremotesettingspage.cpp:665
 msgid "No devices paired yet"
 msgstr ""
 
@@ -4057,7 +4072,7 @@ msgstr "بدون أجزاء قصيرة"
 msgid "None"
 msgstr "لا شيء"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2554 ui/mainwindow.cpp:2737
+#: library/libraryview.cpp:674 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "لا مقطع من المقاطع المختارة مناسب لنسخه لجهاز."
 
@@ -4079,9 +4094,18 @@ msgstr "غير متاح عند استعمال قائمة تشغيل دينامي
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine.
-#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:126
+#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:132
 msgid "Not connected"
 msgstr "غير متصل"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. while it isn't connected to Clementine. %Ln is how many songs
+#. it keeps from Clementine to play offline, as it last said.
+#: devices/remotedevicelister.cpp:142
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "Not connected  %Ln songs"
+msgstr ""
 
 #: globalsearch/globalsearchsettingspage.cpp:123
 #: globalsearch/searchproviderstatuswidget.cpp:48
@@ -4154,7 +4178,7 @@ msgstr ""
 msgid "OneDrive"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:422
+#: ../bin/src/ui_networkremotesettingspage.h:428
 msgid ""
 "Only accept connections from clients within the ip ranges:\n"
 "10.x.x.x\n"
@@ -4165,16 +4189,16 @@ msgid ""
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:430
+#: ../bin/src/ui_networkremotesettingspage.h:436
 msgid "Only allow connections from the local network"
 msgstr ""
 
 #. TRANSLATORS: A setting on the Network Remote settings page.
-#: ui/networkremotesettingspage.cpp:137
+#: ui/networkremotesettingspage.cpp:144
 msgid "Only allow paired devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:471
+#: ui/networkremotesettingspage.cpp:479
 #, qt-format
 msgid ""
 "Only connections from the local network are allowed, so nothing can connect "
@@ -4262,7 +4286,7 @@ msgid "Optimize for quality"
 msgstr "تحسين لجودة أفضل"
 
 #: ../bin/src/ui_transcodedialog.h:234
-#: ../bin/src/ui_networkremotesettingspage.h:457
+#: ../bin/src/ui_networkremotesettingspage.h:463
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
 msgstr "الإعدادات..."
@@ -4275,7 +4299,7 @@ msgstr ""
 msgid "Organise Files"
 msgstr "ترتيب الملفات"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:756
+#: library/libraryview.cpp:415 ui/mainwindow.cpp:757
 msgid "Organise files..."
 msgstr "ترتيب الملفات..."
 
@@ -4351,7 +4375,7 @@ msgstr ""
 msgid "Pair with %1..."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:418
+#: ../bin/src/ui_networkremotesettingspage.h:424
 msgid "Paired devices"
 msgstr ""
 
@@ -4371,7 +4395,7 @@ msgstr "حفلة"
 msgid "Password"
 msgstr "كلمة السر"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1210 ui/mainwindow.cpp:1807
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
 #: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "إيقاف مؤقت"
@@ -4413,8 +4437,8 @@ msgstr ""
 msgid "Plain sidebar"
 msgstr "شريط جانبي عريض"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:717 ui/mainwindow.cpp:1174
-#: ui/mainwindow.cpp:1195 ui/mainwindow.cpp:1811 ui/qtsystemtrayicon.cpp:234
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
+#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:234
 #: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
@@ -4445,7 +4469,7 @@ msgstr "شغل إذا انتهى، أوقف إذا كان قيد التشغيل"
 msgid "Play if there is nothing already playing"
 msgstr "شغل إذا لم يكن هناك مقطع قيد التشغيل "
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1923
+#: library/libraryview.cpp:395 ui/mainwindow.cpp:1932
 msgid "Play next"
 msgstr ""
 
@@ -4461,7 +4485,7 @@ msgstr ""
 msgid "Play on another device"
 msgstr ""
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1930
 msgid "Play selected tracks next"
 msgstr ""
 
@@ -4519,7 +4543,7 @@ msgstr "خيارات قائمة التشغيل"
 msgid "Playlist type"
 msgstr "نوع قائمة التشغيل"
 
-#: ui/mainwindow.cpp:296
+#: ui/mainwindow.cpp:297
 msgid "Playlists"
 msgstr ""
 
@@ -4582,7 +4606,7 @@ msgid "Popup duration"
 msgstr "مدة نافذة الانبثاق"
 
 #: ../bin/src/ui_networkproxysettingspage.h:162
-#: ../bin/src/ui_networkremotesettingspage.h:420
+#: ../bin/src/ui_networkremotesettingspage.h:426
 msgid "Port"
 msgstr "المنفذ"
 
@@ -4724,12 +4748,12 @@ msgstr "الاستعلام عن الجهاز..."
 msgid "Queue Manager"
 msgstr "مدير لائحة الانتظار"
 
-#: ui/mainwindow.cpp:1916
+#: ui/mainwindow.cpp:1925
 msgid "Queue selected tracks"
 msgstr "أضف المختارة للائحة الانتظار"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
-#: ui/mainwindow.cpp:1914
+#: ui/mainwindow.cpp:1923
 msgid "Queue track"
 msgstr "أضف للائحة الانتظار"
 
@@ -4854,7 +4878,7 @@ msgstr ""
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
 #: ../bin/src/ui_transcodedialog.h:231
-#: ../bin/src/ui_networkremotesettingspage.h:445
+#: ../bin/src/ui_networkremotesettingspage.h:451
 #: ../bin/src/ui_googledrivesettingspage.h:149
 msgid "Remove"
 msgstr "احذف"
@@ -4949,7 +4973,7 @@ msgstr "نمط Replay Gain"
 msgid "Repopulate"
 msgstr "أعد ملأه من جديد"
 
-#: ../bin/src/ui_networkremotesettingspage.h:434
+#: ../bin/src/ui_networkremotesettingspage.h:440
 msgid "Require authentication code"
 msgstr ""
 
@@ -5006,7 +5030,7 @@ msgstr ""
 msgid "Rock"
 msgstr "Rock"
 
-#: ../bin/src/ui_networkremotesettingspage.h:459
+#: ../bin/src/ui_networkremotesettingspage.h:465
 msgid "Root folder that will be browsable from the network remote"
 msgstr ""
 
@@ -5125,7 +5149,7 @@ msgstr ""
 #. TRANSLATORS: On the Network Remote settings page, beside a QR code and
 #. eight words. Clementine Remote is the app on the phone or tablet. The
 #. words are the pairing code, which works once, for 10 minutes.
-#: ui/networkremotesettingspage.cpp:124
+#: ui/networkremotesettingspage.cpp:126
 msgid ""
 "Scan this code with the device's camera, or type these words in Clementine "
 "Remote."
@@ -5154,7 +5178,7 @@ msgstr ""
 msgid "Search"
 msgstr "البحث"
 
-#: ui/mainwindow.cpp:287 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:288 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr ""
@@ -5187,7 +5211,7 @@ msgstr ""
 msgid "Search automatically"
 msgstr ""
 
-#: ui/mainwindow.cpp:737
+#: ui/mainwindow.cpp:738
 msgid "Search for album"
 msgstr ""
 
@@ -5200,7 +5224,7 @@ msgstr "ابحث عن أغلفة الألبومات..."
 msgid "Search for anything"
 msgstr ""
 
-#: ui/mainwindow.cpp:734
+#: ui/mainwindow.cpp:735
 msgid "Search for artist"
 msgstr ""
 
@@ -5333,7 +5357,7 @@ msgstr ""
 msgid "Server details"
 msgstr ""
 
-#: ui/mainwindow.cpp:1961
+#: ui/mainwindow.cpp:1970
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "غير %1 إلى %2"
@@ -5360,7 +5384,7 @@ msgstr ""
 msgid "Set value for all selected tracks..."
 msgstr "اجعل هذه القيمة لجميع المقاطع المختارة"
 
-#: ../bin/src/ui_networkremotesettingspage.h:419
+#: ../bin/src/ui_networkremotesettingspage.h:425
 msgid "Settings"
 msgstr "الإعدادات"
 
@@ -5427,7 +5451,7 @@ msgstr "أظهر تنبيهات كلمنتاين"
 msgid "Show above status bar"
 msgstr "أظهر فوق شريط الحالة"
 
-#: ui/mainwindow.cpp:684
+#: ui/mainwindow.cpp:685
 msgid "Show all songs"
 msgstr "أظهر جميع المقاطع"
 
@@ -5447,12 +5471,12 @@ msgstr "أظهر الفواصل"
 msgid "Show fullsize..."
 msgstr "أظهر الحجم الأصلي..."
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:766
+#: library/libraryview.cpp:432 ui/mainwindow.cpp:767
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "أظهر في متصفح الملفات..."
 
-#: ui/mainwindow.cpp:768
+#: ui/mainwindow.cpp:769
 msgid "Show in library..."
 msgstr ""
 
@@ -5464,11 +5488,11 @@ msgstr "أظهر في فنانين متنوعين"
 msgid "Show moodbar"
 msgstr ""
 
-#: ui/mainwindow.cpp:686
+#: ui/mainwindow.cpp:687
 msgid "Show only duplicates"
 msgstr "أظهر المقاطع المكررة فقط"
 
-#: ui/mainwindow.cpp:688
+#: ui/mainwindow.cpp:689
 msgid "Show only untagged"
 msgstr "أظهر المقطاع غير الموسومة فقط"
 
@@ -5575,7 +5599,7 @@ msgstr ""
 msgid "Skip forwards in playlist"
 msgstr "تجاهل اللاحق في قائمة التشغيل"
 
-#: ui/mainwindow.cpp:1932
+#: ui/mainwindow.cpp:1941
 msgid "Skip selected tracks"
 msgstr ""
 
@@ -5583,7 +5607,7 @@ msgstr ""
 msgid "Skip to the next album"
 msgstr ""
 
-#: ui/mainwindow.cpp:1930
+#: ui/mainwindow.cpp:1939
 msgid "Skip track"
 msgstr ""
 
@@ -5623,7 +5647,7 @@ msgstr "معلومات المقطع"
 msgid "Song Metadata"
 msgstr ""
 
-#: ui/mainwindow.cpp:307
+#: ui/mainwindow.cpp:308
 msgid "Song info"
 msgstr "معلومات المقطع"
 
@@ -5718,7 +5742,7 @@ msgstr ""
 msgid "Stop after every track"
 msgstr ""
 
-#: ui/mainwindow.cpp:721 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:722 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "أوقف بعد هذا المقطع"
 
@@ -5945,7 +5969,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr ""
 
-#: ui/mainwindow.cpp:2870
+#: ui/mainwindow.cpp:2879
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -5991,7 +6015,7 @@ msgid ""
 "continue?"
 msgstr "سيتم حذف هذه الملفات من الجهاز. هل أنت متأكد من رغبتك بالاستمرار؟"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2601 widgets/fileview.cpp:190
+#: library/libraryview.cpp:680 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6037,20 +6061,20 @@ msgstr "يجب وصل هذا الجهاز وفتحه قبل أن يتمكن كل
 msgid "This device supports the following file formats:"
 msgstr "يدعم هذا الجهاز الصيغ التالية:"
 
-#: devices/devicemanager.cpp:571 devices/devicemanager.cpp:583
+#: devices/devicemanager.cpp:575 devices/devicemanager.cpp:587
 msgid "This device will not work properly"
 msgstr "لن يشتغل هذا الجهاز بصفة سليمة"
 
-#: devices/devicemanager.cpp:572
+#: devices/devicemanager.cpp:576
 msgid ""
 "This is an MTP device, but you compiled Clementine without libmtp support."
 msgstr "هذا جهاز MTP، لكنك ثبت كلمنتاين دون دعم مكتبة libmtp."
 
-#: devices/devicemanager.cpp:584
+#: devices/devicemanager.cpp:588
 msgid "This is an iPod, but you compiled Clementine without libgpod support."
 msgstr "هذا جهاز آيبود، لكنك ثبت كلمنتاين دون دعم مكتبة libgpod."
 
-#: devices/devicemanager.cpp:283
+#: devices/devicemanager.cpp:287
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
@@ -6065,7 +6089,7 @@ msgstr ""
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
 msgstr ""
 
-#: devices/devicemanager.cpp:601
+#: devices/devicemanager.cpp:605
 #, qt-format
 msgid "This type of device is not supported: %1"
 msgstr "هذا النوع من الأجهزة غير مدعوم: %1"
@@ -6096,7 +6120,7 @@ msgstr "بدّل تنبيهات كلمنتاين"
 msgid "Toggle fullscreen"
 msgstr "بدّل نمط ملء الشاشة"
 
-#: ui/mainwindow.cpp:1918
+#: ui/mainwindow.cpp:1927
 msgid "Toggle queue status"
 msgstr "بدّل حالة لائحة الانتظار"
 
@@ -6195,7 +6219,7 @@ msgstr "إيقاف تشغيل"
 
 #. TRANSLATORS: Shown instead of the pairing code while the network
 #. remote isn't running.
-#: ui/networkremotesettingspage.cpp:563
+#: ui/networkremotesettingspage.cpp:572
 msgid "Turn on the network remote control and save to pair a device."
 msgstr ""
 
@@ -6278,11 +6302,11 @@ msgstr ""
 msgid "Unset cover"
 msgstr "ألغ الغلاف"
 
-#: ui/mainwindow.cpp:1928
+#: ui/mainwindow.cpp:1937
 msgid "Unskip selected tracks"
 msgstr ""
 
-#: ui/mainwindow.cpp:1926
+#: ui/mainwindow.cpp:1935
 msgid "Unskip track"
 msgstr ""
 
@@ -6358,7 +6382,7 @@ msgstr ""
 msgid "Use a custom message for notifications"
 msgstr "استخدم رسالة مخصصة للتنبيهات"
 
-#: ../bin/src/ui_networkremotesettingspage.h:417
+#: ../bin/src/ui_networkremotesettingspage.h:423
 msgid "Use a network remote control"
 msgstr ""
 
@@ -6657,7 +6681,7 @@ msgid ""
 "well?"
 msgstr ""
 
-#: ui/mainwindow.cpp:2877
+#: ui/mainwindow.cpp:2886
 msgid "Would you like to run a full rescan right now?"
 msgstr "هل ترغب بالقيام بفحص شامل الآن؟"
 
@@ -6862,7 +6886,7 @@ msgstr "الأكبر أولا"
 msgid "bpm"
 msgstr "bpm"
 
-#: ../bin/src/ui_networkremotesettingspage.h:463
+#: ../bin/src/ui_networkremotesettingspage.h:469
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
@@ -6973,7 +6997,7 @@ msgstr "مفعل"
 msgid "options"
 msgstr "الخيارات"
 
-#: ../bin/src/ui_networkremotesettingspage.h:467
+#: ../bin/src/ui_networkremotesettingspage.h:473
 msgid "or scan the QR code: "
 msgstr ""
 
