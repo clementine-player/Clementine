@@ -227,8 +227,8 @@ void SubsonicService::ReloadSettings() {
     QMutexLocker l(&config_mutex_);
     username_ = s.value("username").toString();
     password_ = s.value("password").toString();
+    verifycert_ = s.value("verifycert", true).toBool();
   }
-  verifycert_ = s.value("verifycert", true).toBool();
 
   Login();
 }
@@ -237,6 +237,11 @@ bool SubsonicService::IsConfigured() const {
   QMutexLocker l(&config_mutex_);
   return !configured_server_.isEmpty() && !username_.isEmpty() &&
          !password_.isEmpty();
+}
+
+bool SubsonicService::verify_certificate() const {
+  QMutexLocker l(&config_mutex_);
+  return verifycert_;
 }
 
 bool SubsonicService::IsAmpache() const { return is_ampache_; }
@@ -273,8 +278,8 @@ void SubsonicService::Login(const QString& server, const QString& username,
     QMutexLocker l(&config_mutex_);
     username_ = username;
     password_ = password;
+    verifycert_ = verifycert;
   }
-  verifycert_ = verifycert;
   Login();
 }
 
@@ -310,11 +315,9 @@ QUrl SubsonicService::ScrubUrl(const QUrl& url) {
 
 QNetworkReply* SubsonicService::Send(const QUrl& url) {
   QNetworkRequest request(url);
-  // Don't try and check the authenticity of the SSL certificate - it'll almost
-  // certainly be self-signed.
   QSslConfiguration sslconfig = QSslConfiguration::defaultConfiguration();
-  sslconfig.setPeerVerifyMode(verifycert_ ? QSslSocket::VerifyPeer
-                                          : QSslSocket::VerifyNone);
+  sslconfig.setPeerVerifyMode(verify_certificate() ? QSslSocket::VerifyPeer
+                                                   : QSslSocket::VerifyNone);
   request.setSslConfiguration(sslconfig);
   QNetworkReply* reply = network_->get(request);
   return reply;
