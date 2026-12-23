@@ -223,6 +223,13 @@ msgstr "%1 no mostró un PIN para emparejarse (HTTP %2)"
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
 msgstr "%1 no recuerda a Clementine y el nuevo emparejamiento no funcionó"
 
+#. TRANSLATORS: In the Synced music dialog: the space left on the device.
+#. %1 is a size, such as 12 GB.
+#: devices/syncedmusicdialog.cpp:334
+#, qt-format
+msgid "%1 free"
+msgstr ""
+
 #: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
@@ -269,10 +276,21 @@ msgstr "%1 obtiene su música de Clementine mediante el mando a distancia de red
 msgid "%1 is busy pairing with another AirPlay sender"
 msgstr "%1 está ocupado emparejándose con otro emisor AirPlay"
 
+#: devices/syncedmusicdialog.cpp:158
+#, qt-format
+msgid "%1 is no longer kept on the device, so your change wasn't made."
+msgstr ""
+
 #: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr "%1 no acepta emisores AirPlay nuevos"
+
+#. TRANSLATORS: In the Synced music dialog. %1 is a size, such as 2.1 GB.
+#: devices/syncedmusicdialog.cpp:330
+#, qt-format
+msgid "%1 of music"
+msgstr ""
 
 #: internet/podcasts/gpoddersync.cpp:85
 #, qt-format
@@ -338,12 +356,12 @@ msgid ""
 "%2"
 msgstr "Falló la solicitud de %1:\n%2"
 
-#: devices/deviceview.cpp:128
+#: devices/deviceview.cpp:132
 #, qt-format
 msgid "%1 song"
 msgstr "%1 canción"
 
-#: devices/deviceview.cpp:130
+#: devices/deviceview.cpp:134
 #, qt-format
 msgid "%1 songs"
 msgstr "%1 canciones"
@@ -368,11 +386,25 @@ msgstr "%1 pistas"
 msgid "%1 transferred"
 msgstr "%1 transferido"
 
+#: devices/syncedmusicdialog.cpp:151
+#, qt-format
+msgid "%1 was changed on the device first, so your change wasn't made."
+msgstr ""
+
 #. TRANSLATORS: Asked before forgetting a paired device. %1 is its
 #. name.
-#: devices/deviceview.cpp:394 ui/networkremotesettingspage.cpp:696
+#: devices/deviceview.cpp:436 ui/networkremotesettingspage.cpp:696
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
+msgstr ""
+
+#. TRANSLATORS: Asked before a device stops keeping something. %1 is
+#. an album, artist, playlist or song, and %2 the device's name.
+#: devices/syncedmusicdialog.cpp:464
+#, qt-format
+msgid ""
+"%1 will be removed from %2 the next time it connects. Its songs are deleted "
+"from the device, unless something else it keeps has them."
 msgstr ""
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
@@ -392,6 +424,14 @@ msgstr "%1  %2\nEste equipo es %3"
 #: ui/networkremotesettingspage.cpp:653
 #, qt-format
 msgid "%1, paired %2"
+msgstr ""
+
+#. TRANSLATORS: In the Synced music dialog, for something whose updates
+#. change when the device connects. %1 is how it will update, such as
+#. "Never".
+#: devices/syncedmusicdialog.cpp:399
+#, qt-format
+msgid "%1, when it connects"
 msgstr ""
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
@@ -426,6 +466,31 @@ msgstr "%L1 reproducciones totales"
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 pistas"
+
+#. TRANSLATORS: Under a paired phone's name in the Devices tab,
+#. after whether it's connected. %Ln is how many changes to the
+#. music it keeps are waiting for it to make.
+#: devices/remotedevicelister.cpp:131
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "%Ln changes waiting"
+msgstr ""
+
+#. TRANSLATORS: In the Synced music dialog. %Ln is how many changes made in
+#. Clementine the device hasn't made yet.
+#: devices/syncedmusicdialog.cpp:359
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "%Ln changes will be made when the device connects."
+msgstr ""
+
+#. TRANSLATORS: In the Devices tab, after the songs a paired phone
+#. keeps, for the ones that Clementine can't name. %Ln is how many.
+#: devices/remotesongsmodel.cpp:289
+#, c-format, qt-plural-format
+msgctxt ""
+msgid "%Ln songs no longer in your library"
+msgstr ""
 
 #: ../bin/src/ui_notificationssettingspage.h:433
 msgid "%filename%"
@@ -557,6 +622,12 @@ msgstr "0px"
 #: core/utilities.cpp:133
 msgid "1 day"
 msgstr "1 día"
+
+#. TRANSLATORS: In the Devices tab, after the songs a paired phone
+#. keeps, for one that Clementine can't name.
+#: devices/remotesongsmodel.cpp:286
+msgid "1 song no longer in your library"
+msgstr ""
 
 #: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
@@ -950,6 +1021,12 @@ msgstr "Añadidas hoy"
 msgid "Added within three months"
 msgstr "Añadidas en los últimos tres meses"
 
+#. TRANSLATORS: In the Synced music dialog, for something the device
+#. will start keeping when it connects.
+#: devices/syncedmusicdialog.cpp:388
+msgid "Adding when it connects"
+msgstr ""
+
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
 #. port number.
@@ -969,6 +1046,12 @@ msgstr "Después de "
 #: ../bin/src/ui_organisedialog.h:181
 msgid "After copying..."
 msgstr "Después de copiar…"
+
+#. TRANSLATORS: How something a device keeps is updated: once enough of
+#. its songs have been played.
+#: devices/syncedmusicdialog.cpp:191
+msgid "After listening"
+msgstr ""
 
 #: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
@@ -1038,6 +1121,12 @@ msgstr "Todos los archivos (*)"
 #: ../bin/src/ui_networkremotesettingspage.h:446
 msgid "All networks"
 msgstr "Todas las redes"
+
+#. TRANSLATORS: In the dialog that changes something a device keeps, when
+#. it keeps all its songs.
+#: devices/syncedmusicdialog.cpp:510
+msgid "All of them"
+msgstr ""
 
 #: playlistparsers/playlistparser.cpp:81
 #, qt-format
@@ -1134,8 +1223,8 @@ msgstr "Apariencia"
 msgid "Append files/URLs to the playlist"
 msgstr "Añadir archivos/URL a la lista de reproducción"
 
-#: devices/deviceview.cpp:245 globalsearch/globalsearchview.cpp:455
-#: internet/core/internetservice.cpp:51 library/libraryview.cpp:382
+#: devices/deviceview.cpp:270 globalsearch/globalsearchview.cpp:455
+#: internet/core/internetservice.cpp:51 library/libraryview.cpp:401
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
 msgstr "Anexar a lista actual"
@@ -1404,6 +1493,13 @@ msgstr "Compatibilidad con hojas CUE"
 msgid "Cancel download"
 msgstr "Cancelar descarga"
 
+#. TRANSLATORS: Title of the dialog that changes something a device keeps.
+#. %1 is an album, artist, playlist or song.
+#: devices/syncedmusicdialog.cpp:493
+#, qt-format
+msgid "Change %1"
+msgstr ""
+
 #: ../bin/src/ui_edittagdialog.h:700
 msgid "Change cover art"
 msgstr "Cambiar portada"
@@ -1630,7 +1726,7 @@ msgid ""
 "Clementine to access your account."
 msgstr "Clementine abrirá plex.tv en el navegador. Acceda a su cuenta allí y permita que Clementine la use."
 
-#: library/libraryview.cpp:363
+#: library/libraryview.cpp:382
 msgid "Click here to add some music"
 msgstr "Pulse aquí para añadir música"
 
@@ -1764,7 +1860,7 @@ msgstr "Conectar dispositivo"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
-#: devices/remotedevicelister.cpp:129
+#: devices/remotedevicelister.cpp:141
 msgid "Connected"
 msgstr ""
 
@@ -1776,7 +1872,7 @@ msgstr "Conectado a %1."
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine. %Ln is how many songs it
 #. keeps from Clementine to play offline.
-#: devices/remotedevicelister.cpp:138
+#: devices/remotedevicelister.cpp:150
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Connected  %Ln songs"
@@ -1840,12 +1936,12 @@ msgstr ""
 msgid "Copy to clipboard"
 msgstr "Copiar en el portapapeles"
 
-#: library/libraryview.cpp:418 internet/podcasts/podcastservice.cpp:475
+#: library/libraryview.cpp:437 internet/podcasts/podcastservice.cpp:475
 #: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Copiar en un dispositivo…"
 
-#: devices/deviceview.cpp:255 ui/mainwindow.cpp:751
+#: devices/deviceview.cpp:280 ui/mainwindow.cpp:751
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Copiar en la fonoteca…"
@@ -2117,7 +2213,7 @@ msgstr "Valores predeterminados"
 msgid "Delay between visualizations"
 msgstr "Demora entre visualizaciones"
 
-#: playlist/playlistlistcontainer.cpp:159
+#: playlist/playlistlistcontainer.cpp:163
 #: ../bin/src/ui_playlistlistcontainer.h:130
 msgid "Delete"
 msgstr "Eliminar"
@@ -2126,16 +2222,16 @@ msgstr "Eliminar"
 msgid "Delete downloaded data"
 msgstr "Eliminar datos descargados"
 
-#: devices/deviceview.cpp:461 library/libraryview.cpp:679
+#: devices/deviceview.cpp:607 library/libraryview.cpp:711
 #: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Eliminar archivos"
 
-#: devices/deviceview.cpp:258
+#: devices/deviceview.cpp:283
 msgid "Delete from device..."
 msgstr "Eliminar del dispositivo…"
 
-#: library/libraryview.cpp:421 ui/mainwindow.cpp:764
+#: library/libraryview.cpp:441 ui/mainwindow.cpp:764
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Eliminar del disco…"
@@ -2148,7 +2244,7 @@ msgstr "Eliminar episodios descargados"
 msgid "Delete preset"
 msgstr "Eliminar preconfiguración"
 
-#: library/libraryview.cpp:410
+#: library/libraryview.cpp:429
 msgid "Delete smart playlist"
 msgstr "Eliminar lista inteligente"
 
@@ -2201,7 +2297,7 @@ msgstr "Propiedades del dispositivo"
 msgid "Device name"
 msgstr "Nombre del dispositivo"
 
-#: devices/deviceview.cpp:240
+#: devices/deviceview.cpp:265
 msgid "Device properties..."
 msgstr "Propiedades del dispositivo…"
 
@@ -2274,6 +2370,11 @@ msgstr "Disco"
 msgid "Discontinuous transmission"
 msgstr "Transmisión discontinua"
 
+#. TRANSLATORS: Button that hides the list of changes a device didn't make.
+#: devices/syncedmusicdialog.cpp:243
+msgid "Dismiss"
+msgstr ""
+
 #: internet/icecast/icecastfilterwidget.cpp:36
 #: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
 msgid "Display options"
@@ -2321,7 +2422,7 @@ msgstr "No repetir"
 msgid "Don't send"
 msgstr "No enviar"
 
-#: library/libraryview.cpp:438
+#: library/libraryview.cpp:458
 msgid "Don't show in various artists"
 msgstr "No mostrar en Varios artistas"
 
@@ -2343,7 +2444,7 @@ msgstr "No detener"
 msgid "Donate"
 msgstr "Donar"
 
-#: devices/deviceview.cpp:120
+#: devices/deviceview.cpp:124
 msgid "Double click to open"
 msgstr "Pulse dos veces para abrir"
 
@@ -2397,6 +2498,12 @@ msgstr "Descargar este álbum"
 #: internet/podcasts/podcastservice.cpp:583
 msgid "Download this episode"
 msgstr "Descargar este episodio"
+
+#. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
+#. the user downloaded them on the phone itself.
+#: devices/deviceview.cpp:521
+msgid "Downloaded on the device"
+msgstr ""
 
 #: internet/podcasts/podcastservice.cpp:313
 #: internet/podcasts/podcastservice.cpp:353
@@ -2460,7 +2567,7 @@ msgstr "Modo dinámico activado"
 msgid "Dynamic random mix"
 msgstr "Mezcla dinámica al azar"
 
-#: library/libraryview.cpp:407
+#: library/libraryview.cpp:426
 msgid "Edit smart playlist..."
 msgstr "Editar lista inteligente…"
 
@@ -2481,16 +2588,18 @@ msgstr "Editar etiquetas"
 msgid "Edit track information"
 msgstr "Editar información de la pista"
 
-#: library/libraryview.cpp:426 widgets/fileviewlist.cpp:52
+#: library/libraryview.cpp:446 widgets/fileviewlist.cpp:52
 #: ../bin/src/ui_mainwindow.h:734
 msgid "Edit track information..."
 msgstr "Editar información de la pista…"
 
-#: library/libraryview.cpp:429
+#: library/libraryview.cpp:449
 msgid "Edit tracks information..."
 msgstr "Editar información de pistas…"
 
-#: internet/internetradio/savedradio.cpp:111
+#. TRANSLATORS: Button in the Synced music dialog that changes whether
+#. something the device keeps is updated.
+#: devices/syncedmusicdialog.cpp:221 internet/internetradio/savedradio.cpp:111
 msgid "Edit..."
 msgstr "Editar…"
 
@@ -2603,7 +2712,7 @@ msgstr "Introduzca el PIN que muestra %1:"
 msgid "Enter the URL of an internet radio stream:"
 msgstr "Escriba el URL de una transmisión radial por Internet:"
 
-#: playlist/playlistlistcontainer.cpp:264
+#: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
 msgstr "Proporcione el nombre de la carpeta"
 
@@ -2628,7 +2737,7 @@ msgid "Equivalent to --log-levels *:3"
 msgstr "Equivalente a --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:673 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
+#: library/libraryview.cpp:705 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Error"
@@ -2697,9 +2806,21 @@ msgstr "Cada 30 minutos"
 msgid "Every 6 hours"
 msgstr "Cada 6 horas"
 
+#. TRANSLATORS: How something a device keeps is updated: after a set
+#. number of hours.
+#: devices/syncedmusicdialog.cpp:187
+msgid "Every few hours"
+msgstr ""
+
 #: ../bin/src/ui_podcastsettingspage.h:262
 msgid "Every hour"
 msgstr "Cada hora"
+
+#. TRANSLATORS: How something a device keeps is updated: each time the
+#. device connects to Clementine.
+#: devices/syncedmusicdialog.cpp:183
+msgid "Every time it connects"
+msgstr ""
 
 #: ../bin/src/ui_playbacksettingspage.h:378
 msgid "Except between tracks on the same album or in the same CUE sheet"
@@ -2970,8 +3091,8 @@ msgstr "Forzar codificación monoaural"
 msgid "Forget"
 msgstr ""
 
-#: devices/deviceview.cpp:235 devices/deviceview.cpp:366
-#: devices/deviceview.cpp:371
+#: devices/deviceview.cpp:260 devices/deviceview.cpp:408
+#: devices/deviceview.cpp:413
 msgid "Forget device"
 msgstr "Olvidar dispositivo"
 
@@ -2982,11 +3103,11 @@ msgstr "Olvidar emparejamiento con %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: devices/deviceview.cpp:391 ui/networkremotesettingspage.cpp:693
+#: devices/deviceview.cpp:433 ui/networkremotesettingspage.cpp:693
 msgid "Forget this device?"
 msgstr ""
 
-#: devices/deviceview.cpp:367
+#: devices/deviceview.cpp:409
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3250,7 +3371,7 @@ msgstr "He accedido a la cuenta"
 msgid "Icon"
 msgstr "Icono"
 
-#: widgets/fancytabwidget.cpp:460
+#: widgets/fancytabwidget.cpp:482
 msgid "Icons on top"
 msgstr "Iconos en la parte superior"
 
@@ -3466,6 +3587,12 @@ msgstr "Se mantiene el equipo activo mientras Clementine está abierto"
 msgid "Keeps the display on too"
 msgstr "Mantener pantalla encendida también"
 
+#. TRANSLATORS: Column heading in the Synced music dialog: the album,
+#. artist, playlist or song the device keeps.
+#: devices/syncedmusicdialog.cpp:253
+msgid "Kept"
+msgstr ""
+
 #: ../bin/src/ui_mainwindow.h:749
 msgctxt "Label for buton to enable/disable kittens in the now playing widget"
 msgid "Kittens"
@@ -3499,7 +3626,7 @@ msgstr "Portada grande del álbum (con detalles abajo)"
 msgid "Large album cover (no details)"
 msgstr "Portada grande del álbum (sin detalles)"
 
-#: widgets/fancytabwidget.cpp:456
+#: widgets/fancytabwidget.cpp:478
 msgid "Large sidebar"
 msgstr "Barra lateral grande"
 
@@ -3656,7 +3783,7 @@ msgstr "Cargando la base de datos del iPod"
 msgid "Loading smart playlist"
 msgstr "Cargando lista de reproducción inteligente"
 
-#: library/librarymodel.cpp:178
+#: library/librarymodel.cpp:181
 msgid "Loading songs"
 msgstr "Cargando las canciones"
 
@@ -3674,7 +3801,9 @@ msgstr "Cargando las pistas"
 msgid "Loading tracks info"
 msgstr "Cargando información de pistas"
 
-#: library/librarymodel.cpp:172
+#. TRANSLATORS: In the Synced music dialog while Clementine reads what the
+#. device keeps.
+#: devices/syncedmusicdialog.cpp:297 library/librarymodel.cpp:175
 #: internet/podcasts/podcastdiscoverymodel.cpp:104 widgets/prettyimage.cpp:177
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
@@ -3993,7 +4122,10 @@ msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr "Red o dirección en la que escuchar, como 192.168.1.0/24 o 192.168.1.23:"
 
-#: playlist/playlistdelegates.cpp:296 ui/edittagdialog.cpp:537
+#. TRANSLATORS: How something a device keeps is updated: it keeps the
+#. songs it has now.
+#: devices/syncedmusicdialog.cpp:179 playlist/playlistdelegates.cpp:296
+#: ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "Nunca"
 
@@ -4020,8 +4152,8 @@ msgstr "Álbumes nuevos"
 msgid "New code"
 msgstr ""
 
-#: playlist/playlistlistcontainer.cpp:158
-#: playlist/playlistlistcontainer.cpp:263
+#: playlist/playlistlistcontainer.cpp:162
+#: playlist/playlistlistcontainer.cpp:271
 #: ../bin/src/ui_playlistlistcontainer.h:127
 msgid "New folder"
 msgstr "Carpeta nueva"
@@ -4030,7 +4162,7 @@ msgstr "Carpeta nueva"
 msgid "New playlist"
 msgstr "Lista de reproducción nueva"
 
-#: library/libraryview.cpp:404
+#: library/libraryview.cpp:423
 msgid "New smart playlist..."
 msgstr "Lista de reproducción inteligente nueva…"
 
@@ -4083,7 +4215,7 @@ msgstr "Ninguna imagen de fondo"
 msgid "No covers to export."
 msgstr "No hay ninguna portada para exportar."
 
-#: devices/deviceview.cpp:216
+#: devices/deviceview.cpp:235
 msgid "No devices"
 msgstr "No hay ningún dispositivo"
 
@@ -4120,7 +4252,7 @@ msgstr "Sin bloques cortos"
 msgid "None"
 msgstr "Ninguno"
 
-#: library/libraryview.cpp:674 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
+#: library/libraryview.cpp:706 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Ninguna de las canciones seleccionadas fue apta para copiarse en un dispositivo"
 
@@ -4142,14 +4274,14 @@ msgstr "No disponible al utilizar una lista de reproducción dinámica"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine.
-#: devices/deviceview.cpp:112 devices/remotedevicelister.cpp:132
+#: devices/deviceview.cpp:116 devices/remotedevicelister.cpp:144
 msgid "Not connected"
 msgstr "No conectado"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine. %Ln is how many songs
 #. it keeps from Clementine to play offline, as it last said.
-#: devices/remotedevicelister.cpp:142
+#: devices/remotedevicelister.cpp:154
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Not connected  %Ln songs"
@@ -4160,7 +4292,7 @@ msgstr ""
 msgid "Not logged in"
 msgstr "No se accedió"
 
-#: devices/deviceview.cpp:116
+#: devices/deviceview.cpp:120
 msgid "Not mounted - double click to mount"
 msgstr "Sin montar; pulse dos veces para montar"
 
@@ -4300,8 +4432,8 @@ msgstr "Abrir archivo…"
 msgid "Open in Google Drive"
 msgstr "Abrir en Google Drive"
 
-#: devices/deviceview.cpp:251 globalsearch/globalsearchview.cpp:461
-#: internet/core/internetservice.cpp:65 library/libraryview.cpp:388
+#: devices/deviceview.cpp:276 globalsearch/globalsearchview.cpp:461
+#: internet/core/internetservice.cpp:65 library/libraryview.cpp:407
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
 msgstr "Abrir en una lista de reproducción nueva"
@@ -4347,7 +4479,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Organizar archivos"
 
-#: library/libraryview.cpp:415 ui/mainwindow.cpp:757
+#: library/libraryview.cpp:434 ui/mainwindow.cpp:757
 msgid "Organise files..."
 msgstr "Organizar archivos…"
 
@@ -4463,7 +4595,7 @@ msgstr "En pausa"
 msgid "Performer"
 msgstr "Intérprete"
 
-#: devices/deviceview.cpp:221
+#: devices/deviceview.cpp:240
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4481,7 +4613,7 @@ msgstr "Canalizaciones"
 msgid "Pixel"
 msgstr "Píxel"
 
-#: widgets/fancytabwidget.cpp:458
+#: widgets/fancytabwidget.cpp:480
 msgid "Plain sidebar"
 msgstr "Barra lateral simple"
 
@@ -4517,7 +4649,7 @@ msgstr "Reproducir si está detenida, pausar si se está reproduciendo"
 msgid "Play if there is nothing already playing"
 msgstr "Reproducir si no hay nada en reproducción"
 
-#: library/libraryview.cpp:395 ui/mainwindow.cpp:1932
+#: library/libraryview.cpp:414 ui/mainwindow.cpp:1932
 msgid "Play next"
 msgstr "Reproducir siguiente"
 
@@ -4572,7 +4704,7 @@ msgstr "Reproduciendo música en otro dispositivo"
 msgid "Playing on %1"
 msgstr "Reproduciendo en %1"
 
-#: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:329
+#: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:337
 #: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
 #: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
 msgid "Playlist"
@@ -4800,7 +4932,7 @@ msgstr "Gestor de la cola"
 msgid "Queue selected tracks"
 msgstr "Añadir las pistas seleccionadas a la cola"
 
-#: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:392
+#: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:411
 #: ui/mainwindow.cpp:1923
 msgid "Queue track"
 msgstr "Añadir a la cola de reproducción"
@@ -4951,6 +5083,12 @@ msgstr "Quitar carpeta"
 msgid "Remove from playlist"
 msgstr "Eliminar de la lista de reproducción"
 
+#. TRANSLATORS: Title of the question asked before a device stops
+#. keeping something.
+#: devices/syncedmusicdialog.cpp:461
+msgid "Remove from this device?"
+msgstr ""
+
 #: ../bin/src/ui_transcodedialog.h:242
 msgid "Remove or replace original files "
 msgstr "Quitar o reemplazar los archivos originales "
@@ -4959,13 +5097,25 @@ msgstr "Quitar o reemplazar los archivos originales "
 msgid "Remove playlist"
 msgstr "Eliminar lista de reproducción"
 
-#: playlist/playlistlistcontainer.cpp:430
+#: playlist/playlistlistcontainer.cpp:438
 msgid "Remove playlists"
 msgstr "Quitar listas de reproducción"
 
 #: ../bin/src/ui_mainwindow.h:778
 msgid "Remove unavailable tracks from playlist"
 msgstr "Quitar de la lista de reproducción las pistas no disponibles"
+
+#. TRANSLATORS: Button in the Synced music dialog that stops the device
+#. keeping something.
+#: devices/syncedmusicdialog.cpp:224
+msgid "Remove..."
+msgstr ""
+
+#. TRANSLATORS: In the Synced music dialog, for something the device
+#. will stop keeping when it connects.
+#: devices/syncedmusicdialog.cpp:393
+msgid "Removing when it connects"
+msgstr ""
 
 #: playlist/playlisttabbar.cpp:147
 msgid "Rename playlist"
@@ -4995,8 +5145,8 @@ msgstr "Repetir lista de reproducción"
 msgid "Repeat track"
 msgstr "Repetir pista"
 
-#: devices/deviceview.cpp:248 globalsearch/globalsearchview.cpp:458
-#: internet/core/internetservice.cpp:58 library/libraryview.cpp:385
+#: devices/deviceview.cpp:273 globalsearch/globalsearchview.cpp:458
+#: internet/core/internetservice.cpp:58 library/libraryview.cpp:404
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
 msgstr "Reemplazar lista de reproducción actual"
@@ -5102,7 +5252,7 @@ msgstr "«Proxy» de SOCKS"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:233
+#: devices/deviceview.cpp:258
 msgid "Safely remove device"
 msgstr "Quitar dispositivo con seguridad"
 
@@ -5140,7 +5290,7 @@ msgstr "Guardar agrupamiento actual"
 msgid "Save image"
 msgstr "Guardar imagen"
 
-#: playlist/playlistlistcontainer.cpp:161
+#: playlist/playlistlistcontainer.cpp:165
 msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Guardar lista de reproducción"
@@ -5276,7 +5426,7 @@ msgstr "Buscar cualquier cosa"
 msgid "Search for artist"
 msgstr "Buscar artista"
 
-#: globalsearch/globalsearchview.cpp:474 library/libraryview.cpp:400
+#: globalsearch/globalsearchview.cpp:474 library/libraryview.cpp:419
 msgid "Search for this"
 msgstr "Buscar esto"
 
@@ -5519,7 +5669,7 @@ msgstr "Mostrar divisores"
 msgid "Show fullsize..."
 msgstr "Mostrar a tamaño completo…"
 
-#: library/libraryview.cpp:432 ui/mainwindow.cpp:767
+#: library/libraryview.cpp:452 ui/mainwindow.cpp:767
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Mostrar en el gestor de archivos…"
@@ -5528,7 +5678,7 @@ msgstr "Mostrar en el gestor de archivos…"
 msgid "Show in library..."
 msgstr "Mostrar en fonoteca…"
 
-#: library/libraryview.cpp:435
+#: library/libraryview.cpp:455
 msgid "Show in various artists"
 msgstr "Mostrar en Varios artistas"
 
@@ -5619,7 +5769,9 @@ msgstr "Salir"
 msgid "Signing in..."
 msgstr "Accediendo…"
 
-#: ../bin/src/ui_albumcoverexport.h:209
+#. TRANSLATORS: Column heading in the Synced music dialog: how much space
+#. the songs take.
+#: devices/syncedmusicdialog.cpp:261 ../bin/src/ui_albumcoverexport.h:209
 msgid "Size"
 msgstr "Tamaño"
 
@@ -5663,7 +5815,7 @@ msgstr "Omitir pista"
 msgid "Small album cover"
 msgstr "Portada de álbum pequeña"
 
-#: widgets/fancytabwidget.cpp:457
+#: widgets/fancytabwidget.cpp:479
 msgid "Small sidebar"
 msgstr "Barra lateral pequeña"
 
@@ -5671,7 +5823,7 @@ msgstr "Barra lateral pequeña"
 msgid "Smart playlist"
 msgstr "Lista de reproducción inteligente"
 
-#: library/librarymodel.cpp:1395
+#: library/librarymodel.cpp:1431
 msgid "Smart playlists"
 msgstr "Listas de reproducción inteligentes"
 
@@ -5698,6 +5850,17 @@ msgstr "Metadatos de canción"
 #: ui/mainwindow.cpp:308
 msgid "Song info"
 msgstr "Inf. canción"
+
+#. TRANSLATORS: Column heading in the Synced music dialog: how many songs.
+#: devices/syncedmusicdialog.cpp:258
+msgid "Songs"
+msgstr ""
+
+#. TRANSLATORS: Label for how many songs a device keeps of an album,
+#. artist or playlist.
+#: devices/syncedmusicdialog.cpp:523
+msgid "Songs to keep"
+msgstr ""
 
 #: analyzers/sonogram.cpp:32
 msgid "Sonogram"
@@ -5886,6 +6049,27 @@ msgstr "Formatos admitidos"
 msgid "Swirls (Amarok)"
 msgstr "Remolinos (Amarok)"
 
+#. TRANSLATORS: In right-click menus: a submenu of the paired phones, to
+#. have one keep the selected music to play offline.
+#: devices/synctodevicemenu.cpp:44
+msgid "Sync to device"
+msgstr ""
+
+#: devices/deviceview.cpp:287
+msgid "Synced by"
+msgstr ""
+
+#. TRANSLATORS: Title of the dialog listing the music a paired device keeps
+#. to play offline. %1 is the device's name.
+#: devices/syncedmusicdialog.cpp:231
+#, qt-format
+msgid "Synced music on %1"
+msgstr ""
+
+#: devices/deviceview.cpp:254
+msgid "Synced music..."
+msgstr ""
+
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
 msgstr "Sincronizar ahora las estadísticas con los archivos"
@@ -5894,7 +6078,7 @@ msgstr "Sincronizar ahora las estadísticas con los archivos"
 msgid "System colors"
 msgstr "Colores del sistema"
 
-#: widgets/fancytabwidget.cpp:459
+#: widgets/fancytabwidget.cpp:481
 msgid "Tabs on top"
 msgstr "Pestañas en la parte superior"
 
@@ -5955,6 +6139,24 @@ msgstr "El dispositivo Cast dejó de reproducir debido a un error"
 #: ../bin/src/ui_appearancesettingspage.h:337
 msgid "The album cover of the currently playing song"
 msgstr "La portada del álbum de la canción en reproducción"
+
+#. TRANSLATORS: In the Synced music dialog. %1 is an album, artist,
+#. playlist or song.
+#: devices/syncedmusicdialog.cpp:164
+#, qt-format
+msgid "The device already keeps %1."
+msgstr ""
+
+#: devices/syncedmusicdialog.cpp:169
+#, qt-format
+msgid "The device couldn't make your change to %1."
+msgstr ""
+
+#. TRANSLATORS: In the Synced music dialog, for a change the device didn't
+#. make to something Clementine no longer knows the name of.
+#: devices/syncedmusicdialog.cpp:143
+msgid "The device didn't make one of your changes."
+msgstr ""
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
@@ -6027,7 +6229,7 @@ msgstr "La versión de Clementine a la que se acaba de actualizar necesita volve
 msgid "Theme:"
 msgstr "Tema:"
 
-#: library/libraryview.cpp:585
+#: library/libraryview.cpp:617
 msgid "There are other songs in this album"
 msgstr "Hay otras canciones en este álbum"
 
@@ -6057,13 +6259,13 @@ msgid ""
 "deleted:"
 msgstr "Hubo problemas al eliminar algunas canciones.  No se pudieron eliminar los siguientes archivos:"
 
-#: devices/deviceview.cpp:462
+#: devices/deviceview.cpp:608
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
 msgstr "Se eliminarán estos archivos del dispositivo. ¿Confirma que quiere continuar?"
 
-#: library/libraryview.cpp:680 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
+#: library/libraryview.cpp:712 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6098,6 +6300,12 @@ msgstr "Esto se puede cambiar más adelante en las preferencias"
 #: widgets/outputbutton.cpp:78
 msgid "This computer"
 msgstr "Este equipo"
+
+#: devices/syncedmusicdialog.cpp:323
+msgid ""
+"This device hasn't said what it keeps yet. It will the next time it "
+"connects."
+msgstr ""
 
 #: ../bin/src/ui_deviceproperties.h:380
 msgid ""
@@ -6319,8 +6527,14 @@ msgstr "No se puede conectar"
 msgid "Unable to download %1 (%2)"
 msgstr "No se puede descargar %1 (%2)"
 
-#: core/song.cpp:459 library/librarymodel.cpp:383 library/librarymodel.cpp:388
-#: library/librarymodel.cpp:392 library/librarymodel.cpp:1187
+#. TRANSLATORS: Button in the Synced music dialog that takes back a change
+#. that's waiting for the device.
+#: devices/syncedmusicdialog.cpp:227
+msgid "Undo change"
+msgstr ""
+
+#: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
+#: library/librarymodel.cpp:395 library/librarymodel.cpp:1223
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
 #: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
 #: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
@@ -6363,6 +6577,13 @@ msgstr "No omitir pista"
 msgid "Unsubscribe"
 msgstr "Desuscribir"
 
+#. TRANSLATORS: In the Synced music dialog, for a device whose
+#. Clementine Remote is too old to take changes from Clementine.
+#: devices/syncedmusicdialog.cpp:348
+msgid ""
+"Update Clementine Remote on this device to change what it keeps from here."
+msgstr ""
+
 #: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
 msgstr "Actualizar todos los pódcasts"
@@ -6371,6 +6592,11 @@ msgstr "Actualizar todos los pódcasts"
 msgid "Update changed library folders"
 msgstr "Actualizar carpetas de la fonoteca modificadas"
 
+#. TRANSLATORS: Label for when a device updates something it keeps.
+#: devices/syncedmusicdialog.cpp:520
+msgid "Update it"
+msgstr ""
+
 #: ../bin/src/ui_librarysettingspage.h:199
 msgid "Update the library when Clementine starts"
 msgstr "Actualizar la fonoteca cuando inicie Clementine"
@@ -6378,6 +6604,18 @@ msgstr "Actualizar la fonoteca cuando inicie Clementine"
 #: internet/podcasts/podcastservice.cpp:463
 msgid "Update this podcast"
 msgstr "Actualizar este pódcast"
+
+#. TRANSLATORS: Column heading in the Synced music dialog: when the device
+#. last updated it.
+#: devices/syncedmusicdialog.cpp:264
+msgid "Updated"
+msgstr ""
+
+#. TRANSLATORS: Column heading in the Synced music dialog: when the device
+#. updates what it keeps.
+#: devices/syncedmusicdialog.cpp:256
+msgid "Updates"
+msgstr ""
 
 #: ../bin/src/ui_podcastsettingspage.h:256
 msgid "Updating"
@@ -6388,7 +6626,7 @@ msgstr "Actualización"
 msgid "Updating %1"
 msgstr "Actualizando %1"
 
-#: devices/deviceview.cpp:105
+#: devices/deviceview.cpp:109
 #, qt-format
 msgid "Updating %1%..."
 msgstr "Actualizando… (%1 %)"
@@ -6514,8 +6752,9 @@ msgstr "VGM"
 msgid "Variable bit rate"
 msgstr "Tasa de bits variable"
 
-#: globalsearch/globalsearchmodel.cpp:110 library/librarymodel.cpp:309
-#: playlist/playlistmanager.cpp:627 ui/albumcovermanager.cpp:267
+#: devices/remotesongsmodel.cpp:81 globalsearch/globalsearchmodel.cpp:110
+#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
+#: ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Varios artistas"
 
@@ -6723,7 +6962,7 @@ msgstr "Sin portada:"
 msgid "World"
 msgstr "Música del mundo"
 
-#: library/libraryview.cpp:586
+#: library/libraryview.cpp:618
 msgid ""
 "Would you like to move the other songs in this album to Various Artists as "
 "well?"
@@ -6773,7 +7012,7 @@ msgstr "Ayer"
 msgid "You are about to download the following albums"
 msgstr "Está a punto de descargar los álbumes siguientes"
 
-#: playlist/playlistlistcontainer.cpp:431
+#: playlist/playlistlistcontainer.cpp:439
 #, qt-format
 msgid ""
 "You are about to remove %1 playlists from your favorites, are you sure?"
@@ -6870,7 +7109,7 @@ msgid ""
 "set them up and choose their keys."
 msgstr "Su escritorio gestiona los atajos globales de Clementine. Estarán desactivados hasta que los configure y elija sus teclas."
 
-#: library/libraryview.cpp:357
+#: library/libraryview.cpp:376
 msgid "Your library is empty!"
 msgstr "La fonoteca está vacía."
 
@@ -6913,6 +7152,13 @@ msgstr "atrás"
 #: ../bin/src/ui_searchtermwidget.h:272
 msgid "and"
 msgstr "y"
+
+#. TRANSLATORS: In the Synced music dialog: when the device last said what
+#. it keeps. %1 is a time, such as "Today 14:02" or "3 days ago".
+#: devices/syncedmusicdialog.cpp:339
+#, qt-format
+msgid "as of %1"
+msgstr ""
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:219
 msgid "automatic"
