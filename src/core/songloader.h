@@ -72,6 +72,10 @@ class SongLoader : public QObject {
   // songs() incomplete.
   void set_stop_token(std::stop_token stop) { stop_ = std::move(stop); }
 
+  // Limits which files the entries of a playlist, or the contents of a folder,
+  // can make this read. See ParserBase::set_may_read_file.
+  void set_may_read_file(const std::function<bool(const QUrl&)>& may_read_file);
+
   // If Success is returned the songs are fully loaded. If BlockingLoadRequired
   // is returned LoadFilenamesBlocking() needs to be called next.
   Result Load(const QUrl& url);
@@ -162,6 +166,7 @@ class SongLoader : public QObject {
   LibraryBackendInterface* library_;
   const Player* player_;
   std::stop_token stop_;
+  std::function<bool(const QUrl&)> may_read_file_;
 
   std::shared_ptr<GstElement> pipeline_;
 

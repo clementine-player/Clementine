@@ -19,6 +19,10 @@ class IncomingDataParser : public QObject {
   void SetRemoteRootFiles(const QString& files_root_folder) {
     files_root_folder_ = files_root_folder;
   }
+  // The extensions of the files the Files tab shows.
+  void SetMusicExtensions(const QStringList& files_music_extensions) {
+    files_music_extensions_ = files_music_extensions;
+  }
   void SetStreamingEnabled(bool enabled) { streaming_enabled_ = enabled; }
 
  public slots:
@@ -106,6 +110,7 @@ class IncomingDataParser : public QObject {
   Application* app_;
   MainWindow::PlaylistAddBehaviour doubleclick_playlist_addmode_;
   QString files_root_folder_;
+  QStringList files_music_extensions_;
   bool streaming_enabled_;
   std::unique_ptr<RemoteSongLoader> song_loader_;
 
@@ -126,12 +131,17 @@ class IncomingDataParser : public QObject {
 
   // Whether a client may add `url` to a playlist (see RemoteFiles::MayAdd).
   bool MayAdd(const QUrl& url) const;
+  // Whether a client may have `url` loaded (see RemoteFiles::MayLoad).
+  bool MayLoad(const QUrl& url) const;
   // Replaces the covers a client gave `song` with the library's, or drops
   // them when they'd be loaded from a file (see RemoteFiles::IsSafeCover).
   void TrustCoverFromLibrary(Song* song) const;
   // Whether a song loaded from a URL a client sent may be added: see
   // RemoteFiles::MayAdd. Drops covers it shouldn't have.
   RemoteSongLoader::Accept AcceptSong() const;
+  // Checks a file that a playlist names before it's read, as AcceptSong checks
+  // the song it gives.
+  RemoteSongLoader::MayRead MayReadFile() const;
   // Adds songs from the Files tab, as APPEND_FILES asks.
   void AddFilesToPlaylist(const cpb::remote::RequestAppendFiles& req_append,
                           const SongList& songs);

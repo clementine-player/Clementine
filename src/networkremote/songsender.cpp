@@ -124,7 +124,7 @@ void SongSender::SendSongs(const cpb::remote::RequestDownloadSongs& request,
 
   switch (request.download_item()) {
     case cpb::remote::CurrentItem: {
-      if (current_song.is_valid() && current_song.url().scheme() == "file") {
+      if (current_song.is_valid() && MayDownload(current_song)) {
         DownloadItem item(current_song, 1, 1);
         download_queue_.append(item);
       }
@@ -440,6 +440,13 @@ void SongSender::CleanupTranscodedFiles() {
   transcode_refs_.clear();
 }
 
+bool SongSender::MayDownload(const Song& song) const {
+  return RemoteFiles::MayDownload(
+      song.url(), client_->files_music_extensions(), [this](const QUrl& url) {
+        return app_ && !app_->library_backend()->GetSongsByUrl(url).isEmpty();
+      });
+}
+
 void SongSender::SendAlbum(const Song& song) {
   // No streams!
   if (song.url().scheme() != "file" || !app_) return;
@@ -461,22 +468,18 @@ void SongSender::SendPlaylist(const cpb::remote::RequestDownloadSongs& request,
   QList<int> requested_ids;
   for (auto song_id : request.songs_ids()) requested_ids << song_id;
 
-  // Count only matching local files so file_number never exceeds file_count.
-  int count = 0;
+  // Collect first so file_number never exceeds file_count.
+  SongList songs;
   for (const Song& s : song_list) {
-    if (s.url().scheme() == "file" &&
-        (requested_ids.isEmpty() || requested_ids.contains(s.id()))) {
-      count++;
+    if ((requested_ids.isEmpty() || requested_ids.contains(s.id())) &&
+        MayDownload(s)) {
+      songs << s;
     }
   }
 
   int song_no = 1;
-  for (const Song& s : song_list) {
-    // Only local files!
-    if (s.url().scheme() == "file" &&
-        (requested_ids.isEmpty() || requested_ids.contains(s.id()))) {
-      download_queue_.append(DownloadItem(s, song_no++, count));
-    }
+  for (const Song& s : songs) {
+    download_queue_.append(DownloadItem(s, song_no++, songs.size()));
   }
 }
 

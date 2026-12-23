@@ -23,8 +23,8 @@
 
 #include "core/song.h"
 #include "playlist/playlist.h"
+#include "playlistparsers/parserbase.h"
 
-class ParserBase;
 class LibraryBackendInterface;
 
 class PlaylistParser : public QObject {
@@ -34,6 +34,9 @@ class PlaylistParser : public QObject {
   PlaylistParser(LibraryBackendInterface* library, QObject* parent = nullptr);
 
   static const int kMagicSize;
+
+  // See ParserBase::set_may_read_file.
+  void set_may_read_file(const ParserBase::MayReadFile& may_read_file);
 
   QStringList file_extensions() const;
   QString filters() const;

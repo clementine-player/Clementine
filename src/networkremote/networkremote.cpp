@@ -1845,6 +1845,7 @@ void NetworkRemote::CreateRemoteClient(QTcpSocket* client_socket,
     outgoing_data_creator_->SetMusicExtensions(
         client->files_music_extensions());
     outgoing_data_creator_->SetRemoteRootFiles(client->files_root_folder());
+    incoming_data_parser_->SetMusicExtensions(client->files_music_extensions());
     incoming_data_parser_->SetRemoteRootFiles(client->files_root_folder());
     // update OutgoingDataCreator with latest allow_downloads setting
     outgoing_data_creator_->SetAllowDownloads(client->allow_downloads());

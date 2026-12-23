@@ -359,7 +359,7 @@ void IncomingDataParser::InsertUrls(const cpb::remote::Message& msg) {
   QList<QUrl> urls;
   for (const std::string& raw : request.urls()) {
     const QUrl url = RemoteFiles::ParseUrl(raw);
-    if (MayAdd(url)) urls << url;
+    if (MayLoad(url)) urls << url;
   }
 
   SongList inline_songs;
@@ -380,7 +380,7 @@ void IncomingDataParser::InsertUrls(const cpb::remote::Message& msg) {
     const bool enqueue_next = request.enqueue_next();
     // Pass manager as the callback context so RemoteSongLoader posts
     // insertion onto the main thread instead of mutating playlists off-thread.
-    song_loader_->Load(urls, AcceptSong(), manager,
+    song_loader_->Load(urls, MayReadFile(), AcceptSong(), manager,
                        [manager, playlist_id, has_new_playlist,
                         new_playlist_name, pos, play_now, enqueue, enqueue_next,
                         inline_songs](const SongList& loaded) {
@@ -500,14 +500,34 @@ void IncomingDataParser::GlobalSearch(RemoteClient* client,
       client->id(), QStringFromStdString(msg.request_global_search().query()));
 }
 
-bool IncomingDataParser::MayAdd(const QUrl& url) const {
-  LibraryBackend* library = app_->library_backend();
-  if (RemoteFiles::MayAdd(url, files_root_folder_, [library](const QUrl& file) {
-        return !library->GetSongsByUrl(file).isEmpty();
-      }))
-    return true;
+namespace {
+
+std::function<bool(const QUrl&)> InLibrary(LibraryBackend* library) {
+  return [library](const QUrl& file) {
+    return !library->GetSongsByUrl(file).isEmpty();
+  };
+}
+
+void LogRefused(const QUrl& url) {
   qLog(Warning) << "Refused a remote's request to add" << url
-                << "which isn't in the library or the Files tab's folder";
+                << "which isn't in the library or shown in the Files tab";
+}
+
+}  // namespace
+
+bool IncomingDataParser::MayAdd(const QUrl& url) const {
+  if (RemoteFiles::MayAdd(url, files_root_folder_, files_music_extensions_,
+                          InLibrary(app_->library_backend())))
+    return true;
+  LogRefused(url);
+  return false;
+}
+
+bool IncomingDataParser::MayLoad(const QUrl& url) const {
+  if (RemoteFiles::MayLoad(url, files_root_folder_, files_music_extensions_,
+                           InLibrary(app_->library_backend())))
+    return true;
+  LogRefused(url);
   return false;
 }
 
@@ -517,9 +537,19 @@ void IncomingDataParser::TrustCoverFromLibrary(Song* song) const {
 
 RemoteSongLoader::Accept IncomingDataParser::AcceptSong() const {
   const QString files_root = files_root_folder_;
+  const QStringList extensions = files_music_extensions_;
   LibraryBackend* library = app_->library_backend();
-  return [files_root, library](Song* song) {
-    return RemoteFiles::AcceptSong(library, files_root, song);
+  return [files_root, extensions, library](Song* song) {
+    return RemoteFiles::AcceptSong(library, files_root, extensions, song);
+  };
+}
+
+RemoteSongLoader::MayRead IncomingDataParser::MayReadFile() const {
+  const QString files_root = files_root_folder_;
+  const QStringList extensions = files_music_extensions_;
+  const auto in_library = InLibrary(app_->library_backend());
+  return [files_root, extensions, in_library](const QUrl& url) {
+    return RemoteFiles::MayAdd(url, files_root, extensions, in_library);
   };
 }
 
@@ -565,8 +595,10 @@ void IncomingDataParser::AppendFilesToPlaylist(
     // Use absoluteFilePath() rather than canonicalFilePath() so symlinks under
     // files_root follow consistently with IsWithin() and MayAdd() (containment
     // is checked on the unresolved path).
-    if (fi.exists() && RemoteFiles::IsWithin(dir.root, fi))
-      urls << QUrl::fromLocalFile(fi.absoluteFilePath());
+    if (!fi.exists() || !RemoteFiles::IsWithin(dir.root, fi)) continue;
+    // Only what the Files tab shows.
+    const QUrl url = QUrl::fromLocalFile(fi.absoluteFilePath());
+    if (MayLoad(url)) urls << url;
   }
   if (urls.isEmpty()) return;
 
@@ -575,7 +607,7 @@ void IncomingDataParser::AppendFilesToPlaylist(
   if (!req_append.has_new_playlist_name() && req_append.has_playlist_id()) {
     emit SetCurrentPlaylistIfNotPlaying(req_append.playlist_id());
   }
-  song_loader_->Load(urls, AcceptSong(), this,
+  song_loader_->Load(urls, MayReadFile(), AcceptSong(), this,
                      [this, req_append](const SongList& songs) {
                        if (!songs.isEmpty())
                          AddFilesToPlaylist(req_append, songs);

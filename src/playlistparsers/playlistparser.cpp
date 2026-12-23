@@ -49,6 +49,13 @@ void PlaylistParser::AddParser(ParserBase* parser) {
   connect(parser, SIGNAL(Error(QString)), this, SIGNAL(Error(QString)));
 }
 
+void PlaylistParser::set_may_read_file(
+    const ParserBase::MayReadFile& may_read_file) {
+  for (ParserBase* parser : parsers_) {
+    parser->set_may_read_file(may_read_file);
+  }
+}
+
 QStringList PlaylistParser::file_extensions() const {
   QStringList ret;
 
