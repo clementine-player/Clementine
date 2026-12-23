@@ -50,6 +50,7 @@ class NetworkRemoteSettingsPage : public SettingsPage {
   void RemoveNetwork();
   void NewPairingCode();
   void CopyPairingCode();
+  void CopyPairingLink();
   void ForgetPhone();
 
  private:

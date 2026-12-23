@@ -294,6 +294,11 @@ optional_component(SEAFILE ON "Seafile support"
   DEPENDS "Taglib 1.8" "TAGLIB_VERSION VERSION_GREATER 1.7.999"
 )
 
+find_package(OpenSSL 1.1.1 COMPONENTS SSL)
+optional_component(REMOTE_CLEMENTINE ON "Remote Clementine library support"
+  DEPENDS "OpenSSL 1.1.1" OPENSSL_FOUND
+)
+
 optional_component(AUDIOCD ON "Devices: Audio CD support"
   DEPENDS "libcdio" CDIO_FOUND
 )

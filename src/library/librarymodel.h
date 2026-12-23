@@ -176,11 +176,18 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
   bool canFetchMore(const QModelIndex& parent) const;
 
   // Whether or not to use album cover art, if it exists, in the library view
-  void set_pretty_covers(bool use_pretty_covers);
+  void set_pretty_covers(bool use_pretty_covers, bool reset = true);
   bool use_pretty_covers() const { return use_pretty_covers_; }
 
+  // Evicts placeholder no-cover entries for already-loaded album nodes so
+  // lazily resolved cover art (e.g. from a remote server) can be fetched.
+  // When |album_keys| is non-empty, only album nodes with a matching key are
+  // refreshed.
+  void RefreshMissingAlbumArt(
+      const QSet<QString>& album_keys = QSet<QString>());
+
   // Whether or not to show letters heading in the library view
-  void set_show_dividers(bool show_dividers);
+  void set_show_dividers(bool show_dividers, bool reset = true);
 
   // Save the current grouping
   void SaveGrouping(QString name);
@@ -332,6 +339,7 @@ class LibraryModel : public SimpleTreeModel<LibraryItem> {
   typedef QPair<LibraryItem*, QString> ItemAndCacheKey;
   QMap<quint64, ItemAndCacheKey> pending_art_;
   QSet<QString> pending_cache_keys_;
+  QSet<QString> stale_pending_cache_keys_;
 };
 
 Q_DECLARE_METATYPE(LibraryModel::Grouping)

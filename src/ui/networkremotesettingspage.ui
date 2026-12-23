@@ -68,13 +68,29 @@
              <widget class="QPushButton" name="copy_pairing_code"/>
             </item>
             <item>
-             <widget class="QLabel" name="pairing_hosts">
-              <property name="wordWrap">
-               <bool>true</bool>
+             <widget class="QPushButton" name="copy_pairing_link"/>
+            </item>
+            <item>
+             <spacer name="pairing_code_buttons_spacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
               </property>
-             </widget>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+             </spacer>
             </item>
            </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="pairing_hosts">
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
           </item>
           <item>
            <spacer name="pairing_text_spacer">

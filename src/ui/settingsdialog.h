@@ -94,6 +94,7 @@ class SettingsDialog : public QDialog {
     Page_AmazonCloudDrive,
     Page_RadioBrowser,
     Page_Plex,
+    Page_RemoteClementine,
   };
 
   enum Role { Role_IsSeparator = Qt::UserRole };

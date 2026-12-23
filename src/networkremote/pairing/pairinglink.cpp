@@ -17,6 +17,7 @@
 
 #include "networkremote/pairing/pairinglink.h"
 
+#include <QRegularExpression>
 #include <QUrl>
 #include <QUrlQuery>
 #include <algorithm>
@@ -45,6 +46,17 @@ bool OnLocalNetwork(const QHostAddress& address) {
 int Rank(const QHostAddress& address) {
   const bool v4 = address.protocol() == QAbstractSocket::IPv4Protocol;
   return (v4 ? 0 : 2) + (OnLocalNetwork(address) ? 0 : 1);
+}
+
+// 32 bytes in unpadded base64url.
+constexpr int kBase64SecretLength = 43;
+
+bool SingleQueryValue(const QUrlQuery& query, const QString& key,
+                      QString* out) {
+  const QStringList values = query.allQueryItemValues(key, QUrl::FullyDecoded);
+  if (values.size() != 1) return false;
+  *out = values.first();
+  return true;
 }
 
 }  // namespace
@@ -99,6 +111,76 @@ QString Link(const QStringList& hosts, quint16 port, const QString& server_id,
   url.setHost("pair");
   url.setQuery(query);
   return url.toString(QUrl::FullyEncoded);
+}
+
+bool ParseLink(const QString& text, ParsedLink* out) {
+  if (!out) return false;
+
+  const QString trimmed = text.trimmed();
+  if (trimmed.isEmpty()) return false;
+
+  const QUrl url(trimmed, QUrl::StrictMode);
+  if (!url.isValid()) return false;
+
+  const QString scheme = url.scheme();
+  if (scheme == "clementine-remote") {
+    if (url.host().compare("pair", Qt::CaseInsensitive) != 0) return false;
+    if (!url.path().isEmpty() && url.path() != "/") return false;
+  } else if (scheme == "https") {
+    if (url.host().isEmpty()) return false;
+  } else {
+    return false;
+  }
+
+  const QUrlQuery query(url);
+
+  QString version;
+  if (!SingleQueryValue(query, "v", &version) || version != "1") {
+    return false;
+  }
+
+  QStringList hosts;
+  for (const QString& raw_host :
+       query.allQueryItemValues("host", QUrl::FullyDecoded)) {
+    const QString host = raw_host.trimmed();
+    if (!host.isEmpty()) hosts << host;
+  }
+  if (hosts.isEmpty()) return false;
+
+  QString port_str;
+  if (!SingleQueryValue(query, "port", &port_str)) return false;
+  static const QRegularExpression kDigits("^[0-9]+$");
+  if (!kDigits.match(port_str).hasMatch()) return false;
+  bool port_ok = false;
+  const uint port = port_str.toUInt(&port_ok, 10);
+  if (!port_ok || port < 1 || port > 65535) return false;
+
+  QString server_id;
+  if (!SingleQueryValue(query, "id", &server_id) || server_id.isEmpty()) {
+    return false;
+  }
+
+  QString secret_str;
+  if (!SingleQueryValue(query, "secret", &secret_str)) return false;
+  static const QRegularExpression kBase64Url("^[A-Za-z0-9_-]+$");
+  if (secret_str.size() != kBase64SecretLength ||
+      !kBase64Url.match(secret_str).hasMatch()) {
+    return false;
+  }
+  const QByteArray secret_ascii = secret_str.toLatin1();
+  const QByteArray secret =
+      QByteArray::fromBase64(secret_ascii, QByteArray::Base64UrlEncoding |
+                                               QByteArray::OmitTrailingEquals);
+  if (secret.size() != remotekeys::kKeySize ||
+      remotekeys::ToBase64Url(secret) != secret_ascii) {
+    return false;
+  }
+
+  out->hosts = hosts;
+  out->port = static_cast<quint16>(port);
+  out->server_id = server_id;
+  out->link_secret = secret;
+  return true;
 }
 
 QImage QrCode(const QString& text, int module_size) {

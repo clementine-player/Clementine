@@ -25,6 +25,7 @@
 #include <QSqlDatabase>
 #include <QSqlError>
 #include <QSqlQuery>
+#include <QStringList>
 #include <cmath>
 
 #include "core/database.h"
@@ -596,12 +597,34 @@ void OutgoingDataCreator::SendLibrary(int client_id) {
     } else {
       detach_guard.active = true;
       QSqlQuery q(db);
-      if (!q.exec("CREATE TABLE songs_export.songs AS SELECT * FROM songs "
-                  "WHERE unavailable = 0;")) {
-        qLog(Warning) << "Failed to export songs table:"
+      QStringList columns;
+      if (q.exec("PRAGMA main.table_info(songs);")) {
+        while (q.next()) {
+          QString col = q.value(1).toString();
+          col.replace('"', "\"\"");
+          columns << QString("\"%1\"").arg(col);
+        }
+      }
+      if (columns.isEmpty()) {
+        qLog(Warning) << "Failed to inspect songs table columns:"
+                      << q.lastError().text();
+      } else if (!q.exec("CREATE TABLE songs_export.songs AS SELECT * FROM "
+                         "main.songs WHERE 0;")) {
+        qLog(Warning) << "Failed to create exported songs table:"
                       << q.lastError().text();
       } else {
-        export_ok = true;
+        // Copy rows with explicit rowid so remote clients can address tracks
+        // via library/song/<rowid> without adding an extra visible column.
+        const QString col_list = columns.join(", ");
+        if (!q.exec(QString("INSERT INTO songs_export.songs (rowid, %1) "
+                            "SELECT rowid, %1 FROM main.songs "
+                            "WHERE unavailable = 0;")
+                        .arg(col_list))) {
+          qLog(Warning) << "Failed to export songs table:"
+                        << q.lastError().text();
+        } else {
+          export_ok = true;
+        }
       }
     }
   }
