@@ -49,6 +49,33 @@ SongList XSPFParser::Load(QIODevice* device, const QString& playlist_path,
   return ret;
 }
 
+namespace {
+
+// The computer a path like //server/share/cover.jpg is on, or an empty string
+// for a path on this one.
+QString ShareHost(QString path) {
+  if (path.startsWith("file:", Qt::CaseInsensitive)) {
+    const QUrl url(path);
+    if (!url.host().isEmpty()) return url.host().toLower();
+    path = url.path();
+  }
+  path.replace('\\', '/');
+  if (!path.startsWith("//")) return QString();
+  // Windows ignores any more slashes.
+  return path.section('/', 0, 0, QString::SectionSkipEmpty).toLower();
+}
+
+// Whether a track's cover can be loaded. Only looking for a file on a network
+// share connects to that computer, and on Windows logs in to it, so a
+// playlist can only name one there when the song is there too.
+bool MayLoadCover(const QString& art, const QUrl& song) {
+  const QString host = ShareHost(art);
+  return host.isEmpty() ||
+         (song.isLocalFile() && host == ShareHost(song.toLocalFile()));
+}
+
+}  // namespace
+
 Song XSPFParser::ParseTrack(QXmlStreamReader* reader, const QDir& dir) const {
   QString art, title, artist, album, location;
   qint64 nanosec = -1;
@@ -107,7 +134,7 @@ return_song:
   song.set_title(title);
   song.set_artist(artist);
   song.set_album(album);
-  song.set_art_manual(art);
+  if (MayLoadCover(art, song.url())) song.set_art_manual(art);
   song.set_length_nanosec(nanosec);
   song.set_track(track_num);
   return song;
