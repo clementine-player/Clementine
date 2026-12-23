@@ -22,6 +22,8 @@
 #include <QStringList>
 #include <QXmlStreamReader>
 
+#include "core/network.h"
+
 namespace {
 
 const char kMediaRendererType[] = ":device:MediaRenderer:";
@@ -79,6 +81,18 @@ QString StripUuid(const QString& udn) {
 }
 
 }  // namespace
+
+bool UpnpDevice::IsLoopback(const QUrl& url) {
+  QString host = url.host().toLower();
+  if (host.endsWith('.')) host.chop(1);
+  if (host == "localhost" || host.endsWith(".localhost")) return true;
+  // Connecting to an unspecified address connects to this computer.
+  const QHostAddress address(host);
+  return address.isLoopback() || address == QHostAddress(QHostAddress::Any) ||
+         address == QHostAddress(QHostAddress::AnyIPv6) ||
+         address.isEqual(QHostAddress(QHostAddress::AnyIPv4),
+                         QHostAddress::ConvertV4MappedToIPv4);
+}
 
 bool UpnpDevice::ParseDescription(const QByteArray& xml, const QUrl& location,
                                   const QHostAddress& fallback_address) {
@@ -146,11 +160,17 @@ bool UpnpDevice::ParseDescription(const QByteArray& xml, const QUrl& location,
   if (!renderer || renderer->udn.isEmpty()) return false;
 
   const QUrl base = url_base.isEmpty() ? location : QUrl(url_base);
-  auto resolved = [&base](UpnpService service) {
+  // Only a renderer on this computer has services here.
+  const auto allowed = [&location](const QUrl& url) {
+    return IsWebUrl(url) && (IsLoopback(location) || !IsLoopback(url));
+  };
+  auto resolved = [&base, &allowed](UpnpService service) {
     if (service.is_valid()) {
       service.control_url = base.resolved(service.control_url);
+      if (!allowed(service.control_url)) return UpnpService();
       if (!service.event_url.isEmpty()) {
         service.event_url = base.resolved(service.event_url);
+        if (!allowed(service.event_url)) service.event_url = QUrl();
       }
     }
     return service;
