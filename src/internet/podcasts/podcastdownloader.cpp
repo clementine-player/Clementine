@@ -35,8 +35,14 @@
 #include "library/librarydirectorymodel.h"
 #include "library/librarymodel.h"
 #include "podcastbackend.h"
+#include "widgets/fileview.h"
 
 const char* PodcastDownloader::kSettingsGroup = "Podcasts";
+
+namespace {
+// Days of audio, so that a server can't fill the disk.
+const qint64 kMaxEpisodeSize = 4LL * 1024 * 1024 * 1024;
+}  // namespace
 
 Task::Task(PodcastEpisode episode, QFile* file, PodcastBackend* backend)
     : file_(file),
@@ -83,7 +89,7 @@ void Task::finishedPublic() {
 }
 
 void Task::finishedInternal() {
-  if (repl->error() != QNetworkReply::NoError) {
+  if (repl->error() != QNetworkReply::NoError || repl->hit_redirect_limit()) {
     qLog(Warning) << "Error downloading episode:" << repl->errorString();
     emit ProgressChanged(episode_, PodcastDownload::NotDownloading, 0);
     // Close before removing the partial file.
@@ -123,6 +129,11 @@ void Task::finishedInternal() {
 }
 
 void Task::downloadProgressInternal(qint64 received, qint64 total) {
+  if (received > kMaxEpisodeSize || total > kMaxEpisodeSize) {
+    qLog(Warning) << "Episode is too big to download:" << episode_.url();
+    repl->abort();
+    return;
+  }
   if (total <= 0) {
     emit ProgressChanged(episode_, PodcastDownload::Downloading, 0);
   } else {
@@ -169,7 +180,12 @@ void PodcastDownloader::ReloadSettings() {
 
 QString PodcastDownloader::FilenameForEpisode(
     const QString& directory, const PodcastEpisode& episode) const {
-  const QString file_extension = QFileInfo(episode.url().path()).suffix();
+  // The feed chooses the URL, so only take an audio file's extension from it.
+  QString file_extension = QFileInfo(episode.url().path()).suffix();
+  if (!QDir::match(QString(FileView::kFileFilter).split(' '),
+                   "episode." + file_extension.toLower())) {
+    file_extension.clear();
+  }
   // Omit the '.' separator when the episode URL has no file extension.
   const QString extension_suffix =
       file_extension.isEmpty() ? QString() : ("." + file_extension);
@@ -203,6 +219,12 @@ QString PodcastDownloader::FilenameForEpisode(
 }
 
 void PodcastDownloader::DownloadEpisode(const PodcastEpisode& episode) {
+  if (!IsWebUrl(episode.url())) {
+    qLog(Warning) << "Not downloading an episode that isn't on the web:"
+                  << episode.url();
+    return;
+  }
+
   for (Task* tas : list_tasks_) {
     if (tas->episode().database_id() == episode.database_id()) {
       return;

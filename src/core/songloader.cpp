@@ -35,6 +35,7 @@
 #include "config.h"
 #include "core/closure.h"
 #include "core/logging.h"
+#include "core/network.h"
 #include "core/player.h"
 #include "core/signalchecker.h"
 #include "core/song.h"
@@ -887,6 +888,7 @@ bool SongLoader::LoadRemotePlaylist(const QUrl& url) {
   // We know it is a playlist!
   // Getting its contents:
   QNetworkReply* const data_reply = manager.get(req);
+  LimitReplySize(data_reply, kMaxRemotePlaylistSize);
   auto cleanup_data = qScopeGuard([data_reply] { data_reply->deleteLater(); });
   WaitForSignal(data_reply, SIGNAL(finished()));
 

@@ -25,6 +25,7 @@
 #include <QFileInfo>
 
 #include "core/logging.h"
+#include "core/network.h"
 #include "core/timeconstants.h"
 #include "core/utilities.h"
 #include "podcast.h"
@@ -210,7 +211,7 @@ Song PodcastEpisode::ToSong(const Podcast& podcast) const {
 
   if (downloaded() && QFile::exists(local_url().toLocalFile())) {
     ret.set_url(local_url());
-  } else {
+  } else if (IsWebUrl(url())) {
     ret.set_url(url());
   }
 
