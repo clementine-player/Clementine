@@ -252,6 +252,13 @@ void IncomingDataParser::Parse(const cpb::remote::Message& msg) {
       break;
     }
 
+    case cpb::remote::REQUEST_ARTIST_IMAGES: {
+      const std::string data = msg.SerializeAsString();
+      emit ArtistImagesMessage(client->id(),
+                               QByteArray(data.data(), data.size()));
+      break;
+    }
+
     case cpb::remote::REQUEST_SYNC_SOURCES:
     case cpb::remote::REQUEST_SYNC_MANIFEST:
       if (NetworkRemote::MediaSyncEnabled()) {

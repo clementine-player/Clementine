@@ -153,6 +153,12 @@ enum MsgType {
   REQUEST_COVERS = 440;
   // Server -> client
   COVER = 450;
+
+  // Artist images, behind SERVER_FEATURE_ARTIST_IMAGES.
+  // Client -> server
+  REQUEST_ARTIST_IMAGES = 460;
+  // Server -> client
+  ARTIST_IMAGE = 470;
 }
 
 // Valid Engine states
@@ -607,6 +613,8 @@ enum ServerFeature {
   SERVER_FEATURE_SYNC_EDITS = 9;
   // The server answers REQUEST_COVERS.
   SERVER_FEATURE_COVERS = 10;
+  // The server answers REQUEST_ARTIST_IMAGES.
+  SERVER_FEATURE_ARTIST_IMAGES = 11;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1377,9 +1385,52 @@ message ResponseCover {
   optional bytes data = 4;
 }
 
+// Asks for artist images, such as those shown in the client's artist list.
+// Replaces the client's last request: artists it asked for that the server
+// hasn't started on aren't sent, unless they're asked for here too. An empty
+// request drops them all.
+message RequestArtistImages {
+  message Item {
+    // The artist name, as in the library.
+    optional string artist = 1;
+    // The hash of the image the client has for it, if any, from a
+    // ResponseArtistImage for the same max_size.
+    optional string known_hash = 2;
+  }
+  // In the order the client wants them. The server ignores any after the
+  // first 100.
+  repeated Item items = 1;
+  // The length in pixels of an image's longest edge (not its total number of
+  // pixels): images are scaled to fit a square with edges this long, keeping
+  // their shape. The server sends at most 1000, and 200 if it isn't set.
+  optional int32 max_size = 2;
+}
+
+// One of the artist images asked for with REQUEST_ARTIST_IMAGES. Each is sent
+// once it's loaded, so they can come in any order.
+message ResponseArtistImage {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    // The image is in data.
+    STATUS_OK = 1;
+    // The image is still the one with known_hash.
+    STATUS_NOT_MODIFIED = 2;
+    // No image is available for this artist, or it couldn't be loaded.
+    STATUS_NO_IMAGE = 3;
+  }
+  // As in the request.
+  optional string artist = 1;
+  optional Status status = 2;
+  // Identifies the image at this size, for known_hash. Set with STATUS_OK and
+  // STATUS_NOT_MODIFIED.
+  optional string hash = 3;
+  // A JPEG.
+  optional bytes data = 4;
+}
+
 // The message itself
 message Message {
-  optional int32 version = 1 [default = 26];
+  optional int32 version = 1 [default = 27];
   optional MsgType type = 2
       [default = UNKNOWN];  // What data is in the message?
 
@@ -1459,4 +1510,8 @@ message Message {
   // Album covers
   optional RequestCovers request_covers = 89;
   optional ResponseCover response_cover = 90;
+
+  // Artist images
+  optional RequestArtistImages request_artist_images = 91;
+  optional ResponseArtistImage response_artist_image = 92;
 }

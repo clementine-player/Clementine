@@ -354,6 +354,27 @@ Clients name songs rather than image files, although the library they have
 includes the covers' paths, so that a client can't read other files on the
 computer.
 
+### Artist images
+
+A server that lists `SERVER_FEATURE_ARTIST_IMAGES` sends images for artists on
+demand. The client asks with `REQUEST_ARTIST_IMAGES` for the artists it's
+showing, naming each by its artist name in the library, and gets an
+`ARTIST_IMAGE` for each once it's loaded. Requests are capped at 100 items
+(any beyond the first 100 are ignored). A new request replaces the last one, so
+a client that has scrolled on isn't sent the images it scrolled past; an empty
+request drops the pending queue.
+
+`max_size` is the length in pixels of an image's longest edge, defaulting to
+200 and clamped to at most 1000. Returned images are scaled down to fit within
+`max_size` while keeping their aspect ratio, and may be smaller than `max_size`
+(they are never upscaled). A client that keeps artist images sends the
+`known_hash` of the one it has, for the same `max_size`, and receives
+`STATUS_NOT_MODIFIED` without image bytes if it has not changed.
+
+When an image is not cached locally, Clementine fetches it on demand from
+`data.clementine-player.org` and caches results on disk, so desktop users who
+don't use remote artist images incur no network or disk activity.
+
 ### Media
 
 Media is fetched with HTTP over the same port. A paired client fetches it
