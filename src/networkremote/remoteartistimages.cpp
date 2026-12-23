@@ -305,8 +305,11 @@ bool RemoteArtistImages::IsAllowedImageUrl(const QUrl& url,
     if (is_v4) addr = QHostAddress(v4);
 
     if (!addr.isGlobal() || addr.isLoopback() || addr.isLinkLocal() ||
-        addr.isPrivateUse() || addr.isUniqueLocalUnicast() ||
-        addr.isMulticast() || addr.isBroadcast() ||
+        addr.isUniqueLocalUnicast() || addr.isMulticast() ||
+        addr.isBroadcast() ||
+        addr.isInSubnet(QHostAddress::parseSubnet("10.0.0.0/8")) ||
+        addr.isInSubnet(QHostAddress::parseSubnet("172.16.0.0/12")) ||
+        addr.isInSubnet(QHostAddress::parseSubnet("192.168.0.0/16")) ||
         addr.isInSubnet(QHostAddress::parseSubnet("100.64.0.0/10")) ||
         addr.isInSubnet(QHostAddress::parseSubnet("0.0.0.0/8"))) {
       return false;
