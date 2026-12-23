@@ -157,3 +157,25 @@ TEST_F(XSPFParserTest, SavesLocalFile) {
   EXPECT_THAT(data.constData(), HasSubstr("<creator>bar</creator>"));
   EXPECT_THAT(data.constData(), HasSubstr("<trackNum>42</trackNum>"));
 }
+
+TEST_F(XSPFParserTest, OnlyLoadsCoversFromAShareTheSongIsOn) {
+  const auto cover = [](const QByteArray& location, const QByteArray& image) {
+    QByteArray data = "<playlist><trackList><track><location>" + location +
+                      "</location><image>" + image +
+                      "</image></track></trackList></playlist>";
+    QBuffer buffer(&data);
+    buffer.open(QIODevice::ReadOnly);
+    const SongList songs = XSPFParser(nullptr).Load(&buffer);
+    return songs.isEmpty() ? QString("no song") : songs[0].art_manual();
+  };
+
+  const QByteArray stream = "http://example.com/foo.mp3";
+  EXPECT_EQ("http://example.com/a.png",
+            cover(stream, "http://example.com/a.png"));
+  EXPECT_EQ("/music/a.png", cover(stream, "/music/a.png"));
+  EXPECT_EQ("", cover(stream, "//evil.example/share/a.png"));
+  EXPECT_EQ("", cover(stream, "\\\\evil.example\\share\\a.png"));
+  EXPECT_EQ("", cover(stream, "file://evil.example/share/a.png"));
+  EXPECT_EQ("", cover(stream, "file:///\\\\evil.example\\share\\a.png"));
+  EXPECT_EQ("", cover(stream, "///evil.example/share/a.png"));
+}
