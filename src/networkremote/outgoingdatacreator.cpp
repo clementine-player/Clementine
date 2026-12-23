@@ -180,6 +180,7 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
   info->add_features(cpb::remote::SERVER_FEATURE_BROWSE);
   info->add_features(cpb::remote::SERVER_FEATURE_ENQUEUE_NEXT);
   info->add_features(cpb::remote::SERVER_FEATURE_SMART_PLAYLISTS);
+  info->add_features(cpb::remote::SERVER_FEATURE_COVERS);
   if (streaming_enabled_) {
     info->add_features(cpb::remote::SERVER_FEATURE_RENDERING);
   }

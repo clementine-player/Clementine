@@ -83,6 +83,9 @@ class IncomingDataParser : public QObject {
   // Listing and playing the library's smart playlists, for the
   // RemoteSmartPlaylists on the main thread.
   void SmartPlaylistMessage(int client_id, const QByteArray& data);
+  // A request for covers (REQUEST_COVERS), serialized for RemoteCovers on the
+  // main thread.
+  void CoversMessage(int client_id, const QByteArray& data);
   // Syncing songs to remotes, for the MediaSync on the main thread. Only with
   // --media-sync.
   void SyncMessage(int client_id, const QString& peer_address,
