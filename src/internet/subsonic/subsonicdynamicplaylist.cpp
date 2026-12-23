@@ -67,10 +67,10 @@ QByteArray SubsonicDynamicPlaylist::Save() const {
 QNetworkReply* SubsonicDynamicPlaylist::Send(QNetworkAccessManager* network,
                                              const QUrl& url) {
   QNetworkRequest request(url);
-  // Don't try and check the authenticity of the SSL certificate - it'll almost
-  // certainly be self-signed.
   QSslConfiguration sslconfig = QSslConfiguration::defaultConfiguration();
-  sslconfig.setPeerVerifyMode(QSslSocket::VerifyNone);
+  sslconfig.setPeerVerifyMode(service_->verify_certificate()
+                                  ? QSslSocket::VerifyPeer
+                                  : QSslSocket::VerifyNone);
   request.setSslConfiguration(sslconfig);
   QNetworkReply* reply = network->get(request);
   return reply;

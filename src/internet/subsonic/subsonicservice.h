@@ -91,6 +91,8 @@ class SubsonicService : public InternetService {
 
   bool IsConfigured() const;
   bool IsAmpache() const;
+  // Whether to check the server's certificate. Can be called on any thread.
+  bool verify_certificate() const;
 
   QStandardItem* CreateRootItem() override;
   void LazyPopulate(QStandardItem* item) override;
@@ -163,7 +165,7 @@ class SubsonicService : public InternetService {
   QString configured_server_;
   QString username_;
   QString password_;
-  bool verifycert_;
+  bool verifycert_ = true;
 
   LoginState login_state_;
   QString working_server_;  // The actual server, possibly post-redirect
