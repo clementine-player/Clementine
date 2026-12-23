@@ -24,10 +24,14 @@
 #include <QXmlStreamReader>
 #include <QXmlStreamWriter>
 
+#include "core/network.h"
+
 namespace {
 
 // Devices answer within a few hundred milliseconds when they're there.
 const int kTimeoutMsec = 5000;
+// Replies are a few kilobytes. A big household's Sonos topology is the biggest.
+const qint64 kMaxReplySize = 4 * 1024 * 1024;
 
 // Reads the children of the current element into |values|.
 void ReadValues(QXmlStreamReader* reader, QMap<QString, QString>* values) {
@@ -124,15 +128,23 @@ QNetworkReply* Send(QNetworkAccessManager* network, const Action& action) {
       "SOAPACTION",
       QString("\"%1#%2\"").arg(action.service_type, action.name).toUtf8());
   request.setTransferTimeout(kTimeoutMsec);
-  return network->post(request, Envelope(action));
+  // Following a redirect could lead to this computer, or anywhere.
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
+  QNetworkReply* reply = network->post(request, Envelope(action));
+  LimitReplySize(reply, kMaxReplySize);
+  return reply;
 }
 
 Response ParseReply(QNetworkReply* reply) {
   const int status =
       reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
   // A SOAP fault comes with a 500, which isn't a failure to talk to it.
-  const bool failed = reply->error() != QNetworkReply::NoError && status == 0;
-  return Parse(status, reply->readAll(),
+  // One that was cut off has a status, but isn't all there.
+  const bool cut_off = reply->error() == QNetworkReply::OperationCanceledError;
+  const bool failed =
+      cut_off || (reply->error() != QNetworkReply::NoError && status == 0);
+  return Parse(cut_off ? 0 : status, reply->readAll(),
                failed ? reply->errorString() : QString());
 }
 

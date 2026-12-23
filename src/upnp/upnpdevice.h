@@ -80,10 +80,14 @@ struct UpnpDevice {
     return !id.isEmpty() && !address.isNull() && av_transport.is_valid();
   }
 
+  // Whether |url| is on this computer.
+  static bool IsLoopback(const QUrl& url);
+
   // Fills in everything but the caps from a device description fetched from
   // |location|. Returns false if it doesn't describe a MediaRenderer with an
   // AVTransport. If |location| has a hostname rather than an IP address,
   // |fallback_address| (or DNS resolution) provides the device's address.
+  // Leaves out services on this computer, unless |location| is too.
   bool ParseDescription(const QByteArray& xml, const QUrl& location,
                         const QHostAddress& fallback_address = QHostAddress());
   // Fills in the caps from GetProtocolInfo's Sink: protocolInfo entries

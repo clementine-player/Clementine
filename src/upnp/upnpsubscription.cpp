@@ -82,6 +82,9 @@ void UpnpSubscription::Subscribe(bool renewing) {
   }
   QNetworkRequest request(event_url_);
   request.setTransferTimeout(kRequestTimeoutMsec);
+  // Following a redirect could lead to this computer, or anywhere.
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
   if (renewing) {
     request.setRawHeader("SID", sid_);
   } else {
@@ -150,6 +153,9 @@ void UpnpSubscription::Unsubscribe() {
   if (sid_.isEmpty()) return;
   QNetworkRequest request(event_url_);
   request.setTransferTimeout(kRequestTimeoutMsec);
+  // Following a redirect could lead to this computer, or anywhere.
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
   request.setRawHeader("SID", sid_);
   sid_.clear();
   // Nothing more to do with the answer.

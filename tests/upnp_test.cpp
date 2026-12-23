@@ -325,6 +325,36 @@ TEST(UpnpDeviceTest, NeedsAnAVTransport) {
   EXPECT_FALSE(device.ParseDescription("<html>", QUrl("http://10.0.0.9/")));
 }
 
+// Clementine sends requests to a renderer's services, so another computer
+// mustn't be able to say they're on this one.
+TEST(UpnpDeviceTest, ServicesCantBeOnThisComputer) {
+  const auto description = [](const QByteArray& control) {
+    return "<root><device><deviceType>urn:schemas-upnp-org:device:"
+           "MediaRenderer:1</deviceType><UDN>uuid:a</UDN><serviceList><service>"
+           "<serviceType>urn:schemas-upnp-org:service:AVTransport:1"
+           "</serviceType><controlURL>" +
+           control + "</controlURL></service></serviceList></device></root>";
+  };
+  const QUrl location("http://10.0.0.9/d.xml");
+
+  UpnpDevice device;
+  EXPECT_TRUE(device.ParseDescription(description("/control"), location));
+  EXPECT_FALSE(device.ParseDescription(
+      description("http://127.0.0.1:631/admin"), location));
+  EXPECT_FALSE(device.ParseDescription(
+      description("http://localhost:631/admin"), location));
+  for (const char* host : {"0.0.0.0", "[::]", "[::1]", "[::ffff:127.0.0.1]",
+                           "[::ffff:0.0.0.0]", "a.localhost", "localhost."}) {
+    EXPECT_FALSE(device.ParseDescription(
+        description(QByteArray("http://") + host + ":631/admin"), location))
+        << host;
+  }
+  EXPECT_FALSE(device.ParseDescription(description("file:///a"), location));
+  // Its own.
+  EXPECT_TRUE(device.ParseDescription(description("/control"),
+                                      QUrl("http://127.0.0.1:8080/d.xml")));
+}
+
 TEST(UpnpDeviceTest, ProtocolInfo) {
   UpnpDevice device;
   device.SetProtocolInfo(kSink);

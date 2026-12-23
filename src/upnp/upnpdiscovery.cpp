@@ -27,6 +27,7 @@
 #include <QUdpSocket>
 
 #include "core/logging.h"
+#include "core/network.h"
 #include "upnpsoap.h"
 
 const int UpnpDiscovery::kSearchIntervalMsec = 30000;
@@ -41,6 +42,8 @@ const int kSearchRepeats = 2;
 const int kDescriptionTimeoutMsec = 5000;
 // Descriptions are a few kilobytes.
 const qint64 kMaxDescriptionBytes = 256 * 1024;
+// More than any network has, so that made-up ones can't fill the memory.
+const int kMaxRenderers = 256;
 
 }  // namespace
 
@@ -128,6 +131,19 @@ void UpnpDiscovery::ReadDatagrams() {
 }
 
 void UpnpDiscovery::ResponseReceived(const UpnpSsdpResponse& response) {
+  // Anything on the network can answer, so it mustn't be able to have
+  // Clementine send requests to servers only this computer can reach.
+  if (!IsWebUrl(response.location) ||
+      (UpnpDevice::IsLoopback(response.location) &&
+       !response.sender_address.isNull() &&
+       !response.sender_address.isLoopback())) {
+    qLog(Debug) << "Ignoring a UPnP renderer at" << response.location;
+    return;
+  }
+  if (!renderers_.contains(response.id) && renderers_.size() >= kMaxRenderers) {
+    return;
+  }
+
   Renderer& renderer = renderers_[response.id];
   renderer.last_seen.start();
   if (!response.sender_address.isNull()) {
@@ -164,7 +180,11 @@ void UpnpDiscovery::FetchDescription(const QString& id) {
 
   QNetworkRequest request(location);
   request.setTransferTimeout(kDescriptionTimeoutMsec);
+  // Following a redirect could lead to this computer, or anywhere.
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
   QNetworkReply* reply = network_->get(request);
+  LimitReplySize(reply, kMaxDescriptionBytes);
   connect(
       reply, &QNetworkReply::finished, this,
       [this, reply, id, location, sender_address]() {
