@@ -32,6 +32,7 @@
 #include "core/network.h"
 #include "core/player.h"
 #include "core/taskmanager.h"
+#include "core/utilities.h"
 #include "digitallyimportedclient.h"
 #include "digitallyimportedurlhandler.h"
 #include "globalsearch/digitallyimportedsearchprovider.h"
@@ -151,7 +152,8 @@ void DigitallyImportedServiceBase::PopulateStreams() {
 
     QStandardItem* item = new QStandardItem(
         IconLoader::Load("icon_radio", IconLoader::Lastfm), song.title());
-    item->setData(channel.description_, Qt::ToolTipRole);
+    item->setData(Utilities::AsPlainText(channel.description_),
+                  Qt::ToolTipRole);
     item->setData(InternetModel::PlayBehaviour_SingleItem,
                   InternetModel::Role_PlayBehaviour);
     item->setData(QVariant::fromValue(song), InternetModel::Role_SongMetadata);

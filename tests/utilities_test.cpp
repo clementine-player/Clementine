@@ -105,3 +105,24 @@ TEST(UtilitiesTest, GunzipRejectsWhatIsntWholeGzip) {
   // zlib's own format isn't gzip.
   EXPECT_FALSE(Utilities::Gunzip(qCompress("clementine").mid(4), &out));
 }
+
+TEST(UtilitiesTest, AsPlainTextShowsHtmlAsItIs) {
+  EXPECT_EQ("Rock & Roll <3", Utilities::AsPlainText("Rock & Roll <3"));
+  const QString shown = Utilities::AsPlainText("<img src='a.png'>Song");
+  EXPECT_FALSE(shown.contains("<img"));
+  EXPECT_EQ("<img src='a.png'>Song", Utilities::HtmlToPlainText(shown));
+}
+
+TEST(UtilitiesTest, AsSimpleHtmlOnlyKeepsSimpleTags) {
+  EXPECT_EQ("Artist - Song", Utilities::AsSimpleHtml("Artist - Song"));
+  EXPECT_EQ("<span>a<br/>b <b>c</b> &lt;img src='d.png'&gt;</span>",
+            Utilities::AsSimpleHtml("a<br/>b <b>c</b> <img src='d.png'>"));
+  EXPECT_FALSE(
+      Utilities::AsSimpleHtml("<b style='background: url(a)'>").contains("<b"));
+}
+
+TEST(UtilitiesTest, HtmlToPlainTextLeavesOutImages) {
+  EXPECT_EQ("One\ntwo", Utilities::HtmlToPlainText(
+                            "<p>One</p><p>two<img src='a.png'></p>"));
+  EXPECT_EQ("a < b", Utilities::HtmlToPlainText("a < b"));
+}

@@ -33,6 +33,7 @@
 
 #include "config.h"
 #include "core/logging.h"
+#include "core/utilities.h"
 #include "ui_osdpretty.h"
 
 #ifdef Q_OS_WIN32
@@ -274,8 +275,8 @@ void OSDPretty::SetMessage(const QString& summary, const QString& message,
     ui_->icon->hide();
   }
 
-  ui_->summary->setText(summary);
-  ui_->message->setText(message);
+  ui_->summary->setText(Utilities::AsSimpleHtml(summary));
+  ui_->message->setText(Utilities::AsSimpleHtml(message));
 
   if (isVisible()) Reposition();
 }

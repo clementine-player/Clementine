@@ -177,6 +177,18 @@ QString ScrubUrlQueries(const QString& str);
 // Return URL for user bug a user bug report.
 QString MakeBugReportUrl(const QString& title);
 
+// `text`, for a tooltip, label or message box that works out for itself
+// whether it's HTML, so that it's shown as it is. For text from tags, feeds and
+// the network, whose HTML could have images loaded from this computer or, on
+// Windows, from any other.
+QString AsPlainText(const QString& text);
+
+// The words of `html`, or `html` as it is if it isn't HTML. Loads nothing.
+QString HtmlToPlainText(const QString& html);
+
+// As AsPlainText, but keeps line breaks, bold, italics and underlines.
+QString AsSimpleHtml(const QString& text);
+
 }  // namespace Utilities
 
 class ScopedWCharArray {

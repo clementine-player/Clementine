@@ -27,6 +27,7 @@
 #include <QWheelEvent>
 
 #include "core/song.h"
+#include "core/utilities.h"
 #include "iconloader.h"
 
 #ifdef Q_OS_WIN32
@@ -285,7 +286,12 @@ void QtSystemTrayIcon::SetVisible(bool visible) { tray_->setVisible(visible); }
 
 void QtSystemTrayIcon::SetNowPlaying(const Song& song,
                                      const QString& image_path) {
+#if defined(Q_OS_WIN) || defined(Q_OS_MAC)
+  // These show it as it is.
   tray_->setToolTip(song.PrettyTitleWithArtist());
+#else
+  tray_->setToolTip(Utilities::AsPlainText(song.PrettyTitleWithArtist()));
+#endif
   return;
 }
 

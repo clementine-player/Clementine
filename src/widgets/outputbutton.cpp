@@ -24,6 +24,7 @@
 #include <QPainter>
 #include <QPushButton>
 
+#include "core/utilities.h"
 #include "engines/enginerouter.h"
 #include "ui/iconloader.h"
 
@@ -129,8 +130,10 @@ void OutputButton::OutputsChanged() {
   const bool local = router_->is_local();
   setIcon(Glyph(local ? "cast" : "cast-connected"));
   setToolTip(
-      local ? tr("Play on another device")
-            : tr("Playing on %1").arg(OutputName(router_->active_engine())));
+      local
+          ? tr("Play on another device")
+          : Utilities::AsPlainText(
+                tr("Playing on %1").arg(OutputName(router_->active_engine()))));
   // Like a Cast button, only offered when there's somewhere to cast to.
   setVisible(outputs.size() > 1);
 }

@@ -25,6 +25,11 @@
 EpisodeInfoWidget::EpisodeInfoWidget(QWidget* parent)
     : QWidget(parent), ui_(new Ui_EpisodeInfoWidget), app_(nullptr) {
   ui_->setupUi(this);
+
+  // Feeds fill them in.
+  for (QLabel* label : {ui_->title, ui_->description}) {
+    label->setTextFormat(Qt::PlainText);
+  }
 }
 
 EpisodeInfoWidget::~EpisodeInfoWidget() { delete ui_; }
@@ -34,7 +39,7 @@ void EpisodeInfoWidget::SetApplication(Application* app) { app_ = app; }
 void EpisodeInfoWidget::SetEpisode(const PodcastEpisode& episode) {
   episode_ = episode;
   ui_->title->setText(episode.title());
-  ui_->description->setText(episode.description());
+  ui_->description->setText(Utilities::HtmlToPlainText(episode.description()));
   ui_->author->setText(episode.author());
   ui_->date->setText(episode.publication_date().toString("d MMMM yyyy"));
   ui_->duration->setText(Utilities::PrettyTime(episode.duration_secs(), true));

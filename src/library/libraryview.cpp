@@ -147,7 +147,7 @@ bool LibraryItemDelegate::helpEvent(QHelpEvent* event, QAbstractItemView* view,
       is_elided = displayed_text.width() < real_text.width();
 
       if (is_elided) {
-        QToolTip::showText(he->globalPos(), text, view);
+        QToolTip::showText(he->globalPos(), Utilities::AsPlainText(text), view);
       } else if (index.data(Qt::ToolTipRole).isValid()) {
         // If the item has a tooltip text, display it
         QString tooltip_text = index.data(Qt::ToolTipRole).toString();
@@ -163,7 +163,7 @@ bool LibraryItemDelegate::helpEvent(QHelpEvent* event, QAbstractItemView* view,
       return true;
 
     case QEvent::WhatsThis:
-      QWhatsThis::showText(he->globalPos(), text, view);
+      QWhatsThis::showText(he->globalPos(), Utilities::AsPlainText(text), view);
       return true;
 
     default:

@@ -27,6 +27,7 @@
 #include "core/application.h"
 #include "core/closure.h"
 #include "core/timeconstants.h"
+#include "core/utilities.h"
 #include "covers/albumcoverloader.h"
 #include "devicemanager.h"
 #include "library/librarybackend.h"
@@ -98,7 +99,7 @@ bool SameRow(const Song& a, const Song& b) {
 QStandardItem* NewItem(const QString& text, const QString& sort_text) {
   QStandardItem* item = new QStandardItem(text);
   item->setFlags(kFlags);
-  item->setToolTip(text);
+  item->setToolTip(Utilities::AsPlainText(text));
   item->setData(sort_text, LibraryModel::Role_SortText);
   return item;
 }

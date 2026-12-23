@@ -20,6 +20,7 @@
 
 #include "icecastmodel.h"
 
+#include "core/utilities.h"
 #include "icecastbackend.h"
 #include "playlist/songmimedata.h"
 #include "ui/iconloader.h"
@@ -155,8 +156,9 @@ QVariant IcecastModel::data(const QModelIndex& index, int role) const {
 QVariant IcecastModel::data(const IcecastItem* item, int role) const {
   switch (role) {
     case Qt::DisplayRole:
-    case Qt::ToolTipRole:
       return item->DisplayText();
+    case Qt::ToolTipRole:
+      return Utilities::AsPlainText(item->DisplayText());
 
     case Qt::DecorationRole:
       switch (item->type) {

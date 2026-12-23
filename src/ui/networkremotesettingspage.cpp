@@ -38,6 +38,7 @@
 #endif
 
 #include "core/application.h"
+#include "core/utilities.h"
 #include "networkremote/networkremote.h"
 #include "networkremote/networkremotehelper.h"
 #include "networkremote/pairing/pairinglink.h"
@@ -707,8 +708,9 @@ void NetworkRemoteSettingsPage::ForgetPhone() {
           tr("Forget this device?"),
           // TRANSLATORS: Asked before forgetting a paired device. %1 is its
           // name.
-          tr("%1 will be disconnected, and has to pair again to connect.")
-              .arg(item->data(Qt::UserRole + 1).toString())) !=
+          Utilities::AsPlainText(
+              tr("%1 will be disconnected, and has to pair again to connect.")
+                  .arg(item->data(Qt::UserRole + 1).toString()))) !=
       QMessageBox::Yes) {
     return;
   }
