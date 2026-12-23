@@ -30,6 +30,7 @@
 #include <QDateTime>
 #include <QObject>
 #include <QSettings>
+#include <QStringList>
 #include <memory>
 
 #include "config.h"
@@ -149,6 +150,8 @@ class Player : public PlayerInterface {
   void RegisterUrlHandler(UrlHandler* handler);
   void UnregisterUrlHandler(UrlHandler* handler);
 
+  // The URL schemes that have a handler.
+  QStringList UrlSchemes() const { return url_handlers_.keys(); }
   const UrlHandler* HandlerForUrl(const QUrl& url) const;
 
   bool PreviousWouldRestartTrack() const;

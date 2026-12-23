@@ -18,6 +18,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QSet>
 #include <QUrl>
 
 #include "core/song.h"
@@ -106,6 +107,15 @@ bool HasExtension(const QUrl& url, const QStringList& extensions) {
   return !suffix.isEmpty() && extensions.contains(suffix, Qt::CaseInsensitive);
 }
 
+bool IsStream(const QUrl& url) {
+  static const QSet<QString> kSchemes = {
+      "http", "https", "icy", "icyx", "mms", "mmsh", "mmst", "mmsu", "rtmp",
+      "rtmps", "rtsp", "rtspu", "rtspt", "rtsph", "udp", "cdda",
+      // Podcasts, which are fetched by http.
+      "feed", "itpc"};
+  return kSchemes.contains(url.scheme());
+}
+
 // Whether `url` is a file within the Files tab's folder. Doesn't touch the
 // file.
 bool IsInFilesRoot(const QUrl& url, const QString& files_root) {
@@ -118,32 +128,32 @@ bool IsInFilesRoot(const QUrl& url, const QString& files_root) {
 
 bool MayAdd(const QUrl& url, const QString& files_root,
             const QStringList& extensions,
-            const std::function<bool(const QUrl&)>& in_library) {
+            const std::function<bool(const QUrl&)>& known) {
   // A path, not a URL. QUrl takes a Windows path's drive letter for the
   // scheme, and no real scheme has one letter.
   if (url.scheme().size() <= 1) return false;
-  if (!url.isLocalFile()) return true;
+  if (!url.isLocalFile()) return IsStream(url) || known(url);
 
   if (HasExtension(url, extensions) && IsInFilesRoot(url, files_root))
     return true;
-  return in_library(url);
+  return known(url);
 }
 
 bool MayLoad(const QUrl& url, const QString& files_root,
              const QStringList& extensions,
-             const std::function<bool(const QUrl&)>& in_library) {
-  if (MayAdd(url, files_root, extensions, in_library)) return true;
+             const std::function<bool(const QUrl&)>& known) {
+  if (MayAdd(url, files_root, extensions, known)) return true;
   return url.isLocalFile() && IsInFilesRoot(url, files_root) &&
          QFileInfo(url.toLocalFile()).isDir();
 }
 
 bool MayDownload(const QUrl& url, const QStringList& extensions,
-                 const std::function<bool(const QUrl&)>& in_library) {
+                 const std::function<bool(const QUrl&)>& known) {
   if (url.scheme() != "file") return false;
   if (HasExtension(url, extensions)) return true;
   const QString name = QFileInfo(url.toLocalFile()).fileName();
   if (QDir::match(QString(FileView::kFileFilter).split(' '), name)) return true;
-  return in_library(url);
+  return known(url);
 }
 
 bool IsSafeCover(const QString& art) {
@@ -177,11 +187,9 @@ void TrustCovers(LibraryBackendInterface* library, Song* song) {
 }
 
 bool AcceptSong(LibraryBackendInterface* library, const QString& files_root,
-                const QStringList& extensions, Song* song) {
-  if (!MayAdd(song->url(), files_root, extensions, [library](const QUrl& file) {
-        return !library->GetSongsByUrl(file).isEmpty();
-      }))
-    return false;
+                const QStringList& extensions,
+                const std::function<bool(const QUrl&)>& known, Song* song) {
+  if (!MayAdd(song->url(), files_root, extensions, known)) return false;
   TrustCovers(library, song);
   return true;
 }
