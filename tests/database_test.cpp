@@ -225,7 +225,7 @@ TEST(DatabaseMigrationTest, RebuildsFts3TablesAsFts5) {
 
   Database database(nullptr, nullptr, filename);
   QSqlDatabase db = database.Connect();
-  EXPECT_EQ(55, SchemaVersion(db));
+  EXPECT_EQ(Database::kSchemaVersion, SchemaVersion(db));
   EXPECT_TRUE(TableSql(db, "songs_fts").contains("fts5"));
   EXPECT_TRUE(TableSql(db, "device_7_fts").contains("fts5"));
   EXPECT_FALSE(db.tables().contains("songs_fts_segdir"));

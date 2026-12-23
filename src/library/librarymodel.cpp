@@ -141,17 +141,17 @@ LibraryModel::~LibraryModel() {
   delete root_;
 }
 
-void LibraryModel::set_pretty_covers(bool use_pretty_covers) {
+void LibraryModel::set_pretty_covers(bool use_pretty_covers, bool reset) {
   if (use_pretty_covers != use_pretty_covers_) {
     use_pretty_covers_ = use_pretty_covers;
-    Reset();
+    if (reset) Reset();
   }
 }
 
-void LibraryModel::set_show_dividers(bool show_dividers) {
+void LibraryModel::set_show_dividers(bool show_dividers, bool reset) {
   if (show_dividers != show_dividers_) {
     show_dividers_ = show_dividers;
-    Reset();
+    if (reset) Reset();
   }
 }
 
@@ -540,12 +540,14 @@ QVariant LibraryModel::AlbumIcon(const QModelIndex& index) {
 
   // No art is cached and we're not loading it already.  Load art for the first
   // Song in the album.
-  SongList songs = GetChildSongs(index);
-  if (!songs.isEmpty()) {
-    const quint64 id = app_->album_cover_loader()->LoadImageAsync(
-        cover_loader_options_, songs.first());
-    pending_art_[id] = ItemAndCacheKey(item, cache_key);
-    pending_cache_keys_.insert(cache_key);
+  if (app_) {
+    SongList songs = GetChildSongs(index);
+    if (!songs.isEmpty()) {
+      const quint64 id = app_->album_cover_loader()->LoadImageAsync(
+          cover_loader_options_, songs.first());
+      pending_art_[id] = ItemAndCacheKey(item, cache_key);
+      pending_cache_keys_.insert(cache_key);
+    }
   }
 
   return no_cover_icon_;
@@ -555,14 +557,20 @@ void LibraryModel::AlbumArtLoaded(quint64 id, const QImage& image) {
   ItemAndCacheKey item_and_cache_key = pending_art_.take(id);
   LibraryItem* item = item_and_cache_key.first;
   const QString& cache_key = item_and_cache_key.second;
-  if (!item) return;
-
   pending_cache_keys_.remove(cache_key);
+  const bool retry_if_missing = stale_pending_cache_keys_.remove(cache_key);
+  if (!item) return;
 
   // Insert this image in the cache.
   if (image.isNull()) {
-    // Set the no_cover image so we don't continually try to load art.
-    QPixmapCache::insert(cache_key, no_cover_icon_);
+    if (!retry_if_missing) {
+      // Set the no_cover image so we don't continually try to load art.
+      QPixmapCache::insert(cache_key, no_cover_icon_);
+    }
+    // When retry_if_missing is true, skip inserting the placeholder and still
+    // emit dataChanged below so the view triggers exactly one reload; the
+    // second load will have cleared stale_pending_cache_keys_ and cache the
+    // placeholder if the cover is still unavailable.
   } else {
     QPixmapCache::insert(cache_key, QPixmap::fromImage(image));
   }
@@ -582,6 +590,51 @@ void LibraryModel::AlbumArtLoaded(quint64 id, const QImage& image) {
 
   const QModelIndex index = ItemToIndex(item);
   emit dataChanged(index, index);
+}
+
+void LibraryModel::RefreshMissingAlbumArt(const QSet<QString>& album_keys) {
+  if (!use_pretty_covers_ || !root_) return;
+
+  // Walks only already-loaded nodes (O(loaded albums)); callers coalesce
+  // bursts so scrolling does not walk the tree per manifest.
+  QList<LibraryItem*> stack;
+  stack.append(root_);
+  while (!stack.isEmpty()) {
+    LibraryItem* item = stack.takeLast();
+    if (item->type == LibraryItem::Type_Container) {
+      const GroupBy container_type = group_by_[item->container_level];
+      const bool is_album = container_type == GroupBy_Album ||
+                            container_type == GroupBy_YearAlbum ||
+                            container_type == GroupBy_OriginalYearAlbum;
+      const QString album_name = (container_type == GroupBy_Album)
+                                     ? item->key
+                                     : item->metadata.album();
+      if (is_album &&
+          (album_keys.isEmpty() || album_keys.contains(album_name))) {
+        const QModelIndex idx = ItemToIndex(item);
+        const QString cache_key = AlbumIconPixmapCacheKey(idx);
+        if (pending_cache_keys_.contains(cache_key)) {
+          stale_pending_cache_keys_.insert(cache_key);
+        } else {
+          // AlbumArtLoaded() inserts shallow copies of no_cover_icon_ when art
+          // is missing, so comparing cacheKey() distinguishes placeholders from
+          // decoded covers (avoiding evicting real art from the shared
+          // QPixmapCache).
+          QPixmap cached_pixmap;
+          if (QPixmapCache::find(cache_key, &cached_pixmap) &&
+              cached_pixmap.cacheKey() == no_cover_icon_.cacheKey()) {
+            QPixmapCache::remove(cache_key);
+            emit dataChanged(idx, idx);
+          }
+        }
+      }
+    }
+    if (item->lazy_loaded) {
+      for (LibraryItem* child : item->children) {
+        stack.append(child);
+      }
+    }
+  }
 }
 
 QVariant LibraryModel::data(const QModelIndex& index, int role) const {
@@ -838,6 +891,7 @@ void LibraryModel::BeginReset() {
   divider_nodes_.clear();
   pending_art_.clear();
   pending_cache_keys_.clear();
+  stale_pending_cache_keys_.clear();
   smart_playlist_node_ = nullptr;
 
   root_ = new LibraryItem(this);

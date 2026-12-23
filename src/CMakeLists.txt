@@ -1357,6 +1357,54 @@ optional_source(HAVE_SEAFILE
     internet/seafile/seafilesettingspage.ui
 )
 
+# Remote Clementine library source
+if (HAVE_REMOTE_CLEMENTINE)
+  list(APPEND SOURCES
+    internet/remoteclementine/remoteclementineconnection.cpp
+    internet/remoteclementine/remoteclementinediscovery.cpp
+    internet/remoteclementine/remoteclementineparser.cpp
+    internet/remoteclementine/remoteclementineproxy.cpp
+    internet/remoteclementine/remoteclementineservice.cpp
+    internet/remoteclementine/remoteclementinesettingspage.cpp
+    internet/remoteclementine/remoteclementineurlhandler.cpp
+    internet/remoteclementine/tlspsksocket.cpp
+  )
+  list(APPEND HEADERS
+    internet/remoteclementine/remoteclementineconnection.h
+    internet/remoteclementine/remoteclementinediscovery.h
+    internet/remoteclementine/remoteclementineproxy.h
+    internet/remoteclementine/remoteclementineservice.h
+    internet/remoteclementine/remoteclementinesettingspage.h
+    internet/remoteclementine/remoteclementineurlhandler.h
+    internet/remoteclementine/tlspsksocket.h
+  )
+  list(APPEND UI
+    internet/remoteclementine/remoteclementinesettingspage.ui
+  )
+  if (APPLE)
+    list(APPEND SOURCES
+      internet/remoteclementine/bonjourremoteclementinediscovery.cpp
+    )
+    list(APPEND HEADERS
+      internet/remoteclementine/bonjourremoteclementinediscovery.h
+    )
+  elseif (WIN32)
+    list(APPEND SOURCES
+      internet/remoteclementine/windowsremoteclementinediscovery.cpp
+    )
+    list(APPEND HEADERS
+      internet/remoteclementine/windowsremoteclementinediscovery.h
+    )
+  elseif (HAVE_DBUS)
+    list(APPEND SOURCES
+      internet/remoteclementine/avahiremoteclementinediscovery.cpp
+    )
+    list(APPEND HEADERS
+      internet/remoteclementine/avahiremoteclementinediscovery.h
+    )
+  endif()
+endif (HAVE_REMOTE_CLEMENTINE)
+
 # Pulse audio integration
 optional_source(HAVE_LIBPULSE
   INCLUDE_DIRECTORIES
@@ -1480,6 +1528,10 @@ endif()
 if(HAVE_ALSA)
   target_link_libraries(clementine_lib ${ALSA_LIBRARIES})
 endif(HAVE_ALSA)
+
+if(HAVE_REMOTE_CLEMENTINE)
+  target_link_libraries(clementine_lib OpenSSL::SSL)
+endif(HAVE_REMOTE_CLEMENTINE)
 
 if (APPLE)
   target_link_libraries(clementine_lib

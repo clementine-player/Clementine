@@ -43,6 +43,18 @@ QStringList Hosts(const QList<QHostAddress>& addresses,
 QString Link(const QStringList& hosts, quint16 port, const QString& server_id,
              const QByteArray& link_secret);
 
+// The parsed contents of a v=1 pairing link.
+struct ParsedLink {
+  QStringList hosts;
+  quint16 port = 0;
+  QString server_id;
+  QByteArray link_secret;  // 32 raw bytes
+};
+
+// Parses a clementine-remote://pair?... or https://... v=1 pairing link into
+// |out|. Returns false without modifying |out| if |text| is invalid.
+bool ParseLink(const QString& text, ParsedLink* out);
+
 // |text| as a QR code, black on white, with the standard four-module quiet
 // zone, each module |module_size| pixels square. Null if it doesn't fit.
 QImage QrCode(const QString& text, int module_size);

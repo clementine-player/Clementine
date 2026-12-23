@@ -47,6 +47,10 @@
 #include "internet/seafile/seafilesettingspage.h"
 #endif
 
+#ifdef HAVE_REMOTE_CLEMENTINE
+#include "internet/remoteclementine/remoteclementinesettingspage.h"
+#endif
+
 InternetSettingsCategory::InternetSettingsCategory(SettingsDialog* dialog)
     : SettingsCategory(SettingsDialog::Page_InternetShow,
                        new InternetShowSettingsPage(dialog), dialog) {
@@ -89,6 +93,10 @@ void InternetSettingsCategory::AddChildren() {
           new DigitallyImportedSettingsPage(dialog_));
   AddPage(SettingsDialog::Page_Subsonic, new SubsonicSettingsPage(dialog_));
   AddPage(SettingsDialog::Page_Plex, new PlexSettingsPage(dialog_));
+#ifdef HAVE_REMOTE_CLEMENTINE
+  AddPage(SettingsDialog::Page_RemoteClementine,
+          new RemoteClementineSettingsPage(dialog_));
+#endif
   AddPage(SettingsDialog::Page_Podcasts, new PodcastSettingsPage(dialog_));
   AddPage(SettingsDialog::Page_RadioBrowser,
           new RadioBrowserSettingsPage(dialog_));

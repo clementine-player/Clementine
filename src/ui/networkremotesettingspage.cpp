@@ -133,8 +133,14 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
   ui_->new_pairing_code->setText(tr("New code"));
   // TRANSLATORS: A button beside the pairing code, which copies its words, so
   // they can be pasted into Clementine Remote.
-  ui_->copy_pairing_code->setText(tr("Copy"));
+  ui_->copy_pairing_code->setText(tr("Copy code"));
   ui_->copy_pairing_code->setIcon(
+      IconLoader::Load("edit-copy", IconLoader::Base));
+  // TRANSLATORS: A button beside the pairing code, which copies the
+  // clementine-remote://pair link (the same link held in the QR code), so it
+  // can be pasted into another Clementine instance.
+  ui_->copy_pairing_link->setText(tr("Copy link"));
+  ui_->copy_pairing_link->setIcon(
       IconLoader::Load("edit-copy", IconLoader::Base));
   // TRANSLATORS: A button under the list of paired devices, which removes the
   // selected one. It has to pair again to connect.
@@ -152,6 +158,7 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
   ui_->auth_code->setVisible(!pairing_offered);
   connect(ui_->new_pairing_code, SIGNAL(clicked()), SLOT(NewPairingCode()));
   connect(ui_->copy_pairing_code, SIGNAL(clicked()), SLOT(CopyPairingCode()));
+  connect(ui_->copy_pairing_link, SIGNAL(clicked()), SLOT(CopyPairingLink()));
   connect(ui_->forget_phone, SIGNAL(clicked()), SLOT(ForgetPhone()));
   connect(ui_->paired_phones, &QListWidget::currentItemChanged, this,
           [this](QListWidgetItem* current) {
@@ -573,10 +580,12 @@ void NetworkRemoteSettingsPage::UpdatePairing() {
     ui_->pairing_hosts->clear();
     ui_->new_pairing_code->setEnabled(false);
     ui_->copy_pairing_code->setEnabled(false);
+    ui_->copy_pairing_link->setEnabled(false);
     return;
   }
   ui_->new_pairing_code->setEnabled(true);
   ui_->copy_pairing_code->setEnabled(true);
+  ui_->copy_pairing_link->setEnabled(true);
 
   // As the running server has them, which may not be what's on the page yet.
   QSettings s;
@@ -678,6 +687,11 @@ void NetworkRemoteSettingsPage::NewPairingCode() {
 void NetworkRemoteSettingsPage::CopyPairingCode() {
   if (shown_code_.isEmpty()) return;
   QApplication::clipboard()->setText(shown_code_);
+}
+
+void NetworkRemoteSettingsPage::CopyPairingLink() {
+  if (shown_link_.isEmpty()) return;
+  QApplication::clipboard()->setText(shown_link_);
 }
 
 void NetworkRemoteSettingsPage::ForgetPhone() {

@@ -17,6 +17,8 @@
 
 #include "library/librarymodel.h"
 
+#include <QPixmap>
+#include <QPixmapCache>
 #include <QSignalSpy>
 #include <QSortFilterProxyModel>
 #include <QThread>
@@ -485,4 +487,70 @@ TEST_F(LibraryModelTest, VariousArtistsAndDividersCantBeSynced) {
   ASSERT_TRUE(divider.isValid());
   EXPECT_TRUE(LibrarySyncSources(*model_, divider).isEmpty());
   EXPECT_TRUE(LibrarySyncSources(*model_, QModelIndex()).isEmpty());
+}
+
+TEST_F(LibraryModelTest,
+       RefreshMissingAlbumArtMatchesAlbumAndYearAlbumGroupings) {
+  Song s1;
+  s1.Init("Debaser", "Pixies", "Doolittle", 123);
+  s1.set_year(1989);
+  s1.set_url(QUrl("file:///tmp/debaser"));
+  AddSong(s1);
+
+  Song s2;
+  s2.Init("Bone Machine", "Pixies", "Surfer Rosa", 123);
+  s2.set_year(1988);
+  s2.set_url(QUrl("file:///tmp/bonemachine"));
+  AddSong(s2);
+
+  for (const LibraryModel::GroupBy album_group :
+       {LibraryModel::GroupBy_Album, LibraryModel::GroupBy_YearAlbum}) {
+    QPixmapCache::clear();
+    model_->set_pretty_covers(true, /*reset=*/false);
+    InitGroupedBy(
+        model_.get(),
+        LibraryModel::Grouping(LibraryModel::GroupBy_AlbumArtist, album_group));
+
+    const QModelIndex artist = Child(QModelIndex(), "Pixies");
+    ASSERT_TRUE(artist.isValid());
+    model_->fetchMore(artist);
+
+    const QString doolittle_label =
+        album_group == LibraryModel::GroupBy_YearAlbum ? "1989 - Doolittle"
+                                                       : "Doolittle";
+    const QString surfer_label = album_group == LibraryModel::GroupBy_YearAlbum
+                                     ? "1988 - Surfer Rosa"
+                                     : "Surfer Rosa";
+    const QModelIndex doolittle = Child(artist, doolittle_label);
+    const QModelIndex surfer = Child(artist, surfer_label);
+    ASSERT_TRUE(doolittle.isValid());
+    ASSERT_TRUE(surfer.isValid());
+
+    const QPixmap no_cover =
+        model_->data(doolittle, Qt::DecorationRole).value<QPixmap>();
+    ASSERT_FALSE(no_cover.isNull());
+
+    const QString doolittle_key = "libraryart:Pixies/" + doolittle_label;
+    const QString surfer_key = "libraryart:Pixies/" + surfer_label;
+    QPixmapCache::insert(doolittle_key, no_cover);
+    QPixmapCache::insert(surfer_key, no_cover);
+
+    QSignalSpy changed(model_.get(), &QAbstractItemModel::dataChanged);
+    model_->RefreshMissingAlbumArt(QSet<QString>{"Doolittle"});
+
+    ASSERT_EQ(1, changed.size());
+    EXPECT_EQ(doolittle, changed[0][0].toModelIndex());
+    QPixmap lookup;
+    EXPECT_FALSE(QPixmapCache::find(doolittle_key, &lookup));
+    EXPECT_TRUE(QPixmapCache::find(surfer_key, &lookup));
+
+    // A real (non-placeholder) cover must not be evicted.
+    QPixmap real_cover(16, 16);
+    real_cover.fill(Qt::red);
+    QPixmapCache::insert(doolittle_key, real_cover);
+    changed.clear();
+    model_->RefreshMissingAlbumArt(QSet<QString>{"Doolittle"});
+    EXPECT_EQ(0, changed.size());
+    EXPECT_TRUE(QPixmapCache::find(doolittle_key, &lookup));
+  }
 }
