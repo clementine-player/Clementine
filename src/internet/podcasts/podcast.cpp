@@ -24,6 +24,7 @@
 #include <QDataStream>
 #include <QDateTime>
 
+#include "core/network.h"
 #include "core/utilities.h"
 
 const QStringList Podcast::kColumns = QStringList() << "url"
@@ -112,6 +113,16 @@ void Podcast::set_title(const QString& v) { d->title_ = v; }
 void Podcast::set_description(const QString& v) { d->description_ = v; }
 void Podcast::set_copyright(const QString& v) { d->copyright_ = v; }
 void Podcast::set_link(const QUrl& v) { d->link_ = v; }
+QUrl Podcast::ImageUrlLarge() const {
+  if (IsWebUrl(image_url_large())) return image_url_large();
+  return IsWebUrl(image_url_small()) ? image_url_small() : QUrl();
+}
+
+QUrl Podcast::ImageUrlSmall() const {
+  if (IsWebUrl(image_url_small())) return image_url_small();
+  return IsWebUrl(image_url_large()) ? image_url_large() : QUrl();
+}
+
 void Podcast::set_image_url_large(const QUrl& v) { d->image_url_large_ = v; }
 void Podcast::set_image_url_small(const QUrl& v) { d->image_url_small_ = v; }
 void Podcast::set_author(const QString& v) { d->author_ = v; }

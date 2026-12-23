@@ -83,13 +83,10 @@ class Podcast {
   void set_extra(const QString& key, const QVariant& value);
 
   // Small images are suitable for 16x16 icons in lists.  Large images are
-  // used in detailed information displays.
-  const QUrl& ImageUrlLarge() const {
-    return image_url_large().isValid() ? image_url_large() : image_url_small();
-  }
-  const QUrl& ImageUrlSmall() const {
-    return image_url_small().isValid() ? image_url_small() : image_url_large();
-  }
+  // used in detailed information displays.  Either may be empty, and is for an
+  // image that isn't on the web, which could be a file on this computer.
+  QUrl ImageUrlLarge() const;
+  QUrl ImageUrlSmall() const;
 
   // These are stored in a different database table, and aren't loaded or
   // persisted by InitFromQuery or BindToQuery.

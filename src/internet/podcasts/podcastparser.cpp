@@ -24,8 +24,10 @@
 #include <QXmlStreamReader>
 
 #include "core/logging.h"
+#include "core/network.h"
 #include "core/utilities.h"
 #include "opmlcontainer.h"
+#include "podcasturlloader.h"
 
 // Namespace constants must be lower case.
 const char* PodcastParser::kAtomNamespace = "http://www.w3.org/2005/atom";
@@ -157,8 +159,9 @@ void PodcastParser::ParseImage(QXmlStreamReader* reader, Podcast* ret) const {
       case QXmlStreamReader::StartElement: {
         const QStringView name = reader->name();
         if (name == QLatin1String("url")) {
-          ret->set_image_url_large(
-              QUrl::fromEncoded(reader->readElementText().toLatin1()));
+          const QUrl url =
+              QUrl::fromEncoded(reader->readElementText().toLatin1());
+          if (IsWebUrl(url)) ret->set_image_url_large(url);
         } else {
           Utilities::ConsumeCurrentElement(reader);
         }
@@ -238,7 +241,9 @@ void PodcastParser::ParseItem(QXmlStreamReader* reader, Podcast* ret) const {
           const QString type = reader->attributes().value("type").toString();
           const QUrl url = QUrl::fromEncoded(
               reader->attributes().value("url").toString().toLatin1());
-          if (type.startsWith("audio/") || type.startsWith("x-audio/")) {
+          if (!IsWebUrl(url)) {
+            // A feed mustn't put a file on this computer in the podcast.
+          } else if (type.startsWith("audio/") || type.startsWith("x-audio/")) {
             episode.set_url(url);
           }
           // If the URL doesn't have a type, see if it's one of the obvious
@@ -320,11 +325,13 @@ void PodcastParser::ParseOutline(QXmlStreamReader* reader, int depth,
             title = attributes.value("text").toString();
           }
           podcast.set_title(title);
-          podcast.set_image_url_large(QUrl::fromEncoded(
-              attributes.value("imageHref").toString().toLatin1()));
-          podcast.set_url(QUrl::fromEncoded(
-              attributes.value("xmlUrl").toString().toLatin1()));
-          ret->feeds.append(podcast);
+          const QUrl image_url = QUrl::fromEncoded(
+              attributes.value("imageHref").toString().toLatin1());
+          if (IsWebUrl(image_url)) podcast.set_image_url_large(image_url);
+          // Some are feed: or itpc:.
+          podcast.set_url(PodcastUrlLoader::FixPodcastUrl(QUrl::fromEncoded(
+              attributes.value("xmlUrl").toString().toLatin1())));
+          if (IsWebUrl(podcast.url())) ret->feeds.append(podcast);
 
           // Consume any children and the EndElement.
           Utilities::ConsumeCurrentElement(reader);

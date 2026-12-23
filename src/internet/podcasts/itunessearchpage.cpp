@@ -57,6 +57,7 @@ void ITunesSearchPage::SearchClicked() {
   url.setQuery(url_query);
 
   QNetworkReply* reply = network_->get(QNetworkRequest(url));
+  LimitReplySize(reply, 16 * 1024 * 1024);
   NewClosure(reply, &QNetworkReply::finished, this,
              &ITunesSearchPage::SearchFinished, reply);
 }

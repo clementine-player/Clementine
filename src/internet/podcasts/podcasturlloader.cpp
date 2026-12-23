@@ -30,6 +30,11 @@
 
 const int PodcastUrlLoader::kMaxRedirects = 5;
 
+namespace {
+// The biggest feeds, with thousands of episodes, are some tens of megabytes.
+const qint64 kMaxFeedSize = 64 * 1024 * 1024;
+}  // namespace
+
 PodcastUrlLoader::PodcastUrlLoader(QObject* parent)
     : QObject(parent),
       network_(new NetworkAccessManager(this)),
@@ -113,12 +118,19 @@ void PodcastUrlLoader::NextRequest(const QUrl& url, RequestState* state) {
     return;
   }
 
+  // The first URL is the user's, and the rest are what servers say.
+  if (state->redirects_remaining_ < kMaxRedirects && !IsWebUrl(url)) {
+    SendErrorAndDelete(tr("Too many redirects"), state);
+    return;
+  }
+
   qLog(Debug) << "Loading URL" << url;
 
   QNetworkRequest req(url);
   req.setAttribute(QNetworkRequest::CacheLoadControlAttribute,
                    QNetworkRequest::AlwaysNetwork);
   QNetworkReply* network_reply = network_->get(req);
+  LimitReplySize(network_reply, kMaxFeedSize);
 
   NewClosure(network_reply, &QNetworkReply::finished, this,
              &PodcastUrlLoader::RequestFinished, state, network_reply);

@@ -69,4 +69,55 @@ TEST(PodcastParserTest, LeavesOutOutlinesNestedTooDeep) {
   EXPECT_EQ("last", opml.feeds[1].title());
 }
 
+// A feed comes from the web, and mustn't name files on this computer.
+TEST(PodcastParserTest, OnlyTakesEpisodesAndImagesFromTheWeb) {
+  const auto episode = [](const QByteArray& url) {
+    return "<item><title>" + url +
+           "</title><enclosure type='audio/mpeg' url='" + url + "'/></item>";
+  };
+  const auto parse = [&episode](const QByteArray& image) {
+    QByteArray rss = "<rss><channel><title>Feed</title><image><url>" + image +
+                     "</url></image>" + episode("file:///home/me/song.mp3") +
+                     episode("//server/share/song.mp3") +
+                     episode("https://a.example/song.mp3") + "</channel></rss>";
+    QBuffer buffer(&rss);
+    buffer.open(QIODevice::ReadOnly);
+    return PodcastParser()
+        .Load(&buffer, QUrl("https://a.example/feed"))
+        .value<Podcast>();
+  };
+
+  const Podcast podcast = parse("https://a.example/a.png");
+  ASSERT_EQ(1, podcast.episodes().count());
+  EXPECT_EQ(QUrl("https://a.example/song.mp3"), podcast.episodes()[0].url());
+  EXPECT_EQ(QUrl("https://a.example/a.png"), podcast.ImageUrlLarge());
+  EXPECT_TRUE(parse("//server/share/a.png").ImageUrlLarge().isEmpty());
+}
+
+TEST(PodcastParserTest, OnlyTakesFeedsFromTheWeb) {
+  QByteArray opml =
+      "<opml><body><outline type='rss' text='a' xmlUrl='file:///a.xml'/>"
+      "<outline type='rss' text='b' xmlUrl='feed://b.example/feed' "
+      "imageHref='//server/share/b.png'/></body></opml>";
+  QBuffer buffer(&opml);
+  buffer.open(QIODevice::ReadOnly);
+  const OpmlContainer container =
+      PodcastParser().Load(&buffer, QUrl()).value<OpmlContainer>();
+  ASSERT_EQ(1, container.feeds.count());
+  EXPECT_EQ(QUrl("http://b.example/feed"), container.feeds[0].url());
+  EXPECT_TRUE(container.feeds[0].ImageUrlLarge().isEmpty());
+}
+
+// One saved before feeds were checked.
+TEST(PodcastParserTest, AnEpisodeThatIsntOnTheWebCantBePlayed) {
+  PodcastEpisode episode;
+  episode.set_url(QUrl("file:///home/me/song.mp3"));
+  EXPECT_TRUE(episode.ToSong(Podcast()).url().isEmpty());
+  Podcast podcast;
+  podcast.set_image_url_large(QUrl("file:///home/me/a.png"));
+  EXPECT_EQ("", episode.ToSong(podcast).art_automatic());
+  episode.set_url(QUrl("http://a.example/song.mp3"));
+  EXPECT_EQ(episode.url(), episode.ToSong(Podcast()).url());
+}
+
 }  // namespace
