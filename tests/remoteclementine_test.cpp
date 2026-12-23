@@ -708,10 +708,14 @@ TEST_F(TlsPskSocketTest, RejectsCertificateOnlyTls13ServerWithoutPsk) {
   X509_gmtime_adj(X509_get_notBefore(cert), -60);
   X509_gmtime_adj(X509_get_notAfter(cert), 3600);
   ASSERT_EQ(1, X509_set_pubkey(cert, pkey));
-  X509_NAME* name = X509_get_subject_name(cert);
-  X509_NAME_add_entry_by_txt(
-      name, "CN", MBSTRING_ASC,
-      reinterpret_cast<const unsigned char*>("rogue.local"), -1, -1, 0);
+  X509_NAME* name = X509_NAME_new();
+  ASSERT_NE(nullptr, name);
+  auto free_name = qScopeGuard([&]() { X509_NAME_free(name); });
+  ASSERT_EQ(
+      1, X509_NAME_add_entry_by_txt(
+             name, "CN", MBSTRING_ASC,
+             reinterpret_cast<const unsigned char*>("rogue.local"), -1, -1, 0));
+  ASSERT_EQ(1, X509_set_subject_name(cert, name));
   ASSERT_EQ(1, X509_set_issuer_name(cert, name));
   ASSERT_GT(X509_sign(cert, pkey, nullptr), 0);
 
