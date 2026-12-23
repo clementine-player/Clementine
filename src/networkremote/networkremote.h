@@ -29,6 +29,7 @@ class AuthAttemptLimiter;
 class IncomingDataParser;
 class InternetBrowser;
 class Playlist;
+class RemoteArtistImages;
 class RemoteCovers;
 class RemoteSmartPlaylists;
 class MediaSync;
@@ -297,6 +298,7 @@ class NetworkRemote : public QObject {
   // Lists and plays the library's smart playlists for remotes.
   void SetupSmartPlaylists();
   void SetupCovers();
+  void SetupArtistImages();
 
   // One per active listening address. Sockets are reparented on accept so
   // closed servers can be erased safely.
@@ -322,6 +324,7 @@ class NetworkRemote : public QObject {
   // Lives on the main thread with the library model.
   RemoteSmartPlaylists* smart_playlists_;
   RemoteCovers* covers_;
+  RemoteArtistImages* artist_images_;
   // With --media-sync. Lives on the main thread, where open playlists are.
   MediaSync* media_sync_;
   // While the server runs, for Cast devices and renderers to fetch media.

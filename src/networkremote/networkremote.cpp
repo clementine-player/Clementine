@@ -52,6 +52,7 @@
 #include "networkremote/pairing/remotepairing.h"
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
+#include "networkremote/remoteartistimages.h"
 #include "networkremote/remotecovers.h"
 #include "networkremote/remotesmartplaylists.h"
 #include "networkremote/streaming/mediahttpserver.h"
@@ -549,6 +550,7 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
       internet_browser_(nullptr),
       smart_playlists_(nullptr),
       covers_(nullptr),
+      artist_images_(nullptr),
       media_sync_(nullptr),
       encryption_(false),
       only_paired_remotes_(false),
@@ -571,6 +573,7 @@ NetworkRemote::~NetworkRemote() {
   if (internet_browser_) internet_browser_->deleteLater();
   if (smart_playlists_) smart_playlists_->deleteLater();
   if (covers_) covers_->deleteLater();
+  if (artist_images_) artist_images_->deleteLater();
   if (media_sync_) media_sync_->deleteLater();
 }
 
@@ -750,6 +753,10 @@ void NetworkRemote::SetupServer() {
     covers_->deleteLater();
     covers_ = nullptr;
   }
+  if (artist_images_) {
+    artist_images_->deleteLater();
+    artist_images_ = nullptr;
+  }
   if (media_sync_) {
     media_sync_->deleteLater();
     media_sync_ = nullptr;
@@ -865,6 +872,7 @@ void NetworkRemote::SetupServer() {
 
   SetupSmartPlaylists();
   SetupCovers();
+  SetupArtistImages();
   if (MediaSyncEnabled()) SetupMediaSync();
 }
 
@@ -920,6 +928,17 @@ void NetworkRemote::SetupCovers() {
           qOverload<quint64, const QImage&>(&AlbumCoverLoader::ImageLoaded),
           covers_, &RemoteCovers::ImageLoaded);
   connect(covers_, &RemoteCovers::SendToClient, this,
+          &NetworkRemote::SendToClient);
+}
+
+void NetworkRemote::SetupArtistImages() {
+  artist_images_ = new RemoteArtistImages();
+  artist_images_->moveToThread(QCoreApplication::instance()->thread());
+  connect(incoming_data_parser_.get(), &IncomingDataParser::ArtistImagesMessage,
+          artist_images_, &RemoteArtistImages::HandleMessage);
+  connect(this, &NetworkRemote::ClientDisconnected, artist_images_,
+          &RemoteArtistImages::ClientDisconnected);
+  connect(artist_images_, &RemoteArtistImages::SendToClient, this,
           &NetworkRemote::SendToClient);
 }
 
