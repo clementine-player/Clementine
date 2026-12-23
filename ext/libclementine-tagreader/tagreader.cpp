@@ -1257,13 +1257,17 @@ QByteArray TagReader::LoadEmbeddedArt(const QString& filename) const {
   if (file && file->ID3v2Tag()) {
     TagLib::ID3v2::FrameList apic_frames =
         file->ID3v2Tag()->frameListMap()["APIC"];
-    if (apic_frames.isEmpty()) return QByteArray();
+    for (TagLib::ID3v2::Frame* frame : apic_frames) {
+      // TagLib gives an APIC frame it can't decode, such as an encrypted one,
+      // as an UnknownFrame.
+      TagLib::ID3v2::AttachedPictureFrame* pic =
+          dynamic_cast<TagLib::ID3v2::AttachedPictureFrame*>(frame);
+      if (!pic) continue;
 
-    TagLib::ID3v2::AttachedPictureFrame* pic =
-        static_cast<TagLib::ID3v2::AttachedPictureFrame*>(apic_frames.front());
-
-    return QByteArray((const char*)pic->picture().data(),
-                      pic->picture().size());
+      const TagLib::ByteVector picture = pic->picture();
+      return QByteArray(picture.data(), picture.size());
+    }
+    return QByteArray();
   }
 
   // Ogg vorbis/speex
