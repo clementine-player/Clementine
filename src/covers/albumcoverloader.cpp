@@ -39,6 +39,8 @@
 #include "internet/core/internetmodel.h"
 
 namespace {
+// Far bigger than any cover, but not than the memory.
+const qint64 kMaxCoverSize = 64 * 1024 * 1024;
 
 QMutex resolvers_mutex;
 QMap<QString, AlbumCoverLoader::CoverUrlResolver> resolvers;
@@ -200,6 +202,7 @@ AlbumCoverLoader::TryLoadResult AlbumCoverLoader::TryLoadImage(
       filename.toLower().startsWith("https://")) {
     QUrl url(filename);
     QNetworkReply* reply = network_->get(QNetworkRequest(url));
+    LimitReplySize(reply, kMaxCoverSize);
     NewClosure(reply, &QNetworkReply::finished, this,
                &AlbumCoverLoader::RemoteFetchFinished, reply);
 
@@ -226,7 +229,8 @@ void AlbumCoverLoader::RemoteFetchFinished(QNetworkReply* reply) {
   QVariant redirect =
       reply->attribute(QNetworkRequest::RedirectionTargetAttribute);
   if (redirect.isValid()) {
-    if (++task.redirects > kMaxRedirects) {
+    if (++task.redirects > kMaxRedirects ||
+        !IsWebUrl(reply->url().resolved(redirect.toUrl()))) {
       // Advance state so the task falls back or emits the default cover
       // instead of dropping the request without emitting ImageLoaded.
       NextState(&task);
@@ -236,6 +240,7 @@ void AlbumCoverLoader::RemoteFetchFinished(QNetworkReply* reply) {
     // Resolve against reply->url() so relative Location redirects work.
     request.setUrl(reply->url().resolved(redirect.toUrl()));
     QNetworkReply* redirected_reply = network_->get(request);
+    LimitReplySize(redirected_reply, kMaxCoverSize);
     NewClosure(redirected_reply, &QNetworkReply::finished, this,
                &AlbumCoverLoader::RemoteFetchFinished, redirected_reply);
 

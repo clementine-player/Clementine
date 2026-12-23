@@ -34,6 +34,11 @@
 #include "coverprovider.h"
 #include "coverproviders.h"
 
+namespace {
+// Far bigger than any cover, but not than the memory.
+const qint64 kMaxCoverSize = 64 * 1024 * 1024;
+}  // namespace
+
 const int AlbumCoverFetcherSearch::kSearchTimeoutMs = 10000;
 const int AlbumCoverFetcherSearch::kImageLoadTimeoutMs = 2500;
 const int AlbumCoverFetcherSearch::kTargetSize = 500;
@@ -160,6 +165,7 @@ void AlbumCoverFetcherSearch::FetchMoreImages() {
     NewClosure(image_reply, &RedirectFollower::finished, this,
                &AlbumCoverFetcherSearch::ProviderCoverFetchFinished,
                image_reply);
+    LimitReplySize(image_reply, kMaxCoverSize);
     pending_image_loads_[image_reply] = result.provider;
     image_load_timeout_->AddReply(image_reply);
 

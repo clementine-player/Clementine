@@ -39,6 +39,11 @@ const int kRefSize = 2;
 const int kOffsetSize = 4;
 // How deeply nested what's read may be.
 const int kMaxDepth = 32;
+// How big it may be in memory, roughly. An object that's in several places is
+// copied to each, so a few bytes could otherwise make billions of objects.
+const qint64 kMaxExpandedSize = 16 * 1024 * 1024;
+// What each object is taken to need besides its contents.
+const int kObjectSize = 32;
 
 // Dates count seconds from CoreFoundation's epoch.
 QDateTime Epoch() {
@@ -213,6 +218,13 @@ class Reader {
     return true;
   }
 
+  // Takes |size| from what's left of kMaxExpandedSize, if there's enough.
+  bool Spend(qint64 size) const {
+    if (size > remaining_) return false;
+    remaining_ -= size;
+    return true;
+  }
+
   // Where an object's contents start and how many items or bytes it has.
   bool Count(quint64 pos, int info, quint64* count, quint64* start) const {
     if (info != 0xF) {
@@ -229,7 +241,9 @@ class Reader {
   }
 
   bool Object(quint64 index, int depth, QVariant* out) const {
-    if (index >= count_ || depth > kMaxDepth) return false;
+    if (index >= count_ || depth > kMaxDepth || !Spend(kObjectSize)) {
+      return false;
+    }
     quint64 pos;
     if (!UInt(table_ + index * offset_size_, offset_size_, &pos) ||
         pos >= quint64(end_)) {
@@ -294,6 +308,7 @@ class Reader {
         // per code unit) so count * 2 and start + bytes cannot overflow.
         if (type == 0x6 ? (count > avail / 2) : (count > avail)) return false;
         const quint64 bytes = type == 0x6 ? count * 2 : count;
+        if (!Spend(qint64(bytes))) return false;
         const QByteArray raw = data_.mid(int(start), int(bytes));
         if (type == 0x4) {
           *out = raw;
@@ -358,6 +373,7 @@ class Reader {
   int ref_size_ = 0;
   quint64 count_ = 0;
   quint64 table_ = 0;
+  mutable qint64 remaining_ = kMaxExpandedSize;
 };
 
 }  // namespace

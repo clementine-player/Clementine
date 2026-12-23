@@ -636,6 +636,12 @@ void AirPlaySession::EventReadyRead() {
     event_socket_->abort();
     return;
   }
+  if (event_buffer_.size() > AirPlayRtspConnection::kMaxResponseSize) {
+    qLog(Warning) << "The AirPlay event channel sent too much";
+    event_buffer_.clear();
+    event_socket_->abort();
+    return;
+  }
   // HandleEvent() can synchronously trigger Close() (e.g. via RemoteCommand
   // Stop), resetting event_cipher_ and state_; re-check on every frame.
   while (event_cipher_ && state_ != State::Closed) {

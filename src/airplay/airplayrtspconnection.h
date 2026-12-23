@@ -58,6 +58,9 @@ class AirPlayRtspConnection : public QObject {
   // asleep never accepts the connection.
   static const int kConnectTimeoutMsec = 5000;
   static const int kTimeoutMsec = 10000;
+  // The most a receiver may send before it makes a whole response, headers
+  // and all. They're a few kilobytes.
+  static const int kMaxResponseSize = 4 * 1024 * 1024;
   // How long a closed connection's socket still reads before it closes.
   static const int kCloseGraceMsec = 1000;
 
