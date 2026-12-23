@@ -27,6 +27,7 @@
 #include <QPointer>
 
 class QNetworkDiskCache;
+class RedirectFollower;
 
 class ThreadSafeNetworkDiskCache : public QAbstractNetworkCache {
  public:
@@ -48,6 +49,17 @@ class ThreadSafeNetworkDiskCache : public QAbstractNetworkCache {
   // Owned per instance so QObject thread affinity matches the caller's NAM.
   QNetworkDiskCache* cache_;
 };
+
+// Aborts `reply` once more than `max_bytes` arrive, or are promised, so that a
+// server can't fill the memory with one that's read when it finishes. It then
+// finishes with OperationCanceledError.
+void LimitReplySize(QNetworkReply* reply, qint64 max_bytes);
+// The same for whichever reply `reply` is following.
+void LimitReplySize(RedirectFollower* reply, qint64 max_bytes);
+
+// Whether `url` is http or https. A redirect or a feed from the web must not
+// name anything else: QNetworkAccessManager also opens files.
+bool IsWebUrl(const QUrl& url);
 
 class NetworkAccessManager : public QNetworkAccessManager {
   Q_OBJECT
@@ -103,7 +115,8 @@ class RedirectFollower : public QObject {
   void uploadProgress(qint64 bytesSent, qint64 bytesTotal);
   void downloadProgress(qint64 bytesReceived, qint64 bytesTotal);
 
-  // This is NOT emitted when a request that has a redirect finishes.
+  // This is NOT emitted when a request that has a redirect finishes. A redirect
+  // to something other than http or https counts as hitting the limit.
   void finished();
 
  private slots:
