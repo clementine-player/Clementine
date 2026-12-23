@@ -33,6 +33,8 @@ namespace {
 
 constexpr quint32 kMaxPreAuthMessageLength = 64 * 1024;
 constexpr quint32 kMaxMessageLength = 64 * 1024 * 1024;
+// What a library may be when the server doesn't say how big it is.
+constexpr qint64 kMaxLibrarySize = 4LL * 1024 * 1024 * 1024;
 constexpr int kKeepAliveTimeoutMsec = 35 * 1000;
 constexpr int kLibraryTimeoutMsec = 30 * 1000;
 constexpr int kManifestTimeoutMsec = 15 * 1000;
@@ -955,6 +957,13 @@ void RemoteClementineConnection::HandleLibraryChunk(
   }
 
   const std::string& data = chunk.data();
+  // The server says how big the library is, and mustn't send more. A size
+  // that doesn't fit in the message is negative.
+  const qint64 size = chunk.size() > 0 ? chunk.size() : kMaxLibrarySize;
+  if (library_file_->pos() + static_cast<qint64>(data.size()) > size) {
+    FailLibraryDownload(tr("Library download failed."));
+    return;
+  }
   if (!data.empty()) {
     const qint64 written =
         library_file_->write(data.data(), static_cast<qint64>(data.size()));

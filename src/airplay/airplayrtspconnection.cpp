@@ -267,7 +267,7 @@ void AirPlayRtspConnection::ReadyRead() {
     if (pending.callback) pending.callback(response);
     SendNext();
   }
-  if (invalid) {
+  if (invalid || buffer_.size() > kMaxResponseSize) {
     Close();
     emit Failed(tr("Invalid response from the AirPlay receiver"));
   }
@@ -292,9 +292,10 @@ bool AirPlayRtspConnection::ParseResponse(Response* response, bool* invalid) {
   if (!cl.isEmpty()) {
     bool ok = false;
     length = cl.toInt(&ok);
-    // Reject non-numeric or negative Content-Length explicitly via *invalid so
-    // ReadyRead() closes the connection rather than misframing or spinning.
-    if (!ok || length < 0) {
+    // Reject non-numeric, negative or huge Content-Length explicitly via
+    // *invalid so ReadyRead() closes the connection rather than misframing or
+    // spinning.
+    if (!ok || length < 0 || length > kMaxResponseSize) {
       *invalid = true;
       return false;
     }

@@ -228,6 +228,32 @@ TEST(AirPlayTest, BinaryPlistFromPython) {
   EXPECT_EQ(map.value("name").toString(), QString("zarniwoop"));
 }
 
+// An object used in several places is read again for each, so a few bytes can
+// describe a list with billions of items.
+TEST(AirPlayTest, BplistCantExpandWithoutLimit) {
+  const auto nested = [](int levels) {
+    QByteArray data = "bplist00";
+    QByteArray offsets;
+    for (int i = 0; i < levels; ++i) {
+      offsets += char(data.size());
+      data += "\xA2";
+      data += QByteArray(2, char(i + 1));
+    }
+    offsets += char(data.size());
+    data += "\x09";
+    const int table = data.size();
+    data += offsets + QByteArray(6, '\0') + "\x01\x01";
+    for (int value : {levels + 1, 0, table}) {
+      data += QByteArray(7, '\0') + char(value);
+    }
+    return data;
+  };
+
+  QVariant read;
+  EXPECT_TRUE(bplist::Read(nested(8), &read));
+  EXPECT_FALSE(bplist::Read(nested(30), &read));
+}
+
 TEST(AirPlayTest, BinaryPlistRejectsGarbage) {
   QVariant read;
   EXPECT_FALSE(bplist::Read("bplist00", &read));

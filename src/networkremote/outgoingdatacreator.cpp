@@ -43,6 +43,7 @@ const quint32 OutgoingDataCreator::kFileChunkSize = 100000;  // in Bytes
 namespace {
 
 constexpr qint64 kMaxLibraryBufferedBytes = 512 * 1024;
+const char kLibraryExportName[] = "library_export";
 
 // Detaches songs_export on scope exit after QSqlQuery completes so SQL errors
 // cannot leave the temp database attached (risking SQLITE_BUSY or crashes).
@@ -578,6 +579,12 @@ void OutgoingDataCreator::SendLibrary(int client_id) {
   RemoteClient* client = FindClient(client_id);
   if (!client || client->is_closing()) return;
 
+  // Each export is a copy of the library in a temporary file, so one at a time.
+  if (client->findChild<QFile*>(kLibraryExportName)) {
+    qLog(Warning) << "A remote asked for the library while it's being sent";
+    return;
+  }
+
   // Get a temporary file name
   const QString temp_file_name = Utilities::GetTemporaryFileName();
   bool export_ok = false;
@@ -644,6 +651,7 @@ void OutgoingDataCreator::SendLibrary(int client_id) {
 
   // Tie temp-file cleanup to file destruction so disconnects free it.
   QFile* file = new QFile(temp_file_name, client);
+  file->setObjectName(kLibraryExportName);
   connect(file, &QObject::destroyed,
           [temp_file_name]() { QFile::remove(temp_file_name); });
 
