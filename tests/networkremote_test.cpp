@@ -557,6 +557,26 @@ TEST(NetworkRemoteTest, OnlyMusicFilesOnAPlaylistAreSent) {
                                         {"mp3"}, library));
 }
 
+// GStreamer opens more than files and streams.
+TEST(NetworkRemoteTest, OnlyStreamsAndServicesCanBeAddedByUrl) {
+  const auto known = [](const QUrl& url) { return url.scheme() == "subsonic"; };
+  const auto may = [&known](const QString& url) {
+    return RemoteFiles::MayAdd(QUrl(url), QString(), {}, known);
+  };
+
+  for (const char* url :
+       {"http://a.example/s", "https://a.example/s", "mms://a.example/s",
+        "rtsp://a.example/s", "udp://239.0.0.1:1234", "cdda://1",
+        "subsonic://123"}) {
+    EXPECT_TRUE(may(url)) << url;
+  }
+  for (const char* url :
+       {"v4l2:///dev/video0", "smb://a.example/share/s.mp3", "dvd://",
+        "resource:///a", "data:audio/mpeg,a", "plex://123"}) {
+    EXPECT_FALSE(may(url)) << url;
+  }
+}
+
 // Clementine loads a cover that isn't on the web from a file, and sends the
 // image to the remotes.
 TEST(NetworkRemoteTest, OnlyCoversFromTheSongOrTheWebAreTakenFromAClient) {
@@ -623,8 +643,12 @@ class RemoteSongsTest : public ::testing::Test {
   }
 
   bool Accept(Song* song) {
-    return RemoteFiles::AcceptSong(library_.get(), base_.filePath("files"),
-                                   {"flac", "mp3", "m3u"}, song);
+    return RemoteFiles::AcceptSong(
+        library_.get(), base_.filePath("files"), {"flac", "mp3", "m3u"},
+        [this](const QUrl& url) {
+          return !library_->GetSongsByUrl(url).isEmpty();
+        },
+        song);
   }
 
   static void Touch(const QString& filename) {

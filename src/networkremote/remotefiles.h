@@ -67,28 +67,32 @@ bool IsWithin(const QDir& root, const QFileInfo& file);
 // be in the library, or be one the Files tab shows: within `files_root`, its
 // root folder (empty when the Files tab is off), with one of `extensions`.
 // Clementine plays, streams and sends to remotes whatever is on its playlists,
-// so a client that could add any file could read any file. `in_library` says
-// whether a file's URL is in the library. URLs that aren't files, such as
-// streams, may be added. A URL without a scheme is refused, since it would be
-// taken as a path, as is a Windows path, whose drive letter QUrl takes for a
-// scheme.
+// so a client that could add any file could read any file.
+//
+// Other URLs must be streams from the network, CD tracks, or ones an internet
+// service of Clementine's handles: GStreamer also takes URLs for cameras,
+// among others. A URL without a scheme is refused, since it would be taken as
+// a path, as is a Windows path, whose drive letter QUrl takes for a scheme.
+//
+// `known` says whether a file's URL is in the library, and whether another URL
+// is an internet service's.
 bool MayAdd(const QUrl& url, const QString& files_root,
             const QStringList& extensions,
-            const std::function<bool(const QUrl&)>& in_library);
+            const std::function<bool(const QUrl&)>& known);
 
 // Whether a client may ask for `url` to be loaded and its songs added: one it
 // may add, or a folder within `files_root`. The songs found in a folder or a
 // playlist file are checked with MayAdd.
 bool MayLoad(const QUrl& url, const QString& files_root,
              const QStringList& extensions,
-             const std::function<bool(const QUrl&)>& in_library);
+             const std::function<bool(const QUrl&)>& known);
 
 // Whether a file on a playlist may be sent to a client: one in the library, or
 // whose name is a music file's. The user can put files on a playlist that a
 // client can't, so `extensions`, the Files tab's, are added to the ones
 // Clementine plays.
 bool MayDownload(const QUrl& url, const QStringList& extensions,
-                 const std::function<bool(const QUrl&)>& in_library);
+                 const std::function<bool(const QUrl&)>& known);
 
 // Whether a song's cover, as a client describes it, may be loaded: none, the
 // image in the song's own file, or one on the web. Clementine loads any
@@ -109,7 +113,8 @@ void TrustCovers(LibraryBackendInterface* library, Song* song);
 // client sent, such as one of a playlist file's entries (see MayAdd). Makes
 // its covers safe when it may (see TrustCovers).
 bool AcceptSong(LibraryBackendInterface* library, const QString& files_root,
-                const QStringList& extensions, Song* song);
+                const QStringList& extensions,
+                const std::function<bool(const QUrl&)>& known, Song* song);
 
 }  // namespace RemoteFiles
 

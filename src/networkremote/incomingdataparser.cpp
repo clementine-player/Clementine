@@ -502,22 +502,28 @@ void IncomingDataParser::GlobalSearch(RemoteClient* client,
 
 namespace {
 
-std::function<bool(const QUrl&)> InLibrary(LibraryBackend* library) {
-  return [library](const QUrl& file) {
-    return !library->GetSongsByUrl(file).isEmpty();
+// Whether a URL is a file in the library, or an internet service's. Can be
+// called in other threads.
+std::function<bool(const QUrl&)> IsKnown(Application* app) {
+  LibraryBackend* library = app->library_backend();
+  const QStringList schemes = app->player()->UrlSchemes();
+  return [library, schemes](const QUrl& url) {
+    if (!url.isLocalFile()) return schemes.contains(url.scheme());
+    return !library->GetSongsByUrl(url).isEmpty();
   };
 }
 
 void LogRefused(const QUrl& url) {
-  qLog(Warning) << "Refused a remote's request to add" << url
-                << "which isn't in the library or shown in the Files tab";
+  qLog(Warning)
+      << "Refused a remote's request to add" << url
+      << "which isn't a stream, in the library, or shown in the Files tab";
 }
 
 }  // namespace
 
 bool IncomingDataParser::MayAdd(const QUrl& url) const {
   if (RemoteFiles::MayAdd(url, files_root_folder_, files_music_extensions_,
-                          InLibrary(app_->library_backend())))
+                          IsKnown(app_)))
     return true;
   LogRefused(url);
   return false;
@@ -525,7 +531,7 @@ bool IncomingDataParser::MayAdd(const QUrl& url) const {
 
 bool IncomingDataParser::MayLoad(const QUrl& url) const {
   if (RemoteFiles::MayLoad(url, files_root_folder_, files_music_extensions_,
-                           InLibrary(app_->library_backend())))
+                           IsKnown(app_)))
     return true;
   LogRefused(url);
   return false;
@@ -538,18 +544,20 @@ void IncomingDataParser::TrustCoverFromLibrary(Song* song) const {
 RemoteSongLoader::Accept IncomingDataParser::AcceptSong() const {
   const QString files_root = files_root_folder_;
   const QStringList extensions = files_music_extensions_;
+  const auto known = IsKnown(app_);
   LibraryBackend* library = app_->library_backend();
-  return [files_root, extensions, library](Song* song) {
-    return RemoteFiles::AcceptSong(library, files_root, extensions, song);
+  return [files_root, extensions, known, library](Song* song) {
+    return RemoteFiles::AcceptSong(library, files_root, extensions, known,
+                                   song);
   };
 }
 
 RemoteSongLoader::MayRead IncomingDataParser::MayReadFile() const {
   const QString files_root = files_root_folder_;
   const QStringList extensions = files_music_extensions_;
-  const auto in_library = InLibrary(app_->library_backend());
-  return [files_root, extensions, in_library](const QUrl& url) {
-    return RemoteFiles::MayAdd(url, files_root, extensions, in_library);
+  const auto known = IsKnown(app_);
+  return [files_root, extensions, known](const QUrl& url) {
+    return RemoteFiles::MayAdd(url, files_root, extensions, known);
   };
 }
 
