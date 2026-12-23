@@ -20,6 +20,7 @@
 #include <QRegularExpression>
 #include <QUrl>
 
+#include "core/logging.h"
 #include "core/tagreaderclient.h"
 #include "library/librarybackend.h"
 #include "library/libraryquery.h"
@@ -60,6 +61,17 @@ void ParserBase::LoadSong(const QString& filename_or_url, qint64 beginning,
   // Make the path absolute
   if (!QDir::isAbsolutePath(filename)) {
     filename = dir.absoluteFilePath(filename);
+  }
+
+  if (may_read_file_) {
+    // The library knows its files by paths without "..". What's checked is what
+    // is read. A share's path is left as it is, since cleaning takes away one
+    // of its leading slashes except on Windows.
+    if (!filename.startsWith("//")) filename = QDir::cleanPath(filename);
+    if (!may_read_file_(QUrl::fromLocalFile(filename))) {
+      qLog(Warning) << "Refused to read" << filename << "from a playlist";
+      return;
+    }
   }
 
   // Use the canonical path

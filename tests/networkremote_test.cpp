@@ -481,24 +481,80 @@ TEST(NetworkRemoteTest, OnlyFilesFromTheLibraryOrTheFilesTabCanBeAdded) {
   const auto library = [&in_library](const QUrl& url) {
     return url == in_library;
   };
+  const QStringList music = {"mp3", "m3u"};
 
-  EXPECT_TRUE(RemoteFiles::MayAdd(in_root, root, library));
-  EXPECT_TRUE(RemoteFiles::MayAdd(in_library, root, library));
-  EXPECT_FALSE(RemoteFiles::MayAdd(elsewhere, root, library));
+  EXPECT_TRUE(RemoteFiles::MayAdd(in_root, root, music, library));
+  EXPECT_TRUE(RemoteFiles::MayAdd(in_library, root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(elsewhere, root, music, library));
   // Out of the root by "..", which a URL keeps.
   EXPECT_FALSE(RemoteFiles::MayAdd(
-      QUrl::fromLocalFile(root + "/album/../../secret"), root, library));
+      QUrl::fromLocalFile(root + "/album/../../secret"), root, music, library));
   // With the Files tab off, only the library.
-  EXPECT_FALSE(RemoteFiles::MayAdd(in_root, QString(), library));
-  EXPECT_TRUE(RemoteFiles::MayAdd(in_library, QString(), library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(in_root, QString(), music, library));
+  EXPECT_TRUE(RemoteFiles::MayAdd(in_library, QString(), music, library));
   // A path without a scheme.
   EXPECT_FALSE(
-      RemoteFiles::MayAdd(QUrl(base.filePath("secret")), root, library));
+      RemoteFiles::MayAdd(QUrl(base.filePath("secret")), root, music, library));
   // A Windows path, whose drive letter QUrl takes for the scheme.
-  EXPECT_FALSE(RemoteFiles::MayAdd(QUrl("C:/secret"), root, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(QUrl("C:/secret"), root, music, library));
   // Streams aren't files on this computer.
   EXPECT_TRUE(RemoteFiles::MayAdd(QUrl("http://radio.example/stream.mp3"), root,
-                                  library));
+                                  music, library));
+}
+
+// The Files tab's folder can hold files that aren't music, which it doesn't
+// show and won't send, so they mustn't be reachable through a playlist either.
+TEST(NetworkRemoteTest, OnlyMusicFilesInTheFilesTabCanBeAdded) {
+  QTemporaryDir temp;
+  ASSERT_TRUE(temp.isValid());
+  QDir base(temp.path());
+  ASSERT_TRUE(base.mkpath("music"));
+  const QString root = base.filePath("music");
+  const QStringList music = {"mp3", "m3u"};
+  const QUrl in_library = QUrl::fromLocalFile(root + "/notes.odd");
+  const auto library = [&in_library](const QUrl& url) {
+    return url == in_library;
+  };
+  const auto file = [&root](const QString& name) {
+    return QUrl::fromLocalFile(root + "/" + name);
+  };
+
+  EXPECT_TRUE(RemoteFiles::MayAdd(file("song.MP3"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(file("notes.txt"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(file("notes"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(file("mp3"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayAdd(file("notes"), root, {""}, library));
+  EXPECT_FALSE(
+      RemoteFiles::MayAdd(file("notes.mp3.txt"), root, music, library));
+  // Whatever its name, the library's own file.
+  EXPECT_TRUE(RemoteFiles::MayAdd(in_library, root, music, library));
+
+  // A folder can be loaded, for the music in it, but isn't a song to add.
+  ASSERT_TRUE(base.mkpath("music/folder"));
+  ASSERT_TRUE(base.mkpath("other"));
+  EXPECT_FALSE(RemoteFiles::MayAdd(file("folder"), root, music, library));
+  EXPECT_TRUE(RemoteFiles::MayLoad(file("folder"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayLoad(file("../other"), root, music, library));
+  EXPECT_FALSE(RemoteFiles::MayLoad(file("notes.txt"), root, music, library));
+}
+
+TEST(NetworkRemoteTest, OnlyMusicFilesOnAPlaylistAreSent) {
+  const QUrl in_library = QUrl::fromLocalFile("/library/song.odd");
+  const auto library = [&in_library](const QUrl& url) {
+    return url == in_library;
+  };
+  const auto may = [&library](const QString& path) {
+    return RemoteFiles::MayDownload(QUrl::fromLocalFile(path), {"xm"}, library);
+  };
+
+  EXPECT_TRUE(may("/music/song.mp3"));
+  EXPECT_TRUE(may("/music/song.OPUS"));
+  EXPECT_TRUE(may("/music/song.xm"));
+  EXPECT_TRUE(may("/library/song.odd"));
+  EXPECT_FALSE(may("/home/someone/notes.txt"));
+  EXPECT_FALSE(may("/home/someone/.ssh/id_rsa"));
+  EXPECT_FALSE(RemoteFiles::MayDownload(QUrl("http://radio.example/a.mp3"),
+                                        {"mp3"}, library));
 }
 
 // Clementine loads a cover that isn't on the web from a file, and sends the
@@ -568,7 +624,7 @@ class RemoteSongsTest : public ::testing::Test {
 
   bool Accept(Song* song) {
     return RemoteFiles::AcceptSong(library_.get(), base_.filePath("files"),
-                                   song);
+                                   {"flac", "mp3", "m3u"}, song);
   }
 
   static void Touch(const QString& filename) {
@@ -643,15 +699,15 @@ TEST_F(RemoteSongsTest, APlaylistFileIsCheckedSongBySong) {
   }
 
   RemoteSongLoader loader(library_.get(), nullptr);
-  const SongList songs = loader.LoadBlocking({QUrl::fromLocalFile(playlist)},
-                                             [&refused](Song* song) {
-                                               if (song->url() == refused.url())
-                                                 return false;
-                                               // What accept changes is what's
-                                               // added.
-                                               song->set_comment("checked");
-                                               return true;
-                                             });
+  const auto may_read_all = [](const QUrl&) { return true; };
+  const SongList songs = loader.LoadBlocking(
+      {QUrl::fromLocalFile(playlist)}, may_read_all, [&refused](Song* song) {
+        if (song->url() == refused.url()) return false;
+        // What accept changes is what's
+        // added.
+        song->set_comment("checked");
+        return true;
+      });
 
   ASSERT_EQ(2, songs.size());
   EXPECT_EQ(first.url(), songs[0].url());
@@ -660,12 +716,89 @@ TEST_F(RemoteSongsTest, APlaylistFileIsCheckedSongBySong) {
   EXPECT_EQ("checked", songs[1].comment());
 }
 
+// Looking at a file on a Windows network share is enough to send the user's
+// credentials to it, so a playlist's entries are checked before they're read.
+TEST_F(RemoteSongsTest, APlaylistsEntriesAreCheckedBeforeTheyreRead) {
+  const Song first = AddToLibrary("first.flac");
+  const QString playlist = base_.filePath("files/mixed.m3u");
+  {
+    QFile file(playlist);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write((first.url().toLocalFile() + "\n//server.example/share/a.mp3\n")
+                   .toUtf8());
+  }
+
+  // There's no tag reader here, so this would crash if it read the file.
+  RemoteSongLoader loader(library_.get(), nullptr);
+  QList<QUrl> asked;
+  const SongList songs = loader.LoadBlocking(
+      {QUrl::fromLocalFile(playlist)},
+      [&asked, &first](const QUrl& url) {
+        asked << url;
+        return url == first.url();
+      },
+      [this](Song* song) { return Accept(song); });
+
+  EXPECT_EQ(
+      QList<QUrl>() << first.url()
+                    << QUrl::fromLocalFile("//server.example/share/a.mp3"),
+      asked);
+  ASSERT_EQ(1, songs.size());
+  EXPECT_EQ(first.url(), songs[0].url());
+}
+
+// The library is asked for the URL it knows the file by.
+TEST_F(RemoteSongsTest, APlaylistsRelativeEntriesAreFoundInTheLibrary) {
+  const Song first = AddToLibrary("first.flac");
+  const QString playlist = base_.filePath("files/relative.m3u");
+  {
+    QFile file(playlist);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+    file.write("../files/.././" +
+               base_.relativeFilePath(first.url().toLocalFile()).toUtf8() +
+               "\n");
+  }
+
+  RemoteSongLoader loader(library_.get(), nullptr);
+  const SongList songs = loader.LoadBlocking(
+      {QUrl::fromLocalFile(playlist)},
+      [&first](const QUrl& url) { return url == first.url(); },
+      [this](Song* song) { return Accept(song); });
+
+  ASSERT_EQ(1, songs.size());
+  EXPECT_EQ(first.url(), songs[0].url());
+}
+
+TEST_F(RemoteSongsTest, AFoldersFilesAreCheckedBeforeTheyreRead) {
+  ASSERT_TRUE(base_.mkpath("files/folder/deeper"));
+  const QString notes = base_.filePath("files/folder/deeper/notes.txt");
+  {
+    QFile file(notes);
+    ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+  }
+
+  // There's no tag reader here, so this would crash if it read the file.
+  RemoteSongLoader loader(library_.get(), nullptr);
+  QList<QUrl> asked;
+  const SongList songs = loader.LoadBlocking(
+      {QUrl::fromLocalFile(base_.filePath("files/folder"))},
+      [&asked](const QUrl& url) {
+        asked << url;
+        return false;
+      },
+      [this](Song* song) { return Accept(song); });
+
+  EXPECT_EQ(QList<QUrl>() << QUrl::fromLocalFile(notes), asked);
+  EXPECT_TRUE(songs.isEmpty());
+}
+
 TEST(RemoteSongLoaderTest, LoadsAwayAndAnswersOnTheContextsThread) {
   // Streams need neither the library nor the player.
   RemoteSongLoader loader(nullptr, nullptr);
   QObject context;
   QList<SongList> answers;
   QList<QThread*> threads;
+  const auto may_read_all = [](const QUrl&) { return true; };
   const RemoteSongLoader::Accept refuse_mms = [](Song* song) {
     return song->url().scheme() != "mms";
   };
@@ -676,8 +809,9 @@ TEST(RemoteSongLoaderTest, LoadsAwayAndAnswersOnTheContextsThread) {
 
   loader.Load({QUrl("udp://one.example"), QUrl("mms://two.example"),
                QUrl("udp://three.example")},
-              refuse_mms, &context, done);
-  loader.Load({QUrl("udp://four.example")}, refuse_mms, &context, done);
+              may_read_all, refuse_mms, &context, done);
+  loader.Load({QUrl("udp://four.example")}, may_read_all, refuse_mms, &context,
+              done);
   EXPECT_TRUE(answers.isEmpty());
 
   QDeadlineTimer giving_up(5000);

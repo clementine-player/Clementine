@@ -121,6 +121,13 @@ SongLoader::~SongLoader() {
   delete podcast_parser_;
 }
 
+void SongLoader::set_may_read_file(
+    const std::function<bool(const QUrl&)>& may_read_file) {
+  may_read_file_ = may_read_file;
+  playlist_parser_->set_may_read_file(may_read_file);
+  cue_parser_->set_may_read_file(may_read_file);
+}
+
 SongLoader::Result SongLoader::Load(const QUrl& url) {
   url_ = url;
 
@@ -306,6 +313,9 @@ void SongLoader::EffectiveSongLoad(Song* song) {
     return;
   }
 
+  // A playlist's entry that may not be read.
+  if (song->url().isEmpty()) return;
+
   // First, try to get the song from the library
   Song library_song = library_->GetSongByUrl(song->url());
   if (library_song.is_valid()) {
@@ -336,7 +346,9 @@ void SongLoader::LoadLocalDirectory(const QString& filename) {
 
   while (it.hasNext()) {
     if (stop_.stop_requested()) return;
-    LoadLocalPartial(it.next());
+    const QString file = it.next();
+    if (may_read_file_ && !may_read_file_(QUrl::fromLocalFile(file))) continue;
+    LoadLocalPartial(file);
   }
 
   std::stable_sort(songs_.begin(), songs_.end(), CompareSongs);

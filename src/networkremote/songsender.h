@@ -45,6 +45,10 @@ class SongSender : public QObject {
   void PumpNextChunk();
 
  private:
+  // Whether `song`, from a playlist, may be sent to the client. Playlists can
+  // hold files that aren't music, which its Files tab doesn't show.
+  bool MayDownload(const Song& song) const;
+
   Application* app_;
   RemoteClient* client_;
 

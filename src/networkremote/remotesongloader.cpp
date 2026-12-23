@@ -31,19 +31,23 @@ RemoteSongLoader::RemoteSongLoader(LibraryBackendInterface* library,
 
 RemoteSongLoader::~RemoteSongLoader() { pool_.waitForDone(); }
 
-void RemoteSongLoader::Load(const QList<QUrl>& urls, const Accept& accept,
-                            QObject* context, const Done& done) {
-  (void)QtConcurrent::run(&pool_, [this, urls, accept, context, done]() {
-    const SongList songs = LoadBlocking(urls, accept);
-    PostTo(context, done, songs);
-  });
+void RemoteSongLoader::Load(const QList<QUrl>& urls, const MayRead& may_read,
+                            const Accept& accept, QObject* context,
+                            const Done& done) {
+  (void)QtConcurrent::run(
+      &pool_, [this, urls, may_read, accept, context, done]() {
+        const SongList songs = LoadBlocking(urls, may_read, accept);
+        PostTo(context, done, songs);
+      });
 }
 
 SongList RemoteSongLoader::LoadBlocking(const QList<QUrl>& urls,
+                                        const MayRead& may_read,
                                         const Accept& accept) const {
   SongList songs;
   for (const QUrl& url : urls) {
     SongLoader loader(library_, player_);
+    loader.set_may_read_file(may_read);
     SongLoader::Result result = loader.Load(url);
     if (result == SongLoader::BlockingLoadRequired)
       result = loader.LoadFilenamesBlocking();

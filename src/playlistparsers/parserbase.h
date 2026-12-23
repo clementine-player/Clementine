@@ -20,6 +20,7 @@
 
 #include <QDir>
 #include <QObject>
+#include <functional>
 
 #include "core/song.h"
 #include "playlist/playlist.h"
@@ -33,6 +34,16 @@ class ParserBase : public QObject {
   ParserBase(LibraryBackendInterface* library, QObject* parent = nullptr);
 
   void set_library(LibraryBackendInterface* library) { library_ = library; }
+
+  // Whether a file a playlist names, given as a file:// URL, may be read. It's
+  // asked before anything touches the file, since only looking for a file on a
+  // Windows network share connects to that computer. An entry that may not be
+  // read gives a song that has no URL.
+  using MayReadFile = std::function<bool(const QUrl&)>;
+  // Every file may be read until this is called.
+  void set_may_read_file(const MayReadFile& may_read_file) {
+    may_read_file_ = may_read_file;
+  }
 
   virtual QString name() const = 0;
   virtual QStringList file_extensions() const = 0;
@@ -81,6 +92,7 @@ class ParserBase : public QObject {
 
  private:
   LibraryBackendInterface* library_;
+  MayReadFile may_read_file_;
 };
 
 #endif  // PARSERBASE_H
