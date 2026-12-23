@@ -337,6 +337,23 @@ When a connection fails:
   device identity. Forget the secret, and tell the user this Clementine
   removed the phone, with a way to pair again.
 
+### Album covers
+
+A server that lists `SERVER_FEATURE_COVERS` sends the covers of songs in its
+library. The client asks with `REQUEST_COVERS` for the albums it's showing,
+naming any song of each by its URL in the library it got with `GET_LIBRARY`,
+and gets a `COVER` for each, once it's loaded. A new request replaces the
+last one, so a client that has scrolled on isn't sent the covers it scrolled
+past.
+
+`max_size` is the length in pixels of a cover's longest edge. A client that
+keeps covers sends the hash of the one it has, for the same `max_size`, and is
+only sent the cover again if it has changed.
+
+Clients name songs rather than image files, although the library they have
+includes the covers' paths, so that a client can't read other files on the
+computer.
+
 ### Media
 
 Media is fetched with HTTP over the same port. A paired client fetches it

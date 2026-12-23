@@ -147,6 +147,12 @@ enum MsgType {
   REQUEST_PAIR = 420;
   // Server -> client
   PAIRED = 430;
+
+  // Album covers, behind SERVER_FEATURE_COVERS.
+  // Client -> server
+  REQUEST_COVERS = 440;
+  // Server -> client
+  COVER = 450;
 }
 
 // Valid Engine states
@@ -599,6 +605,8 @@ enum ServerFeature {
   // it takes them (CLIENT_SYNC_FEATURE_EDITS). Only over TLS with a device
   // identity, as SERVER_FEATURE_SYNC.
   SERVER_FEATURE_SYNC_EDITS = 9;
+  // The server answers REQUEST_COVERS.
+  SERVER_FEATURE_COVERS = 10;
 }
 
 // Optional abilities of a renderer, beyond decoding its formats.
@@ -1324,6 +1332,51 @@ message ResponsePaired {
   optional string server_id = 3;
 }
 
+// Asks for the covers of songs in the library, such as those of the albums on
+// the client's screen. Replaces the client's last request: covers it asked for
+// that the server hasn't started on aren't sent, unless they're asked for here
+// too. An empty request drops them all.
+message RequestCovers {
+  message Item {
+    // The song, as in the library's songs.filename: any song of an album, for
+    // its cover.
+    optional string song_url = 1;
+    // The hash of the cover the client has for it, if any, from a
+    // ResponseCover for the same max_size.
+    optional string known_hash = 2;
+  }
+  // In the order the client wants them. The server ignores any after the
+  // first 100.
+  repeated Item items = 1;
+  // The length in pixels of a cover's longest edge (not its total number of
+  // pixels): covers are scaled to fit a square with edges this long, keeping
+  // their shape. The server sends at most 1000, and 200 if it isn't set.
+  optional int32 max_size = 2;
+}
+
+// One of the covers asked for with REQUEST_COVERS. Each is sent once it's
+// loaded, so they can come in any order.
+message ResponseCover {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    // The cover is in data.
+    STATUS_OK = 1;
+    // The cover is still the one with known_hash.
+    STATUS_NOT_MODIFIED = 2;
+    // The song has no cover, it couldn't be loaded, or the library has no
+    // such song.
+    STATUS_NO_COVER = 3;
+  }
+  // As in the request.
+  optional string song_url = 1;
+  optional Status status = 2;
+  // Identifies the cover at this size, for known_hash. Set with STATUS_OK and
+  // STATUS_NOT_MODIFIED.
+  optional string hash = 3;
+  // A JPEG.
+  optional bytes data = 4;
+}
+
 // The message itself
 message Message {
   optional int32 version = 1 [default = 26];
@@ -1402,4 +1455,8 @@ message Message {
   optional RequestReportSyncState request_report_sync_state = 86;
   optional ResponseSyncEdits response_sync_edits = 87;
   optional RequestReportSyncEditsResult request_report_sync_edits_result = 88;
+
+  // Album covers
+  optional RequestCovers request_covers = 89;
+  optional ResponseCover response_cover = 90;
 }

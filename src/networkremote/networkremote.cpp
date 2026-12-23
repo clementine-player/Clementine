@@ -36,11 +36,13 @@
 #include "core/logging.h"
 #include "core/mergedproxymodel.h"
 #include "core/player.h"
+#include "covers/albumcoverloader.h"
 #include "covers/currentartloader.h"
 #include "engines/enginerouter.h"
 #include "globalsearch/globalsearch.h"
 #include "internet/core/internetmodel.h"
 #include "internet/internetradio/savedradio.h"
+#include "library/librarybackend.h"
 #include "library/librarymodel.h"
 #include "networkremote/authattemptlimiter.h"
 #include "networkremote/incomingdataparser.h"
@@ -50,6 +52,7 @@
 #include "networkremote/pairing/remotepairing.h"
 #include "networkremote/pairing/remotetls.h"
 #include "networkremote/protocolsniffer.h"
+#include "networkremote/remotecovers.h"
 #include "networkremote/remotesmartplaylists.h"
 #include "networkremote/streaming/mediahttpserver.h"
 #include "networkremote/streaming/rendererregistry.h"
@@ -545,6 +548,7 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
       renderer_registry_(nullptr),
       internet_browser_(nullptr),
       smart_playlists_(nullptr),
+      covers_(nullptr),
       media_sync_(nullptr),
       encryption_(false),
       only_paired_remotes_(false),
@@ -566,6 +570,7 @@ NetworkRemote::~NetworkRemote() {
   }
   if (internet_browser_) internet_browser_->deleteLater();
   if (smart_playlists_) smart_playlists_->deleteLater();
+  if (covers_) covers_->deleteLater();
   if (media_sync_) media_sync_->deleteLater();
 }
 
@@ -741,6 +746,10 @@ void NetworkRemote::SetupServer() {
     smart_playlists_->deleteLater();
     smart_playlists_ = nullptr;
   }
+  if (covers_) {
+    covers_->deleteLater();
+    covers_ = nullptr;
+  }
   if (media_sync_) {
     media_sync_->deleteLater();
     media_sync_ = nullptr;
@@ -855,6 +864,7 @@ void NetworkRemote::SetupServer() {
           SIGNAL(AddToPlaylistSignal(QMimeData*)));
 
   SetupSmartPlaylists();
+  SetupCovers();
   if (MediaSyncEnabled()) SetupMediaSync();
 }
 
@@ -895,6 +905,22 @@ void NetworkRemote::SetupSmartPlaylists() {
           SLOT(SendToClient(int, QByteArray)));
   connect(smart_playlists_, SIGNAL(AddToPlaylist(QMimeData*)), this,
           SIGNAL(AddToPlaylistSignal(QMimeData*)));
+}
+
+void NetworkRemote::SetupCovers() {
+  AlbumCoverLoader* loader = app_->album_cover_loader();
+  covers_ =
+      new RemoteCovers(RemoteCovers::HooksFor(app_->library_backend(), loader));
+  covers_->moveToThread(QCoreApplication::instance()->thread());
+  connect(incoming_data_parser_.get(), &IncomingDataParser::CoversMessage,
+          covers_, &RemoteCovers::HandleMessage);
+  connect(this, &NetworkRemote::ClientDisconnected, covers_,
+          &RemoteCovers::ClientDisconnected);
+  connect(loader,
+          qOverload<quint64, const QImage&>(&AlbumCoverLoader::ImageLoaded),
+          covers_, &RemoteCovers::ImageLoaded);
+  connect(covers_, &RemoteCovers::SendToClient, this,
+          &NetworkRemote::SendToClient);
 }
 
 void NetworkRemote::SetupMediaSync() {
