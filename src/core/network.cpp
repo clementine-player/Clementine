@@ -180,6 +180,42 @@ void NetworkTimeouts::timerEvent(QTimerEvent* e) {
   }
 }
 
+void LimitReplySize(QNetworkReply* reply, qint64 max_bytes) {
+  const auto check = [reply, max_bytes](qint64 bytes) {
+    if (bytes <= max_bytes || !reply->isRunning()) return;
+    qLog(Warning) << "Gave up on" << reply->url().host() << "sending more than"
+                  << max_bytes << "bytes";
+    reply->abort();
+  };
+  // downloadProgress isn't emitted for everything that arrives.
+  QObject::connect(
+      reply, &QNetworkReply::metaDataChanged, reply, [reply, check]() {
+        check(reply->header(QNetworkRequest::ContentLengthHeader).toLongLong());
+      });
+  QObject::connect(reply, &QNetworkReply::readyRead, reply,
+                   [reply, check]() { check(reply->bytesAvailable()); });
+  QObject::connect(
+      reply, &QNetworkReply::downloadProgress, reply,
+      [check](qint64 received, qint64 total) { check(qMax(received, total)); });
+}
+
+void LimitReplySize(RedirectFollower* reply, qint64 max_bytes) {
+  const auto check = [reply, max_bytes](qint64 bytes) {
+    if (bytes > max_bytes && reply->reply() && reply->reply()->isRunning()) {
+      reply->abort();
+    }
+  };
+  QObject::connect(reply, &RedirectFollower::readyRead, reply,
+                   [reply, check]() { check(reply->bytesAvailable()); });
+  QObject::connect(
+      reply, &RedirectFollower::downloadProgress, reply,
+      [check](qint64 received, qint64 total) { check(qMax(received, total)); });
+}
+
+bool IsWebUrl(const QUrl& url) {
+  return url.scheme() == "http" || url.scheme() == "https";
+}
+
 RedirectFollower::RedirectFollower(QNetworkReply* first_reply,
                                    int max_redirects)
     : QObject(nullptr),
@@ -245,6 +281,11 @@ void RedirectFollower::ReplyFinished() {
     }
 
     const QUrl next_url = old_reply->url().resolved(redirect_target.toUrl());
+    if (!IsWebUrl(next_url)) {
+      redirects_remaining_ = -1;
+      emit finished();
+      return;
+    }
 
     QNetworkRequest req(old_reply->request());
     req.setUrl(next_url);
