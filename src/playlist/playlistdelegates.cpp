@@ -225,6 +225,8 @@ bool PlaylistDelegateBase::helpEvent(QHelpEvent* event, QAbstractItemView* view,
     text.replace("\\n", "<br />");
     text.replace("\r\n", "<br />");
     text.replace("\n", "<br />");
+  } else {
+    text = Utilities::AsPlainText(text);
   }
 
   if (text.isEmpty() || !he) return false;

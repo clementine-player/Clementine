@@ -28,6 +28,7 @@
 #include <QToolTip>
 
 #include "core/logging.h"
+#include "core/utilities.h"
 #include "internet/core/internetmimedata.h"
 #include "playlist.h"
 #include "playlistmanager.h"
@@ -280,7 +281,7 @@ void PlaylistTabBar::RemoveTab(int id) { removeTab(index_of(id)); }
 
 void PlaylistTabBar::set_text_by_id(int id, const QString& text) {
   setTabText(index_of(id), text);
-  setTabToolTip(index_of(id), text);
+  setTabToolTip(index_of(id), Utilities::AsPlainText(text));
 }
 
 void PlaylistTabBar::CurrentIndexChanged(int index) {
@@ -292,7 +293,7 @@ void PlaylistTabBar::InsertTab(int id, int index, const QString& text,
   suppress_current_changed_ = true;
   insertTab(index, text);
   setTabData(index, id);
-  setTabToolTip(index, text);
+  setTabToolTip(index, Utilities::AsPlainText(text));
 
   FavoriteWidget* widget = new FavoriteWidget(id, favorite);
   widget->setToolTip(

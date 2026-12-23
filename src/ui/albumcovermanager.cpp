@@ -336,9 +336,10 @@ void AlbumCoverManager::ArtistChanged(QListWidgetItem* current) {
 
     QString effective_artist = EffectiveAlbumArtistName(*item);
     if (!artist.isEmpty()) {
-      item->setToolTip(effective_artist + " - " + info.album_name);
+      item->setToolTip(
+          Utilities::AsPlainText(effective_artist + " - " + info.album_name));
     } else {
-      item->setToolTip(info.album_name);
+      item->setToolTip(Utilities::AsPlainText(info.album_name));
     }
 
     if (!info.art_automatic.isEmpty() || !info.art_manual.isEmpty()) {

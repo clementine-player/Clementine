@@ -20,6 +20,7 @@
 #include "podcastinfowidget.h"
 
 #include "core/application.h"
+#include "core/utilities.h"
 #include "covers/albumcoverloader.h"
 #include "ui_podcastinfowidget.h"
 
@@ -40,6 +41,11 @@ PodcastInfoWidget::PodcastInfoWidget(QWidget* parent)
   QPalette label_palette(palette());
   label_palette.setColor(QPalette::WindowText,
                          light ? color.darker(150) : color.lighter(125));
+
+  // Feeds fill them in.
+  for (QLabel* label : {ui_->title, ui_->description}) {
+    label->setTextFormat(Qt::PlainText);
+  }
 
   for (QLabel* label : findChildren<QLabel*>()) {
     if (label->property("field_label").toBool()) {
@@ -89,7 +95,7 @@ void PodcastInfoWidget::SetPodcast(const Podcast& podcast) {
   ui_->image->hide();
 
   SetText(podcast.title(), ui_->title);
-  SetText(podcast.description(), ui_->description);
+  SetText(Utilities::HtmlToPlainText(podcast.description()), ui_->description);
   SetText(podcast.copyright(), ui_->copyright, ui_->copyright_label);
   SetText(podcast.author(), ui_->author, ui_->author_label);
   SetText(podcast.owner_name(), ui_->owner, ui_->owner_label);

@@ -32,6 +32,7 @@
 #include "core/deletefiles.h"
 #include "core/mergedproxymodel.h"
 #include "core/mimedata.h"
+#include "core/utilities.h"
 #include "devicelister.h"
 #include "devicemanager.h"
 #include "deviceproperties.h"
@@ -433,8 +434,9 @@ void DeviceView::ForgetRemote(RemoteDeviceLister* remotes,
           tr("Forget this device?"),
           // TRANSLATORS: Asked before forgetting a paired device. %1 is its
           // name.
-          tr("%1 will be disconnected, and has to pair again to connect.")
-              .arg(name)) != QMessageBox::Yes) {
+          Utilities::AsPlainText(
+              tr("%1 will be disconnected, and has to pair again to connect.")
+                  .arg(name))) != QMessageBox::Yes) {
     return;
   }
   remotes->Forget(unique_id);

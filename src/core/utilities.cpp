@@ -43,6 +43,8 @@
 #include <QSysInfo>
 #include <QTcpServer>
 #include <QTemporaryFile>
+#include <QTextDocument>
+#include <QTextDocumentFragment>
 #include <QUrl>
 #include <QUrlQuery>
 #include <QWidget>
@@ -808,6 +810,33 @@ QUrl GetRelativePathToClementineBin(const QUrl& url) {
 QString GetRelativePathToClementineBin(const QString& abspath) {
   QDir appPath(QCoreApplication::applicationDirPath());
   return appPath.relativeFilePath(abspath);
+}
+
+QString AsPlainText(const QString& text) {
+  if (!Qt::mightBeRichText(text)) return text;
+  return Qt::convertFromPlainText(text, Qt::WhiteSpaceNormal);
+}
+
+QString HtmlToPlainText(const QString& html) {
+  if (!Qt::mightBeRichText(html)) return html;
+  return QTextDocumentFragment::fromHtml(html)
+      .toPlainText()
+      .remove(QChar::ObjectReplacementCharacter)
+      .trimmed();
+}
+
+QString AsSimpleHtml(const QString& text) {
+  if (!Qt::mightBeRichText(text)) return text;
+  static const QRegularExpression kSimpleTag(
+      "&lt;(/?(?:br|b|i|u) ?/?)&gt;",
+      QRegularExpression::CaseInsensitiveOption);
+  // The user's format can have entities as well as tags.
+  return "<span>" +
+         QString(text)
+             .replace('<', "&lt;")
+             .replace('>', "&gt;")
+             .replace(kSimpleTag, "<\\1>") +
+         "</span>";
 }
 
 QString PathWithoutFilenameExtension(const QString& filename) {
