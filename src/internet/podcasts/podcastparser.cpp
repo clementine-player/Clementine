@@ -32,6 +32,8 @@ const char* PodcastParser::kAtomNamespace = "http://www.w3.org/2005/atom";
 const char* PodcastParser::kItunesNamespace =
     "http://www.itunes.com/dtds/podcast-1.0.dtd";
 
+const int PodcastParser::kMaxOutlineDepth = 32;
+
 PodcastParser::PodcastParser() {
   supported_mime_types_ << "application/rss+xml"
                         << "application/xml"
@@ -278,7 +280,7 @@ bool PodcastParser::ParseOpml(QXmlStreamReader* reader,
     return false;
   }
 
-  ParseOutline(reader, ret);
+  ParseOutline(reader, 0, ret);
 
   // OPML files sometimes consist of a single top level container.
   OpmlContainer* top = ret;
@@ -294,7 +296,7 @@ bool PodcastParser::ParseOpml(QXmlStreamReader* reader,
   return true;
 }
 
-void PodcastParser::ParseOutline(QXmlStreamReader* reader,
+void PodcastParser::ParseOutline(QXmlStreamReader* reader, int depth,
                                  OpmlContainer* ret) const {
   while (!reader->atEnd()) {
     QXmlStreamReader::TokenType type = reader->readNext();
@@ -326,6 +328,8 @@ void PodcastParser::ParseOutline(QXmlStreamReader* reader,
 
           // Consume any children and the EndElement.
           Utilities::ConsumeCurrentElement(reader);
+        } else if (depth >= kMaxOutlineDepth) {
+          Utilities::ConsumeCurrentElement(reader);
         } else {
           // Create a new child container
           OpmlContainer child;
@@ -337,7 +341,7 @@ void PodcastParser::ParseOutline(QXmlStreamReader* reader,
           }
 
           // Parse its contents and add it to this container
-          ParseOutline(reader, &child);
+          ParseOutline(reader, depth + 1, &child);
           ret->containers.append(child);
         }
 

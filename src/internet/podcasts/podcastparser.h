@@ -38,6 +38,10 @@ class PodcastParser {
   static const char* kAtomNamespace;
   static const char* kItunesNamespace;
 
+  // Containers nested deeper than this in an OPML file are left out. Parsing
+  // recurses into each, so a file could otherwise overflow the stack.
+  static const int kMaxOutlineDepth;
+
   const QStringList& supported_mime_types() const {
     return supported_mime_types_;
   }
@@ -60,7 +64,9 @@ class PodcastParser {
   void ParseItem(QXmlStreamReader* reader, Podcast* ret) const;
 
   bool ParseOpml(QXmlStreamReader* reader, OpmlContainer* ret) const;
-  void ParseOutline(QXmlStreamReader* reader, OpmlContainer* ret) const;
+  // `depth` is how many containers `ret` is inside.
+  void ParseOutline(QXmlStreamReader* reader, int depth,
+                    OpmlContainer* ret) const;
 
  private:
   QStringList supported_mime_types_;
