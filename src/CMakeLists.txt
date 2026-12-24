@@ -977,6 +977,7 @@ option(USE_INSTALL_PREFIX "Look for data in CMAKE_INSTALL_PREFIX" ON)
 # Visualisations
 optional_source(HAVE_VISUALISATIONS
   SOURCES
+    visualisations/projectmpresetbundle.cpp
     visualisations/projectmpresetmodel.cpp
     visualisations/projectmvisualisation.cpp
     visualisations/visualisationcontainer.cpp
