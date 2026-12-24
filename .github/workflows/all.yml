@@ -1460,6 +1460,7 @@ jobs:
             mingw-w64-clang-x86_64-ninja
             mingw-w64-clang-x86_64-ntldd
             mingw-w64-clang-x86_64-uasm
+            mingw-w64-clang-x86_64-nasm
             mingw-w64-clang-x86_64-python
             mingw-w64-clang-x86_64-pkgconf
             mingw-w64-clang-x86_64-qt6-base
@@ -1746,6 +1747,11 @@ jobs:
               gstreamer-plugins/
           done
 
+      # Replaces the DLLs in /clang64/bin, for the next step to collect.
+      - name: Build an audio-only FFmpeg
+        timeout-minutes: 30
+        run: bash dist/windows/build-audio-ffmpeg.sh /tmp/ffmpeg
+
       # Direct + transitive linked DLL dependencies are discovered from the
       # built binaries themselves rather than hardcoded by name/version, since
       # exact clang64 package sonames drift with every MSYS2 update. This has
@@ -1822,7 +1828,13 @@ jobs:
       - name: Smoke test - local playback
         timeout-minutes: 5
         working-directory: dist/windows
-        run: ./clementine.exe --play-and-exit 30 ../../tests/data/beep.mp3
+        run: |
+          set -e
+          # Of these, only the audio-only FFmpeg plays beep.wma.
+          for ext in mp3 flac m4a ogg spx wav wma; do
+            echo "beep.$ext"
+            ./clementine.exe --play-and-exit 30 "../../tests/data/beep.$ext"
+          done
       - name: Smoke test - HTTPS playback
         timeout-minutes: 5
         working-directory: dist/windows
