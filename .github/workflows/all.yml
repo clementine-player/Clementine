@@ -1703,17 +1703,47 @@ jobs:
           mkdir -p gio-modules
           cp /clang64/lib/gio/modules/libgioopenssl.dll gio-modules/
 
+      # Only the plugins Clementine uses, out of MSYS2's 250. The rest, and
+      # the libraries they need, would add 35 MB. Some of them also probe the
+      # graphics driver when GStreamer scans its plugins, which has crashed
+      # inside Intel's driver (CLEMENTINE-S, libgstqsv; CLEMENTINE-B, D3D11
+      # decoder). A plugin that's gone from MSYS2 fails the copy.
       - name: Copy GStreamer plugins
         working-directory: dist/windows
         run: |
+          set -e
+          plugins=(
+            # What Clementine's pipelines are built from. debugutilsbad has
+            # fakeaudiosink, for --screenshots, and audiotestsrc and audiofx
+            # make some of the background streams.
+            app audioconvert audiofx audioresample audiotestsrc autodetect
+            coreelements debugutilsbad equalizer pbtypes playback rawparse
+            replaygain typefindfunctions volume
+
+            # Every output, because the user can choose any of them, and
+            # nothing plays if the one they chose is missing.
+            directsound openal wasapi wasapi2 waveform
+
+            # Sources: files, CDs, HTTP, HLS, DASH, RTSP and RTMP.
+            cdio dash gio hls icydemux rtmp2 rtp rtpmanager rtpmanagerbad
+            rtsp soup udp
+
+            # Containers and tags.
+            aiff apetag asf auparse avi flv id3demux isomp4 matroska
+            mpegpsdemux mpegtsdemux ogg realmedia wavparse
+
+            # Codecs. libav has those that aren't here, such as ALAC and WMA.
+            a52dec adpcmdec alaw amrnb amrwbdec audioparsers dsd dtsdec faad
+            fdkaac flac gme gsm lame libav mpg123 mulaw musepack openmpt opus
+            opusparse sndfile speex vorbis wavpack
+
+            # Containers and tags that Transcoder writes, besides those above.
+            asfmux taglib wavenc xingmux
+          )
           mkdir -p gstreamer-plugins
-          cp /clang64/lib/gstreamer-1.0/*.dll gstreamer-plugins/
-          # Leave out the GPU video codec and Direct3D plugins. Clementine
-          # plays audio only, and these probe the graphics driver when
-          # GStreamer scans its plugins, which has crashed inside Intel's
-          # driver (CLEMENTINE-S, libgstqsv; CLEMENTINE-B, D3D11 decoder).
-          for plugin in amfcodec d3d11 d3d12 nvcodec qsv; do
-            rm gstreamer-plugins/libgst${plugin}.dll
+          for plugin in "${plugins[@]}"; do
+            cp "/clang64/lib/gstreamer-1.0/libgst${plugin}.dll" \
+              gstreamer-plugins/
           done
 
       # Direct + transitive linked DLL dependencies are discovered from the
