@@ -94,7 +94,7 @@ msgstr "곡"
 #. a network this computer isn't connected to now, such as a home
 #. network while it's at work. %1 is the network, such as
 #. "192.168.1.0/24".
-#: ui/networkremotesettingspage.cpp:383
+#: ui/networkremotesettingspage.cpp:391
 #, qt-format
 msgid ""
 "%1\n"
@@ -105,7 +105,7 @@ msgstr ""
 #. a network that was added by hand. %1 is the network, such as
 #. "192.168.1.0/24", and %2 this computer's addresses in it, such
 #. as "192.168.1.57", separated by commas.
-#: ui/networkremotesettingspage.cpp:390
+#: ui/networkremotesettingspage.cpp:398
 #, qt-format
 msgid ""
 "%1\n"
@@ -114,7 +114,7 @@ msgstr ""
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, %2 Android or iOS, and %3 when it paired.
-#: ui/networkremotesettingspage.cpp:656
+#: ui/networkremotesettingspage.cpp:666
 #, qt-format
 msgid "%1 (%2), paired %3"
 msgstr ""
@@ -146,15 +146,22 @@ msgstr ""
 msgid "%1 dB"
 msgstr ""
 
-#: core/utilities.cpp:133
+#: core/utilities.cpp:135
 #, qt-format
 msgid "%1 days"
 msgstr "%1일"
 
-#: core/utilities.cpp:156
+#: core/utilities.cpp:158
 #, qt-format
 msgid "%1 days ago"
 msgstr "%1일 전"
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:295
+#, qt-format
+msgid ""
+"%1 didn't accept this computer's pairing key. Make sure this is the "
+"Clementine you paired with, or unpair and pair again."
+msgstr ""
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
@@ -166,12 +173,12 @@ msgstr ""
 msgid "%1 didn't pair as AirPlay receivers do"
 msgstr ""
 
-#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1173
+#: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1179
 #, qt-format
 msgid "%1 didn't prove who it is"
 msgstr ""
 
-#: airplay/airplaysession.cpp:749 airplay/airplaysession.cpp:1079
+#: airplay/airplaysession.cpp:755 airplay/airplaysession.cpp:1085
 #, qt-format
 msgid "%1 didn't say where to send audio"
 msgstr ""
@@ -249,6 +256,11 @@ msgstr ""
 msgid "%1 isn't accepting new AirPlay senders"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:503
+#, qt-format
+msgid "%1 of %2 words entered."
+msgstr ""
+
 #. TRANSLATORS: In the Synced music dialog. %1 is a size, such as 2.1 GB.
 #: devices/syncedmusicdialog.cpp:330
 #, qt-format
@@ -265,7 +277,7 @@ msgstr ""
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
 msgstr ""
 
-#: playlistparsers/playlistparser.cpp:94
+#: playlistparsers/playlistparser.cpp:101
 #, qt-format
 msgid "%1 playlists (%2)"
 msgstr "%1 재생목록 (%2)"
@@ -319,12 +331,12 @@ msgid ""
 "%2"
 msgstr ""
 
-#: devices/deviceview.cpp:132
+#: devices/deviceview.cpp:133
 #, qt-format
 msgid "%1 song"
 msgstr "%1곡"
 
-#: devices/deviceview.cpp:134
+#: devices/deviceview.cpp:135
 #, qt-format
 msgid "%1 songs"
 msgstr "%1곡"
@@ -344,7 +356,7 @@ msgstr "%1곡 찾음 (%2 표시하기)"
 msgid "%1 tracks"
 msgstr "%1개 트랙"
 
-#: ui/albumcovermanager.cpp:478
+#: ui/albumcovermanager.cpp:479
 #, qt-format
 msgid "%1 transferred"
 msgstr "%1개 전송됨"
@@ -354,9 +366,7 @@ msgstr "%1개 전송됨"
 msgid "%1 was changed on the device first, so your change wasn't made."
 msgstr ""
 
-#. TRANSLATORS: Asked before forgetting a paired device. %1 is its
-#. name.
-#: devices/deviceview.cpp:436 ui/networkremotesettingspage.cpp:696
+#: devices/deviceview.cpp:438 ui/networkremotesettingspage.cpp:712
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
 msgstr ""
@@ -375,7 +385,7 @@ msgstr ""
 #. networks, such as "192.168.1.0/24", separated by commas, and %3
 #. this computer's addresses on them, such as "192.168.1.57",
 #. separated by commas.
-#: ui/networkremotesettingspage.cpp:345
+#: ui/networkremotesettingspage.cpp:353
 #, qt-format
 msgid ""
 "%1  %2\n"
@@ -384,7 +394,7 @@ msgstr ""
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, and %2 when it paired.
-#: ui/networkremotesettingspage.cpp:653
+#: ui/networkremotesettingspage.cpp:663
 #, qt-format
 msgid "%1, paired %2"
 msgstr ""
@@ -449,7 +459,7 @@ msgstr ""
 
 #. TRANSLATORS: In the Devices tab, after the songs a paired phone
 #. keeps, for the ones that Clementine can't name. %Ln is how many.
-#: devices/remotesongsmodel.cpp:289
+#: devices/remotesongsmodel.cpp:290
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln songs no longer in your library"
@@ -582,13 +592,13 @@ msgstr "0:00:00"
 msgid "0px"
 msgstr ""
 
-#: core/utilities.cpp:133
+#: core/utilities.cpp:135
 msgid "1 day"
 msgstr "1일"
 
 #. TRANSLATORS: In the Devices tab, after the songs a paired phone
 #. keeps, for one that Clementine can't name.
-#: devices/remotesongsmodel.cpp:286
+#: devices/remotesongsmodel.cpp:287
 msgid "1 song no longer in your library"
 msgstr ""
 
@@ -603,6 +613,10 @@ msgstr "128k MP3"
 
 #: ../bin/src/ui_playbacksettingspage.h:403
 msgid "192,000Hz"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:376
+msgid "192.168.1.10 or computer.local"
 msgstr ""
 
 #: analyzers/glanalyzer.cpp:36
@@ -684,7 +698,7 @@ msgid ""
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
 msgstr "<p>토큰은 %로 시작되며, 예제: %artist %album %title </p>\n\n<p>만약 중괄호를 포함하고 있는 토큰을 포함한 텍스트 섹션을 감싸고 있고 토큰이 비어 있다면, 그 해당 섹션은 감춰질 것입니다.</p>"
 
-#: ../bin/src/ui_networkremotesettingspage.h:438
+#: ../bin/src/ui_networkremotesettingspage.h:449
 msgid "A client can connect only, if the correct code was entered."
 msgstr ""
 
@@ -842,11 +856,11 @@ msgstr "폴더 추가하기"
 msgid "Add folder..."
 msgstr "폴더 추가하기..."
 
-#: ui/networkremotesettingspage.cpp:407
+#: ui/networkremotesettingspage.cpp:415
 msgid "Add network or address"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:450
+#: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Add network or address..."
 msgstr ""
 
@@ -990,10 +1004,20 @@ msgstr "3개월 이내에 추가됨"
 msgid "Adding when it connects"
 msgstr ""
 
+#: ../bin/src/ui_remoteclementinesettingspage.h:366
+#: ../bin/src/ui_remoteclementinesettingspage.h:375
+msgid "Address"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:440
+#, qt-format
+msgid "Address: %1 (port %2)"
+msgstr ""
+
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
 #. port number.
-#: ui/networkremotesettingspage.cpp:618
+#: ui/networkremotesettingspage.cpp:628
 #, qt-format
 msgid "Addresses in the code: %1, port %2"
 msgstr ""
@@ -1081,7 +1105,7 @@ msgstr "모든 아티스트"
 msgid "All files (*)"
 msgstr "모든 파일 (*)"
 
-#: ../bin/src/ui_networkremotesettingspage.h:446
+#: ../bin/src/ui_networkremotesettingspage.h:457
 msgid "All networks"
 msgstr ""
 
@@ -1091,7 +1115,7 @@ msgstr ""
 msgid "All of them"
 msgstr ""
 
-#: playlistparsers/playlistparser.cpp:81
+#: playlistparsers/playlistparser.cpp:88
 #, qt-format
 msgid "All playlists (%1)"
 msgstr "전체 재생목록 (%1)"
@@ -1112,11 +1136,11 @@ msgstr "모든 트랙"
 msgid "Allow %1 on %2 to play there"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:453
+#: ../bin/src/ui_networkremotesettingspage.h:464
 msgid "Allow a client to download music from this computer."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:455
+#: ../bin/src/ui_networkremotesettingspage.h:466
 msgid "Allow downloads"
 msgstr ""
 
@@ -1130,7 +1154,7 @@ msgstr ""
 msgid "Allow mid/side encoding"
 msgstr "중간/측면 인코딩 허용"
 
-#: ../bin/src/ui_networkremotesettingspage.h:456
+#: ../bin/src/ui_networkremotesettingspage.h:467
 msgid "Allow playing on remote devices"
 msgstr ""
 
@@ -1186,7 +1210,7 @@ msgstr "외형"
 msgid "Append files/URLs to the playlist"
 msgstr "재생목록에 파일/URL 추가"
 
-#: devices/deviceview.cpp:270 globalsearch/globalsearchview.cpp:455
+#: devices/deviceview.cpp:271 globalsearch/globalsearchview.cpp:455
 #: internet/core/internetservice.cpp:51 library/libraryview.cpp:401
 #: widgets/fileviewlist.cpp:32
 msgid "Append to current playlist"
@@ -1237,7 +1261,7 @@ msgid "As&k when saving"
 msgstr ""
 
 #: ../bin/src/ui_transcodedialog.h:233
-#: ../bin/src/ui_networkremotesettingspage.h:462
+#: ../bin/src/ui_networkremotesettingspage.h:473
 #: ../bin/src/ui_ripcddialog.h:347
 msgid "Audio format"
 msgstr "오디오 형식"
@@ -1250,8 +1274,13 @@ msgstr ""
 #: internet/magnatune/magnatunesettingspage.cpp:114
 #: internet/lastfm/lastfmsettingspage.cpp:75
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:66
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:292
 msgid "Authentication failed"
 msgstr "인증 실패"
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:74
+msgid "Authentication rejected."
+msgstr ""
 
 #: ../bin/src/ui_episodeinfowidget.h:129 ../bin/src/ui_podcastinfowidget.h:188
 msgid "Author"
@@ -1568,7 +1597,7 @@ msgstr ""
 #. can play on, download the audio from Clementine through the network
 #. remote, so they only work while it's on, listening on an address in
 #. the device's network.
-#: ui/networkremotesettingspage.cpp:76
+#: ui/networkremotesettingspage.cpp:77
 msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
@@ -1693,7 +1722,7 @@ msgstr ""
 msgid "Click here to add some music"
 msgstr "음악을 추가하려면 여기를 클릭하세요"
 
-#: playlist/playlisttabbar.cpp:299
+#: playlist/playlisttabbar.cpp:300
 msgid ""
 "Click here to favorite this playlist so it will be saved and remain "
 "accessible through the \"Playlists\" panel on the left side bar"
@@ -1716,7 +1745,7 @@ msgstr ""
 msgid "Close"
 msgstr "닫기"
 
-#: playlist/playlisttabbar.cpp:56
+#: playlist/playlisttabbar.cpp:57
 msgid "Close playlist"
 msgstr ""
 
@@ -1738,6 +1767,10 @@ msgstr "클럽"
 
 #: ../bin/src/ui_edittagdialog.h:726
 msgid "Co&mposer"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:378
+msgid "Code or link"
 msgstr ""
 
 #: ../bin/src/ui_appearancesettingspage.h:322
@@ -1783,6 +1816,10 @@ msgstr "Magnatune 구성하기..."
 msgid "Configure Plex..."
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineservice.cpp:186
+msgid "Configure Remote Clementine..."
+msgstr ""
+
 #: ../bin/src/ui_globalshortcutssettingspage.h:214
 msgid "Configure Shortcuts"
 msgstr "단축키 구성하기"
@@ -1805,7 +1842,7 @@ msgid "Configure podcasts..."
 msgstr ""
 
 #: internet/core/cloudfileservice.cpp:106
-#: internet/digitally/digitallyimportedservicebase.cpp:203
+#: internet/digitally/digitallyimportedservicebase.cpp:205
 #: internet/radiobrowser/radiobrowserservice.cpp:313
 #: internet/googledrive/googledriveservice.cpp:463
 #: internet/skydrive/skydriveservice.cpp:240
@@ -1821,10 +1858,27 @@ msgstr "활성/비활성 동작을 사용하여 Wii 리모컨 연결"
 msgid "Connect device"
 msgstr "장치 연결"
 
+#: ../bin/src/ui_remoteclementinesettingspage.h:380
+msgid "Connect to this non-local address anyway"
+msgstr ""
+
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
 #: devices/remotedevicelister.cpp:141
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:266
 msgid "Connected"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:274
+msgid "Connected (streaming unavailable)"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:278
+#, qt-format
+msgid ""
+"Connected to %1, but media sync or downloads are disabled on the remote "
+"Clementine. Enable \"Allow downloads\" and start it with --media-sync to "
+"stream tracks."
 msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:183
@@ -1846,6 +1900,14 @@ msgstr ""
 msgid "Connecting to %1..."
 msgstr ""
 
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:271
+msgid "Connecting..."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:620
+msgid "Connection closed by remote server."
+msgstr ""
+
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
 "Connection refused by server, check server URL. Example: "
@@ -1859,6 +1921,14 @@ msgstr ""
 #: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:506
+msgid "Connection to remote Clementine failed."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:647
+msgid "Connection to remote Clementine timed out."
 msgstr ""
 
 #: ../bin/src/ui_console.h:125 ../bin/src/ui_mainwindow.h:750
@@ -1881,18 +1951,25 @@ msgstr "모든 곡 변환"
 msgid "Convert any music that the device can't play"
 msgstr "장치가 재생할 수 없는 곡 변환"
 
-#: ../bin/src/ui_networkremotesettingspage.h:459
+#: ../bin/src/ui_networkremotesettingspage.h:470
 msgid "Convert lossless audiofiles before sending them to the remote."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:461
+#: ../bin/src/ui_networkremotesettingspage.h:472
 msgid "Convert lossless files"
 msgstr ""
 
 #. TRANSLATORS: A button beside the pairing code, which copies its words, so
 #. they can be pasted into Clementine Remote.
-#: ui/networkremotesettingspage.cpp:136
-msgid "Copy"
+#: ui/networkremotesettingspage.cpp:137
+msgid "Copy code"
+msgstr ""
+
+#. TRANSLATORS: A button beside the pairing code, which copies the
+#. clementine-remote://pair link (the same link held in the QR code), so it
+#. can be pasted into another Clementine instance.
+#: ui/networkremotesettingspage.cpp:143
+msgid "Copy link"
 msgstr ""
 
 #: internet/core/internetservice.cpp:82
@@ -1904,7 +1981,7 @@ msgstr ""
 msgid "Copy to device..."
 msgstr "장치에 복사하기..."
 
-#: devices/deviceview.cpp:280 ui/mainwindow.cpp:751
+#: devices/deviceview.cpp:281 ui/mainwindow.cpp:751
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "라이브러리에 복사하기..."
@@ -1920,10 +1997,18 @@ msgstr ""
 msgid "Copyright"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:338
+msgid "Could not allocate a temporary file for library download."
+msgstr ""
+
 #: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
 "Could not connect to Subsonic, check server URL. Example: "
 "http://localhost:4040/"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:426
+msgid "Could not connect to remote server."
 msgstr ""
 
 #: transcoder/transcoder.cpp:69
@@ -1955,10 +2040,14 @@ msgstr ""
 msgid "Could not log in to Last.fm. Please try again."
 msgstr ""
 
-#: playlistparsers/playlistparser.cpp:145
-#: playlistparsers/playlistparser.cpp:180
+#: playlistparsers/playlistparser.cpp:152
+#: playlistparsers/playlistparser.cpp:187
 #, qt-format
 msgid "Could not open playlist %1"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:346
+msgid "Could not open temporary file for library download."
 msgstr ""
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
@@ -1970,7 +2059,7 @@ msgstr ""
 msgid "Couldn't connect to %1's event channel: %2"
 msgstr ""
 
-#: airplay/airplayrtspconnection.cpp:351
+#: airplay/airplayrtspconnection.cpp:352
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
@@ -2012,6 +2101,13 @@ msgstr ""
 #, qt-format
 msgid "Couldn't open output file %1"
 msgstr "출력 파일 %1를 열 수 없습니다"
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:287
+#, qt-format
+msgid ""
+"Couldn't reach %1. Check that the remote Clementine is running and reachable"
+" on the network."
+msgstr ""
 
 #: internet/plex/plexsettingspage.cpp:189
 #, qt-format
@@ -2185,12 +2281,12 @@ msgstr ""
 msgid "Delete downloaded data"
 msgstr ""
 
-#: devices/deviceview.cpp:607 library/libraryview.cpp:711
+#: devices/deviceview.cpp:609 library/libraryview.cpp:711
 #: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "파일 삭제"
 
-#: devices/deviceview.cpp:283
+#: devices/deviceview.cpp:284
 msgid "Delete from device..."
 msgstr "장치에서 삭제..."
 
@@ -2260,7 +2356,7 @@ msgstr "장치 속성"
 msgid "Device name"
 msgstr "장치 이름"
 
-#: devices/deviceview.cpp:265
+#: devices/deviceview.cpp:266
 msgid "Device properties..."
 msgstr "장치 속성..."
 
@@ -2269,7 +2365,7 @@ msgid "Devices"
 msgstr "장치"
 
 #. TRANSLATORS: The tooltip of "Only allow paired devices".
-#: ui/networkremotesettingspage.cpp:147
+#: ui/networkremotesettingspage.cpp:154
 msgid ""
 "Devices that haven't paired, and older versions of Clementine Remote, are "
 "refused while this is on."
@@ -2328,6 +2424,10 @@ msgstr ""
 #: ../bin/src/ui_edittagdialog.h:722 ../bin/src/ui_ripcddialog.h:341
 msgid "Disc"
 msgstr "디스크"
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:94
+msgid "Disconnected by remote server."
+msgstr ""
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:232
 msgid "Discontinuous transmission"
@@ -2407,7 +2507,7 @@ msgstr "멈추지 마세요!"
 msgid "Donate"
 msgstr ""
 
-#: devices/deviceview.cpp:124
+#: devices/deviceview.cpp:125
 msgid "Double click to open"
 msgstr "열려면 더블클릭하세요"
 
@@ -2425,7 +2525,7 @@ msgctxt ""
 msgid "Download %n episodes"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:472
+#: ../bin/src/ui_networkremotesettingspage.h:483
 msgid "Download Clementine Remote for Android"
 msgstr ""
 
@@ -2450,7 +2550,7 @@ msgstr ""
 msgid "Download queued"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:457
+#: ../bin/src/ui_networkremotesettingspage.h:468
 msgid "Download settings"
 msgstr ""
 
@@ -2462,9 +2562,13 @@ msgstr "이 앨범 다운로드"
 msgid "Download this episode"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:1004
+msgid "Downloaded library failed SHA-1 verification."
+msgstr ""
+
 #. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
 #. the user downloaded them on the phone itself.
-#: devices/deviceview.cpp:521
+#: devices/deviceview.cpp:523
 msgid "Downloaded on the device"
 msgstr ""
 
@@ -2485,6 +2589,10 @@ msgstr "Magnatune 카탈로그 다운로드 중"
 #: musicbrainz/tagfetcher.cpp:107
 msgid "Downloading metadata"
 msgstr "메타데이터 다운로드 중"
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:79
+msgid "Downloads are disabled on the remote Clementine."
+msgstr ""
 
 #: ui/notificationssettingspage.cpp:40
 msgid "Drag to reposition"
@@ -2574,6 +2682,10 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:379
+msgid "Empty sync source ID."
+msgstr ""
+
 #: ../bin/src/ui_wiimotesettingspage.h:172
 msgid "Enable Wii Remote support"
 msgstr "Wii 리모컨 모드 사용"
@@ -2633,18 +2745,22 @@ msgstr "인터넷에서 표지를 다운로드하려면 URL을 입력하세요:"
 msgid "Enter a filename for exported covers (no extension):"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:439
+#: ui/networkremotesettingspage.cpp:447
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
 msgstr ""
 
-#: playlist/playlisttabbar.cpp:148
+#: playlist/playlisttabbar.cpp:149
 msgid "Enter a new name for this playlist"
 msgstr "새로운 재생목록 이름을 입력하세요"
 
-#: ../bin/src/ui_networkremotesettingspage.h:443
-#: ../bin/src/ui_networkremotesettingspage.h:448
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:370
+msgid "Enter address manually..."
+msgstr ""
+
+#: ../bin/src/ui_networkremotesettingspage.h:454
+#: ../bin/src/ui_networkremotesettingspage.h:459
 msgid "Enter one of these addresses in the app to connect to Clementine."
 msgstr ""
 
@@ -2674,6 +2790,12 @@ msgstr ""
 #: ../bin/src/ui_addstreamdialog.h:124
 msgid "Enter the URL of an internet radio stream:"
 msgstr "인터넷 라디오 스트림 URL 주소를 입력하세요"
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:373
+msgid ""
+"Enter the eight-word pairing code or paste a link from the remote "
+"Clementine's Network Remote settings."
+msgstr ""
 
 #: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
@@ -2727,7 +2849,7 @@ msgstr ""
 msgid "Error loading %1"
 msgstr "%1 불러오기 오류"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:220
+#: internet/digitally/digitallyimportedservicebase.cpp:222
 #: internet/digitally/digitallyimportedurlhandler.cpp:94
 msgid "Error loading di.fm playlist"
 msgstr "dl.fm 재생목록 불러오기 오류"
@@ -2818,11 +2940,11 @@ msgstr ""
 msgid "Export embedded covers"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:807 ui/albumcovermanager.cpp:831
+#: ui/albumcovermanager.cpp:808 ui/albumcovermanager.cpp:832
 msgid "Export finished"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:816
+#: ui/albumcovermanager.cpp:817
 #, qt-format
 msgid "Exported %1 covers out of %2 (%3 skipped)"
 msgstr ""
@@ -2859,6 +2981,10 @@ msgstr "페이드 아웃"
 msgid "Fading duration"
 msgstr "페이드 아웃 시간"
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:987
+msgid "Failed flushing downloaded library to disk."
+msgstr ""
+
 #: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
 msgstr ""
@@ -2873,9 +2999,9 @@ msgstr ""
 
 #: internet/podcasts/gpoddersearchpage.cpp:77
 #: internet/podcasts/gpoddertoptagsmodel.cpp:103
-#: internet/podcasts/itunessearchpage.cpp:72
-#: internet/podcasts/itunessearchpage.cpp:83
-#: internet/podcasts/itunessearchpage.cpp:92
+#: internet/podcasts/itunessearchpage.cpp:73
+#: internet/podcasts/itunessearchpage.cpp:84
+#: internet/podcasts/itunessearchpage.cpp:93
 msgid "Failed to fetch podcasts"
 msgstr ""
 
@@ -2899,7 +3025,7 @@ msgid ""
 "%2"
 msgstr ""
 
-#: internet/podcasts/podcasturlloader.cpp:169
+#: internet/podcasts/podcasturlloader.cpp:181
 msgid "Failed to parse the XML for this RSS feed"
 msgstr ""
 
@@ -2918,6 +3044,10 @@ msgstr ""
 #: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:971
+msgid "Failed writing downloaded library to disk."
 msgstr ""
 
 #: ../bin/src/ui_transcoderoptionsflac.h:90
@@ -2949,7 +3079,11 @@ msgstr "가져오기 완료"
 msgid "Fetching Plex library"
 msgstr ""
 
-#: internet/subsonic/subsonicservice.cpp:330
+#: internet/remoteclementine/remoteclementineservice.cpp:1152
+msgid "Fetching Remote Clementine library"
+msgstr ""
+
+#: internet/subsonic/subsonicservice.cpp:333
 msgid "Fetching Subsonic library"
 msgstr ""
 
@@ -3004,7 +3138,7 @@ msgstr ""
 msgid "Files"
 msgstr "파일"
 
-#: ../bin/src/ui_networkremotesettingspage.h:467
+#: ../bin/src/ui_networkremotesettingspage.h:478
 msgid "Files root folder"
 msgstr ""
 
@@ -3050,12 +3184,12 @@ msgstr "강제 모노 인코딩"
 
 #. TRANSLATORS: A button under the list of paired devices, which removes the
 #. selected one. It has to pair again to connect.
-#: ui/networkremotesettingspage.cpp:141
+#: ui/networkremotesettingspage.cpp:148
 msgid "Forget"
 msgstr ""
 
-#: devices/deviceview.cpp:260 devices/deviceview.cpp:408
-#: devices/deviceview.cpp:413
+#: devices/deviceview.cpp:261 devices/deviceview.cpp:409
+#: devices/deviceview.cpp:414
 msgid "Forget device"
 msgstr "장치를 잃어버림"
 
@@ -3066,11 +3200,11 @@ msgstr ""
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
-#: devices/deviceview.cpp:433 ui/networkremotesettingspage.cpp:693
+#: devices/deviceview.cpp:434 ui/networkremotesettingspage.cpp:708
 msgid "Forget this device?"
 msgstr ""
 
-#: devices/deviceview.cpp:409
+#: devices/deviceview.cpp:410
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
@@ -3179,7 +3313,7 @@ msgstr "채널 받기"
 msgid "Getting station"
 msgstr ""
 
-#: internet/digitally/digitallyimportedservicebase.cpp:101
+#: internet/digitally/digitallyimportedservicebase.cpp:102
 msgid "Getting streams"
 msgstr "스트림  받기"
 
@@ -3203,7 +3337,7 @@ msgstr "이전 재생목록 탭으로 가기"
 msgid "Google Drive"
 msgstr ""
 
-#: covers/coversearchstatisticsdialog.cpp:56 ui/albumcovermanager.cpp:470
+#: covers/coversearchstatisticsdialog.cpp:56 ui/albumcovermanager.cpp:471
 #: ../bin/src/ui_coversearchstatisticsdialog.h:73
 #, qt-format
 msgid "Got %1 covers out of %2 (%3 failed)"
@@ -3263,7 +3397,7 @@ msgstr ""
 msgid "Grouping name:"
 msgstr ""
 
-#: internet/podcasts/podcasturlloader.cpp:202
+#: internet/podcasts/podcasturlloader.cpp:214
 msgid "HTML page did not contain any RSS feeds"
 msgstr ""
 
@@ -3382,12 +3516,12 @@ msgstr ""
 msgid "Images (*.png *.jpg *.jpeg *.jxl *.bmp *.xpm *.pbm *.ppm *.xbm)"
 msgstr ""
 
-#: core/utilities.cpp:168
+#: core/utilities.cpp:170
 #, qt-format
 msgid "In %1 days"
 msgstr ""
 
-#: core/utilities.cpp:171
+#: core/utilities.cpp:173
 #, qt-format
 msgid "In %1 weeks"
 msgstr ""
@@ -3416,6 +3550,10 @@ msgstr ""
 
 #: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:954
+msgid "Inconsistent library checksum across chunks."
 msgstr ""
 
 #: core/commandlineoptions.cpp:195
@@ -3447,7 +3585,7 @@ msgstr ""
 msgid "Insert..."
 msgstr "추가..."
 
-#: networkremote/outgoingdatacreator.cpp:565
+#: networkremote/outgoingdatacreator.cpp:569
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr ""
@@ -3477,12 +3615,29 @@ msgstr ""
 msgid "Invalid URL"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:267
+msgid "Invalid credentials."
+msgstr ""
+
 #: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
 msgstr "잘못된 형식"
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:194
+#: internet/remoteclementine/remoteclementineconnection.cpp:200
+msgid "Invalid pairing code."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:234
+msgid "Invalid pairing link."
+msgstr ""
+
 #: airplay/airplayrtspconnection.cpp:272
 msgid "Invalid response from the AirPlay receiver"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:190
+msgid "Invalid server host or port."
 msgstr ""
 
 #: ../bin/src/ui_ripcddialog.h:329
@@ -3642,7 +3797,7 @@ msgstr "길이"
 #. TRANSLATORS: The tooltip of "Allow playing on remote devices". It's
 #. for phones running the Clementine Remote app, which can act as the
 #. speaker and choose where Clementine plays; Chromecasts don't need it.
-#: ui/networkremotesettingspage.cpp:83
+#: ui/networkremotesettingspage.cpp:84
 msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
@@ -3657,6 +3812,19 @@ msgstr "라이브러리 "
 #: ../bin/src/ui_groupbydialog.h:165
 msgid "Library advanced grouping"
 msgstr "향상된 그룹 "
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:900
+#: internet/remoteclementine/remoteclementineconnection.cpp:964
+msgid "Library download failed."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:894
+msgid "Library download interrupted."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:906
+msgid "Library download timed out."
+msgstr ""
 
 #: ui/mainwindow.cpp:2888
 msgid "Library rescan notice"
@@ -3674,7 +3842,7 @@ msgstr ""
 msgid "Limits"
 msgstr "제한"
 
-#: ../bin/src/ui_networkremotesettingspage.h:445
+#: ../bin/src/ui_networkremotesettingspage.h:456
 msgid "Listen on"
 msgstr ""
 
@@ -3690,7 +3858,7 @@ msgstr ""
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
 #. per line, of this computer's network interfaces and their addresses,
 #. such as "eth0: 192.168.1.57".
-#: ui/networkremotesettingspage.cpp:360
+#: ui/networkremotesettingspage.cpp:368
 #, qt-format
 msgid ""
 "Listens on every address this computer has:\n"
@@ -4035,7 +4203,7 @@ msgstr ""
 msgid "Music Library"
 msgstr "음악 라이브러리"
 
-#: ../bin/src/ui_networkremotesettingspage.h:471
+#: ../bin/src/ui_networkremotesettingspage.h:482
 msgid "Music extensions remotely visible"
 msgstr ""
 
@@ -4066,7 +4234,7 @@ msgstr "협대역(NB)"
 msgid "Network Proxy"
 msgstr "네트워크 프록시"
 
-#: ../bin/src/ui_networkremotesettingspage.h:422
+#: ../bin/src/ui_networkremotesettingspage.h:433
 msgid "Network Remote"
 msgstr ""
 
@@ -4074,20 +4242,20 @@ msgstr ""
 #. settings, where the user can fix why a Chromecast or other device
 #. can't get music from Clementine. "Network Remote" is that page's
 #. name.
-#: widgets/outputbutton.cpp:224
+#: widgets/outputbutton.cpp:227
 msgid "Network Remote Settings..."
 msgstr ""
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
-#: ui/networkremotesettingspage.cpp:402
+#: ui/networkremotesettingspage.cpp:410
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
 msgstr ""
 
 #. TRANSLATORS: How something a device keeps is updated: it keeps the
 #. songs it has now.
-#: devices/syncedmusicdialog.cpp:179 playlist/playlistdelegates.cpp:296
+#: devices/syncedmusicdialog.cpp:179 playlist/playlistdelegates.cpp:298
 #: ui/edittagdialog.cpp:537
 msgid "Never"
 msgstr "없음"
@@ -4101,7 +4269,7 @@ msgstr "재생한 적 없음"
 msgid "Never start playing"
 msgstr "재생을 시작하지 않음"
 
-#: networkremote/incomingdataparser.cpp:464
+#: networkremote/incomingdataparser.cpp:477
 msgid "New Playlist"
 msgstr ""
 
@@ -4111,7 +4279,7 @@ msgstr ""
 
 #. TRANSLATORS: A button beside the pairing code, which replaces it with a
 #. new one.
-#: ui/networkremotesettingspage.cpp:133
+#: ui/networkremotesettingspage.cpp:134
 msgid "New code"
 msgstr ""
 
@@ -4158,7 +4326,7 @@ msgstr ""
 msgid "Next track"
 msgstr "다음 트랙"
 
-#: core/utilities.cpp:169
+#: core/utilities.cpp:171
 msgid "Next week"
 msgstr ""
 
@@ -4174,15 +4342,15 @@ msgstr "없음"
 msgid "No background image"
 msgstr ""
 
-#: ui/albumcovermanager.cpp:808
+#: ui/albumcovermanager.cpp:809
 msgid "No covers to export."
 msgstr ""
 
-#: devices/deviceview.cpp:235
+#: devices/deviceview.cpp:236
 msgid "No devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:665
+#: ui/networkremotesettingspage.cpp:675
 msgid "No devices paired yet"
 msgstr ""
 
@@ -4231,15 +4399,31 @@ msgstr "일반 블록 유형"
 msgid "Normal duration (at least 4 minutes or half the track length)"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:429
+msgid "Not a valid Clementine pairing link."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:76
+msgid "Not authenticated."
+msgstr ""
+
 #: playlist/playlistsequence.cpp:208
 msgid "Not available while using a dynamic playlist"
 msgstr "동적 재생목록을 사용 중일 때는 사용할 수 없습니다."
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine.
-#: devices/deviceview.cpp:116 devices/remotedevicelister.cpp:144
+#: devices/deviceview.cpp:117 devices/remotedevicelister.cpp:144
 msgid "Not connected"
 msgstr "연결되지 않음"
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:329
+msgid "Not connected to a remote server."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:388
+msgid "Not connected to remote server."
+msgstr ""
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine. %Ln is how many songs
@@ -4255,7 +4439,7 @@ msgstr ""
 msgid "Not logged in"
 msgstr ""
 
-#: devices/deviceview.cpp:120
+#: devices/deviceview.cpp:121
 msgid "Not mounted - double click to mount"
 msgstr "마운트 되지 않음 - 마운트 하려면 더블클릭"
 
@@ -4321,7 +4505,7 @@ msgstr ""
 msgid "OneDrive"
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:428
+#: ../bin/src/ui_networkremotesettingspage.h:439
 msgid ""
 "Only accept connections from clients within the ip ranges:\n"
 "10.x.x.x\n"
@@ -4332,16 +4516,16 @@ msgid ""
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:436
+#: ../bin/src/ui_networkremotesettingspage.h:447
 msgid "Only allow connections from the local network"
 msgstr ""
 
 #. TRANSLATORS: A setting on the Network Remote settings page.
-#: ui/networkremotesettingspage.cpp:144
+#: ui/networkremotesettingspage.cpp:151
 msgid "Only allow paired devices"
 msgstr ""
 
-#: ui/networkremotesettingspage.cpp:479
+#: ui/networkremotesettingspage.cpp:487
 #, qt-format
 msgid ""
 "Only connections from the local network are allowed, so nothing can connect "
@@ -4356,7 +4540,7 @@ msgstr "처음에만 표시"
 msgid "Opacity"
 msgstr ""
 
-#: internet/digitally/digitallyimportedservicebase.cpp:196
+#: internet/digitally/digitallyimportedservicebase.cpp:198
 #: internet/icecast/icecastservice.cpp:309
 #: internet/jamendo/jamendoservice.cpp:392
 #: internet/magnatune/magnatuneservice.cpp:289
@@ -4395,7 +4579,7 @@ msgstr ""
 msgid "Open in Google Drive"
 msgstr ""
 
-#: devices/deviceview.cpp:276 globalsearch/globalsearchview.cpp:461
+#: devices/deviceview.cpp:277 globalsearch/globalsearchview.cpp:461
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:407
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
@@ -4429,7 +4613,7 @@ msgid "Optimize for quality"
 msgstr "음질을 위해 최적화하기"
 
 #: ../bin/src/ui_transcodedialog.h:234
-#: ../bin/src/ui_networkremotesettingspage.h:463
+#: ../bin/src/ui_networkremotesettingspage.h:474
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
 msgstr "옵션..."
@@ -4511,6 +4695,11 @@ msgstr ""
 msgid "Owner"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:553
+#: ../bin/src/ui_remoteclementinesettingspage.h:381
+msgid "Pair"
+msgstr ""
+
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
 #: airplay/airplayengine.cpp:183
@@ -4518,8 +4707,48 @@ msgstr ""
 msgid "Pair with %1..."
 msgstr ""
 
-#: ../bin/src/ui_networkremotesettingspage.h:424
+#: ../bin/src/ui_remoteclementinesettingspage.h:372
+msgid "Pair with a remote Clementine"
+msgstr ""
+
+#: ../bin/src/ui_networkremotesettingspage.h:435
 msgid "Paired devices"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:363
+msgid "Paired server"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:515
+msgid "Pairing code looks valid."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:509
+#, qt-format
+msgid "Pairing codes have exactly %1 words (%2 entered)."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:328
+#, qt-format
+msgid "Pairing failed: %1"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:638
+msgid "Pairing rejected. Check the pairing code and try again."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:88
+msgid "Pairing was refused by the remote Clementine."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:229
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:238
+#, qt-format
+msgid "Pairing with %1..."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:553
+msgid "Pairing..."
 msgstr ""
 
 #: devices/udisks2lister.cpp:101
@@ -4539,7 +4768,7 @@ msgid "Password"
 msgstr "암호"
 
 #: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
-#: ui/qtsystemtrayicon.cpp:248 wiimotedev/wiimotesettingspage.cpp:115
+#: ui/qtsystemtrayicon.cpp:249 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "일시중지"
 
@@ -4558,7 +4787,7 @@ msgstr "일시중지됨"
 msgid "Performer"
 msgstr ""
 
-#: devices/deviceview.cpp:240
+#: devices/deviceview.cpp:241
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
@@ -4581,8 +4810,8 @@ msgid "Plain sidebar"
 msgstr "일반 사이드바"
 
 #: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
-#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:234
-#: ui/qtsystemtrayicon.cpp:263 wiimotedev/wiimotesettingspage.cpp:108
+#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:235
+#: ui/qtsystemtrayicon.cpp:264 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "재생"
@@ -4619,12 +4848,12 @@ msgstr ""
 #. TRANSLATORS: The title of the message shown when the user picks a
 #. Chromecast or other device to play on, and it can't get the music from
 #. Clementine's network remote. %1 is the device's name.
-#: widgets/outputbutton.cpp:204
+#: widgets/outputbutton.cpp:207
 #, qt-format
 msgid "Play on %1"
 msgstr ""
 
-#: widgets/outputbutton.cpp:132
+#: widgets/outputbutton.cpp:134
 msgid "Play on another device"
 msgstr ""
 
@@ -4662,14 +4891,14 @@ msgstr ""
 msgid "Playing music on another device"
 msgstr ""
 
-#: widgets/outputbutton.cpp:133
+#: widgets/outputbutton.cpp:136
 #, qt-format
 msgid "Playing on %1"
 msgstr ""
 
 #: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:337
 #: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
-#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:367
+#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:368
 msgid "Playlist"
 msgstr ""
 
@@ -4749,7 +4978,8 @@ msgid "Popup duration"
 msgstr "팝업 시간"
 
 #: ../bin/src/ui_networkproxysettingspage.h:162
-#: ../bin/src/ui_networkremotesettingspage.h:426
+#: ../bin/src/ui_networkremotesettingspage.h:437
+#: ../bin/src/ui_remoteclementinesettingspage.h:377
 msgid "Port"
 msgstr "포트"
 
@@ -4966,6 +5196,10 @@ msgstr "별점"
 msgid "Really cancel?"
 msgstr "정말 취소 하시겠습니까?"
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:942
+msgid "Received out-of-order library chunks."
+msgstr ""
+
 #: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
 msgstr ""
@@ -4980,6 +5214,9 @@ msgstr ""
 
 #: internet/magnatune/magnatuneservice.cpp:292
 #: internet/plex/plexservice.cpp:125 internet/subsonic/subsonicservice.cpp:144
+#: internet/remoteclementine/remoteclementineservice.cpp:183
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:563
+#: ../bin/src/ui_remoteclementinesettingspage.h:370
 msgid "Refresh catalogue"
 msgstr "목록 새로고침"
 
@@ -4993,9 +5230,13 @@ msgstr "채널 새로고침"
 msgid "Refresh station list"
 msgstr "방송국 목록 새로고침"
 
-#: internet/digitally/digitallyimportedservicebase.cpp:199
+#: internet/digitally/digitallyimportedservicebase.cpp:201
 msgid "Refresh streams"
 msgstr "스트림 새로고침"
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:562
+msgid "Refreshing catalogue..."
+msgstr ""
 
 #: internet/jamendo/jamendoservice.cpp:91 ui/equalizer.cpp:147
 msgid "Reggae"
@@ -5018,10 +5259,43 @@ msgstr ""
 msgid "Remember my choice"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineservice.cpp:220
+#: ../bin/src/ui_remoteclementinesettingspage.h:362
+msgid "Remote Clementine"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:82
+msgid "Remote Clementine only accepts local network connections."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:72
+msgid "Remote Clementine shut down."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:613
+msgid "Remote server closed the connection."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:849
+msgid "Remote server requires setup before streaming."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:695
+msgid "Remote server returned invalid pairing data."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:883
+msgid "Remote server sent an oversized library chunk."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:600
+msgid "Remote server sent an oversized message."
+msgstr ""
+
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
 #: ../bin/src/ui_transcodedialog.h:231
-#: ../bin/src/ui_networkremotesettingspage.h:451
+#: ../bin/src/ui_networkremotesettingspage.h:462
 #: ../bin/src/ui_googledrivesettingspage.h:149
 msgid "Remove"
 msgstr "제거"
@@ -5056,7 +5330,7 @@ msgstr ""
 msgid "Remove or replace original files "
 msgstr ""
 
-#: playlist/playlisttabbar.cpp:184
+#: playlist/playlisttabbar.cpp:185
 msgid "Remove playlist"
 msgstr "재생목록 제거"
 
@@ -5074,17 +5348,21 @@ msgstr ""
 msgid "Remove..."
 msgstr ""
 
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:301
+msgid "Removed by server"
+msgstr ""
+
 #. TRANSLATORS: In the Synced music dialog, for something the device
 #. will stop keeping when it connects.
 #: devices/syncedmusicdialog.cpp:393
 msgid "Removing when it connects"
 msgstr ""
 
-#: playlist/playlisttabbar.cpp:147
+#: playlist/playlisttabbar.cpp:148
 msgid "Rename playlist"
 msgstr "재생목록 이름 바꾸기"
 
-#: playlist/playlisttabbar.cpp:58
+#: playlist/playlisttabbar.cpp:59
 msgid "Rename playlist..."
 msgstr "재생목록 이름 바꾸기..."
 
@@ -5108,7 +5386,7 @@ msgstr "재생 목록 반복"
 msgid "Repeat track"
 msgstr "트랙 반복하기"
 
-#: devices/deviceview.cpp:273 globalsearch/globalsearchview.cpp:458
+#: devices/deviceview.cpp:274 globalsearch/globalsearchview.cpp:458
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:404
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
@@ -5134,8 +5412,14 @@ msgstr "리플레이 게인 모드"
 msgid "Repopulate"
 msgstr "다시 채우기"
 
-#: ../bin/src/ui_networkremotesettingspage.h:440
+#: ../bin/src/ui_networkremotesettingspage.h:451
 msgid "Require authentication code"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:382
+msgid ""
+"Requires Network Remote and Allow downloads to be enabled on the remote "
+"Clementine."
 msgstr ""
 
 #: widgets/lineedit.cpp:53
@@ -5191,7 +5475,7 @@ msgstr ""
 msgid "Rock"
 msgstr "록"
 
-#: ../bin/src/ui_networkremotesettingspage.h:465
+#: ../bin/src/ui_networkremotesettingspage.h:476
 msgid "Root folder that will be browsable from the network remote"
 msgstr ""
 
@@ -5215,7 +5499,7 @@ msgstr "SOCKS 프록시"
 msgid "SSL handshake error, verify server configuration."
 msgstr ""
 
-#: devices/deviceview.cpp:258
+#: devices/deviceview.cpp:259
 msgid "Safely remove device"
 msgstr "안전하게 장치 제거"
 
@@ -5263,7 +5547,7 @@ msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr ""
 
-#: playlist/playlisttabbar.cpp:60 ../bin/src/ui_mainwindow.h:759
+#: playlist/playlisttabbar.cpp:61 ../bin/src/ui_mainwindow.h:759
 msgid "Save playlist..."
 msgstr "재생목록 저장..."
 
@@ -5310,7 +5594,7 @@ msgstr ""
 #. TRANSLATORS: On the Network Remote settings page, beside a QR code and
 #. eight words. Clementine Remote is the app on the phone or tablet. The
 #. words are the pairing code, which works once, for 10 minutes.
-#: ui/networkremotesettingspage.cpp:126
+#: ui/networkremotesettingspage.cpp:127
 msgid ""
 "Scan this code with the device's camera, or type these words in Clementine "
 "Remote."
@@ -5362,6 +5646,10 @@ msgstr "Magnature 검색"
 
 #: internet/plex/plexservice.cpp:112
 msgid "Search Plex"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineservice.cpp:169
+msgid "Search Remote Clementine"
 msgstr ""
 
 #: internet/subsonic/subsonicservice.cpp:128
@@ -5505,6 +5793,8 @@ msgstr "시리얼 넘버"
 
 #: ../bin/src/ui_plexsettingspage.h:144
 #: ../bin/src/ui_seafilesettingspage.h:170
+#: ../bin/src/ui_remoteclementinesettingspage.h:364
+#: ../bin/src/ui_remoteclementinesettingspage.h:374
 msgid "Server"
 msgstr ""
 
@@ -5516,6 +5806,14 @@ msgstr ""
 #: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
 msgid "Server details"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:703
+msgid "Server identity does not match the pairing link."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:731
+msgid "Server identity mismatch during re-key."
 msgstr ""
 
 #: ui/mainwindow.cpp:1970
@@ -5545,7 +5843,7 @@ msgstr ""
 msgid "Set value for all selected tracks..."
 msgstr "모든 선택된 트랙의 값 지정하기..."
 
-#: ../bin/src/ui_networkremotesettingspage.h:425
+#: ../bin/src/ui_networkremotesettingspage.h:436
 msgid "Settings"
 msgstr "설정"
 
@@ -5786,7 +6084,7 @@ msgstr "작은 사이드바"
 msgid "Smart playlist"
 msgstr "스마트 재생목록"
 
-#: library/librarymodel.cpp:1431
+#: library/librarymodel.cpp:1486
 msgid "Smart playlists"
 msgstr "스마트 재생목록"
 
@@ -5898,6 +6196,10 @@ msgstr "%1 시작중"
 #: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
 msgstr "시작중..."
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:368
+msgid "Status"
+msgstr ""
 
 #: core/globalshortcuts.cpp:59 wiimotedev/wiimotesettingspage.cpp:109
 #: ../bin/src/ui_mainwindow.h:725
@@ -6018,7 +6320,7 @@ msgstr ""
 msgid "Sync to device"
 msgstr ""
 
-#: devices/deviceview.cpp:287
+#: devices/deviceview.cpp:288
 msgid "Synced by"
 msgstr ""
 
@@ -6029,7 +6331,7 @@ msgstr ""
 msgid "Synced music on %1"
 msgstr ""
 
-#: devices/deviceview.cpp:254
+#: devices/deviceview.cpp:255
 msgid "Synced music..."
 msgstr ""
 
@@ -6080,7 +6382,7 @@ msgstr ""
 msgid "The \"%1\" command could not be started."
 msgstr "\"%1\" 명령이 시작 되지 않았습니다."
 
-#: airplay/airplayrtspconnection.cpp:362
+#: airplay/airplayrtspconnection.cpp:363
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
 msgstr ""
@@ -6206,7 +6508,7 @@ msgstr ""
 msgid "There was a problem fetching the metadata from Magnatune"
 msgstr "Magnatune 으로부터 메타데이터를 가져오는데 문제가 발생했습니다"
 
-#: internet/podcasts/itunessearchpage.cpp:84
+#: internet/podcasts/itunessearchpage.cpp:85
 msgid "There was a problem parsing the response from Apple Podcasts"
 msgstr ""
 
@@ -6222,7 +6524,7 @@ msgid ""
 "deleted:"
 msgstr "일부 곡을 삭제하는 동안 문제가 발생했습니다. 다음 파일을 삭제할 수 없습니다:"
 
-#: devices/deviceview.cpp:608
+#: devices/deviceview.cpp:610
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
@@ -6260,8 +6562,19 @@ msgstr "이 앨범은 요청된 형식이 아닙니다."
 msgid "This can be changed later through the preferences"
 msgstr ""
 
-#: widgets/outputbutton.cpp:78
+#: widgets/outputbutton.cpp:79
 msgid "This computer"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:91
+#: internet/remoteclementine/remoteclementineservice.cpp:637
+msgid "This computer was removed from the remote Clementine's paired devices."
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:303
+msgid ""
+"This computer was removed from the remote Clementine's paired devices. Pair "
+"again to reconnect."
 msgstr ""
 
 #: devices/syncedmusicdialog.cpp:323
@@ -6299,7 +6612,7 @@ msgid ""
 "scan the device to find music files - this may take some time."
 msgstr "이 장치는 처음 연결 되었습니다. Clementine은 지금 장치에서 음악 파일들을 탐색할 것 입니다. - 시간이 조금 걸릴수 도 있습니다."
 
-#: playlist/playlisttabbar.cpp:198
+#: playlist/playlisttabbar.cpp:199
 msgid "This option can be changed in the \"Behavior\" preferences"
 msgstr ""
 
@@ -6321,13 +6634,17 @@ msgstr ""
 msgid "Time step"
 msgstr ""
 
+#: internet/remoteclementine/remoteclementineconnection.cpp:404
+msgid "Timed out waiting for remote track list."
+msgstr ""
+
 #: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
 #: ../bin/src/ui_trackselectiondialog.h:210 ../bin/src/ui_ripcddialog.h:335
 msgid "Title"
 msgstr "제목"
 
-#: core/utilities.cpp:154 core/utilities.cpp:166
+#: core/utilities.cpp:156 core/utilities.cpp:168
 msgid "Today"
 msgstr "오늘"
 
@@ -6351,11 +6668,16 @@ msgstr "청취 기록 토글"
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "예쁜 OSD 표시를 보이기 선택"
 
-#: core/utilities.cpp:167
+#: core/utilities.cpp:169
 msgid "Tomorrow"
 msgstr ""
 
-#: internet/podcasts/podcasturlloader.cpp:112
+#: internet/remoteclementine/remoteclementineconnection.cpp:85
+msgid "Too many failed authentication attempts."
+msgstr ""
+
+#: internet/podcasts/podcasturlloader.cpp:117
+#: internet/podcasts/podcasturlloader.cpp:123
 msgid "Too many redirects"
 msgstr ""
 
@@ -6383,6 +6705,10 @@ msgstr ""
 #: ../bin/src/ui_trackselectiondialog.h:212 ../bin/src/ui_ripcddialog.h:333
 msgid "Track"
 msgstr "트랙"
+
+#: internet/remoteclementine/remoteclementineconnection.cpp:838
+msgid "Track or album is no longer available on the remote server."
+msgstr ""
 
 #: ../bin/src/ui_transcodedialog.h:221 ../bin/src/ui_mainwindow.h:755
 msgid "Transcode Music"
@@ -6428,7 +6754,7 @@ msgstr "터빈"
 
 #. TRANSLATORS: A button that turns on the network remote, so the chosen
 #. Chromecast or other device can play.
-#: widgets/outputbutton.cpp:217
+#: widgets/outputbutton.cpp:220
 msgid "Turn On"
 msgstr ""
 
@@ -6438,7 +6764,7 @@ msgstr "끄기"
 
 #. TRANSLATORS: Shown instead of the pairing code while the network
 #. remote isn't running.
-#: ui/networkremotesettingspage.cpp:572
+#: ui/networkremotesettingspage.cpp:580
 msgid "Turn on the network remote control and save to pair a device."
 msgstr ""
 
@@ -6446,7 +6772,7 @@ msgstr ""
 #. which a Chromecast or other device needs to play. Turning it on
 #. for the device also lets phones running the Clementine Remote app
 #. connect, which is why this warns about it.
-#: widgets/outputbutton.cpp:213
+#: widgets/outputbutton.cpp:216
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
@@ -6497,15 +6823,15 @@ msgid "Undo change"
 msgstr ""
 
 #: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
-#: library/librarymodel.cpp:395 library/librarymodel.cpp:1223
-#: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:306
+#: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
+#: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:308
 #: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
 #: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
 msgstr "알 수 없는"
 
-#: internet/podcasts/podcasturlloader.cpp:204
+#: internet/podcasts/podcasturlloader.cpp:216
 msgid "Unknown content-type"
 msgstr ""
 
@@ -6517,10 +6843,28 @@ msgstr ""
 msgid "Unknown error"
 msgstr "알 수 없는 오류"
 
-#: playlistparsers/playlistparser.cpp:137
-#: playlistparsers/playlistparser.cpp:172
+#: playlistparsers/playlistparser.cpp:144
+#: playlistparsers/playlistparser.cpp:179
 #, qt-format
 msgid "Unknown filetype: %1"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:495
+#, qt-format
+msgid "Unknown pairing word: \"%1\""
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:498
+#, qt-format
+msgid "Unknown pairing words: %1"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:371
+msgid "Unpair"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:284
+msgid "Unreachable"
 msgstr ""
 
 #: ui/albumcoverchoicecontroller.cpp:77
@@ -6589,7 +6933,7 @@ msgstr ""
 msgid "Updating %1"
 msgstr "업데이트 중 %1"
 
-#: devices/deviceview.cpp:109
+#: devices/deviceview.cpp:110
 #, qt-format
 msgid "Updating %1%..."
 msgstr "업데이트 중 %1%..."
@@ -6631,7 +6975,7 @@ msgstr ""
 msgid "Use a custom message for notifications"
 msgstr "알림을 위한 사용자 정의 메시지 설정"
 
-#: ../bin/src/ui_networkremotesettingspage.h:423
+#: ../bin/src/ui_networkremotesettingspage.h:434
 msgid "Use a network remote control"
 msgstr ""
 
@@ -6715,7 +7059,7 @@ msgstr ""
 msgid "Variable bit rate"
 msgstr "가변 비트 전송률"
 
-#: devices/remotesongsmodel.cpp:81 globalsearch/globalsearchmodel.cpp:110
+#: devices/remotesongsmodel.cpp:82 globalsearch/globalsearchmodel.cpp:110
 #: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
 #: ui/albumcovermanager.cpp:267
 msgid "Various artists"
@@ -6776,8 +7120,15 @@ msgstr "WAV"
 msgid "WMA"
 msgstr "WMA"
 
-#: playlist/playlisttabbar.cpp:193 ../bin/src/ui_behavioursettingspage.h:418
+#: playlist/playlisttabbar.cpp:194 ../bin/src/ui_behavioursettingspage.h:418
 msgid "Warn me when closing a playlist tab"
+msgstr ""
+
+#: internet/remoteclementine/remoteclementinesettingspage.cpp:461
+#, qt-format
+msgid ""
+"Warning: %1 is not on a private, local, or Tailscale network. Only pair if "
+"you expect this Clementine to be reachable over the public internet."
 msgstr ""
 
 #: transcoder/transcoderoptionsflac.cpp:46
@@ -6967,7 +7318,7 @@ msgstr ""
 msgid "Years"
 msgstr "년도"
 
-#: core/utilities.cpp:155
+#: core/utilities.cpp:157
 msgid "Yesterday"
 msgstr "어제"
 
@@ -6981,7 +7332,7 @@ msgid ""
 "You are about to remove %1 playlists from your favorites, are you sure?"
 msgstr ""
 
-#: playlist/playlisttabbar.cpp:187
+#: playlist/playlisttabbar.cpp:188
 msgid ""
 "You are about to remove a playlist which is not part of your favorite playlists: the playlist will be deleted (this action cannot be undone). \n"
 "Are you sure you want to continue?"
@@ -7143,7 +7494,7 @@ msgstr "가장 큰 순서"
 msgid "bpm"
 msgstr "bpm"
 
-#: ../bin/src/ui_networkremotesettingspage.h:469
+#: ../bin/src/ui_networkremotesettingspage.h:480
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
@@ -7170,6 +7521,10 @@ msgstr "포함 되지 않음"
 
 #: ../bin/src/ui_console.h:130
 msgid "dump"
+msgstr ""
+
+#: ../bin/src/ui_remoteclementinesettingspage.h:379
+msgid "eight-word code or clementine-remote://pair?..."
 msgstr ""
 
 #: smartplaylists/searchterm.cpp:298
@@ -7254,7 +7609,7 @@ msgstr "켜기"
 msgid "options"
 msgstr "옵션"
 
-#: ../bin/src/ui_networkremotesettingspage.h:473
+#: ../bin/src/ui_networkremotesettingspage.h:484
 msgid "or scan the QR code: "
 msgstr ""
 
