@@ -32,6 +32,7 @@
 #include <QtDebug>
 
 #include "config.h"
+#include "projectmpresetbundle.h"
 #include "projectmpresetmodel.h"
 #include "visualisationcontainer.h"
 
@@ -97,7 +98,7 @@ void ProjectMVisualisation::InitProjectM() {
 
   // The bundled presets are packed into one resource file by
   // cmake/ProjectMPresets.cmake, because installing ~10,000 small files is
-  // slow.
+  // slow. ProjectMPresetBundle reads them.
   if (!QFile::exists(kResourcePresetPath)) {
     QResource::registerResource(bundled_path + ".rcc");
   }
@@ -198,20 +199,19 @@ void ProjectMVisualisation::drawBackground(QPainter* p, const QRectF&) {
 
 void ProjectMVisualisation::LoadPreset(const QString& path,
                                        bool smooth_transition) {
-  // projectM can't open files inside a Qt resource, so read those ourselves.
+  // projectM can't read packed presets, so read those ourselves.
   if (!path.startsWith(kResourcePresetPath)) {
     projectm_load_preset_file(projectm_, path.toUtf8().constData(),
                               smooth_transition);
     return;
   }
 
-  QFile file(path);
-  if (!file.open(QIODevice::ReadOnly)) {
-    qWarning() << "Failed to open projectM preset" << path;
+  const QByteArray data = ProjectMPresetBundle::Read(kResourcePresetPath, path);
+  if (data.isNull()) {
+    qWarning() << "Failed to read projectM preset" << path;
     return;
   }
-  projectm_load_preset_data(projectm_, file.readAll().constData(),
-                            smooth_transition);
+  projectm_load_preset_data(projectm_, data.constData(), smooth_transition);
 }
 
 bool ProjectMVisualisation::PresetLoadCallback(unsigned int,

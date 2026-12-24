@@ -22,6 +22,7 @@
 #include <QtDebug>
 #include <set>
 
+#include "projectmpresetbundle.h"
 #include "projectmvisualisation.h"
 
 ProjectMPresetModel::ProjectMPresetModel(ProjectMVisualisation* vis,
@@ -31,17 +32,22 @@ ProjectMPresetModel::ProjectMPresetModel(ProjectMVisualisation* vis,
   // working directory instead.
   if (vis_->preset_url().isEmpty()) return;
 
-  // Find presets
-  QDirIterator it(vis_->preset_url(),
-                  QStringList() << "*.milk"
-                                << "*.prjm",
-                  QDir::Files | QDir::NoDotAndDotDot | QDir::Readable,
-                  QDirIterator::Subdirectories);
-  // std::set makes them sorted
+  // Find presets.  std::set makes them sorted
   std::set<std::pair<QString, QString>> files;
-  while (it.hasNext()) {
-    it.next();
-    files.insert({it.filePath(), it.fileName()});
+  if (ProjectMPresetBundle::Exists(vis_->preset_url())) {
+    for (const QString& path : ProjectMPresetBundle::List(vis_->preset_url())) {
+      files.insert({path, path.section('/', -1)});
+    }
+  } else {
+    QDirIterator it(vis_->preset_url(),
+                    QStringList() << "*.milk"
+                                  << "*.prjm",
+                    QDir::Files | QDir::NoDotAndDotDot | QDir::Readable,
+                    QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+      it.next();
+      files.insert({it.filePath(), it.fileName()});
+    }
   }
 
   for (const auto& [filePath, fileName] : files) {
