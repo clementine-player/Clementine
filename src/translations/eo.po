@@ -3,13 +3,14 @@
 # This file is distributed under the same license as the Clementine package.
 # 
 # Translators:
-# Adolfo Jayme Barrientos, 2014
+# Adolfo Jayme Barrientos, 2014,2026
 # Adolfo Jayme Barrientos, 2014
 # Adolfo Jayme Barrientos, 2026
 # Adolfo Jayme Barrientos, 2018-2022
 # Adolfo Jayme Barrientos, 2015-2016
 # Adolfo Jayme Barrientos, 2014
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2010
+# Szafranek13 <szafranek13@proton.me>, 2025
 # Szafranek13 <szafranek13@proton.me>, 2025
 # Szafranek13 <szafranek13@proton.me>, 2025
 msgid ""
@@ -87,7 +88,7 @@ msgstr "kantoj"
 msgid ""
 "%1\n"
 "Not connected now. Clementine listens when this computer joins it."
-msgstr ""
+msgstr "%1\nNun ne konektita. Clementine aŭskultos kiam ĉi tiu komputilo aliĝos al ĝi."
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list, for
 #. a network that was added by hand. %1 is the network, such as
@@ -98,19 +99,19 @@ msgstr ""
 msgid ""
 "%1\n"
 "This computer is %2"
-msgstr ""
+msgstr "%1\nĈi tiu komputilo estas %2"
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, %2 Android or iOS, and %3 when it paired.
 #: ui/networkremotesettingspage.cpp:666
 #, qt-format
 msgid "%1 (%2), paired %3"
-msgstr ""
+msgstr "%1 (%2), parigita %3"
 
 #: ui/playbacksettingspage.cpp:152
 #, qt-format
 msgid "%1 (not connected)"
-msgstr ""
+msgstr "%1 (ne konektita)"
 
 #: widgets/osd.cpp:196
 #, qt-format
@@ -149,51 +150,51 @@ msgstr "%1 tagoj antaŭe"
 msgid ""
 "%1 didn't accept this computer's pairing key. Make sure this is the "
 "Clementine you paired with, or unpair and pair again."
-msgstr ""
+msgstr "%1 ne akceptis la parigŝlosilon de ĉi tiu komputilo. Certigu, ke temas pri la Clementine, kun kiu vi parigis ĝin, aŭ malparigu kaj parigu denove."
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
 msgid "%1 didn't allow %2 to play there"
-msgstr ""
+msgstr "%1 ne permesis al %2 ludi per ĝi"
 
 #: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
-msgstr ""
+msgstr "%1 ne parigis sin kiel AirPlay-riceviloj faras"
 
 #: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1179
 #, qt-format
 msgid "%1 didn't prove who it is"
-msgstr ""
+msgstr "%1 ne pruvis sian identecon"
 
 #: airplay/airplaysession.cpp:755 airplay/airplaysession.cpp:1085
 #, qt-format
 msgid "%1 didn't say where to send audio"
-msgstr ""
+msgstr "%1 ne indikis kien sendi la sonon"
 
 #: airplay/airplaysession.cpp:313
 #, qt-format
 msgid "%1 didn't show a PIN to pair with (HTTP %2)"
-msgstr ""
+msgstr "%1 ne montris PIN-kodon por parigo (HTTP %2)"
 
 #: airplay/airplayengine.cpp:558
 #, qt-format
 msgid "%1 doesn't remember Clementine, and pairing again didn't work"
-msgstr ""
+msgstr "%1 ne memoras Clementine, kaj reprovo de parigo malsukcesis"
 
 #. TRANSLATORS: In the Synced music dialog: the space left on the device.
 #. %1 is a size, such as 12 GB.
 #: devices/syncedmusicdialog.cpp:334
 #, qt-format
 msgid "%1 free"
-msgstr ""
+msgstr "%1 libera"
 
 #: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
 msgid ""
 "%1 gets its music from Clementine through the network remote, which couldn't"
 " listen on port %2. Another program may be using it."
-msgstr ""
+msgstr "%1 ricevas sian muzikon de Clementine per la reta teleregilo, kiu ne povis aŭskulti ĉe la pordo %2. Eble alia programo uzas ĝin."
 
 #. TRANSLATORS: Shown when a Chromecast or other device the user picks
 #. can't get its music from Clementine's network remote: the remote only
@@ -204,7 +205,7 @@ msgstr ""
 msgid ""
 "%1 gets its music from Clementine through the network remote, which doesn't "
 "listen on an address in %1's network."
-msgstr ""
+msgstr "%1 ricevas sian muzikon de Clementine per la reta teleregilo, kiu ne aŭskultas ĉe adreso en la reto de %1."
 
 #. TRANSLATORS: Shown when the user picks a Chromecast or other device
 #. to play on, and it can't get the music. Such devices download the
@@ -216,7 +217,7 @@ msgstr ""
 msgid ""
 "%1 gets its music from Clementine through the network remote, which is "
 "turned off."
-msgstr ""
+msgstr "%1 ricevas sian muzikon de Clementine per la reta teleregilo, kiu estas malŝaltita."
 
 #. TRANSLATORS: Shown when a Chromecast or other device the user picks
 #. can't get its music from Clementine's network remote: the remote's
@@ -227,33 +228,33 @@ msgstr ""
 msgid ""
 "%1 gets its music from Clementine through the network remote, which only "
 "allows connections from the local network, and %1 isn't on it."
-msgstr ""
+msgstr "%1 ricevas sian muzikon de Clementine per la reta teleregilo, kiu akceptas nur konektojn el la loka reto, kaj %1 ne estas en ĝi."
 
 #: airplay/airplaysession.cpp:455
 #, qt-format
 msgid "%1 is busy pairing with another AirPlay sender"
-msgstr ""
+msgstr "%1 estas okupata pri parigo kun alia AirPlay-sendilo"
 
 #: devices/syncedmusicdialog.cpp:158
 #, qt-format
 msgid "%1 is no longer kept on the device, so your change wasn't made."
-msgstr ""
+msgstr "%1 ne plu estas konservata en la aparato, do via ŝanĝo ne efektiviĝis."
 
 #: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
-msgstr ""
+msgstr "%1 ne akceptas novajn AirPlay-sendilojn"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:503
 #, qt-format
 msgid "%1 of %2 words entered."
-msgstr ""
+msgstr "%1 el %2 vortoj enigitaj."
 
 #. TRANSLATORS: In the Synced music dialog. %1 is a size, such as 2.1 GB.
 #: devices/syncedmusicdialog.cpp:330
 #, qt-format
 msgid "%1 of music"
-msgstr ""
+msgstr "%1 da muziko"
 
 #: internet/podcasts/gpoddersync.cpp:85
 #, qt-format
@@ -263,7 +264,7 @@ msgstr "%1 ĉe %2"
 #: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
-msgstr ""
+msgstr "%1 akceptas nur ĉifritan sonon de AirPlay 1, kiun Clementine ne povas sendi"
 
 #: playlistparsers/playlistparser.cpp:101
 #, qt-format
@@ -273,7 +274,7 @@ msgstr "%1 ludlistoj (%2)"
 #: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
-msgstr ""
+msgstr "%1 rifuzis %2 (HTTP %3)"
 
 #: internet/plex/plexsettingspage.cpp:194
 #, qt-format
@@ -283,34 +284,34 @@ msgstr "%1 rifuzis la ensaluton. Provu elsaluti kaj denove ensaluti."
 #: airplay/airplaysession.cpp:441
 #, qt-format
 msgid "%1 refused to pair"
-msgstr ""
+msgstr "%1 rifuzis parigi"
 
 #: airplay/airplaysession.cpp:346
 #, qt-format
 msgid ""
 "%1 refused to pair (HTTP %2). Is it set to allow AirPlay from anyone on the "
 "network?"
-msgstr ""
+msgstr "%1 rifuzis parigi (HTTP %2). Ĉu ĝi estas agordita por akcepti AirPlay de iu ajn en la reto?"
 
 #: airplay/airplaysession.cpp:458
 #, qt-format
 msgid "%1 refused to pair (HTTP %2, error %3)"
-msgstr ""
+msgstr "%1 rifuzis parigi (HTTP %2, eraro %3)"
 
 #: airplay/airplaysession.cpp:451
 #, qt-format
 msgid "%1 refused to pair after too many attempts"
-msgstr ""
+msgstr "%1 rifuzis parigi post tro multaj provoj"
 
 #: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
-msgstr ""
+msgstr "%1 rifuzis parigi post tro multaj provoj. Reprovu post %2 sekundoj."
 
 #: airplay/airplaysession.cpp:515
 #, qt-format
 msgid "%1 refused to set up a session (HTTP %2)"
-msgstr ""
+msgstr "%1 rifuzis starigi seancon (HTTP %2)"
 
 #: internet/core/internetservice.cpp:160
 #, qt-format
@@ -352,12 +353,12 @@ msgstr "%1 transdonita"
 #: devices/syncedmusicdialog.cpp:151
 #, qt-format
 msgid "%1 was changed on the device first, so your change wasn't made."
-msgstr ""
+msgstr "%1 estis unue ŝanĝita en la aparato, do via ŝanĝo ne efektiviĝis."
 
 #: devices/deviceview.cpp:438 ui/networkremotesettingspage.cpp:712
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
-msgstr ""
+msgstr "%1 estos malkonektita kaj devos denove pariĝi por konektiĝi."
 
 #. TRANSLATORS: Asked before a device stops keeping something. %1 is
 #. an album, artist, playlist or song, and %2 the device's name.
@@ -366,7 +367,7 @@ msgstr ""
 msgid ""
 "%1 will be removed from %2 the next time it connects. Its songs are deleted "
 "from the device, unless something else it keeps has them."
-msgstr ""
+msgstr "%1 estos forigita el %2 je sia venonta konektiĝo. Ĝiaj kantoj estos forigitaj de la aparato, krom se io alia konservata de ĝi enhavas ilin."
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
 #. a network interface's name, such as "Wi-Fi" or "eth0", %2 its
@@ -378,14 +379,14 @@ msgstr ""
 msgid ""
 "%1  %2\n"
 "This computer is %3"
-msgstr ""
+msgstr "%1  %2\nĈi tiu komputilo estas %3"
 
 #. TRANSLATORS: A row in the list of paired devices. %1 is the
 #. device's name, and %2 when it paired.
 #: ui/networkremotesettingspage.cpp:663
 #, qt-format
 msgid "%1, paired %2"
-msgstr ""
+msgstr "%1, parigita %2"
 
 #. TRANSLATORS: In the Synced music dialog, for something whose updates
 #. change when the device connects. %1 is how it will update, such as
@@ -393,14 +394,14 @@ msgstr ""
 #: devices/syncedmusicdialog.cpp:399
 #, qt-format
 msgid "%1, when it connects"
-msgstr ""
+msgstr "%1, kiam ĝi konektiĝos"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
 #: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
-msgstr ""
+msgstr "%1. Permesu tion tie, poste reludu."
 
 #: widgets/osd.cpp:243 widgets/osd.cpp:249 widgets/osd.cpp:255
 #: widgets/osd.cpp:261 widgets/osd.cpp:267 widgets/osd.cpp:274
@@ -435,7 +436,7 @@ msgstr "%L1 trakoj"
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes waiting"
-msgstr ""
+msgstr "%Ln pritraktotaj ŝanĝoj"
 
 #. TRANSLATORS: In the Synced music dialog. %Ln is how many changes made in
 #. Clementine the device hasn't made yet.
@@ -443,7 +444,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes will be made when the device connects."
-msgstr ""
+msgstr "%Ln ŝanĝoj efektiviĝos kiam la aparato konektiĝos."
 
 #. TRANSLATORS: In the Devices tab, after the songs a paired phone
 #. keeps, for the ones that Clementine can't name. %Ln is how many.
@@ -451,7 +452,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln songs no longer in your library"
-msgstr ""
+msgstr "%Ln kantoj ne plu en via biblioteko"
 
 #: ../bin/src/ui_notificationssettingspage.h:433
 msgid "%filename%"
@@ -588,7 +589,7 @@ msgstr "1 tago"
 #. keeps, for one that Clementine can't name.
 #: devices/remotesongsmodel.cpp:287
 msgid "1 song no longer in your library"
-msgstr ""
+msgstr "1 kanto ne plu en via biblioteko"
 
 #: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
@@ -605,11 +606,11 @@ msgstr "192 000 Hz"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:376
 msgid "192.168.1.10 or computer.local"
-msgstr ""
+msgstr "192.168.1.10 aŭ computer.local"
 
 #: analyzers/glanalyzer.cpp:36
 msgid "3D Bars (Amarok)"
-msgstr ""
+msgstr "3D-stangoj (Amarok)"
 
 #: ../bin/src/ui_appearancesettingspage.h:346
 msgid "40%"
@@ -737,7 +738,7 @@ msgstr "AIFF"
 
 #: widgets/nowplayingwidget.cpp:147
 msgid "ALL GLORY TO THE HYPNOTOAD"
-msgstr "ĈIU GLORO AL LA HIPNOBUFO"
+msgstr "ĈIU GLORO AL LA HIPNOTA BUFO"
 
 #: ui/albumcovermanager.cpp:107 ui/albumcoversearcher.cpp:165
 msgid "Abort"
@@ -846,11 +847,11 @@ msgstr "Aldoni dosierujon…"
 
 #: ui/networkremotesettingspage.cpp:415
 msgid "Add network or address"
-msgstr ""
+msgstr "Aldoni reton aŭ adreson"
 
 #: ../bin/src/ui_networkremotesettingspage.h:461
 msgid "Add network or address..."
-msgstr ""
+msgstr "Aldoni reton aŭ adreson..."
 
 #: ../bin/src/ui_librarysettingspage.h:196
 msgid "Add new folder..."
@@ -963,7 +964,7 @@ msgstr "Aldoni wiimotedev-agon"
 
 #: library/library.cpp:134
 msgid "Added in the last 30 days"
-msgstr ""
+msgstr "Aldonitaj dum la lastaj 30 tagoj"
 
 #: ../bin/src/ui_libraryfilterwidget.h:98
 msgid "Added this month"
@@ -990,17 +991,17 @@ msgstr "Aldonita(j) en la lastaj tri monatoj"
 #. will start keeping when it connects.
 #: devices/syncedmusicdialog.cpp:388
 msgid "Adding when it connects"
-msgstr ""
+msgstr "Aldonante ĉe konektiĝo"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:366
 #: ../bin/src/ui_remoteclementinesettingspage.h:375
 msgid "Address"
-msgstr ""
+msgstr "Adreso"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:440
 #, qt-format
 msgid "Address: %1 (port %2)"
-msgstr ""
+msgstr "Adreso: %1 (pordo %2)"
 
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
@@ -1008,7 +1009,7 @@ msgstr ""
 #: ui/networkremotesettingspage.cpp:628
 #, qt-format
 msgid "Addresses in the code: %1, port %2"
-msgstr ""
+msgstr "Adresoj en la kodo: %1, pordo %2"
 
 #: library/libraryfilterwidget.cpp:177
 msgid "Advanced grouping..."
@@ -1026,15 +1027,15 @@ msgstr "Post kopiado…"
 #. its songs have been played.
 #: devices/syncedmusicdialog.cpp:191
 msgid "After listening"
-msgstr ""
+msgstr "Post aŭskultado"
 
 #: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
-msgstr ""
+msgstr "AirPlay-PIN-kodo"
 
 #: airplay/airplayengine.cpp:478
 msgid "AirPlay password"
-msgstr ""
+msgstr "AirPlay-pasvorto"
 
 #: library/savedgroupingmanager.cpp:66 playlist/playlist.cpp:1396
 #: widgets/filenameformatwidget.cpp:48 ../bin/src/ui_groupbydialog.h:170
@@ -1079,7 +1080,7 @@ msgstr "Ĉiuj dosieroj (*)"
 #: ../bin/src/ui_mainwindow.h:747
 msgctxt "Label for button to enable/disable Hypnotoad background sound."
 msgid "All Glory to the Hypnotoad!"
-msgstr "Ĉiu gloro al la Hipnobufo!"
+msgstr "Ĉiu gloro al la hipnota bufo!"
 
 #: ui/albumcovermanager.cpp:130
 msgid "All albums"
@@ -1095,13 +1096,13 @@ msgstr "Ĉiuj dosieroj (*)"
 
 #: ../bin/src/ui_networkremotesettingspage.h:457
 msgid "All networks"
-msgstr ""
+msgstr "Ĉiuj retoj"
 
 #. TRANSLATORS: In the dialog that changes something a device keeps, when
 #. it keeps all its songs.
 #: devices/syncedmusicdialog.cpp:510
 msgid "All of them"
-msgstr ""
+msgstr "Ĉiuj"
 
 #: playlistparsers/playlistparser.cpp:88
 #, qt-format
@@ -1122,7 +1123,7 @@ msgstr "Ĉiuj trakoj"
 #: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
-msgstr ""
+msgstr "Permesi al %1 en %2 ludi per ĝi"
 
 #: ../bin/src/ui_networkremotesettingspage.h:464
 msgid "Allow a client to download music from this computer."
@@ -1136,7 +1137,7 @@ msgstr "Permesi elŝutojn"
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
-msgstr ""
+msgstr "En la agordoj de la reta teleregilo de Clementine, permesu elŝutojn por konservi kantojn en ĉi tiu telefono."
 
 #: ../bin/src/ui_transcoderoptionsaac.h:141
 msgid "Allow mid/side encoding"
@@ -1268,7 +1269,7 @@ msgstr "Aŭtentigo malsukcesis"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:74
 msgid "Authentication rejected."
-msgstr ""
+msgstr "Aŭtentigo rifuzita."
 
 #: ../bin/src/ui_episodeinfowidget.h:129 ../bin/src/ui_podcastinfowidget.h:188
 msgid "Author"
@@ -1293,7 +1294,7 @@ msgstr "Aŭtomata ĝisdatigado"
 
 #: ../bin/src/ui_transcoderoptionsfdkaac.h:98
 msgid "Automatically determine based on sample rate."
-msgstr "Aŭtomate determini laŭ la specimenofteco."
+msgstr "Aŭtomate determini laŭ la samplorapido."
 
 #: ../bin/src/ui_librarysettingspage.h:217
 msgid "Automatically open single categories in the library tree"
@@ -1305,7 +1306,7 @@ msgstr "Desponeblaj"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:221
 msgid "Average bitrate"
-msgstr "Meza bitrapideco"
+msgstr "Meza bitrapido"
 
 #: covers/coversearchstatisticsdialog.cpp:72
 msgid "Average image size"
@@ -1393,7 +1394,7 @@ msgstr "Bitrapido"
 #: widgets/filenameformatwidget.cpp:64
 msgctxt "Refers to bitrate in file organise dialog."
 msgid "Bitrate"
-msgstr "Bitrapideco"
+msgstr "Bitrapido"
 
 #: analyzers/blockanalyzer.cpp:47
 msgid "Block analyzer"
@@ -1421,7 +1422,7 @@ msgstr "Boom-analizilo"
 
 #: analyzers/glanalyzer3.cpp:35
 msgid "Bouncing Balls (Amarok)"
-msgstr ""
+msgstr "Saltantaj pilkoj (Amarok)"
 
 #: ../bin/src/ui_boxsettingspage.h:96
 msgid "Box"
@@ -1478,7 +1479,7 @@ msgstr "Nuligi elŝuton"
 #: devices/syncedmusicdialog.cpp:493
 #, qt-format
 msgid "Change %1"
-msgstr ""
+msgstr "Ŝanĝi %1"
 
 #: ../bin/src/ui_edittagdialog.h:700
 msgid "Change cover art"
@@ -1590,7 +1591,7 @@ msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
 "address in their network."
-msgstr ""
+msgstr "Chromecast-aparatoj kaj aliaj aparatoj, per kiuj vi ludas, ricevas sian muzikon de Clementine per la reta teleregilo. Tial ĝi devas esti ŝaltita kaj aŭskulti ĉe adreso en ilia reto."
 
 #: internet/jamendo/jamendoservice.cpp:78 ui/equalizer.cpp:113
 msgid "Classical"
@@ -1661,7 +1662,7 @@ msgid ""
 "an account</a>."
 msgstr "Clementine povas sinkronigi vian abonliston kun viaj aliaj komputiloj kaj podkastaj aplikaĵoj. <a href=\"https://gpodder.net/register/\">Krei konton</a>."
 
-#: visualisations/projectmvisualisation.cpp:168
+#: visualisations/projectmvisualisation.cpp:169
 msgid ""
 "Clementine could not load any projectM visualisations.  Check that you have "
 "installed Clementine properly."
@@ -1671,7 +1672,7 @@ msgstr "Clementine ne povis ŝargi bildigojn de projectM. Kontrolu, ke vi ĝuste
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
-msgstr ""
+msgstr "Clementine paneis dum sia lasta rulado. Ĉu sendi raporton pri la paneo al la programistoj, por ke ili povu ripari la problemon?"
 
 #: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
@@ -1680,11 +1681,11 @@ msgstr "Bildrigardilo de Clementine"
 #: airplay/airplaysession.cpp:172
 #, qt-format
 msgid "Clementine on %1"
-msgstr ""
+msgstr "Clementine ĉe %1"
 
 #: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
-msgstr ""
+msgstr "Clementine ĉesis neatendite"
 
 #: ../bin/src/ui_songinfosettingspage.h:128
 msgid ""
@@ -1759,7 +1760,7 @@ msgstr "&Komponisto"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:378
 msgid "Code or link"
-msgstr ""
+msgstr "Kodo aŭ ligilo"
 
 #: ../bin/src/ui_appearancesettingspage.h:322
 msgid "Colors"
@@ -1806,7 +1807,7 @@ msgstr "Agordi Plex…"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:186
 msgid "Configure Remote Clementine..."
-msgstr ""
+msgstr "Agordi foran Clementine..."
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:214
 msgid "Configure Shortcuts"
@@ -1848,18 +1849,18 @@ msgstr "Konekti aparaton"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:380
 msgid "Connect to this non-local address anyway"
-msgstr ""
+msgstr "Ĉiuokaze konektiĝi al ĉi tiu ne-loka adreso"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
 #: devices/remotedevicelister.cpp:141
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:266
 msgid "Connected"
-msgstr ""
+msgstr "Konektita"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:274
 msgid "Connected (streaming unavailable)"
-msgstr ""
+msgstr "Konektita (fluado ne disponeblas)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:278
 #, qt-format
@@ -1867,7 +1868,7 @@ msgid ""
 "Connected to %1, but media sync or downloads are disabled on the remote "
 "Clementine. Enable \"Allow downloads\" and start it with --media-sync to "
 "stream tracks."
-msgstr ""
+msgstr "Konektita al %1, sed la fora Clementine havas malŝaltitajn plurmedian sinkronigon aŭ elŝutojn. Ŝaltu «Permesi elŝutojn» kaj lanĉu ĝin per --media-sync por flui trakojn."
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1881,7 +1882,7 @@ msgstr "Konektita al %1."
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Connected  %Ln songs"
-msgstr ""
+msgstr "Konektitaj  %Ln kantoj"
 
 #: internet/plex/plexsettingspage.cpp:186
 #, qt-format
@@ -1890,11 +1891,11 @@ msgstr "Konektado al %1…"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:271
 msgid "Connecting..."
-msgstr ""
+msgstr "Konektante..."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:620
 msgid "Connection closed by remote server."
-msgstr ""
+msgstr "Konekto fermita de la fora servilo."
 
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
@@ -1913,11 +1914,11 @@ msgstr "Konekto tempolimiĝis; kontrolu la URL-on de la servilo. Ekzemplo: http:
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:506
 msgid "Connection to remote Clementine failed."
-msgstr ""
+msgstr "Malsukcesis konektiĝi al fora Clementine."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:647
 msgid "Connection to remote Clementine timed out."
-msgstr ""
+msgstr "Tempolimo de konekto al fora Clementine atingita."
 
 #: ../bin/src/ui_console.h:125 ../bin/src/ui_mainwindow.h:750
 msgid "Console"
@@ -1951,14 +1952,14 @@ msgstr "Konverti senperdajn dosierojn"
 #. they can be pasted into Clementine Remote.
 #: ui/networkremotesettingspage.cpp:137
 msgid "Copy code"
-msgstr ""
+msgstr "Kopii kodon"
 
 #. TRANSLATORS: A button beside the pairing code, which copies the
 #. clementine-remote://pair link (the same link held in the QR code), so it
 #. can be pasted into another Clementine instance.
 #: ui/networkremotesettingspage.cpp:143
 msgid "Copy link"
-msgstr ""
+msgstr "Kopii ligilon"
 
 #: internet/core/internetservice.cpp:82
 msgid "Copy to clipboard"
@@ -1979,7 +1980,7 @@ msgid ""
 "Copy your user token from your <a "
 "href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
 "click Login."
-msgstr ""
+msgstr "Kopiu vian uzantan ĵetonon el viaj <a href=\"https://listenbrainz.org/settings/\">agordoj de ListenBrainz</a> kaj alklaku «Ensaluti»."
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -1987,7 +1988,7 @@ msgstr "Kopirajto"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:338
 msgid "Could not allocate a temporary file for library download."
-msgstr ""
+msgstr "Ne eblis rezervi provizoran dosieron por elŝuti la bibliotekon."
 
 #: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
@@ -1997,7 +1998,7 @@ msgstr "Ne povis konektiĝi al Subsonic; kontrolu la URL-on de la servilo. Ekzem
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:426
 msgid "Could not connect to remote server."
-msgstr ""
+msgstr "Ne eblis konektiĝi al la fora servilo."
 
 #: transcoder/transcoder.cpp:69
 #, qt-format
@@ -2032,27 +2033,27 @@ msgstr "Ne povis ensaluti al Last.fm. Bonvolu provi denove."
 #: playlistparsers/playlistparser.cpp:187
 #, qt-format
 msgid "Could not open playlist %1"
-msgstr ""
+msgstr "Ne eblis malfermi la ludliston %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:346
 msgid "Could not open temporary file for library download."
-msgstr ""
+msgstr "Ne eblis malfermi provizoran dosieron por elŝuti la bibliotekon."
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
-msgstr ""
+msgstr "Ne eblis validigi la uzantan ĵetonon de ListenBrainz."
 
 #: airplay/airplaysession.cpp:619
 #, qt-format
 msgid "Couldn't connect to %1's event channel: %2"
-msgstr ""
+msgstr "Ne eblis konektiĝi al la eventa kanalo de %1: %2"
 
 #: airplay/airplayrtspconnection.cpp:352
 #, qt-format
 msgid ""
 "Couldn't connect to the AirPlay receiver at %1:%2 in %3 s. Is it awake, with"
 " AirPlay on?"
-msgstr ""
+msgstr "Ne eblis konektiĝi al la AirPlay-ricevilo ĉe %1:%2 dum %3 s. Ĉu ĝi estas ŝaltita kaj AirPlay aktiva?"
 
 #: playlist/playlistmanager.cpp:200
 msgid "Couldn't create playlist"
@@ -2060,7 +2061,7 @@ msgstr "Ne povis krei ludliston"
 
 #: airplay/airplayrtspconnection.cpp:246
 msgid "Couldn't decrypt what the AirPlay receiver sent"
-msgstr ""
+msgstr "Ne eblis deĉifri la senditaĵon de la AirPlay-ricevilo"
 
 #: internet/plex/plexauthenticator.cpp:167
 #, qt-format
@@ -2083,7 +2084,7 @@ msgstr "Ne povis trovi kodilon por %1; kontrolu, ke la ĝustaj GStreamer-krompro
 
 #: airplay/airplaysession.cpp:240
 msgid "Couldn't listen for the AirPlay receiver"
-msgstr ""
+msgstr "Ne eblis aŭskulti por trovi la AirPlay-ricevilon"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:226
 #, qt-format
@@ -2095,7 +2096,7 @@ msgstr "Ne povis malfermi eligodosieron %1"
 msgid ""
 "Couldn't reach %1. Check that the remote Clementine is running and reachable"
 " on the network."
-msgstr ""
+msgstr "Ne eblis atingi %1. Kontrolu, ĉu la fora Clementine rulas kaj estas atingebla en la reto."
 
 #: internet/plex/plexsettingspage.cpp:189
 #, qt-format
@@ -2357,7 +2358,7 @@ msgstr "Aparatoj"
 msgid ""
 "Devices that haven't paired, and older versions of Clementine Remote, are "
 "refused while this is on."
-msgstr ""
+msgstr "Aparatoj, kiuj ankoraŭ ne pariĝis, kaj malnovaj versioj de Clementine Remote estas rifuzataj dum ĉi tiu opcio estas ŝaltita."
 
 #: ../bin/src/ui_ripcddialog.h:324
 msgid "Dialog"
@@ -2415,7 +2416,7 @@ msgstr "Disko"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:94
 msgid "Disconnected by remote server."
-msgstr ""
+msgstr "Malkonektita de la fora servilo."
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:232
 msgid "Discontinuous transmission"
@@ -2424,7 +2425,7 @@ msgstr "Nekontinua transmisio"
 #. TRANSLATORS: Button that hides the list of changes a device didn't make.
 #: devices/syncedmusicdialog.cpp:243
 msgid "Dismiss"
-msgstr ""
+msgstr "Forĵeti"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
 #: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
@@ -2471,7 +2472,7 @@ msgstr "Ne ripeti"
 
 #: core/crashreporting.cpp:243
 msgid "Don't send"
-msgstr ""
+msgstr "Ne sendi"
 
 #: library/libraryview.cpp:458
 msgid "Don't show in various artists"
@@ -2552,13 +2553,13 @@ msgstr "Elŝuti tiun ĉi epizodon"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:1004
 msgid "Downloaded library failed SHA-1 verification."
-msgstr ""
+msgstr "La elŝutita biblioteko malsukcesis la kontrolon SHA-1."
 
 #. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
 #. the user downloaded them on the phone itself.
 #: devices/deviceview.cpp:523
 msgid "Downloaded on the device"
-msgstr ""
+msgstr "Elŝutita en la aparato"
 
 #: internet/podcasts/podcastservice.cpp:313
 #: internet/podcasts/podcastservice.cpp:353
@@ -2580,7 +2581,7 @@ msgstr "Elŝutado de metadatumoj"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:79
 msgid "Downloads are disabled on the remote Clementine."
-msgstr ""
+msgstr "Elŝutoj estas malŝaltitaj ĉe la fora Clementine."
 
 #: ui/notificationssettingspage.cpp:40
 msgid "Drag to reposition"
@@ -2616,7 +2617,7 @@ msgstr "Daŭro"
 #. headphones.
 #: ui/behavioursettingspage.cpp:54
 msgid "During playback"
-msgstr ""
+msgstr "Dum ludado"
 
 #: ../bin/src/ui_dynamicplaylistcontrols.h:105
 msgid "Dynamic mode is on"
@@ -2672,7 +2673,7 @@ msgstr "Retpoŝto"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:379
 msgid "Empty sync source ID."
-msgstr ""
+msgstr "Malplena identigilo de sinkroniga fonto."
 
 #: ../bin/src/ui_wiimotesettingspage.h:172
 msgid "Enable Wii Remote support"
@@ -2719,7 +2720,7 @@ msgstr "Kodadreĝimo"
 #: airplay/airplayengine.cpp:482
 #, qt-format
 msgid "Enter %1's AirPlay password:"
-msgstr ""
+msgstr "Enigu la AirPlay-pasvorton de %1:"
 
 #: ../bin/src/ui_addpodcastbyurl.h:69
 msgid "Enter a URL"
@@ -2737,7 +2738,7 @@ msgstr "Enigu dosiernomon por eksportitaj kovriloj (sen etendaĵo):"
 msgid ""
 "Enter a network like 192.168.1.0/24 or fd00::/64, or an address like "
 "192.168.1.23."
-msgstr ""
+msgstr "Enigu reton, ekzemple 192.168.1.0/24 aŭ fd00::/64, aŭ adreson, ekzemple 192.168.1.23."
 
 #: playlist/playlisttabbar.cpp:149
 msgid "Enter a new name for this playlist"
@@ -2745,7 +2746,7 @@ msgstr "Enigu novan nomon por tiu ĉi ludlisto"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:370
 msgid "Enter address manually..."
-msgstr ""
+msgstr "Enigi adreson permane..."
 
 #: ../bin/src/ui_networkremotesettingspage.h:454
 #: ../bin/src/ui_networkremotesettingspage.h:459
@@ -2773,7 +2774,7 @@ msgstr "Enigu serĉvortojn ĉi tie"
 #: airplay/airplayengine.cpp:505
 #, qt-format
 msgid "Enter the PIN %1 shows:"
-msgstr ""
+msgstr "Enigu la PIN-kodon nun montratan de %1:"
 
 #: ../bin/src/ui_addstreamdialog.h:124
 msgid "Enter the URL of an internet radio stream:"
@@ -2783,7 +2784,7 @@ msgstr "Enigu la URL-on de interreta radiofluo:"
 msgid ""
 "Enter the eight-word pairing code or paste a link from the remote "
 "Clementine's Network Remote settings."
-msgstr ""
+msgstr "Enigu la okvortan parigkodon aŭ algluu ligilon el la agordoj de la reta teleregilo de la fora Clementine."
 
 #: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
@@ -2883,7 +2884,7 @@ msgstr "Ĉiun 6 horojn"
 #. number of hours.
 #: devices/syncedmusicdialog.cpp:187
 msgid "Every few hours"
-msgstr ""
+msgstr "Ĉiun kelkan horon"
 
 #: ../bin/src/ui_podcastsettingspage.h:262
 msgid "Every hour"
@@ -2893,7 +2894,7 @@ msgstr "Ĉiun horon"
 #. device connects to Clementine.
 #: devices/syncedmusicdialog.cpp:183
 msgid "Every time it connects"
-msgstr ""
+msgstr "Ĉiufoje kiam ĝi konektiĝas"
 
 #: ../bin/src/ui_playbacksettingspage.h:378
 msgid "Except between tracks on the same album or in the same CUE sheet"
@@ -2971,7 +2972,7 @@ msgstr "Daŭro de malintensigo"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:987
 msgid "Failed flushing downloaded library to disk."
-msgstr ""
+msgstr "Malsukcesis skribi la elŝutitan bibliotekon al la disko."
 
 #: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
@@ -2979,7 +2980,7 @@ msgstr "Malsukcesis legi KD-diskon"
 
 #: songinfo/streamdiscoverer.cpp:62
 msgid "Failed to discover stream"
-msgstr ""
+msgstr "Malsukcesis malkovri fluon"
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -3020,7 +3021,7 @@ msgstr "Malsukcesis analizi la XML de tiu ĉi RSS-fluo"
 #: songinfo/streamdiscoverer.cpp:49
 #, qt-format
 msgid "Failed to start discovering %1"
-msgstr ""
+msgstr "Malsukcesis komenci malkovron de %1"
 
 #: internet/icecast/icecastservice.cpp:128
 #, qt-format
@@ -3036,7 +3037,7 @@ msgstr "Malsukcesis skribi novajn aŭtomatajn etikedojn en „%1”"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:971
 msgid "Failed writing downloaded library to disk."
-msgstr ""
+msgstr "Malsukcesis skribi la elŝutitan bibliotekon al la disko."
 
 #: ../bin/src/ui_transcoderoptionsflac.h:90
 #: ../bin/src/ui_transcoderoptionsmp3.h:197
@@ -3069,7 +3070,7 @@ msgstr "Akirado de Plex-biblioteko"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:1152
 msgid "Fetching Remote Clementine library"
-msgstr ""
+msgstr "Akirante bibliotekon de fora Clementine"
 
 #: internet/subsonic/subsonicservice.cpp:333
 msgid "Fetching Subsonic library"
@@ -3174,7 +3175,7 @@ msgstr "Devigi monofonan kodadon"
 #. selected one. It has to pair again to connect.
 #: ui/networkremotesettingspage.cpp:148
 msgid "Forget"
-msgstr ""
+msgstr "Forgesi"
 
 #: devices/deviceview.cpp:261 devices/deviceview.cpp:409
 #: devices/deviceview.cpp:414
@@ -3184,13 +3185,13 @@ msgstr "Forgesi aparaton"
 #: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
-msgstr ""
+msgstr "Forgesi parigon kun %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
 #: devices/deviceview.cpp:434 ui/networkremotesettingspage.cpp:708
 msgid "Forget this device?"
-msgstr ""
+msgstr "Ĉu forgesi ĉi tiun aparaton?"
 
 #: devices/deviceview.cpp:410
 msgid ""
@@ -3442,7 +3443,7 @@ msgstr "Horoj"
 
 #: core/backgroundstreams.cpp:52
 msgid "Hypnotoad"
-msgstr "Hipnobufo"
+msgstr "Hipnota bufo"
 
 #: ../bin/src/ui_magnatunesettingspage.h:161
 msgid "I don't have a Magnatune account"
@@ -3542,7 +3543,7 @@ msgstr "Nekompleta agordo; bonvolu certigi, ke ĉiuj kampoj estas plenigitaj."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:954
 msgid "Inconsistent library checksum across chunks."
-msgstr ""
+msgstr "Nekongrua kontrolsumo de biblioteko inter partoj."
 
 #: core/commandlineoptions.cpp:195
 msgid "Increase the volume by 4 percent"
@@ -3597,7 +3598,7 @@ msgstr "Enkondukaj trakoj"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:107
 msgid "Invalid ListenBrainz token."
-msgstr ""
+msgstr "Nevalida ListenBrainz-ĵetono."
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3605,7 +3606,7 @@ msgstr "Nevalida URL"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:267
 msgid "Invalid credentials."
-msgstr ""
+msgstr "Nevalidaj legitimiloj."
 
 #: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
@@ -3614,19 +3615,19 @@ msgstr "Nevalida formato"
 #: internet/remoteclementine/remoteclementineconnection.cpp:194
 #: internet/remoteclementine/remoteclementineconnection.cpp:200
 msgid "Invalid pairing code."
-msgstr ""
+msgstr "Nevalida parigkodo."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:234
 msgid "Invalid pairing link."
-msgstr ""
+msgstr "Nevalida parigligilo."
 
 #: airplay/airplayrtspconnection.cpp:272
 msgid "Invalid response from the AirPlay receiver"
-msgstr ""
+msgstr "Nevalida respondo de la AirPlay-ricevilo"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:190
 msgid "Invalid server host or port."
-msgstr ""
+msgstr "Nevalida servila nomo aŭ pordo."
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3634,7 +3635,7 @@ msgstr "Inversigi elekton"
 
 #: upnp/upnpmediaplayer.cpp:480
 msgid "It was stopped from somewhere else"
-msgstr ""
+msgstr "Ĝi estis haltigita de alia loko"
 
 #: internet/jamendo/jamendoservice.cpp:244
 #, qt-format
@@ -3673,7 +3674,7 @@ msgstr "Daŭre ruliĝi fone kiam la fenestro estas fermita"
 
 #: ../bin/src/ui_behavioursettingspage.h:431
 msgid "Keep the computer awake"
-msgstr ""
+msgstr "Malebligi dormon de la komputilo"
 
 #: ../bin/src/ui_organisedialog.h:182
 msgid "Keep the original files"
@@ -3683,7 +3684,7 @@ msgstr "Konservi la originalajn dosierojn"
 #. the system shows in its list of what's stopping it from sleeping.
 #: core/sleepinhibitor.cpp:150
 msgid "Keeping the computer awake while Clementine is open"
-msgstr ""
+msgstr "Malebligas dormon de la komputilo dum Clementine estas malfermita"
 
 #. TRANSLATORS: The tooltip of "While visualizations are full screen",
 #. under "Keep the computer awake". As well as keeping the computer
@@ -3691,13 +3692,13 @@ msgstr ""
 #. on show.
 #: ui/behavioursettingspage.cpp:77
 msgid "Keeps the display on too"
-msgstr ""
+msgstr "Ankaŭ tenas la ekranon ŝaltita"
 
 #. TRANSLATORS: Column heading in the Synced music dialog: the album,
 #. artist, playlist or song the device keeps.
 #: devices/syncedmusicdialog.cpp:253
 msgid "Kept"
-msgstr ""
+msgstr "Konservita"
 
 #: ../bin/src/ui_mainwindow.h:749
 msgctxt "Label for buton to enable/disable kittens in the now playing widget"
@@ -3790,7 +3791,7 @@ msgid ""
 "Let a phone or tablet running Clementine Remote act as the speaker, and "
 "choose where Clementine plays: Clementine keeps the playlist and streams the"
 " audio to the device."
-msgstr ""
+msgstr "Permesas al telefono aŭ tabulkomputilo kun Clementine Remote funkcii kiel laŭtparolilo, kaj elekti kie Clementine ludas: Clementine konservas la ludliston kaj fluigas la sonon al la aparato."
 
 #: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
 #: ../bin/src/ui_seafilesettingspage.h:174
@@ -3804,15 +3805,15 @@ msgstr "Detala grupigo de biblioteko"
 #: internet/remoteclementine/remoteclementineconnection.cpp:900
 #: internet/remoteclementine/remoteclementineconnection.cpp:964
 msgid "Library download failed."
-msgstr ""
+msgstr "Elŝuto de biblioteko malsukcesis."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:894
 msgid "Library download interrupted."
-msgstr ""
+msgstr "Elŝuto de biblioteko interrompiĝis."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:906
 msgid "Library download timed out."
-msgstr ""
+msgstr "Tempolimo de elŝuto de biblioteko atingita."
 
 #: ui/mainwindow.cpp:2888
 msgid "Library rescan notice"
@@ -3836,11 +3837,11 @@ msgstr "Aŭskulti ĉe"
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:126
 msgid "ListenBrainz"
-msgstr ""
+msgstr "ListenBrainz"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:309
 msgid "ListenBrainz token is invalid or unauthorized."
-msgstr ""
+msgstr "La ListenBrainz-ĵetono estas nevalida aŭ ne rajtigita."
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -3851,7 +3852,7 @@ msgstr ""
 msgid ""
 "Listens on every address this computer has:\n"
 "%1"
-msgstr ""
+msgstr "Aŭskultas ĉe ĉiu adreso de ĉi tiu komputilo:\n%1"
 
 #: ui/equalizer.cpp:138
 msgid "Live"
@@ -4084,7 +4085,7 @@ msgstr "Kongrui kun unu aŭ pli da serĉvortoj (AŬ)"
 
 #: ../bin/src/ui_transcoderoptionsvorbis.h:205
 msgid "Maximum bitrate"
-msgstr "Maksimuma bitrapideco"
+msgstr "Maksimuma bitrapido"
 
 #: ../bin/src/ui_songmetadatasettingspage.h:89
 msgid "Maximum number of child processes for tag handling (requires restart)"
@@ -4106,7 +4107,7 @@ msgstr "Metalo"
 
 #: ../bin/src/ui_transcoderoptionsvorbis.h:202
 msgid "Minimum bitrate"
-msgstr "Minimuma bitrapideco"
+msgstr "Minimuma bitrapido"
 
 #: ../bin/src/ui_playbacksettingspage.h:396
 msgid "Minimum buffer fill"
@@ -4116,7 +4117,7 @@ msgstr "Minimuma bufra plenigo"
 msgid "Missing plugins"
 msgstr "Mankantaj kromprogramoj"
 
-#: visualisations/projectmvisualisation.cpp:167
+#: visualisations/projectmvisualisation.cpp:168
 msgid "Missing projectM presets"
 msgstr "Mankantaj projectM-antaŭagordoj"
 
@@ -4232,14 +4233,14 @@ msgstr "Reta teleregilo"
 #. name.
 #: widgets/outputbutton.cpp:227
 msgid "Network Remote Settings..."
-msgstr ""
+msgstr "Agordoj de la reta teleregilo..."
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
 #: ui/networkremotesettingspage.cpp:410
 msgid ""
 "Network or address to listen on, such as 192.168.1.0/24 or 192.168.1.23:"
-msgstr ""
+msgstr "Reto aŭ adreso por aŭskulti, ekzemple 192.168.1.0/24 aŭ 192.168.1.23:"
 
 #. TRANSLATORS: How something a device keeps is updated: it keeps the
 #. songs it has now.
@@ -4259,7 +4260,7 @@ msgstr "Neniam komenci ludadon"
 
 #: networkremote/incomingdataparser.cpp:477
 msgid "New Playlist"
-msgstr ""
+msgstr "Nova ludlisto"
 
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
@@ -4269,7 +4270,7 @@ msgstr "Novaj albumoj"
 #. new one.
 #: ui/networkremotesettingspage.cpp:134
 msgid "New code"
-msgstr ""
+msgstr "Nova kodo"
 
 #: playlist/playlistlistcontainer.cpp:162
 #: playlist/playlistlistcontainer.cpp:271
@@ -4336,11 +4337,11 @@ msgstr "Neniuj kovriloj por eksporti."
 
 #: devices/deviceview.cpp:236
 msgid "No devices"
-msgstr ""
+msgstr "Neniuj aparatoj"
 
 #: ui/networkremotesettingspage.cpp:675
 msgid "No devices paired yet"
-msgstr ""
+msgstr "Neniuj aparatoj ankoraŭ pariĝis"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
@@ -4389,11 +4390,11 @@ msgstr "Normala daŭro (almenaŭ 4 minutoj aŭ duono de la traka longeco)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:429
 msgid "Not a valid Clementine pairing link."
-msgstr ""
+msgstr "Nevalida parigligilo de Clementine."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:76
 msgid "Not authenticated."
-msgstr ""
+msgstr "Ne aŭtentigita."
 
 #: playlist/playlistsequence.cpp:208
 msgid "Not available while using a dynamic playlist"
@@ -4407,11 +4408,11 @@ msgstr "Ne konektita"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:329
 msgid "Not connected to a remote server."
-msgstr ""
+msgstr "Ne konektita al fora servilo."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:388
 msgid "Not connected to remote server."
-msgstr ""
+msgstr "Ne konektita al fora servilo."
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine. %Ln is how many songs
@@ -4420,7 +4421,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Not connected  %Ln songs"
-msgstr ""
+msgstr "Ne konektitaj  %Ln kantoj"
 
 #: globalsearch/globalsearchsettingspage.cpp:123
 #: globalsearch/searchproviderstatuswidget.cpp:48
@@ -4461,7 +4462,7 @@ msgstr "Malŝaltita"
 
 #: ../bin/src/ui_behavioursettingspage.h:419
 msgid "Offer to send a crash report after Clementine crashes"
-msgstr ""
+msgstr "Proponi sendi raporton post paneo de Clementine"
 
 #: core/song.cpp:430
 msgid "Ogg FLAC"
@@ -4511,7 +4512,7 @@ msgstr "Permesi nur konektojn el la loka reto"
 #. TRANSLATORS: A setting on the Network Remote settings page.
 #: ui/networkremotesettingspage.cpp:151
 msgid "Only allow paired devices"
-msgstr ""
+msgstr "Permesi nur parigitajn aparatojn"
 
 #: ui/networkremotesettingspage.cpp:487
 #, qt-format
@@ -4594,7 +4595,7 @@ msgstr "Malfermi…"
 
 #: ../bin/src/ui_transcoderoptionsmp3.h:192
 msgid "Optimize for bitrate"
-msgstr "Optimumigi por bitrapideco"
+msgstr "Optimumigi por bitrapido"
 
 #: ../bin/src/ui_transcoderoptionsmp3.h:190
 msgid "Optimize for quality"
@@ -4686,58 +4687,58 @@ msgstr "Posedanto"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 #: ../bin/src/ui_remoteclementinesettingspage.h:381
 msgid "Pair"
-msgstr ""
+msgstr "Parigi"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
 #: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
-msgstr ""
+msgstr "Parigi kun %1..."
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:372
 msgid "Pair with a remote Clementine"
-msgstr ""
+msgstr "Parigi kun fora Clementine"
 
 #: ../bin/src/ui_networkremotesettingspage.h:435
 msgid "Paired devices"
-msgstr ""
+msgstr "Parigitaj aparatoj"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:363
 msgid "Paired server"
-msgstr ""
+msgstr "Parigita servilo"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:515
 msgid "Pairing code looks valid."
-msgstr ""
+msgstr "La parigkodo ŝajnas valida."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:509
 #, qt-format
 msgid "Pairing codes have exactly %1 words (%2 entered)."
-msgstr ""
+msgstr "Parigkodoj enhavas precize %1 vortojn (%2 enigitaj)."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:328
 #, qt-format
 msgid "Pairing failed: %1"
-msgstr ""
+msgstr "Parigo malsukcesis: %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:638
 msgid "Pairing rejected. Check the pairing code and try again."
-msgstr ""
+msgstr "Parigo rifuzita. Kontrolu la parigkodon kaj reprovu."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:88
 msgid "Pairing was refused by the remote Clementine."
-msgstr ""
+msgstr "La fora Clementine rifuzis la parigon."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:229
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:238
 #, qt-format
 msgid "Pairing with %1..."
-msgstr ""
+msgstr "Pariĝante kun %1..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 msgid "Pairing..."
-msgstr ""
+msgstr "Pariĝante..."
 
 #: devices/udisks2lister.cpp:101
 msgid "Partition label"
@@ -4779,7 +4780,7 @@ msgstr "Prezentisto"
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
-msgstr ""
+msgstr "Telefonoj, muzikludiloj, USB-diskoj kaj son-KD-oj aperas ĉi tie kiam vi konektas ilin."
 
 #: ../bin/src/ui_gstenginedebug.h:64
 msgid "Pipeline"
@@ -4839,7 +4840,7 @@ msgstr "Ludi poste"
 #: widgets/outputbutton.cpp:207
 #, qt-format
 msgid "Play on %1"
-msgstr ""
+msgstr "Ludi per %1"
 
 #: widgets/outputbutton.cpp:134
 msgid "Play on another device"
@@ -4869,7 +4870,7 @@ msgstr "Ludilaj opcioj"
 #. the system shows in its list of what's stopping it from sleeping.
 #: core/sleepinhibitor.cpp:154
 msgid "Playing music"
-msgstr ""
+msgstr "Ludante muzikon"
 
 #. TRANSLATORS: Why Clementine is keeping the computer awake, which
 #. the system shows in its list of what's stopping it from sleeping.
@@ -4877,7 +4878,7 @@ msgstr ""
 #. gets it from this computer.
 #: core/sleepinhibitor.cpp:160
 msgid "Playing music on another device"
-msgstr ""
+msgstr "Ludante muzikon per alia aparato"
 
 #: widgets/outputbutton.cpp:136
 #, qt-format
@@ -5186,7 +5187,7 @@ msgstr "Ĉu vere nuligi?"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:942
 msgid "Received out-of-order library chunks."
-msgstr ""
+msgstr "Ricevitaj partoj de biblioteko en malĝusta ordo."
 
 #: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
@@ -5224,7 +5225,7 @@ msgstr "Aktualigi fluojn"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:562
 msgid "Refreshing catalogue..."
-msgstr ""
+msgstr "Ĝisdatigante katalogon..."
 
 #: internet/jamendo/jamendoservice.cpp:91 ui/equalizer.cpp:147
 msgid "Reggae"
@@ -5250,35 +5251,35 @@ msgstr "Memori mian elekton"
 #: internet/remoteclementine/remoteclementineservice.cpp:220
 #: ../bin/src/ui_remoteclementinesettingspage.h:362
 msgid "Remote Clementine"
-msgstr ""
+msgstr "Fora Clementine"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:82
 msgid "Remote Clementine only accepts local network connections."
-msgstr ""
+msgstr "La fora Clementine akceptas nur konektojn el la loka reto."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:72
 msgid "Remote Clementine shut down."
-msgstr ""
+msgstr "La fora Clementine fermiĝis."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:613
 msgid "Remote server closed the connection."
-msgstr ""
+msgstr "La fora servilo fermis la konekton."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:849
 msgid "Remote server requires setup before streaming."
-msgstr ""
+msgstr "La fora servilo postulas agordon antaŭ fluado."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:695
 msgid "Remote server returned invalid pairing data."
-msgstr ""
+msgstr "La fora servilo sendis nevalidajn parigdatenojn."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:883
 msgid "Remote server sent an oversized library chunk."
-msgstr ""
+msgstr "La fora servilo sendis tro grandan bibliotekan parton."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:600
 msgid "Remote server sent an oversized message."
-msgstr ""
+msgstr "La fora servilo sendis tro grandan mesaĝon."
 
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
@@ -5312,7 +5313,7 @@ msgstr "Forigi el la ludlisto"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:461
 msgid "Remove from this device?"
-msgstr ""
+msgstr "Ĉu forigi el ĉi tiu aparato?"
 
 #: ../bin/src/ui_transcodedialog.h:242
 msgid "Remove or replace original files "
@@ -5334,17 +5335,17 @@ msgstr "Forigi nedisponeblajn trakojn el la ludlisto"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:224
 msgid "Remove..."
-msgstr ""
+msgstr "Forigi..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:301
 msgid "Removed by server"
-msgstr ""
+msgstr "Forigita de la servilo"
 
 #. TRANSLATORS: In the Synced music dialog, for something the device
 #. will stop keeping when it connects.
 #: devices/syncedmusicdialog.cpp:393
 msgid "Removing when it connects"
-msgstr ""
+msgstr "Forigante ĉe konektiĝo"
 
 #: playlist/playlisttabbar.cpp:148
 msgid "Rename playlist"
@@ -5408,7 +5409,7 @@ msgstr "Postuli aŭtentigokodon"
 msgid ""
 "Requires Network Remote and Allow downloads to be enabled on the remote "
 "Clementine."
-msgstr ""
+msgstr "Necesas, ke ĉe la fora Clementine estu ŝaltitaj la reta teleregilo kaj «Permesi elŝutojn»."
 
 #: widgets/lineedit.cpp:53
 msgid "Reset"
@@ -5485,7 +5486,7 @@ msgstr "SOCKS-prokurilo"
 
 #: internet/subsonic/subsonicsettingspage.cpp:147
 msgid "SSL handshake error, verify server configuration."
-msgstr ""
+msgstr "Eraro dum SSL-intertraktado; kontrolu la agordon de la servilo."
 
 #: devices/deviceview.cpp:259
 msgid "Safely remove device"
@@ -5499,11 +5500,11 @@ msgstr "Sekure forigi la aparaton post kopiado"
 #: ../bin/src/ui_playbacksettingspage.h:398
 #: ../bin/src/ui_streamdetailsdialog.h:139
 msgid "Sample rate"
-msgstr "Specimenofteco"
+msgstr "Samplorapido"
 
 #: widgets/filenameformatwidget.cpp:65
 msgid "Samplerate"
-msgstr "Specimenofteco"
+msgstr "Samplorapido"
 
 #: ../bin/src/ui_appearancesettingspage.h:350
 msgid "Save .mood files in your music library"
@@ -5586,7 +5587,7 @@ msgstr "Skala grando"
 msgid ""
 "Scan this code with the device's camera, or type these words in Clementine "
 "Remote."
-msgstr ""
+msgstr "Skanu ĉi tiun kodon per la fotilo de la aparato aŭ tajpu ĉi tiujn vortojn en Clementine Remote."
 
 #: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
@@ -5638,7 +5639,7 @@ msgstr "Serĉi ĉe Plex"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:169
 msgid "Search Remote Clementine"
-msgstr ""
+msgstr "Serĉi foran Clementine"
 
 #: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
@@ -5765,7 +5766,7 @@ msgstr "Elekti…"
 
 #: core/crashreporting.cpp:242
 msgid "Send report"
-msgstr ""
+msgstr "Sendi raporton"
 
 #. TRANSLATORS: Why Clementine is keeping the computer awake, which
 #. the system shows in its list of what's stopping it from sleeping.
@@ -5773,7 +5774,7 @@ msgstr ""
 #. computer.
 #: core/sleepinhibitor.cpp:166
 msgid "Sending songs to a remote"
-msgstr ""
+msgstr "Sendante kantojn al fora aparato"
 
 #: devices/udisks2lister.cpp:99
 msgid "Serial number"
@@ -5798,11 +5799,11 @@ msgstr "Servilaj detaloj"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:703
 msgid "Server identity does not match the pairing link."
-msgstr ""
+msgstr "La identeco de la servilo ne kongruas kun la parigligilo."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:731
 msgid "Server identity mismatch during re-key."
-msgstr ""
+msgstr "La identeco de la servilo ne kongruas dum reŝlosilado."
 
 #: ui/mainwindow.cpp:1970
 #, qt-format
@@ -5825,7 +5826,7 @@ msgstr "Agordi %1 en la agordoj de Clementine en la komputilo"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:218
 msgid "Set up..."
-msgstr ""
+msgstr "Agordi..."
 
 #: ../bin/src/ui_mainwindow.h:736
 msgid "Set value for all selected tracks..."
@@ -5979,7 +5980,7 @@ msgstr "Montri/kaŝi"
 #. the system shows in its list of what's stopping it from sleeping.
 #: core/sleepinhibitor.cpp:146
 msgid "Showing visualizations full screen"
-msgstr ""
+msgstr "Montrante bildigojn plenekrane"
 
 #: playlist/playlistsequence.cpp:211 ../bin/src/ui_playlistsequence.h:122
 msgid "Shuffle"
@@ -6086,7 +6087,7 @@ msgstr "Mola roko"
 
 #: upnp/upnpmediaplayer.cpp:430
 msgid "Something else is playing on it now"
-msgstr ""
+msgstr "Io alia nun ludas per ĝi"
 
 #: ../bin/src/ui_songinfosettingspage.h:122
 msgid "Song Information"
@@ -6103,13 +6104,13 @@ msgstr "Pri kanto"
 #. TRANSLATORS: Column heading in the Synced music dialog: how many songs.
 #: devices/syncedmusicdialog.cpp:258
 msgid "Songs"
-msgstr ""
+msgstr "Kantoj"
 
 #. TRANSLATORS: Label for how many songs a device keeps of an album,
 #. artist or playlist.
 #: devices/syncedmusicdialog.cpp:523
 msgid "Songs to keep"
-msgstr ""
+msgstr "Konservendaj kantoj"
 
 #: analyzers/sonogram.cpp:32
 msgid "Sonogram"
@@ -6187,7 +6188,7 @@ msgstr "Komencado…"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:368
 msgid "Status"
-msgstr ""
+msgstr "Stato"
 
 #: core/globalshortcuts.cpp:59 wiimotedev/wiimotesettingspage.cpp:109
 #: ../bin/src/ui_mainwindow.h:725
@@ -6245,7 +6246,7 @@ msgstr "Detaloj pri fluo"
 
 #: songinfo/streamdiscoverer.cpp:41
 msgid "Stream discoverer failed to initialise"
-msgstr ""
+msgstr "Malkovrilo de fluoj ne sukcesis pravaloriziĝi"
 
 #: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
@@ -6300,28 +6301,28 @@ msgstr "Subtenataj formatoj"
 
 #: analyzers/glanalyzer2.cpp:34
 msgid "Swirls (Amarok)"
-msgstr ""
+msgstr "Kirloj (Amarok)"
 
 #. TRANSLATORS: In right-click menus: a submenu of the paired phones, to
 #. have one keep the selected music to play offline.
 #: devices/synctodevicemenu.cpp:44
 msgid "Sync to device"
-msgstr ""
+msgstr "Sinkronigi kun aparato"
 
 #: devices/deviceview.cpp:288
 msgid "Synced by"
-msgstr ""
+msgstr "Sinkronigita de"
 
 #. TRANSLATORS: Title of the dialog listing the music a paired device keeps
 #. to play offline. %1 is the device's name.
 #: devices/syncedmusicdialog.cpp:231
 #, qt-format
 msgid "Synced music on %1"
-msgstr ""
+msgstr "Muziko sinkronigita ĉe %1"
 
 #: devices/deviceview.cpp:255
 msgid "Synced music..."
-msgstr ""
+msgstr "Sinkronigi muzikon..."
 
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
@@ -6341,7 +6342,7 @@ msgstr "Etikedakirililo"
 
 #: ../bin/src/ui_transcoderoptionsvorbis.h:200
 msgid "Target bitrate"
-msgstr "Cela bitrapideco"
+msgstr "Cela bitrapido"
 
 #: ui/equalizer.cpp:157
 msgid "Techno"
@@ -6358,12 +6359,12 @@ msgstr "Dankon al"
 #: airplay/airplayengine.cpp:503
 #, qt-format
 msgid "That PIN was wrong. Enter the PIN %1 shows now:"
-msgstr ""
+msgstr "Tiu PIN-kodo estis malĝusta. Enigu la PIN-kodon nun montratan de %1:"
 
 #: airplay/airplayengine.cpp:480
 #, qt-format
 msgid "That password was wrong. Enter %1's AirPlay password:"
-msgstr ""
+msgstr "Tiu pasvorto estis malĝusta. Enigu la AirPlay-pasvorton de %1:"
 
 #: ui/globalshortcutssettingspage.cpp:212
 #, qt-format
@@ -6373,7 +6374,7 @@ msgstr "La komando „%1” ne povis starti."
 #: airplay/airplayrtspconnection.cpp:363
 #, qt-format
 msgid "The AirPlay receiver didn't respond in %1 s"
-msgstr ""
+msgstr "La AirPlay-ricevilo ne respondis dum %1 s"
 
 #: chromecast/castmediaplayer.cpp:215
 #, qt-format
@@ -6398,18 +6399,18 @@ msgstr "La albuma kovrilo de la nun ludiĝanta kanto"
 #: devices/syncedmusicdialog.cpp:164
 #, qt-format
 msgid "The device already keeps %1."
-msgstr ""
+msgstr "La aparato jam konservas %1."
 
 #: devices/syncedmusicdialog.cpp:169
 #, qt-format
 msgid "The device couldn't make your change to %1."
-msgstr ""
+msgstr "La aparato ne povis efektivigi vian ŝanĝon al %1."
 
 #. TRANSLATORS: In the Synced music dialog, for a change the device didn't
 #. make to something Clementine no longer knows the name of.
 #: devices/syncedmusicdialog.cpp:143
 msgid "The device didn't make one of your changes."
-msgstr ""
+msgstr "La aparato ne efektivigis unu el viaj ŝanĝoj."
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
@@ -6428,23 +6429,23 @@ msgstr "La formato estas ĝisdatigita nur kiam dukto startas."
 msgid ""
 "The next time Clementine starts after a crash, ask whether to send a report "
 "so the problem can be fixed. Takes effect when Clementine restarts."
-msgstr ""
+msgstr "La venontan fojon kiam Clementine startos post paneo, demandi ĉu sendi raporton por ebligi riparon de la problemo. Efikiĝos post restartigo de Clementine."
 
 #: upnp/upnpmediaplayer.cpp:484
 msgid "The renderer couldn't play it"
-msgstr ""
+msgstr "La bildigilo ne povis ludi ĝin"
 
 #: upnp/upnpmediaplayer.cpp:366 upnp/upnpmediaplayer.cpp:450
 #, qt-format
 msgid "The renderer couldn't play it: %1"
-msgstr ""
+msgstr "La bildigilo ne povis ludi ĝin: %1"
 
 #: core/crashreporting.cpp:237
 msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
 "each time Clementine crashes, and you can turn this off in Preferences."
-msgstr ""
+msgstr "La raporto indikas kion Clementine faris kiam ĝi paneis. Ĝi povas enhavi dosiernomojn kaj titolojn de la kantoj, kiujn vi aŭskultis. Oni demandos vin denove post ĉiu paneo de Clementine; vi povas malŝalti tion en la agordoj."
 
 #: smartplaylists/searchtermwidget.cpp:375
 msgid "The second value must be greater than the first one!"
@@ -6557,19 +6558,19 @@ msgstr "Tiu ĉi komputilo"
 #: internet/remoteclementine/remoteclementineconnection.cpp:91
 #: internet/remoteclementine/remoteclementineservice.cpp:637
 msgid "This computer was removed from the remote Clementine's paired devices."
-msgstr ""
+msgstr "Ĉi tiu komputilo estis forigita el la listo de parigitaj aparatoj de la fora Clementine."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:303
 msgid ""
 "This computer was removed from the remote Clementine's paired devices. Pair "
 "again to reconnect."
-msgstr ""
+msgstr "Ĉi tiu komputilo estis forigita el la listo de parigitaj aparatoj de la fora Clementine. Parigu denove por rekonektiĝi."
 
 #: devices/syncedmusicdialog.cpp:323
 msgid ""
 "This device hasn't said what it keeps yet. It will the next time it "
 "connects."
-msgstr ""
+msgstr "Ĉi tiu aparato ankoraŭ ne indikis kion ĝi konservas. Ĝi faros tion ĉe la venonta konektiĝo."
 
 #: ../bin/src/ui_deviceproperties.h:380
 msgid ""
@@ -6607,7 +6608,7 @@ msgstr "Tiu ĉi opcio povas esti ŝanĝita en la preferoj „Konduto”"
 #: networkremote/sync/mediasync.cpp:220
 #, qt-format
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
-msgstr ""
+msgstr "Ĉi tiu sinkronigo superas la limon de %1 kantoj, kiun Clementine proponas por ĉiu fora aparato."
 
 #: devices/devicemanager.cpp:605
 #, qt-format
@@ -6616,7 +6617,7 @@ msgstr "Tiu ĉi speco de aparato ne estas subtenata: %1"
 
 #: networkremote/sync/mediasync.cpp:151
 msgid "This version of Clementine can't sync this yet."
-msgstr ""
+msgstr "Ĉi tiu versio de Clementine ankoraŭ ne povas sinkronigi tion."
 
 #: ../bin/src/ui_behavioursettingspage.h:463
 msgid "Time step"
@@ -6624,7 +6625,7 @@ msgstr "Tempa paŝo"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:404
 msgid "Timed out waiting for remote track list."
-msgstr ""
+msgstr "Tempolimo atingita atendante la liston de foraj trakoj."
 
 #: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
@@ -6662,7 +6663,7 @@ msgstr "Morgaŭ"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:85
 msgid "Too many failed authentication attempts."
-msgstr ""
+msgstr "Tro multaj malsukcesaj aŭtentigoprovoj."
 
 #: internet/podcasts/podcasturlloader.cpp:117
 #: internet/podcasts/podcasturlloader.cpp:123
@@ -6696,7 +6697,7 @@ msgstr "Kanto"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:838
 msgid "Track or album is no longer available on the remote server."
-msgstr ""
+msgstr "La trako aŭ albumo ne plu disponeblas ĉe la fora servilo."
 
 #: ../bin/src/ui_transcodedialog.h:221 ../bin/src/ui_mainwindow.h:755
 msgid "Transcode Music"
@@ -6744,7 +6745,7 @@ msgstr "Turbino"
 #. Chromecast or other device can play.
 #: widgets/outputbutton.cpp:220
 msgid "Turn On"
-msgstr ""
+msgstr "Ŝalti"
 
 #: ../bin/src/ui_dynamicplaylistcontrols.h:109
 msgid "Turn off"
@@ -6754,7 +6755,7 @@ msgstr "Malŝalti"
 #. remote isn't running.
 #: ui/networkremotesettingspage.cpp:580
 msgid "Turn on the network remote control and save to pair a device."
-msgstr ""
+msgstr "Ŝaltu la retan teleregilon kaj konservu la agordojn por parigi aparaton."
 
 #. TRANSLATORS: Below the message saying the network remote is off,
 #. which a Chromecast or other device needs to play. Turning it on
@@ -6764,7 +6765,7 @@ msgstr ""
 msgid ""
 "Turning on the network remote also lets the Clementine Remote app, on phones"
 " and tablets in your network, control Clementine."
-msgstr ""
+msgstr "Ŝalti la retan teleregilon ankaŭ ebligas al la programo Clementine Remote en telefonoj kaj tabulkomputiloj de via reto regi Clementine."
 
 #: ../bin/src/ui_transcoderoptionsavaac.h:126
 msgid "Two loop searching method"
@@ -6808,7 +6809,7 @@ msgstr "Ne eblas elŝuti %1 (%2)"
 #. that's waiting for the device.
 #: devices/syncedmusicdialog.cpp:227
 msgid "Undo change"
-msgstr ""
+msgstr "Malfari ŝanĝon"
 
 #: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
 #: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
@@ -6825,7 +6826,7 @@ msgstr "Nekonata enhavtipo"
 
 #: ui/playbacksettingspage.cpp:149
 msgid "Unknown device"
-msgstr ""
+msgstr "Nekonata aparato"
 
 #: internet/digitally/digitallyimportedclient.cpp:78
 msgid "Unknown error"
@@ -6840,20 +6841,20 @@ msgstr "Nekonata dosierspeco: %1"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:495
 #, qt-format
 msgid "Unknown pairing word: \"%1\""
-msgstr ""
+msgstr "Nekonata parigvorto: «%1»"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:498
 #, qt-format
 msgid "Unknown pairing words: %1"
-msgstr ""
+msgstr "Nekonataj parigvortoj: %1"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:371
 msgid "Unpair"
-msgstr ""
+msgstr "Malparigi"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:284
 msgid "Unreachable"
-msgstr ""
+msgstr "Neatingebla"
 
 #: ui/albumcoverchoicecontroller.cpp:77
 msgid "Unset cover"
@@ -6877,7 +6878,7 @@ msgstr "Malaboni"
 #: devices/syncedmusicdialog.cpp:348
 msgid ""
 "Update Clementine Remote on this device to change what it keeps from here."
-msgstr ""
+msgstr "Ĝisdatigu Clementine Remote en ĉi tiu aparato por ŝanĝi de ĉi tie tion, kion ĝi konservas."
 
 #: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
@@ -6890,7 +6891,7 @@ msgstr "Ĝisdatigi ŝanĝitajn bibliotekajn dosierujojn"
 #. TRANSLATORS: Label for when a device updates something it keeps.
 #: devices/syncedmusicdialog.cpp:520
 msgid "Update it"
-msgstr ""
+msgstr "Ĝisdatigi ĝin"
 
 #: ../bin/src/ui_librarysettingspage.h:199
 msgid "Update the library when Clementine starts"
@@ -6904,13 +6905,13 @@ msgstr "Ĝisdatigi tiun ĉi podkaston"
 #. last updated it.
 #: devices/syncedmusicdialog.cpp:264
 msgid "Updated"
-msgstr ""
+msgstr "Ĝisdatigita"
 
 #. TRANSLATORS: Column heading in the Synced music dialog: when the device
 #. updates what it keeps.
 #: devices/syncedmusicdialog.cpp:256
 msgid "Updates"
-msgstr ""
+msgstr "Ĝisdatigoj"
 
 #: ../bin/src/ui_podcastsettingspage.h:256
 msgid "Updating"
@@ -6973,11 +6974,11 @@ msgstr "Uzi aŭtentigon"
 
 #: ../bin/src/ui_transcoderoptionsvorbis.h:199
 msgid "Use bitrate management engine"
-msgstr "Uzi bitrapidecan mastrumilon"
+msgstr "Uzi bitrapidan mastrumilon"
 
 #: ../bin/src/ui_transcoderoptionsavaac.h:129
 msgid "Use default bitrate"
-msgstr "Uzi defaŭltan bitrapidecon"
+msgstr "Uzi defaŭltan bitrapidon"
 
 #: ../bin/src/ui_wizardfinishpage.h:81
 msgid "Use dynamic mode"
@@ -7017,11 +7018,11 @@ msgstr "Uzantinterfaco"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:82
 msgid "User token cannot be empty."
-msgstr ""
+msgstr "La uzanta ĵetono ne povas esti malplena."
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:127
 msgid "User token:"
-msgstr ""
+msgstr "Uzanta ĵetono:"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124
@@ -7045,7 +7046,7 @@ msgstr "VGM"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:230
 msgid "Variable bit rate"
-msgstr "Varia bitrapideco"
+msgstr "Varia bitrapido"
 
 #: devices/remotesongsmodel.cpp:82 globalsearch/globalsearchmodel.cpp:110
 #: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
@@ -7117,7 +7118,7 @@ msgstr "Averti min dum fermo de ludlista langeto"
 msgid ""
 "Warning: %1 is not on a private, local, or Tailscale network. Only pair if "
 "you expect this Clementine to be reachable over the public internet."
-msgstr ""
+msgstr "Averto: %1 ne estas en privata, loka aŭ Tailscale-reto. Parigu nur se vi atendas, ke ĉi tiu Clementine estos atingebla per la publika Interreto."
 
 #: transcoder/transcoderoptionsflac.cpp:46
 msgid ""
@@ -7173,7 +7174,7 @@ msgstr "Kiam la listo estas malplena…"
 #. for as long as Clementine is running, whatever it's doing.
 #: ui/behavioursettingspage.cpp:48
 msgid "While Clementine is open"
-msgstr ""
+msgstr "Dum Clementine estas malfermita"
 
 #. TRANSLATORS: An option under "Keep the computer awake" on the
 #. Behavior settings page, and read with it: keep the computer awake
@@ -7181,7 +7182,7 @@ msgstr ""
 #. whether the user picked them or they're being synced.
 #: ui/behavioursettingspage.cpp:66
 msgid "While a remote is downloading or syncing"
-msgstr ""
+msgstr "Dum fora aparato elŝutas aŭ sinkronigas"
 
 #. TRANSLATORS: An option under "Keep the computer awake" on the
 #. Behavior settings page, and read with it: keep the computer awake
@@ -7189,14 +7190,14 @@ msgstr ""
 #. or the like, which gets the music from this computer.
 #: ui/behavioursettingspage.cpp:60
 msgid "While playing on another device"
-msgstr ""
+msgstr "Dum ludado per alia aparato"
 
 #. TRANSLATORS: An option under "Keep the computer awake" on the
 #. Behavior settings page, and read with it: keep the computer awake
 #. while visualizations are shown full screen.
 #: ui/behavioursettingspage.cpp:71
 msgid "While visualizations are full screen"
-msgstr ""
+msgstr "Dum bildigoj estas plenekranaj"
 
 #: ../bin/src/ui_globalsearchview.h:209
 msgid "Why not try..."
@@ -7403,13 +7404,13 @@ msgstr "Via retumilo nun devus montri plex.tv. Se ĝi petas kodon, enigu <b>%1</
 msgid ""
 "Your desktop handles Clementine's global shortcuts, so you choose their keys"
 " in its settings."
-msgstr ""
+msgstr "La labortabla medio traktas la mallongigojn tutmonde de Clementine, do vi elektas iliajn klavojn en ĝiaj agordoj."
 
 #: ui/globalshortcutssettingspage.cpp:128
 msgid ""
 "Your desktop handles Clementine's global shortcuts. They're off until you "
 "set them up and choose their keys."
-msgstr ""
+msgstr "La labortabla medio traktas la mallongigojn tutmonde de Clementine. Ili estas malŝaltitaj ĝis vi agordas ilin kaj elektas iliajn klavojn."
 
 #: library/libraryview.cpp:376
 msgid "Your library is empty!"
@@ -7460,7 +7461,7 @@ msgstr "kaj"
 #: devices/syncedmusicdialog.cpp:339
 #, qt-format
 msgid "as of %1"
-msgstr ""
+msgstr "ĝis %1"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:219
 msgid "automatic"
@@ -7513,7 +7514,7 @@ msgstr "forĵeti"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:379
 msgid "eight-word code or clementine-remote://pair?..."
-msgstr ""
+msgstr "okvorta kodo aŭ clementine-remote://pair?..."
 
 #: smartplaylists/searchterm.cpp:298
 msgid "empty"
