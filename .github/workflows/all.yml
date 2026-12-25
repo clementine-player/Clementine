@@ -1016,7 +1016,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.ogg
       # --crash crashes on purpose once the window is up. Crashpad's handler,
       # found from the installed executable, should write a minidump, kept
@@ -1261,7 +1261,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.ogg
       - *rpm_crash_test
 
@@ -1839,7 +1839,7 @@ jobs:
         timeout-minutes: 5
         working-directory: dist/windows
         run: >
-          ./clementine.exe --play-and-exit 30
+          ../smoke-test-https.sh ./clementine.exe
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       # Always, signed or not, so the uninstaller every build ships comes
@@ -2260,7 +2260,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       # --crash crashes on purpose once the window is up. Crashpad's handler,
@@ -2503,7 +2503,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       - *deb_crash_test
@@ -2693,7 +2693,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       - *deb_crash_test
@@ -2883,7 +2883,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       - *deb_crash_test
@@ -3073,7 +3073,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       - *deb_crash_test
@@ -3263,7 +3263,7 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
         run: >
-          clementine --play-and-exit 30
+          dist/smoke-test-https.sh clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
 
       - *deb_crash_test
@@ -3639,7 +3639,7 @@ jobs:
         timeout-minutes: 5
         working-directory: bin
         run: >
-          ./clementine.app/Contents/MacOS/clementine --play-and-exit 30
+          ../dist/smoke-test-https.sh ./clementine.app/Contents/MacOS/clementine
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
       # GStreamer trusts what macOS trusts (GstEngine::MacTlsDatabase), not
       # a list of its own - one shipped in 2015 failed Plex servers' Let's
@@ -3749,8 +3749,8 @@ jobs:
       - name: Smoke test - HTTPS playback
         timeout-minutes: 5
         run: >
+          dist/smoke-test-https.sh
           "$RUNNER_TEMP/clementine.app/Contents/MacOS/clementine"
-          --play-and-exit 30
           https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/tests/data/beep.mp3
       - name: Smoke test - trusted certificates are the system's
         run: >
