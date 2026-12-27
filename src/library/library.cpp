@@ -147,6 +147,13 @@ Library::~Library() { StopWatcher(); }
 
 void Library::StopWatcher() {
   // Library() calls ReloadSettings() and may be destroyed before Init() runs.
+  if (watcher_thread_) {
+    // The thread runs at idle priority, which on Windows only gets the CPU when
+    // nothing else wants it. While the rest of Clementine shuts down, it can
+    // take longer than the wait below to unwind a stopped scan and quit, and
+    // deleting it while it runs is fatal.
+    watcher_thread_->setPriority(QThread::NormalPriority);
+  }
   if (watcher_) {
     watcher_->Stop();
     watcher_->deleteLater();
