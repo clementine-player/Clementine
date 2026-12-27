@@ -146,7 +146,7 @@ msgstr "%1 päeva tagasi"
 msgid ""
 "%1 didn't accept this computer's pairing key. Make sure this is the "
 "Clementine you paired with, or unpair and pair again."
-msgstr ""
+msgstr "%1 ei nõustunud selle arvuti paardumisvõtmega. Kontrolli, et see on Clementine, millega paardusid või eemalda paardumine ja tee seda uuesti."
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
@@ -448,7 +448,7 @@ msgstr "Seadme ühendamisel tehakse %Ln muudatust."
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln songs no longer in your library"
-msgstr ""
+msgstr "%Ln lugu pole enam sinu meedumikogus"
 
 #: ../bin/src/ui_notificationssettingspage.h:433
 msgid "%filename%"
@@ -585,7 +585,7 @@ msgstr "1 päev"
 #. keeps, for one that Clementine can't name.
 #: devices/remotesongsmodel.cpp:287
 msgid "1 song no longer in your library"
-msgstr ""
+msgstr "1 lugu pole enam sinu meedumikogus"
 
 #: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
@@ -1265,7 +1265,7 @@ msgstr "Autentimine ei õnnestunud"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:74
 msgid "Authentication rejected."
-msgstr ""
+msgstr "Keeldumine autentimisest."
 
 #: ../bin/src/ui_episodeinfowidget.h:129 ../bin/src/ui_podcastinfowidget.h:188
 msgid "Author"
@@ -1803,7 +1803,7 @@ msgstr "Seadista Plexi..."
 
 #: internet/remoteclementine/remoteclementineservice.cpp:186
 msgid "Configure Remote Clementine..."
-msgstr ""
+msgstr "Seadista Clementine'i kaugjuhtimispulti..."
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:214
 msgid "Configure Shortcuts"
@@ -1845,7 +1845,7 @@ msgstr "Ühenda seade"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:380
 msgid "Connect to this non-local address anyway"
-msgstr ""
+msgstr "Ühenda ikkagi selle mittekohaliku aadressiga"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
@@ -1856,7 +1856,7 @@ msgstr " Ühendatud"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:274
 msgid "Connected (streaming unavailable)"
-msgstr ""
+msgstr "Ühendatud (voogedastus pole saadaval)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:278
 #, qt-format
@@ -1864,7 +1864,7 @@ msgid ""
 "Connected to %1, but media sync or downloads are disabled on the remote "
 "Clementine. Enable \"Allow downloads\" and start it with --media-sync to "
 "stream tracks."
-msgstr ""
+msgstr "Ühendus arvutiga %1 on olemas, aga meediumi sünkroonimine ja allalaadimised on sealses Clementine'is keelatud. Lugude voogedastamiseks lülita „Luba allalaadimine“ valik sisse ja käivita ta võtmega „--media-sync“."
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1887,11 +1887,11 @@ msgstr "Ühendamisel teenusega %1..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:271
 msgid "Connecting..."
-msgstr ""
+msgstr "Ühendan..."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:620
 msgid "Connection closed by remote server."
-msgstr ""
+msgstr "Ühendus on kaugserveri poolt suletud."
 
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
@@ -1910,11 +1910,11 @@ msgstr "Ühendus aegus, kontrolli serveri võrguaadressi. Näiteks: http://local
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:506
 msgid "Connection to remote Clementine failed."
-msgstr ""
+msgstr "Ühendamine Clementine'i kaugseadmega ei õnnestunud."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:647
 msgid "Connection to remote Clementine timed out."
-msgstr ""
+msgstr "Ühendamine Clementine'i kaugseadmega aegus."
 
 #: ../bin/src/ui_console.h:125 ../bin/src/ui_mainwindow.h:750
 msgid "Console"
@@ -1984,7 +1984,7 @@ msgstr "Autoriõigused"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:338
 msgid "Could not allocate a temporary file for library download."
-msgstr ""
+msgstr "Meediumikogu allalaadimiseks vajaliku ajutise faili loomine ei õnnestunud."
 
 #: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
@@ -1994,7 +1994,7 @@ msgstr "Subsonicu teenusega ühendamine ei õnnestunud, kontrolli serveri võrgu
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:426
 msgid "Could not connect to remote server."
-msgstr ""
+msgstr "Kaugserveriga ühendamine ei õnnestunud."
 
 #: transcoder/transcoder.cpp:69
 #, qt-format
@@ -2033,7 +2033,7 @@ msgstr "„%1“ esitusloendi avamine ei õnestunud"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:346
 msgid "Could not open temporary file for library download."
-msgstr ""
+msgstr "Meediumikogu allalaadimiseks vajaliku ajutise faili avamine ei õnnestunud."
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
@@ -2092,7 +2092,7 @@ msgstr "Ei suuda avada väljund faili %1"
 msgid ""
 "Couldn't reach %1. Check that the remote Clementine is running and reachable"
 " on the network."
-msgstr ""
+msgstr "%1 polnud leitav. Kontrolli, kas Clementine'i kaugseade töötab ja võrgust leitav."
 
 #: internet/plex/plexsettingspage.cpp:189
 #, qt-format
@@ -2412,7 +2412,7 @@ msgstr "Plaat"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:94
 msgid "Disconnected by remote server."
-msgstr ""
+msgstr "Ühendus on kaugserveri poolt katkestatud."
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:232
 msgid "Discontinuous transmission"
@@ -2549,13 +2549,13 @@ msgstr "Laadi see osa alla"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:1004
 msgid "Downloaded library failed SHA-1 verification."
-msgstr ""
+msgstr "Allalaaditud meediumikogu õigsuse kontrollimine SHA-1 räsi alusel ei õnnestunud."
 
 #. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
 #. the user downloaded them on the phone itself.
 #: devices/deviceview.cpp:523
 msgid "Downloaded on the device"
-msgstr ""
+msgstr "Laaditud seadmesse alla"
 
 #: internet/podcasts/podcastservice.cpp:313
 #: internet/podcasts/podcastservice.cpp:353
@@ -2577,7 +2577,7 @@ msgstr "Laadin alla metainfot"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:79
 msgid "Downloads are disabled on the remote Clementine."
-msgstr ""
+msgstr "Allalaadimine Clementine'i kaugseadmest on keelatud."
 
 #: ui/notificationssettingspage.cpp:40
 msgid "Drag to reposition"
@@ -2669,7 +2669,7 @@ msgstr "E-post"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:379
 msgid "Empty sync source ID."
-msgstr ""
+msgstr "Sünkroonimisallika tunnus on tühi."
 
 #: ../bin/src/ui_wiimotesettingspage.h:172
 msgid "Enable Wii Remote support"
@@ -2742,7 +2742,7 @@ msgstr "Sisesta uus nimi selle esitusloendi jaoks"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:370
 msgid "Enter address manually..."
-msgstr ""
+msgstr "Sisesta aadress käsitsi..."
 
 #: ../bin/src/ui_networkremotesettingspage.h:454
 #: ../bin/src/ui_networkremotesettingspage.h:459
@@ -2780,7 +2780,7 @@ msgstr "Sisesta veebiraadio võrguaadress:"
 msgid ""
 "Enter the eight-word pairing code or paste a link from the remote "
 "Clementine's Network Remote settings."
-msgstr ""
+msgstr "Sisesta kaheksasõnaline paardumiskood või aseta Clementine'i kaugseadme võrguseadistustes leiduv link."
 
 #: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
@@ -2968,7 +2968,7 @@ msgstr "Hajumise kestus"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:987
 msgid "Failed flushing downloaded library to disk."
-msgstr ""
+msgstr "Allalaaditud meediumikogu puhverdatud andmete tegelik kirjutamine andmekandjale ei õnnestunud."
 
 #: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
@@ -3033,7 +3033,7 @@ msgstr "Ei õnnestunud salvestada automaatselt koostatud silte siia: „%1“"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:971
 msgid "Failed writing downloaded library to disk."
-msgstr ""
+msgstr "Allalaaditud meediumikogu kirjutamine andmekandjale ei õnnestunud."
 
 #: ../bin/src/ui_transcoderoptionsflac.h:90
 #: ../bin/src/ui_transcoderoptionsmp3.h:197
@@ -3066,7 +3066,7 @@ msgstr "Laadin Plexi muusikakogu"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:1152
 msgid "Fetching Remote Clementine library"
-msgstr ""
+msgstr "Laadin Clementine'i kaugseadme meediumikogu."
 
 #: internet/subsonic/subsonicservice.cpp:333
 msgid "Fetching Subsonic library"
@@ -3539,7 +3539,7 @@ msgstr "Seadistus on poolik. Palun kontrolli, et kõik väljad oleksid täidetud
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:954
 msgid "Inconsistent library checksum across chunks."
-msgstr ""
+msgstr "Meediumikogu kontrollsummad pole samad üle edastusplokkide."
 
 #: core/commandlineoptions.cpp:195
 msgid "Increase the volume by 4 percent"
@@ -3570,7 +3570,7 @@ msgstr "Sisendvalikud"
 msgid "Insert..."
 msgstr "Lisa..."
 
-#: networkremote/outgoingdatacreator.cpp:569
+#: networkremote/outgoingdatacreator.cpp:577
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumentaalne"
@@ -4254,7 +4254,7 @@ msgstr "Pole iialgi esitatud"
 msgid "Never start playing"
 msgstr "Ära kunagi alusta esitust"
 
-#: networkremote/incomingdataparser.cpp:477
+#: networkremote/incomingdataparser.cpp:486
 msgid "New Playlist"
 msgstr "Uus esitusloend"
 
@@ -4711,20 +4711,20 @@ msgstr "Paardumiskood tundub olema korrektne."
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:509
 #, qt-format
 msgid "Pairing codes have exactly %1 words (%2 entered)."
-msgstr ""
+msgstr "Paardumiskoodis peab olema täpselt %1 sõna (oled sisestanud %2)."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:328
 #, qt-format
 msgid "Pairing failed: %1"
-msgstr ""
+msgstr "Paardumine ei õnnestunud: %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:638
 msgid "Pairing rejected. Check the pairing code and try again."
-msgstr ""
+msgstr "Paardumispäring on lükatud tagasi. Kontrolli paardumiskoodi ja proovi uuesti."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:88
 msgid "Pairing was refused by the remote Clementine."
-msgstr ""
+msgstr "Clementine'i kaugseade keeldus paardumisest."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:229
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:238
@@ -5183,7 +5183,7 @@ msgstr "Kas tõesti tühistan?"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:942
 msgid "Received out-of-order library chunks."
-msgstr ""
+msgstr "Võtsin vastu vales järjestuses meediumikogu edastusplokid."
 
 #: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
@@ -5247,35 +5247,35 @@ msgstr "Jäta minu valik meelde"
 #: internet/remoteclementine/remoteclementineservice.cpp:220
 #: ../bin/src/ui_remoteclementinesettingspage.h:362
 msgid "Remote Clementine"
-msgstr ""
+msgstr "Clementine'i kaugserver"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:82
 msgid "Remote Clementine only accepts local network connections."
-msgstr ""
+msgstr "Clementine'i kaugserver võtab vastu ühendusi vaid kohtvõrgust."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:72
 msgid "Remote Clementine shut down."
-msgstr ""
+msgstr "Clementine'i kaugserver on lülitatud välja."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:613
 msgid "Remote server closed the connection."
-msgstr ""
+msgstr "Kaugserver sulges ühenduse."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:849
 msgid "Remote server requires setup before streaming."
-msgstr ""
+msgstr "Kaugserver eeldab enne voogedastuse kasutamist seadistamist."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:695
 msgid "Remote server returned invalid pairing data."
-msgstr ""
+msgstr "Kaugserver edastas vastuseks vigased paardumisandmed."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:883
 msgid "Remote server sent an oversized library chunk."
-msgstr ""
+msgstr "Kaugserver edastas liiga suure meediumikogu edastusploki."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:600
 msgid "Remote server sent an oversized message."
-msgstr ""
+msgstr "Kaugserver edastas liiga suure sõnumi."
 
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
@@ -5405,7 +5405,7 @@ msgstr "Nõua autentimiskoodi"
 msgid ""
 "Requires Network Remote and Allow downloads to be enabled on the remote "
 "Clementine."
-msgstr ""
+msgstr "Eeldab, et Clementine'i kaugseadmes on lubatud kaugjuhtimispuldi kasutamine ja sinna sisu allalaadimine."
 
 #: widgets/lineedit.cpp:53
 msgid "Reset"
@@ -5635,7 +5635,7 @@ msgstr "Otsi Plexist"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:169
 msgid "Search Remote Clementine"
-msgstr ""
+msgstr "Otsi Clementine'i kaugseadet"
 
 #: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
@@ -5795,11 +5795,11 @@ msgstr "Üksikasjalik teave serveri kohta"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:703
 msgid "Server identity does not match the pairing link."
-msgstr ""
+msgstr "Serveri identiteet ei vasta paardumislingile."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:731
 msgid "Server identity mismatch during re-key."
-msgstr ""
+msgstr "Serveri identiteet pole uuel võtmevahetusel vastavuses."
 
 #: ui/mainwindow.cpp:1970
 #, qt-format
@@ -6303,11 +6303,11 @@ msgstr "Keerised (Amarok)"
 #. have one keep the selected music to play offline.
 #: devices/synctodevicemenu.cpp:44
 msgid "Sync to device"
-msgstr ""
+msgstr "Sünkrooni seadmesse"
 
 #: devices/deviceview.cpp:288
 msgid "Synced by"
-msgstr ""
+msgstr "Sünkroonija"
 
 #. TRANSLATORS: Title of the dialog listing the music a paired device keeps
 #. to play offline. %1 is the device's name.
@@ -6560,7 +6560,7 @@ msgstr "See arvuti on eemaldatud Clementine'i kaugjuhtimispuldi paardunud seadme
 msgid ""
 "This computer was removed from the remote Clementine's paired devices. Pair "
 "again to reconnect."
-msgstr ""
+msgstr "See arvuti on eemaldatud Clementine'i kaugjuhtimispuldi paardunud seadmete loendist. Uuesti ühendamiseks pead neile uuesti tegema paardumise."
 
 #: devices/syncedmusicdialog.cpp:323
 msgid ""
@@ -6621,7 +6621,7 @@ msgstr "Ajasamm"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:404
 msgid "Timed out waiting for remote track list."
-msgstr ""
+msgstr "Aegumine kaugseadmest lugude loendi edastamisel."
 
 #: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
@@ -7114,7 +7114,7 @@ msgstr "Kui peaksin esitusloendi kaardi sulgema, siis hoiata mind"
 msgid ""
 "Warning: %1 is not on a private, local, or Tailscale network. Only pair if "
 "you expect this Clementine to be reachable over the public internet."
-msgstr ""
+msgstr "Hoiatus: %1 pole privaatvõrk, kohalik ega Tailscale'i võrk. Luba paardumine vaid siis, kui sa eeldad, et see Clementine'i arvuti on leitav üle avaliku interneti."
 
 #: transcoder/transcoderoptionsflac.cpp:46
 msgid ""
@@ -7510,7 +7510,7 @@ msgstr "tõmmista"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:379
 msgid "eight-word code or clementine-remote://pair?..."
-msgstr ""
+msgstr "kaheksasõnaline kood või aadress vormis clementine-remote://pair?..."
 
 #: smartplaylists/searchterm.cpp:298
 msgid "empty"

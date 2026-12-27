@@ -23,7 +23,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clementine Music Player\n"
 "PO-Revision-Date: 2011-10-27 18:53+0000\n"
-"Last-Translator: Remus-Gabriel Chelu <remusgabriel.chelu@disroot.org>, 2026\n"
+"Last-Translator: titus <titus0818@gmail.com>, 2014\n"
 "Language-Team: Romanian (http://app.transifex.com/davidsansome/clementine/language/ro/)\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -156,7 +156,7 @@ msgstr "%1 zile în urmă"
 msgid ""
 "%1 didn't accept this computer's pairing key. Make sure this is the "
 "Clementine you paired with, or unpair and pair again."
-msgstr ""
+msgstr "%1 nu a acceptat cheia de asociere a acestui calculator. Asigurați-vă că acesta este dispozitivul Clementine cu care ați realizat asocierea sau anulati asocierea și efectuați-o din nou."
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
@@ -193,7 +193,7 @@ msgstr "%1 nu mai recunoaște Clementine, iar reasocierea a eșuat"
 #: devices/syncedmusicdialog.cpp:334
 #, qt-format
 msgid "%1 free"
-msgstr ""
+msgstr "%1 de spațiu liber"
 
 #: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
@@ -244,7 +244,7 @@ msgstr "%1 este ocupat cu asocierea cu un alt emițător AirPlay"
 #: devices/syncedmusicdialog.cpp:158
 #, qt-format
 msgid "%1 is no longer kept on the device, so your change wasn't made."
-msgstr ""
+msgstr "%1 nu mai este stocat pe dispozitiv, așa că modificarea dvs. nu a fost aplicată."
 
 #: airplay/airplaysession.cpp:453
 #, qt-format
@@ -254,13 +254,13 @@ msgstr "%1 nu acceptă emițători AirPlay noi"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:503
 #, qt-format
 msgid "%1 of %2 words entered."
-msgstr ""
+msgstr "%1 din %2 cuvinte introduse."
 
 #. TRANSLATORS: In the Synced music dialog. %1 is a size, such as 2.1 GB.
 #: devices/syncedmusicdialog.cpp:330
 #, qt-format
 msgid "%1 of music"
-msgstr ""
+msgstr "%1 de muzică"
 
 #: internet/podcasts/gpoddersync.cpp:85
 #, qt-format
@@ -359,7 +359,7 @@ msgstr "%1 transferat"
 #: devices/syncedmusicdialog.cpp:151
 #, qt-format
 msgid "%1 was changed on the device first, so your change wasn't made."
-msgstr ""
+msgstr "%1 a fost modificat mai înainte pe dispozitiv, așa că modificarea dvs. nu a fost aplicată."
 
 #: devices/deviceview.cpp:438 ui/networkremotesettingspage.cpp:712
 #, qt-format
@@ -373,7 +373,7 @@ msgstr "%1 va fi deconectat și va trebui să se asocieze din nou pentru a se co
 msgid ""
 "%1 will be removed from %2 the next time it connects. Its songs are deleted "
 "from the device, unless something else it keeps has them."
-msgstr ""
+msgstr "%1 va fi eliminat din %2 la următoarea conectare. Melodiile sale vor fi șterse de pe dispozitiv, cu excepția cazului în care sunt stocate și în altă parte."
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
 #. a network interface's name, such as "Wi-Fi" or "eth0", %2 its
@@ -400,7 +400,7 @@ msgstr "%1, asociat %2"
 #: devices/syncedmusicdialog.cpp:399
 #, qt-format
 msgid "%1, when it connects"
-msgstr ""
+msgstr "%1, când se conectează"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
@@ -442,7 +442,7 @@ msgstr "%L1 piese"
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes waiting"
-msgstr ""
+msgstr "%Ln modificări în așteptare"
 
 #. TRANSLATORS: In the Synced music dialog. %Ln is how many changes made in
 #. Clementine the device hasn't made yet.
@@ -450,7 +450,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes will be made when the device connects."
-msgstr ""
+msgstr "%Ln modificări vor fi efectuate când se conectează dispozitivul."
 
 #. TRANSLATORS: In the Devices tab, after the songs a paired phone
 #. keeps, for the ones that Clementine can't name. %Ln is how many.
@@ -458,7 +458,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln songs no longer in your library"
-msgstr ""
+msgstr "%Ln melodii nu mai sunt în colecția dvs."
 
 #: ../bin/src/ui_notificationssettingspage.h:433
 msgid "%filename%"
@@ -595,7 +595,7 @@ msgstr "1 zi"
 #. keeps, for one that Clementine can't name.
 #: devices/remotesongsmodel.cpp:287
 msgid "1 song no longer in your library"
-msgstr ""
+msgstr "o melodie nu mai este în colecția dvs."
 
 #: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
 msgid "1 track"
@@ -612,7 +612,7 @@ msgstr "192,000Hz"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:376
 msgid "192.168.1.10 or computer.local"
-msgstr ""
+msgstr "192.168.1.10 sau computer.local"
 
 #: analyzers/glanalyzer.cpp:36
 msgid "3D Bars (Amarok)"
@@ -666,7 +666,7 @@ msgid ""
 "played in the last 180 minutes.</p><p><span style=\" font-"
 "weight:600;\">Available fields: </span><span style=\" font-"
 "style:italic;\">%1</span>.</p></body></html>"
-msgstr "<html><head/><body><p>Adaugă un nume de câmp în fața unui cuvânt pentru a limita căutarea la acel câmp; de exemplu, <span style=\" font-weight:600;\">artist:</span><span style=\" font-style:italic;\">Bode</span> caută în bibliotecă toți artiștii al căror nume conține cuvântul „Bode”, <span style=\" font-weight:600;\" >playcount:</span><span style=\" font-style:italic;\">&gt;=2</span> caută în bibliotecă melodiile redate de cel puțin două ori, <span style=\" font-weight:600;\">lastplayed:</span>&lt;<span style=\" font-style:italic;\">1h30m</span> caută în bibliotecă melodiile redate în ultimele 180 de minute. </p><p><span style=\" font-weight:600;\">Câmpuri disponibile: </span><span style=\" font-style:italic;\">%1</span>.</p></body></html>"
+msgstr "<html><head/><body><p>Adaugă un nume de câmp în fața unui cuvânt pentru a limita căutarea la acel câmp; de exemplu, <span style=\" font-weight:600;\">artist:</span><span style=\" font-style:italic;\">Bode</span> caută în colecție toți artiștii al căror nume conține cuvântul „Bode”, <span style=\" font-weight:600;\" >playcount:</span><span style=\" font-style:italic;\">&gt;=2</span> caută în colecție melodiile redate de cel puțin două ori, <span style=\" font-weight:600;\">lastplayed:</span>&lt;<span style=\" font-style:italic;\">1h30m</span> caută în colecție melodiile redate în ultimele 180 de minute. </p><p><span style=\" font-weight:600;\">Câmpuri disponibile: </span><span style=\" font-style:italic;\">%1</span>.</p></body></html>"
 
 #: ../bin/src/ui_librarysettingspage.h:207
 msgid ""
@@ -674,7 +674,7 @@ msgid ""
 "files tags for all your library's songs.</p><p>This is not needed if the "
 "&quot;Save ratings and statistics in file tags&quot; option has always been "
 "activated.</p></body></html>"
-msgstr "<html><head/><body><p>Această opțiune va scrie evaluările și statisticile melodiilor în etichetele fișierelor pentru toate melodiile din biblioteca ta.</p><p>Această opțiune nu este necesară dacă opțiunea „Salvează evaluările și statisticile în etichetele fișierelor” a fost activată în permanență.</p></body></html>"
+msgstr "<html><head/><body><p>Această opțiune va scrie evaluările și statisticile melodiilor în etichetele fișierelor pentru toate melodiile din colecția dvs.</p><p>Această opțiune nu este necesară dacă opțiunea „Salvează evaluările și statisticile în etichetele fișierelor” a fost activată în permanență.</p></body></html>"
 
 #: songinfo/artistbiography.cpp:292
 #, qt-format
@@ -997,17 +997,17 @@ msgstr "Adăugate în ultimele trei luni"
 #. will start keeping when it connects.
 #: devices/syncedmusicdialog.cpp:388
 msgid "Adding when it connects"
-msgstr ""
+msgstr "Se adaugă când se conectează."
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:366
 #: ../bin/src/ui_remoteclementinesettingspage.h:375
 msgid "Address"
-msgstr ""
+msgstr "Adresă"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:440
 #, qt-format
 msgid "Address: %1 (port %2)"
-msgstr ""
+msgstr "Adresă: %1 (port %2)"
 
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
@@ -1033,7 +1033,7 @@ msgstr "După copiere..."
 #. its songs have been played.
 #: devices/syncedmusicdialog.cpp:191
 msgid "After listening"
-msgstr ""
+msgstr "După ce se ascultă"
 
 #: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
@@ -1108,7 +1108,7 @@ msgstr "Toate rețelele"
 #. it keeps all its songs.
 #: devices/syncedmusicdialog.cpp:510
 msgid "All of them"
-msgstr ""
+msgstr "Toate melodiile"
 
 #: playlistparsers/playlistparser.cpp:88
 #, qt-format
@@ -1232,7 +1232,7 @@ msgstr "Sigur doriți să reinițializați statisticile acestei melodii?"
 msgid ""
 "Are you sure you want to write song's statistics into song's file for all "
 "the songs of your library?"
-msgstr "Sunteți sigur că doriți să scrieți statisticile melodiilor în fișierele acestora pentru toate melodiile din biblioteca dvs.?"
+msgstr "Sunteți sigur că doriți să scrieți statisticile melodiilor în fișierele acestora pentru toate melodiile din colecția dvs.?"
 
 #: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
@@ -1275,7 +1275,7 @@ msgstr "Autentificarea a eșuat"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:74
 msgid "Authentication rejected."
-msgstr ""
+msgstr "Autentificarea a fost respinsă."
 
 #: ../bin/src/ui_episodeinfowidget.h:129 ../bin/src/ui_podcastinfowidget.h:188
 msgid "Author"
@@ -1485,7 +1485,7 @@ msgstr "Anulează descărcarea"
 #: devices/syncedmusicdialog.cpp:493
 #, qt-format
 msgid "Change %1"
-msgstr ""
+msgstr "Schimbă %1"
 
 #: ../bin/src/ui_edittagdialog.h:700
 msgid "Change cover art"
@@ -1766,7 +1766,7 @@ msgstr "Co&mpozitor"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:378
 msgid "Code or link"
-msgstr ""
+msgstr "Cod sau legătură"
 
 #: ../bin/src/ui_appearancesettingspage.h:322
 msgid "Colors"
@@ -1813,7 +1813,7 @@ msgstr "Configurați Plex..."
 
 #: internet/remoteclementine/remoteclementineservice.cpp:186
 msgid "Configure Remote Clementine..."
-msgstr ""
+msgstr "Configurați aplicația de control la distanță a Clementine"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:214
 msgid "Configure Shortcuts"
@@ -1855,7 +1855,7 @@ msgstr "Conectează dispozitiv"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:380
 msgid "Connect to this non-local address anyway"
-msgstr ""
+msgstr "Conectează oricum la această adresă non-locală"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
@@ -1866,7 +1866,7 @@ msgstr "Conectat"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:274
 msgid "Connected (streaming unavailable)"
-msgstr ""
+msgstr "Conectat (redare în flux indisponibilă)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:278
 #, qt-format
@@ -1874,7 +1874,7 @@ msgid ""
 "Connected to %1, but media sync or downloads are disabled on the remote "
 "Clementine. Enable \"Allow downloads\" and start it with --media-sync to "
 "stream tracks."
-msgstr ""
+msgstr "Conectat la %1, dar sincronizarea multimedia sau descărcările sunt dezactivate pe instanța Clementine la distanță. Activați „Permite descărcările” și porniți-o cu „--media-sync” pentru a reda piese în flux."
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1897,11 +1897,11 @@ msgstr "Se conectează la %1..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:271
 msgid "Connecting..."
-msgstr ""
+msgstr "Se conectează..."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:620
 msgid "Connection closed by remote server."
-msgstr ""
+msgstr "Conexiune închisă de serverul de la distanță"
 
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
@@ -1920,11 +1920,11 @@ msgstr "Timpul de așteptare pentru conexiune a expirat; verificați adresa URL 
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:506
 msgid "Connection to remote Clementine failed."
-msgstr ""
+msgstr "Conectarea la instanța Clementine la distanță a eșuat."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:647
 msgid "Connection to remote Clementine timed out."
-msgstr ""
+msgstr "Timpul de așteptare pentru conexiunea la instanța Clementine la distanță a expirat."
 
 #: ../bin/src/ui_console.h:125 ../bin/src/ui_mainwindow.h:750
 msgid "Console"
@@ -1958,14 +1958,14 @@ msgstr "Convertește fișierele în audio fără pierderi"
 #. they can be pasted into Clementine Remote.
 #: ui/networkremotesettingspage.cpp:137
 msgid "Copy code"
-msgstr ""
+msgstr "Copiază codul"
 
 #. TRANSLATORS: A button beside the pairing code, which copies the
 #. clementine-remote://pair link (the same link held in the QR code), so it
 #. can be pasted into another Clementine instance.
 #: ui/networkremotesettingspage.cpp:143
 msgid "Copy link"
-msgstr ""
+msgstr "Copiază legătura"
 
 #: internet/core/internetservice.cpp:82
 msgid "Copy to clipboard"
@@ -1994,7 +1994,7 @@ msgstr "Drepturi de autor"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:338
 msgid "Could not allocate a temporary file for library download."
-msgstr ""
+msgstr "Nu s-a putut aloca un fișier temporar pentru descărcarea colecției."
 
 #: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
@@ -2004,7 +2004,7 @@ msgstr "Nu s-a putut stabili conexiunea cu Subsonic; verificați adresa URL a se
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:426
 msgid "Could not connect to remote server."
-msgstr ""
+msgstr "Nu s-a putut stabili conexiunea cu serverul de la distanță."
 
 #: transcoder/transcoder.cpp:69
 #, qt-format
@@ -2043,7 +2043,7 @@ msgstr "Nu s-a putut deschide lista de redare %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:346
 msgid "Could not open temporary file for library download."
-msgstr ""
+msgstr "Nu s-a putut deschide fișierul temporar pentru descărcarea colecției."
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
@@ -2102,7 +2102,7 @@ msgstr "Nu s-a putut deschide fișierul de ieșire %1"
 msgid ""
 "Couldn't reach %1. Check that the remote Clementine is running and reachable"
 " on the network."
-msgstr ""
+msgstr "Nu s-a putut contacta %1. Verificați dacă instanța Clementine la distanță rulează și este accesibilă în rețea."
 
 #: internet/plex/plexsettingspage.cpp:189
 #, qt-format
@@ -2422,7 +2422,7 @@ msgstr "Disc"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:94
 msgid "Disconnected by remote server."
-msgstr ""
+msgstr " Deconectat de serverul la distanță."
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:232
 msgid "Discontinuous transmission"
@@ -2431,7 +2431,7 @@ msgstr "Transmisie discontinuă"
 #. TRANSLATORS: Button that hides the list of changes a device didn't make.
 #: devices/syncedmusicdialog.cpp:243
 msgid "Dismiss"
-msgstr ""
+msgstr "Revocare"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
 #: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
@@ -2559,13 +2559,13 @@ msgstr "Descarcă acest episod"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:1004
 msgid "Downloaded library failed SHA-1 verification."
-msgstr ""
+msgstr "Verificarea SHA-1 a colecției descărcate a eșuat."
 
 #. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
 #. the user downloaded them on the phone itself.
 #: devices/deviceview.cpp:523
 msgid "Downloaded on the device"
-msgstr ""
+msgstr "Descărcate pe dispozitiv"
 
 #: internet/podcasts/podcastservice.cpp:313
 #: internet/podcasts/podcastservice.cpp:353
@@ -2587,7 +2587,7 @@ msgstr "Se descarcă metadatele"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:79
 msgid "Downloads are disabled on the remote Clementine."
-msgstr ""
+msgstr "Descărcările sunt dezactivate pe instanța Clementine la distanță."
 
 #: ui/notificationssettingspage.cpp:40
 msgid "Drag to reposition"
@@ -2679,7 +2679,7 @@ msgstr "Adresa de poștă electronică"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:379
 msgid "Empty sync source ID."
-msgstr ""
+msgstr " ID-ul sursei de sincronizare este gol."
 
 #: ../bin/src/ui_wiimotesettingspage.h:172
 msgid "Enable Wii Remote support"
@@ -2752,7 +2752,7 @@ msgstr "Introduceți un nume nou pentru această listă de redare"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:370
 msgid "Enter address manually..."
-msgstr ""
+msgstr "Introduceți adresa manual..."
 
 #: ../bin/src/ui_networkremotesettingspage.h:454
 #: ../bin/src/ui_networkremotesettingspage.h:459
@@ -2790,7 +2790,7 @@ msgstr "Introduceți adresa URL a unui flux radio din internet:"
 msgid ""
 "Enter the eight-word pairing code or paste a link from the remote "
 "Clementine's Network Remote settings."
-msgstr ""
+msgstr "Introduceți codul de asociere din opt cuvinte sau lipiți o legătură din configurările controlului la distanță prin rețea ale instanței Clementine la distanță."
 
 #: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
@@ -2890,7 +2890,7 @@ msgstr "La fiecare 6 ore"
 #. number of hours.
 #: devices/syncedmusicdialog.cpp:187
 msgid "Every few hours"
-msgstr ""
+msgstr "La fiecare câteva ore"
 
 #: ../bin/src/ui_podcastsettingspage.h:262
 msgid "Every hour"
@@ -2900,7 +2900,7 @@ msgstr "La fiecare oră"
 #. device connects to Clementine.
 #: devices/syncedmusicdialog.cpp:183
 msgid "Every time it connects"
-msgstr ""
+msgstr "De fiecare dată când se conectează."
 
 #: ../bin/src/ui_playbacksettingspage.h:378
 msgid "Except between tracks on the same album or in the same CUE sheet"
@@ -2978,7 +2978,7 @@ msgstr "Durata estompării/intensificării"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:987
 msgid "Failed flushing downloaded library to disk."
-msgstr ""
+msgstr "Sincronizarea pe disc a colecției descărcate a eșuat."
 
 #: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
@@ -3043,7 +3043,7 @@ msgstr "Scrierea noilor etichete automate în „%1” a eșuat"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:971
 msgid "Failed writing downloaded library to disk."
-msgstr ""
+msgstr "Scrierea pe disc a colecției descărcate a eșuat."
 
 #: ../bin/src/ui_transcoderoptionsflac.h:90
 #: ../bin/src/ui_transcoderoptionsmp3.h:197
@@ -3072,15 +3072,15 @@ msgstr "Preluare finalizată"
 
 #: internet/plex/plexservice.cpp:496
 msgid "Fetching Plex library"
-msgstr "Se preia biblioteca Plex"
+msgstr "Se preia colecția Plex"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:1152
 msgid "Fetching Remote Clementine library"
-msgstr ""
+msgstr "Se preia colecția instanței Clementine la distanță"
 
 #: internet/subsonic/subsonicservice.cpp:333
 msgid "Fetching Subsonic library"
-msgstr "Se preia biblioteca Subsonic"
+msgstr "Se preia colecția Subsonic"
 
 #: ui/coverfromurldialog.cpp:71 ui/coverfromurldialog.cpp:83
 msgid "Fetching cover error"
@@ -3549,7 +3549,7 @@ msgstr "Configurație incompletă; asigurați-vă că toate câmpurile sunt comp
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:954
 msgid "Inconsistent library checksum across chunks."
-msgstr ""
+msgstr "Sumă de control neconcordantă între bucățile colecției."
 
 #: core/commandlineoptions.cpp:195
 msgid "Increase the volume by 4 percent"
@@ -3580,7 +3580,7 @@ msgstr "Opțiuni de intrare"
 msgid "Insert..."
 msgstr "Inserați..."
 
-#: networkremote/outgoingdatacreator.cpp:569
+#: networkremote/outgoingdatacreator.cpp:577
 #: songinfo/lyricsinfoprovider.cpp:55
 msgid "Instrumental"
 msgstr "Instrumentală"
@@ -3612,7 +3612,7 @@ msgstr "Adresă URL nevalidă"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:267
 msgid "Invalid credentials."
-msgstr ""
+msgstr "Acreditările nu sunt valide."
 
 #: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
@@ -3621,11 +3621,11 @@ msgstr "Format nevalid"
 #: internet/remoteclementine/remoteclementineconnection.cpp:194
 #: internet/remoteclementine/remoteclementineconnection.cpp:200
 msgid "Invalid pairing code."
-msgstr ""
+msgstr "Cod de asociere nevalid."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:234
 msgid "Invalid pairing link."
-msgstr ""
+msgstr "Legătură de asociere nevalidă."
 
 #: airplay/airplayrtspconnection.cpp:272
 msgid "Invalid response from the AirPlay receiver"
@@ -3633,7 +3633,7 @@ msgstr "Răspuns nevalid primit de la receptorul AirPlay"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:190
 msgid "Invalid server host or port."
-msgstr ""
+msgstr "Adresă de gazdă sau port de server nevalid"
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3704,7 +3704,7 @@ msgstr "Menține ecranul aprins, de asemenea"
 #. artist, playlist or song the device keeps.
 #: devices/syncedmusicdialog.cpp:253
 msgid "Kept"
-msgstr ""
+msgstr "Păstrate"
 
 #: ../bin/src/ui_mainwindow.h:749
 msgctxt "Label for buton to enable/disable kittens in the now playing widget"
@@ -3806,20 +3806,20 @@ msgstr "Colecție"
 
 #: ../bin/src/ui_groupbydialog.h:165
 msgid "Library advanced grouping"
-msgstr "Grupare avansată colecție"
+msgstr "Grupare avansată a colecției"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:900
 #: internet/remoteclementine/remoteclementineconnection.cpp:964
 msgid "Library download failed."
-msgstr ""
+msgstr "Descărcarea colecției a eșuat."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:894
 msgid "Library download interrupted."
-msgstr ""
+msgstr "Descărcarea colecției a fost întreruptă."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:906
 msgid "Library download timed out."
-msgstr ""
+msgstr "Timpul de așteptare pentru descărcarea colecției a expirat."
 
 #: ui/mainwindow.cpp:2888
 msgid "Library rescan notice"
@@ -4264,7 +4264,7 @@ msgstr "Niciodată redate"
 msgid "Never start playing"
 msgstr "Nu va începe redarea niciodată"
 
-#: networkremote/incomingdataparser.cpp:477
+#: networkremote/incomingdataparser.cpp:486
 msgid "New Playlist"
 msgstr "Listă de redare nouă"
 
@@ -4396,11 +4396,11 @@ msgstr "Durată normală (cel puțin 4 minute sau jumătate din lungimea piesei)
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:429
 msgid "Not a valid Clementine pairing link."
-msgstr ""
+msgstr "Nu este o legătură de asociere Clementine validă."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:76
 msgid "Not authenticated."
-msgstr ""
+msgstr "Neautentificat."
 
 #: playlist/playlistsequence.cpp:208
 msgid "Not available while using a dynamic playlist"
@@ -4414,11 +4414,11 @@ msgstr "Neconectat"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:329
 msgid "Not connected to a remote server."
-msgstr ""
+msgstr "Nu este conectat la un server de la distanță."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:388
 msgid "Not connected to remote server."
-msgstr ""
+msgstr "Nu este conectat la serverul de la distanță."
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine. %Ln is how many songs
@@ -4693,18 +4693,18 @@ msgstr "Proprietar"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 #: ../bin/src/ui_remoteclementinesettingspage.h:381
 msgid "Pair"
-msgstr ""
+msgstr "Asociază"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
 #: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
-msgstr "Se asociază cu %1..."
+msgstr "Asociază cu %1..."
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:372
 msgid "Pair with a remote Clementine"
-msgstr ""
+msgstr "Asociază cu o instanță Clementine la distanță."
 
 #: ../bin/src/ui_networkremotesettingspage.h:435
 msgid "Paired devices"
@@ -4712,39 +4712,39 @@ msgstr "Dispozitive asociate"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:363
 msgid "Paired server"
-msgstr ""
+msgstr "Server asociat"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:515
 msgid "Pairing code looks valid."
-msgstr ""
+msgstr "Codul de asociere pare valid."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:509
 #, qt-format
 msgid "Pairing codes have exactly %1 words (%2 entered)."
-msgstr ""
+msgstr "Codurile de asociere au exact %1 cuvinte (%2 introduse)."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:328
 #, qt-format
 msgid "Pairing failed: %1"
-msgstr ""
+msgstr "Asocierea a eșuat: %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:638
 msgid "Pairing rejected. Check the pairing code and try again."
-msgstr ""
+msgstr "Asociere respinsă. Verificați codul de asociere și încercați din nou."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:88
 msgid "Pairing was refused by the remote Clementine."
-msgstr ""
+msgstr "Asocierea a fost refuzată de instanța Clementine la distanță."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:229
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:238
 #, qt-format
 msgid "Pairing with %1..."
-msgstr ""
+msgstr "Se asociază cu %1..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 msgid "Pairing..."
-msgstr ""
+msgstr "Se asociază..."
 
 #: devices/udisks2lister.cpp:101
 msgid "Partition label"
@@ -5193,7 +5193,7 @@ msgstr "Sigur anulați?"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:942
 msgid "Received out-of-order library chunks."
-msgstr ""
+msgstr "S-au primit bucăți ale colecției în dezordine."
 
 #: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
@@ -5231,7 +5231,7 @@ msgstr "Reîmprospătare fluxuri"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:562
 msgid "Refreshing catalogue..."
-msgstr ""
+msgstr "Se reîmprospătează catalogul..."
 
 #: internet/jamendo/jamendoservice.cpp:91 ui/equalizer.cpp:147
 msgid "Reggae"
@@ -5257,35 +5257,35 @@ msgstr "Reține alegerea mea"
 #: internet/remoteclementine/remoteclementineservice.cpp:220
 #: ../bin/src/ui_remoteclementinesettingspage.h:362
 msgid "Remote Clementine"
-msgstr ""
+msgstr "Instanță Clementine la distanță"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:82
 msgid "Remote Clementine only accepts local network connections."
-msgstr ""
+msgstr "Instanța Clementine la distanță acceptă doar conexiuni din rețeaua locală."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:72
 msgid "Remote Clementine shut down."
-msgstr ""
+msgstr "Instanța Clementine la distanță s-a oprit."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:613
 msgid "Remote server closed the connection."
-msgstr ""
+msgstr "Serverul de la distanță a închis conexiunea."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:849
 msgid "Remote server requires setup before streaming."
-msgstr ""
+msgstr "Serverul de la distanță necesită configurare înainte de redarea în flux."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:695
 msgid "Remote server returned invalid pairing data."
-msgstr ""
+msgstr "Serverul de la distanță a returnat date de asociere nevalide"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:883
 msgid "Remote server sent an oversized library chunk."
-msgstr ""
+msgstr "Serverul de la distanță a trimis o bucată prea mare a colecției."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:600
 msgid "Remote server sent an oversized message."
-msgstr ""
+msgstr "Serverul de la distanță a trimis un mesaj prea mare."
 
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
@@ -5319,7 +5319,7 @@ msgstr "Elimină din lista de redare"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:461
 msgid "Remove from this device?"
-msgstr ""
+msgstr "Eliminați de pe acest dispozitiv?"
 
 #: ../bin/src/ui_transcodedialog.h:242
 msgid "Remove or replace original files "
@@ -5341,17 +5341,17 @@ msgstr "Elimină piesele indisponibile din lista de redare"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:224
 msgid "Remove..."
-msgstr ""
+msgstr "Elimină..."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:301
 msgid "Removed by server"
-msgstr ""
+msgstr "Eliminate de server"
 
 #. TRANSLATORS: In the Synced music dialog, for something the device
 #. will stop keeping when it connects.
 #: devices/syncedmusicdialog.cpp:393
 msgid "Removing when it connects"
-msgstr ""
+msgstr "Se elimină când se conectează"
 
 #: playlist/playlisttabbar.cpp:148
 msgid "Rename playlist"
@@ -5415,7 +5415,7 @@ msgstr "Solicită codul de autentificare"
 msgid ""
 "Requires Network Remote and Allow downloads to be enabled on the remote "
 "Clementine."
-msgstr ""
+msgstr "Necesită activarea opțiunilor «Control la distanță prin rețea» și «Permite descărcările» pe instanța Clementine la distanță."
 
 #: widgets/lineedit.cpp:53
 msgid "Reset"
@@ -5645,7 +5645,7 @@ msgstr "Caută în Plex"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:169
 msgid "Search Remote Clementine"
-msgstr ""
+msgstr "Caută în instanța Clementine la distanță"
 
 #: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
@@ -5805,11 +5805,11 @@ msgstr "Detalii despre server"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:703
 msgid "Server identity does not match the pairing link."
-msgstr ""
+msgstr "Identitatea serverului nu se potrivește cu legătura de asociere."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:731
 msgid "Server identity mismatch during re-key."
-msgstr ""
+msgstr "Nepotrivire a identității serverului în timpul regenerării cheii."
 
 #: ui/mainwindow.cpp:1970
 #, qt-format
@@ -6110,13 +6110,13 @@ msgstr "Informație melodie"
 #. TRANSLATORS: Column heading in the Synced music dialog: how many songs.
 #: devices/syncedmusicdialog.cpp:258
 msgid "Songs"
-msgstr ""
+msgstr "Melodii"
 
 #. TRANSLATORS: Label for how many songs a device keeps of an album,
 #. artist or playlist.
 #: devices/syncedmusicdialog.cpp:523
 msgid "Songs to keep"
-msgstr ""
+msgstr "Melodii de păstrat"
 
 #: analyzers/sonogram.cpp:32
 msgid "Sonogram"
@@ -6194,7 +6194,7 @@ msgstr "Se pornește..."
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:368
 msgid "Status"
-msgstr ""
+msgstr "Stare"
 
 #: core/globalshortcuts.cpp:59 wiimotedev/wiimotesettingspage.cpp:109
 #: ../bin/src/ui_mainwindow.h:725
@@ -6313,22 +6313,22 @@ msgstr "Vârtejuri (Amarok)"
 #. have one keep the selected music to play offline.
 #: devices/synctodevicemenu.cpp:44
 msgid "Sync to device"
-msgstr ""
+msgstr "Sincronizează pe dispozitiv"
 
 #: devices/deviceview.cpp:288
 msgid "Synced by"
-msgstr ""
+msgstr "Sincronizate după"
 
 #. TRANSLATORS: Title of the dialog listing the music a paired device keeps
 #. to play offline. %1 is the device's name.
 #: devices/syncedmusicdialog.cpp:231
 #, qt-format
 msgid "Synced music on %1"
-msgstr ""
+msgstr "Muzică sincronizată pe %1"
 
 #: devices/deviceview.cpp:255
 msgid "Synced music..."
-msgstr ""
+msgstr "Muzică sincronizată..."
 
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
@@ -6405,18 +6405,18 @@ msgstr "Coperta albumului piesei care se redă în acest moment"
 #: devices/syncedmusicdialog.cpp:164
 #, qt-format
 msgid "The device already keeps %1."
-msgstr ""
+msgstr "Dispozitivul păstrează deja %1."
 
 #: devices/syncedmusicdialog.cpp:169
 #, qt-format
 msgid "The device couldn't make your change to %1."
-msgstr ""
+msgstr "Dispozitivul nu a putut efectua modificarea pentru %1."
 
 #. TRANSLATORS: In the Synced music dialog, for a change the device didn't
 #. make to something Clementine no longer knows the name of.
 #: devices/syncedmusicdialog.cpp:143
 msgid "The device didn't make one of your changes."
-msgstr ""
+msgstr "Dispozitivul nu a efectuat una dintre modificările dvs."
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
@@ -6564,19 +6564,19 @@ msgstr "Acest calculator"
 #: internet/remoteclementine/remoteclementineconnection.cpp:91
 #: internet/remoteclementine/remoteclementineservice.cpp:637
 msgid "This computer was removed from the remote Clementine's paired devices."
-msgstr ""
+msgstr "Acest calculator a fost eliminat dintre dispozitivele asociate ale instanței Clementine la distanță."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:303
 msgid ""
 "This computer was removed from the remote Clementine's paired devices. Pair "
 "again to reconnect."
-msgstr ""
+msgstr "Acest calculator a fost eliminat dintre dispozitivele asociate ale instanței Clementine la distanță. Asociați din nou pentru a vă reconecta."
 
 #: devices/syncedmusicdialog.cpp:323
 msgid ""
 "This device hasn't said what it keeps yet. It will the next time it "
 "connects."
-msgstr ""
+msgstr "Acest dispozitiv nu a transmis încă ce păstrează. O va face data viitoare când se conectează."
 
 #: ../bin/src/ui_deviceproperties.h:380
 msgid ""
@@ -6631,7 +6631,7 @@ msgstr "Pasul de timp"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:404
 msgid "Timed out waiting for remote track list."
-msgstr ""
+msgstr "Timpul de așteptare pentru lista de piese de la distanță a expirat."
 
 #: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
@@ -6669,7 +6669,7 @@ msgstr "Mâine"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:85
 msgid "Too many failed authentication attempts."
-msgstr ""
+msgstr "Prea multe încercări de autentificare eșuate."
 
 #: internet/podcasts/podcasturlloader.cpp:117
 #: internet/podcasts/podcasturlloader.cpp:123
@@ -6703,7 +6703,7 @@ msgstr "Pistă"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:838
 msgid "Track or album is no longer available on the remote server."
-msgstr ""
+msgstr "Piesa sau albumul nu mai este disponibil pe serverul la distanță."
 
 #: ../bin/src/ui_transcodedialog.h:221 ../bin/src/ui_mainwindow.h:755
 msgid "Transcode Music"
@@ -6815,7 +6815,7 @@ msgstr "Nu se poate descărca %1 (%2)"
 #. that's waiting for the device.
 #: devices/syncedmusicdialog.cpp:227
 msgid "Undo change"
-msgstr ""
+msgstr "Anulează modificarea"
 
 #: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
 #: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
@@ -6847,20 +6847,20 @@ msgstr "Tip de fișier necunoscut: %1"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:495
 #, qt-format
 msgid "Unknown pairing word: \"%1\""
-msgstr ""
+msgstr "Cuvânt de asociere necunoscut: „%1”"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:498
 #, qt-format
 msgid "Unknown pairing words: %1"
-msgstr ""
+msgstr "Cuvinte de asociere necunoscute: %1"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:371
 msgid "Unpair"
-msgstr ""
+msgstr "Anulează asocierea"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:284
 msgid "Unreachable"
-msgstr ""
+msgstr "Inaccesibil"
 
 #: ui/albumcoverchoicecontroller.cpp:77
 msgid "Unset cover"
@@ -6884,7 +6884,7 @@ msgstr "Dezabonați-vă"
 #: devices/syncedmusicdialog.cpp:348
 msgid ""
 "Update Clementine Remote on this device to change what it keeps from here."
-msgstr ""
+msgstr "Actualizați Clementine Remote pe acest dispozitiv pentru a schimba de aici ce păstrează."
 
 #: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
@@ -6897,7 +6897,7 @@ msgstr "Actualizează dosarele modificate ale colecției"
 #. TRANSLATORS: Label for when a device updates something it keeps.
 #: devices/syncedmusicdialog.cpp:520
 msgid "Update it"
-msgstr ""
+msgstr "Actualizați"
 
 #: ../bin/src/ui_librarysettingspage.h:199
 msgid "Update the library when Clementine starts"
@@ -6911,13 +6911,13 @@ msgstr "Actualizează acest podcast"
 #. last updated it.
 #: devices/syncedmusicdialog.cpp:264
 msgid "Updated"
-msgstr ""
+msgstr "Actualizat"
 
 #. TRANSLATORS: Column heading in the Synced music dialog: when the device
 #. updates what it keeps.
 #: devices/syncedmusicdialog.cpp:256
 msgid "Updates"
-msgstr ""
+msgstr "Actualizări"
 
 #: ../bin/src/ui_podcastsettingspage.h:256
 msgid "Updating"
@@ -7124,7 +7124,7 @@ msgstr "Avertizează-mă când închid o filă cu o listă de redare"
 msgid ""
 "Warning: %1 is not on a private, local, or Tailscale network. Only pair if "
 "you expect this Clementine to be reachable over the public internet."
-msgstr ""
+msgstr "Avertisment: %1 nu se află într-o rețea privată, locală sau Tailscale. Asociați doar dacă vă așteptați ca această instanță Clementine să fie accesibilă prin internetul public."
 
 #: transcoder/transcoderoptionsflac.cpp:46
 msgid ""
@@ -7467,7 +7467,7 @@ msgstr "și"
 #: devices/syncedmusicdialog.cpp:339
 #, qt-format
 msgid "as of %1"
-msgstr ""
+msgstr "începând cu %1"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:219
 msgid "automatic"
@@ -7520,7 +7520,7 @@ msgstr "afișare"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:379
 msgid "eight-word code or clementine-remote://pair?..."
-msgstr ""
+msgstr "cod din opt cuvinte sau clementine-remote://pair?.."
 
 #: smartplaylists/searchterm.cpp:298
 msgid "empty"
