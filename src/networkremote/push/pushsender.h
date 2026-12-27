@@ -39,8 +39,9 @@ class QNetworkReply;
 // Android phones go straight to their push services, as Web Push. See "Waking
 // a phone" in docs/remote-protocol.md.
 //
-// Pushes are best effort: one that fails is tried again only a few times, as
-// the remote gets what's waiting whenever it next connects.
+// A remote that a push reaches may still not be able to connect, such as when
+// it's away from home, so it's pushed to again, less and less often, until it
+// connects or nothing is waiting for it.
 class PushSender : public QObject {
   Q_OBJECT
 
@@ -50,14 +51,15 @@ class PushSender : public QObject {
   static const int kDelayMsec;
   // The least time between pushes to a remote that hasn't answered the last.
   // Apple delivers only two or three an hour. That doubles with each one it
-  // doesn't answer, up to kMaxRepeatDoublings times (most of a day), so one
-  // that never will isn't woken for ever.
+  // doesn't answer, up to kMaxRepeatDoublings times, so one that's away for
+  // long is woken about once a day.
   static const int kRepeatMsec;
   static const int kMaxRepeatDoublings;
   // How long after a push fails it's tried again. That doubles each time, up
-  // to kMaxRetries times.
+  // to kMaxRetryDoublings times, so this computer being offline for long
+  // costs a few tries a day.
   static const int kRetryMsec;
-  static const int kMaxRetries;
+  static const int kMaxRetryDoublings;
 
   // |pairing| and |network| must outlive this. |now|, in milliseconds since
   // any fixed time, is for tests.
@@ -71,7 +73,8 @@ class PushSender : public QObject {
       const cpb::remote::RequestReportPushRegistration& report);
 
   // Pushes to |device_id| after the delay, if it takes pushes, or later if it
-  // was pushed to recently and hasn't answered.
+  // was pushed to recently and hasn't answered. Then again, less and less
+  // often, until Cancel() or Answered().
   void Wake(const QString& device_id, cpb::remote::PushReason reason);
   // Doesn't push to |device_id| after all, such as when it has connected.
   void Cancel(const QString& device_id);
@@ -107,6 +110,8 @@ class PushSender : public QObject {
                              const QByteArray& nudge);
   QNetworkReply* PostWebPush(const RemotePairing::Push& push,
                              const QByteArray& nudge);
+  // Has |device| pushed to again at |due|.
+  void Repeat(Device* device, cpb::remote::PushReason reason, qint64 due);
   void Finished(QNetworkReply* reply, const QString& device_id,
                 const RemotePairing::PushRegistration& to,
                 cpb::remote::PushReason reason, int number);

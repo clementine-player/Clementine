@@ -284,6 +284,7 @@ set(SOURCES
   networkremote/pairing/remotetls.cpp
   networkremote/push/pushnudge.cpp
   networkremote/push/pushsender.cpp
+  networkremote/push/synceditwaker.cpp
   networkremote/push/webpush.cpp
   networkremote/remoteartistimages.cpp
   networkremote/remoteclient.cpp

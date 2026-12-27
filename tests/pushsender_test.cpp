@@ -24,16 +24,14 @@
 
 #include <QCoreApplication>
 #include <QDateTime>
-#include <QIODevice>
-#include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkRequest>
 #include <QSettings>
 #include <QTest>
 #include <memory>
 
+#include "fake_pushrelay.h"
 #include "gtest/gtest.h"
-#include "mock_networkaccessmanager.h"
 #include "networkremote/pairing/remotepairing.h"
 #include "networkremote/push/pushnudge.h"
 #include "networkremote/push/webpush.h"
@@ -130,39 +128,6 @@ QByteArray Decrypt(const QByteArray& body, const QByteArray& private_key,
   return ok && plain.endsWith('\2') ? plain.chopped(1) : QByteArray();
 }
 
-// Keeps what's posted, and answers when told to.
-class FakeRelay : public QNetworkAccessManager {
- public:
-  struct Posted {
-    QNetworkRequest request;
-    QByteArray data;
-    QJsonObject body;
-    MockNetworkReply* reply;
-  };
-
-  // Answers the request at |index| with |status|.
-  void Answer(int index, int status) {
-    posted[index].reply->setAttribute(QNetworkRequest::HttpStatusCodeAttribute,
-                                      status);
-    posted[index].reply->Done();
-  }
-
-  QList<Posted> posted;
-
- protected:
-  QNetworkReply* createRequest(Operation op, const QNetworkRequest& request,
-                               QIODevice* data) override {
-    EXPECT_EQ(PostOperation, op);
-    MockNetworkReply* reply = new MockNetworkReply(QByteArray());
-    // As a real one does, so that those nobody answers are deleted too.
-    reply->setParent(this);
-    const QByteArray bytes = data->readAll();
-    posted << Posted{request, bytes, QJsonDocument::fromJson(bytes).object(),
-                     reply};
-    return reply;
-  }
-};
-
 class PushSenderTest : public ::testing::Test {
  protected:
   void SetUp() override {
@@ -204,7 +169,7 @@ class PushSenderTest : public ::testing::Test {
   }
 
   qint64 now_ = 0;
-  FakeRelay relay_;
+  FakePushRelay relay_;
   std::unique_ptr<RemotePairing> pairing_;
   std::unique_ptr<PushSender> sender_;
 };
@@ -291,27 +256,69 @@ TEST_F(PushSenderTest, ARemoteThatDoesNotAnswerIsPushedToLessAndLess) {
   }
 }
 
-TEST_F(PushSenderTest, APushThatFailsIsTriedAgainAFewTimes) {
+TEST_F(PushSenderTest, ARemoteThatCannotConnectIsPushedToAgain) {
+  const RemotePairing::Client client = Pair("token");
+  Wake(client);
+  Wait();
+  ASSERT_EQ(1, relay_.posted.size());
+
+  // It gets each push, and nothing else happens.
+  qint64 wait = PushSender::kRepeatMsec;
+  for (int sent = 1; sent < 10; ++sent) {
+    SCOPED_TRACE(sent);
+    relay_.Answer(sent - 1, 200);
+    // A change made meanwhile goes with the next.
+    if (sent == 2) Wake(client);
+    Wait(wait - 1);
+    EXPECT_EQ(sent, relay_.posted.size());
+    Wait(1);
+    ASSERT_EQ(sent + 1, relay_.posted.size());
+    if (sent <= PushSender::kMaxRepeatDoublings) wait *= 2;
+  }
+  relay_.Answer(9, 200);
+
+  // It has connected.
+  sender_->Cancel(client.device_id);
+  Wait(wait * 10);
+  EXPECT_EQ(10, relay_.posted.size());
+}
+
+TEST_F(PushSenderTest, ARemoteThatAnsweredIsNotPushedToAgain) {
+  const RemotePairing::Client client = Pair("token");
+  Wake(client);
+  Wait();
+  ASSERT_EQ(1, relay_.posted.size());
+  relay_.Answer(0, 200);
+  sender_->Answered(client.device_id);
+  Wait(PushSender::kRepeatMsec * 100);
+  EXPECT_EQ(1, relay_.posted.size());
+}
+
+TEST_F(PushSenderTest, APushThatFailsIsTriedAgainLessAndLess) {
   const RemotePairing::Client client = Pair("token");
   Wake(client);
   Wait();
   qint64 wait = PushSender::kRetryMsec;
-  for (int retry = 1; retry <= PushSender::kMaxRetries; ++retry) {
-    SCOPED_TRACE(retry);
-    ASSERT_EQ(retry, relay_.posted.size());
+  for (int sent = 1; sent < 10; ++sent) {
+    SCOPED_TRACE(sent);
+    ASSERT_EQ(sent, relay_.posted.size());
     // Without an answer, the status is 0.
-    relay_.Answer(retry - 1, retry == 1 ? 0 : retry == 2 ? 429 : 502);
+    relay_.Answer(sent - 1, sent == 1 ? 0 : sent == 2 ? 429 : 502);
     // A change made meanwhile goes with it.
     Wake(client);
     Wait(wait - 1);
-    EXPECT_EQ(retry, relay_.posted.size());
+    EXPECT_EQ(sent, relay_.posted.size());
     Wait(1);
-    wait *= 2;
+    if (sent <= PushSender::kMaxRetryDoublings) wait *= 2;
   }
-  ASSERT_EQ(PushSender::kMaxRetries + 1, relay_.posted.size());
-  relay_.Answer(PushSender::kMaxRetries, 502);
-  Wait(wait * 10);
-  EXPECT_EQ(PushSender::kMaxRetries + 1, relay_.posted.size());
+  ASSERT_EQ(10, relay_.posted.size());
+
+  // One that gets through is the first the remote hasn't answered.
+  relay_.Answer(9, 200);
+  Wait(PushSender::kRepeatMsec - 1);
+  EXPECT_EQ(10, relay_.posted.size());
+  Wait(1);
+  EXPECT_EQ(11, relay_.posted.size());
 }
 
 TEST_F(PushSenderTest, APushThatCannotWorkIsNotTriedAgain) {

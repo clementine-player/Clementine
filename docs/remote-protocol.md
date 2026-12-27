@@ -452,8 +452,8 @@ that service needs. An empty one stops them. Clementine keeps the latest, and
 there's no reply.
 
 When changes are waiting for a phone that isn't connected, Clementine waits ten
-seconds for any more, then pushes once. That's when one is made, and also when
-the phone disconnects without answering them, and when Clementine starts. How
+seconds for any more, then pushes. That's when one is made, and also when the
+phone disconnects without answering them, and when Clementine starts. How
 depends on the service:
 
 - **APNs**, for iPhones. The phone sends its device token. Only the project may
@@ -484,14 +484,17 @@ depends on the service:
   phone subscribes again with that.
 
 If the service says a token or endpoint doesn't reach the app any more,
-Clementine forgets it. A push that fails is tried again after 5, 10, 20 and 40
-minutes.
+Clementine forgets it. A push that fails for another reason that may pass, such
+as this computer being offline, is tried again after 5 minutes, then 10, and so
+on up to about 5 hours.
 
-Until the phone has answered every change, Clementine doesn't push to it again
-for 20 minutes, twice that after the next push, and so on up to about a day. So
-a phone that a push has woken should send `REPORT_SYNC_EDITS_RESULT` for each
-change before it disconnects, whatever the outcome. A phone may not get a push
-at all, so it also takes changes whenever it connects for another reason.
+A phone that gets a push may not be able to connect, such as when it's away from
+home. So while changes still wait and the phone isn't connected, Clementine
+pushes again after 20 minutes, then 40, and so on up to about a day. A push for
+any other reason waits for that time too, until the phone has answered every
+change. So a phone that a push has woken should send `REPORT_SYNC_EDITS_RESULT`
+for each change before it disconnects, whatever the outcome. A phone may not get
+a push at all, so it also takes changes whenever it connects for another reason.
 
 Web Push messages are sent as urgent, to wake a phone that's dozing. Google's
 service may stop treating an app's messages that way if they often don't lead
