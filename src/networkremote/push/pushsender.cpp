@@ -37,7 +37,7 @@ const int PushSender::kDelayMsec = 10 * 1000;
 const int PushSender::kRepeatMsec = 20 * 60 * 1000;
 const int PushSender::kMaxRepeatDoublings = 6;
 const int PushSender::kRetryMsec = 5 * 60 * 1000;
-const int PushSender::kMaxRetries = 4;
+const int PushSender::kMaxRetryDoublings = 6;
 
 namespace {
 
@@ -249,6 +249,17 @@ QNetworkReply* PushSender::PostWebPush(const RemotePairing::Push& push,
   return network_->post(request, body);
 }
 
+void PushSender::Repeat(Device* device, cpb::remote::PushReason reason,
+                        qint64 due) {
+  // A change made since goes with it, so there's still only one push.
+  device->not_before = due;
+  device->due = due;
+  if (device->waiting == cpb::remote::PUSH_REASON_UNSPECIFIED) {
+    device->waiting = reason;
+  }
+  Schedule();
+}
+
 void PushSender::Finished(QNetworkReply* reply, const QString& device_id,
                           const RemotePairing::PushRegistration& to,
                           cpb::remote::PushReason reason, int number) {
@@ -264,6 +275,7 @@ void PushSender::Finished(QNetworkReply* reply, const QString& device_id,
     if (current) {
       it->failures = 0;
       ++it->unanswered;
+      Repeat(&*it, reason, it->not_before);
     }
     return;
   }
@@ -277,16 +289,7 @@ void PushSender::Finished(QNetworkReply* reply, const QString& device_id,
   // Not errorString(), which has the URL in it.
   qLog(Warning) << "Couldn't push to" << device_id << status << reply->error();
   if (!current || !MayWorkLater(status)) return;
-  if (it->failures >= kMaxRetries) {
-    it->failures = 0;
-    return;
-  }
-  // A change made since waits for this too, so there's still only one push.
-  it->not_before = now_() + (qint64(kRetryMsec) << it->failures);
+  const int doublings = std::min(it->failures, kMaxRetryDoublings);
   ++it->failures;
-  if (it->waiting == cpb::remote::PUSH_REASON_UNSPECIFIED) {
-    it->waiting = reason;
-  }
-  it->due = it->not_before;
-  Schedule();
+  Repeat(&*it, reason, now_() + (qint64(kRetryMsec) << doublings));
 }
