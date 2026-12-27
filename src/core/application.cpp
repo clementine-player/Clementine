@@ -312,6 +312,14 @@ Application::~Application() {
   for (QThread* thread : threads_) {
     thread->wait();
   }
+
+  // ApplicationImpl's members are deleted in the reverse of the order they're
+  // declared in, so that each one can still use those declared before it,
+  // through Application's accessors, while it's deleted. unique_ptr clears p_
+  // before it deletes what p_ points to, which would make those accessors read
+  // through nullptr. So delete the members while p_ still points to them.
+  delete p_.get();
+  (void)p_.release();
 }
 
 void Application::MoveToNewThread(QObject* object) {
