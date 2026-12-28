@@ -1,14 +1,10 @@
 #!/bin/bash
 # Builds an audio-only FFmpeg and installs its DLLs over MSYS2's.
 #
-# GStreamer's libav plugin is how Clementine plays WMA, ALAC, Monkey's Audio
-# and others, and how it encodes WMA. MSYS2's FFmpeg also links to every video
-# encoder, a shader compiler, a speech recogniser and so on: about 130 MB of
-# DLLs that Clementine never uses, but that FFmpeg can't load without. This
-# builds the same release with FFmpeg's own audio codecs, and nothing external.
-#
-# The libav plugin itself is still MSYS2's. It works with any FFmpeg with the
-# same sonames, and just doesn't offer the codecs that aren't there.
+# MSYS2's FFmpeg links to every video encoder, a shader compiler, a speech
+# recogniser and so on: about 130 MB of DLLs that Clementine never uses, but
+# that FFmpeg can't load without. This builds the same release with only what
+# dist/audio-ffmpeg.sh chooses.
 #
 # Usage, in an MSYS2 shell with ffmpeg installed:
 #   build-audio-ffmpeg.sh BUILD_DIR [CONFIGURE_ARG...]
@@ -17,6 +13,7 @@
 
 set -euo pipefail
 
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 build_dir=$1
 shift
 mkdir -p "$build_dir"
@@ -43,64 +40,25 @@ rm -rf "ffmpeg-$version" install
 tar xf "$tarball"
 cd "ffmpeg-$version"
 
+source "$script_dir/../audio-ffmpeg.sh"
+
 # The recipe can be newer than the package that's installed. That's fine unless
 # a major version changed, which changes the DLLs' names: the installed libav
 # plugin would go on loading MSYS2's.
-for lib in avcodec avfilter avformat avutil swresample; do
-  major=$(cat "lib$lib"/version*.h |
-    sed -n "s/^#define LIB${lib^^}_VERSION_MAJOR  *\([0-9]*\).*/\1/p")
+for lib in "${audio_ffmpeg_libs[@]}"; do
+  major=$(audio_ffmpeg_major "$lib")
   if [[ ! -e $MINGW_PREFIX/bin/$lib-$major.dll ]]; then
     echo "FFmpeg $version has $lib-$major.dll, but MSYS2's isn't installed" >&2
     exit 1
   fi
 done
 
-# Every decoder in the audio sections of FFmpeg's list of codecs, and two that
-# it lists with the video ones.
-decoders=$(sed -n '\|^/\* audio codecs \*/|,\|^/\* subtitles \*/|p' \
-  libavcodec/allcodecs.c |
-  sed -n 's/^extern const FFCodec ff_\([a-z0-9_]*\)_decoder;.*/\1/p')
-if [[ $(wc -w <<<"$decoders") -lt 100 ]]; then
-  echo "Couldn't find the audio decoders in allcodecs.c" >&2
-  exit 1
-fi
-decoders="$decoders dvaudio s302m"
-
-# The formats GStreamer has no demuxer of its own for. The libav plugin leaves
-# out the others anyway.
-demuxers="aiff ape avs bfstm brstm daud dsf iff mmf mpc mpc8 nsv nut pva tta
-  voc wsaud xwma"
-
-# What those demuxers split their streams with.
-parsers="aac aac_latm ac3 adx cook dca flac gsm mlp mpegaudio opus sipr tak
-  vorbis xma"
-
-# For Transcoder's Windows Media audio.
-encoders="wmav1 wmav2"
-
-join() { tr -s ' \n' ',' <<<"$*" | sed 's/,$//'; }
-
 ./configure \
   --prefix="$MINGW_PREFIX" \
   --target-os=mingw32 \
   --arch=x86_64 \
   --cc="${CC:-cc}" \
-  --enable-gpl \
-  --enable-version3 \
-  --enable-shared \
-  --disable-static \
-  --disable-autodetect \
-  --disable-debug \
-  --disable-doc \
-  --disable-programs \
-  --disable-network \
-  --disable-avdevice \
-  --disable-swscale \
-  --disable-everything \
-  --enable-decoder="$(join $decoders)" \
-  --enable-demuxer="$(join $demuxers)" \
-  --enable-parser="$(join $parsers)" \
-  --enable-encoder="$(join $encoders)" \
+  "${audio_ffmpeg_args[@]}" \
   "$@"
 make -j"$(nproc)"
 make DESTDIR="$PWD/../install" install
