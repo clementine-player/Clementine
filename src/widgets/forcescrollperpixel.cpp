@@ -28,8 +28,11 @@ ForceScrollPerPixel::ForceScrollPerPixel(QAbstractItemView* item_view,
 }
 
 bool ForceScrollPerPixel::eventFilter(QObject* object, QEvent* event) {
-  if (object == item_view_ && event->type() != QEvent::Destroy &&
-      event->type() != QEvent::WinIdChange) {
+  // Styles change the mode when they polish a widget, which is followed by one
+  // of these. Other events can arrive while the view is being deleted, after
+  // its scroll bars have gone.
+  if (object == item_view_ && (event->type() == QEvent::Polish ||
+                               event->type() == QEvent::StyleChange)) {
     item_view_->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
     item_view_->verticalScrollBar()->setSingleStep(20);
   }
