@@ -71,6 +71,7 @@ void SongInfoTextView::contextMenuEvent(QContextMenuEvent* e) {
   QMenu* menu = createStandardContextMenu(e->pos());
   menu->setAttribute(Qt::WA_DeleteOnClose);
 
+  AddContextMenuActions(menu);
   menu->addAction(tr("Change font size..."), this,
                   SIGNAL(ShowSettingsDialog()));
 

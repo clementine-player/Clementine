@@ -19,11 +19,19 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QEvent>
+#include <QMenu>
 #include <QTextBlock>
 #include <QTextCursor>
 #include <algorithm>
 
 #include "songinfo/lrcparser.h"
+
+namespace {
+
+// From --karaoke.
+bool sKaraokeEnabled = false;
+
+}  // namespace
 
 SyncedLyricsView::SyncedLyricsView(const QString& lrc, QWidget* parent)
     : SongInfoTextView(parent), current_(-1) {
@@ -41,6 +49,7 @@ SyncedLyricsView::SyncedLyricsView(const QString& lrc, QWidget* parent)
     times_.removeLast();
   }
 
+  lines_ = lines;
   // One block per line, so a line's block number is its index.
   setPlainText(lines.join('\n'));
   FormatAll();
@@ -99,4 +108,17 @@ void SyncedLyricsView::changeEvent(QEvent* e) {
   SongInfoTextView::changeEvent(e);
   // A new theme: new colours.
   if (e->type() == QEvent::PaletteChange) FormatAll();
+}
+
+void SyncedLyricsView::SetKaraokeEnabled(bool enabled) {
+  sKaraokeEnabled = enabled;
+}
+
+bool SyncedLyricsView::KaraokeEnabled() { return sKaraokeEnabled; }
+
+void SyncedLyricsView::AddContextMenuActions(QMenu* menu) {
+  if (!sKaraokeEnabled) return;
+  menu->addAction(tr("Karaoke in full screen"), this,
+                  &SyncedLyricsView::KaraokeRequested);
+  menu->addSeparator();
 }

@@ -19,6 +19,7 @@
 #define SONGINFO_SYNCEDLYRICSVIEW_H_
 
 #include <QList>
+#include <QStringList>
 
 #include "songinfo/songinfotextview.h"
 
@@ -30,10 +31,18 @@ class SyncedLyricsView : public SongInfoTextView {
  public:
   explicit SyncedLyricsView(const QString& lrc, QWidget* parent = nullptr);
 
+  // From --karaoke: whether the context menu offers the lyrics full screen.
+  // Off until the karaoke view is finished.
+  static void SetKaraokeEnabled(bool enabled);
+  static bool KaraokeEnabled();
+
   // Whether the lyrics had any timed lines to show.
   bool has_lines() const { return !times_.isEmpty(); }
   // The line being sung, or -1 before the first.
   int current_line() const { return current_; }
+  // When each line starts, and its words (empty for a gap).
+  const QList<qint64>& times() const { return times_; }
+  const QStringList& lines() const { return lines_; }
 
   void SetPosition(qint64 msec);
   // Emits CurrentLineMoved() for the current line, if there is one.
@@ -42,9 +51,12 @@ class SyncedLyricsView : public SongInfoTextView {
  signals:
   // The current line moved to here, in this widget's coordinates.
   void CurrentLineMoved(int y, int height);
+  // Asked for the lyrics full screen, to sing along to.
+  void KaraokeRequested();
 
  protected:
   void changeEvent(QEvent* e) override;
+  void AddContextMenuActions(QMenu* menu) override;
 
  private:
   void FormatLine(int line, bool current);
@@ -52,6 +64,7 @@ class SyncedLyricsView : public SongInfoTextView {
 
   // When each line (each block of the document) starts.
   QList<qint64> times_;
+  QStringList lines_;
   int current_;
 };
 

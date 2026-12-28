@@ -385,6 +385,8 @@ set(SOURCES
   songinfo/artistinfoview.cpp
   songinfo/collapsibleinfoheader.cpp
   songinfo/collapsibleinfopane.cpp
+  songinfo/karaokepainter.cpp
+  songinfo/karaokeview.cpp
   songinfo/lrcparser.cpp
   songinfo/lyricsfetcher.cpp
   songinfo/lyricsinfoprovider.cpp
@@ -743,6 +745,7 @@ set(HEADERS
   songinfo/artistinfoview.h
   songinfo/collapsibleinfoheader.h
   songinfo/collapsibleinfopane.h
+  songinfo/karaokeview.h
   songinfo/lyricsfetcher.h
   songinfo/lyricsinfoprovider.h
   songinfo/songinfobase.h

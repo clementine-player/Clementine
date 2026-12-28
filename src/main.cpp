@@ -78,6 +78,7 @@
 #include "qtsingleapplication.h"
 #include "qtsinglecoreapplication.h"
 #include "smartplaylists/generator.h"
+#include "songinfo/syncedlyricsview.h"
 #include "tagreadermessages.pb.h"
 #include "ui/iconloader.h"
 #include "ui/mainwindow.h"
@@ -406,6 +407,7 @@ int main(int argc, char* argv[]) {
     NetworkRemote::SetRemoteName(options.remote_name());
     NetworkRemote::SetMediaSyncEnabled(options.media_sync());
     NetworkRemote::SetEncryptionEnabled(options.remote_encryption());
+    SyncedLyricsView::SetKaraokeEnabled(options.karaoke());
 
     if (a.isRunning()) {
       // Its options would go to the running one, which ignores them.

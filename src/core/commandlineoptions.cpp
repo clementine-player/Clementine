@@ -91,6 +91,7 @@ CommandlineOptions::CommandlineOptions(int argc, char** argv)
       play_and_exit_timeout_secs_(-1),
       media_sync_(false),
       remote_encryption_(false),
+      karaoke_(false),
       crash_(false),
       log_levels_(logging::kDefaultLogLevels) {
 #ifdef Q_OS_DARWIN
@@ -165,6 +166,9 @@ bool CommandlineOptions::Parse() {
       // from remotes, and pair them. See docs/remote-protocol.md. Left out of
       // kHelpText.
       {"remote-encryption", no_argument, 0, RemoteEncryption},
+      // Undocumented while it's being built: offer timed lyrics full screen,
+      // for karaoke, from the Song info pane. Left out of kHelpText.
+      {"karaoke", no_argument, 0, Karaoke},
       // Undocumented: crash on purpose once the main window is up, to test
       // crash reporting - see CrashReporting::CrashForTesting().
       {"crash", no_argument, 0, Crash},
@@ -350,6 +354,10 @@ bool CommandlineOptions::Parse() {
 
       case RemoteEncryption:
         remote_encryption_ = true;
+        break;
+
+      case Karaoke:
+        karaoke_ = true;
         break;
 
       case Crash:

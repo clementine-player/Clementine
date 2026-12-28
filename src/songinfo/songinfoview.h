@@ -24,6 +24,7 @@
 #include "songinfobase.h"
 
 class Player;
+class KaraokeView;
 class SyncedLyricsView;
 
 class QTimer;
@@ -53,11 +54,14 @@ class SongInfoView : public SongInfoBase {
   void UpdateLyricsTimer();
   void UpdateLyricsPosition();
   void ScrollToLyricsLine(int y, int height);
+  void OpenKaraoke();
 
   Player* player_;
   QTimer* lyrics_timer_;
   // The current song's timed lyrics, if it has them.
   QPointer<SyncedLyricsView> synced_lyrics_;
+  // Open full screen, until it's closed or the song's lyrics go.
+  QPointer<KaraokeView> karaoke_;
   // When the user last scrolled the pane: we leave it alone for a while.
   QDateTime user_scrolled_;
 };
