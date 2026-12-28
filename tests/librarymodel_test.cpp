@@ -584,6 +584,29 @@ TEST_F(LibraryModelTest, VariousArtistsAndDividersCantBeSynced) {
   EXPECT_TRUE(LibrarySyncSources(*model_, QModelIndex()).isEmpty());
 }
 
+TEST_F(LibraryModelTest, OnlyLibrarySongsWithAFileOfTheirOwnAreSynced) {
+  const auto song = [](int id, const QString& title) {
+    Song ret;
+    ret.Init(title, "Pixies", "Doolittle", 123);
+    ret.set_id(id);
+    ret.set_url(QUrl("file:///tmp/" + title));
+    return ret;
+  };
+  Song missing = song(2, "Missing");
+  missing.set_unavailable(true);
+  Song cue_track = song(3, "Track of a CUE sheet");
+  cue_track.set_cue_path("/tmp/album.cue");
+
+  const QList<cpb::remote::SyncSource> sources =
+      SongSyncSources({song(1, "Debaser"), missing, cue_track,
+                       song(-1, "Not in the library"), song(4, "Tame")});
+  ASSERT_EQ(2, sources.size());
+  EXPECT_EQ("library/song/1", sources[0].source_id());
+  EXPECT_EQ("Debaser", sources[0].title());
+  EXPECT_EQ(cpb::remote::SYNC_SOURCE_KIND_SONG, sources[0].kind());
+  EXPECT_EQ("library/song/4", sources[1].source_id());
+}
+
 TEST_F(LibraryModelTest,
        RefreshMissingAlbumArtMatchesAlbumAndYearAlbumGroupings) {
   Song s1;

@@ -56,7 +56,8 @@ void SyncToDeviceMenu::SetRemotes(const PairedRemoteList& remotes) {
   remotes_ = remotes;
 }
 
-void SyncToDeviceMenu::Prepare(bool syncable, Sources sources) {
+void SyncToDeviceMenu::Prepare(bool syncable, Sources sources,
+                               NothingToSync nothing_to_sync) {
   clear();
   sources_ = std::move(sources);
   if (syncable) {
@@ -66,7 +67,9 @@ void SyncToDeviceMenu::Prepare(bool syncable, Sources sources) {
       addAction(remote.name, this, [this, device_id]() { SyncTo(device_id); });
     }
   }
-  menuAction()->setVisible(!isEmpty());
+  menuAction()->setEnabled(syncable);
+  menuAction()->setVisible(
+      HasDevices() && (syncable || nothing_to_sync == NothingToSync::Disabled));
 }
 
 void SyncToDeviceMenu::SyncTo(const QString& device_id) {

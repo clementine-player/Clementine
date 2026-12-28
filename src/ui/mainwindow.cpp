@@ -65,6 +65,7 @@
 #include "devices/devicestatefiltermodel.h"
 #include "devices/deviceview.h"
 #include "devices/deviceviewcontainer.h"
+#include "devices/synctodevicemenu.h"
 #include "engines/enginebase.h"
 #include "engines/enginerouter.h"
 #include "engines/gstengine.h"
@@ -83,6 +84,7 @@
 #include "library/librarybackend.h"
 #include "library/librarydirectorymodel.h"
 #include "library/libraryfilterwidget.h"
+#include "library/librarysyncsource.h"
 #include "library/libraryviewcontainer.h"
 #include "musicbrainz/tagfetcher.h"
 #include "networkremote/networkremote.h"
@@ -759,6 +761,11 @@ MainWindow::MainWindow(Application* app, SystemTrayIcon* tray_icon, OSD* osd,
   playlist_copy_to_device_ = playlist_menu_->addAction(
       IconLoader::Load("multimedia-player-ipod-mini-blue", IconLoader::Base),
       tr("Copy to device..."), this, SLOT(PlaylistCopyToDevice()));
+  if (NetworkRemote::MediaSyncEnabled()) {
+    playlist_sync_to_device_ =
+        new SyncToDeviceMenu(app_->network_remote(), this);
+    playlist_menu_->addMenu(playlist_sync_to_device_);
+  }
   playlist_delete_ = playlist_menu_->addAction(
       IconLoader::Load("edit-delete", IconLoader::Base),
       tr("Delete from disk..."), this, SLOT(PlaylistDelete()));
@@ -1848,6 +1855,7 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
   int not_in_queue = 0;
   int in_skipped = 0;
   int not_in_skipped = 0;
+  SongList library_songs;
   for (const QModelIndex& idx : selection) {
     if (idx.column() != 0) continue;
 
@@ -1867,6 +1875,8 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
     if (item->Metadata().is_stream()) {
       streams++;
     }
+
+    if (item->IsLocalLibraryItem()) library_songs << item->Metadata();
 
     if (src_idx.data(Playlist::Role_QueuePosition).toInt() == -1)
       not_in_queue++;
@@ -1911,6 +1921,16 @@ void MainWindow::PlaylistRightClick(const QPoint& global_pos,
   playlist_organise_->setVisible(false);
   playlist_delete_->setVisible(false);
   playlist_copy_to_device_->setVisible(false);
+
+  if (playlist_sync_to_device_) {
+    QList<cpb::remote::SyncSource> sources;
+    if (playlist_sync_to_device_->HasDevices()) {
+      sources = SongSyncSources(library_songs);
+    }
+    playlist_sync_to_device_->Prepare(
+        !sources.isEmpty(), [sources]() { return sources; },
+        SyncToDeviceMenu::NothingToSync::Disabled);
+  }
 
   search_for_artist_->setVisible(all == 1);
   search_for_album_->setVisible(all == 1);

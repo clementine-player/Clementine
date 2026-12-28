@@ -77,6 +77,7 @@ class Song;
 class SongInfoBase;
 class SongInfoView;
 class StreamDetailsDialog;
+class SyncToDeviceMenu;
 class SystemTrayIcon;
 class TagFetcher;
 class TaskManager;
@@ -377,6 +378,8 @@ class MainWindow : public QMainWindow, public PlatformInterface {
   QAction* playlist_copy_to_library_;
   QAction* playlist_move_to_library_;
   QAction* playlist_copy_to_device_;
+  // Null without --media-sync.
+  SyncToDeviceMenu* playlist_sync_to_device_ = nullptr;
   QAction* playlist_delete_;
   QAction* playlist_open_in_browser_;
   QAction* playlist_queue_;
