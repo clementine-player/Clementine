@@ -1,7 +1,8 @@
 macro(optional_source TOGGLE)
-  parse_arguments(OPTIONAL_SOURCE
-    "SOURCES;HEADERS;UI;INCLUDE_DIRECTORIES"
+  cmake_parse_arguments(OPTIONAL_SOURCE
     ""
+    ""
+    "SOURCES;HEADERS;UI;INCLUDE_DIRECTORIES"
     ${ARGN}
   )
 
