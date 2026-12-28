@@ -33,6 +33,38 @@ bool _MessageReplyBase::WaitForFinished() {
   return success_;
 }
 
+bool _MessageReplyBase::WaitForFinishedUnlessStopped(std::stop_token stop) {
+  qLog(Debug) << "Waiting on ID" << id();
+  bool woken_by_stop = false;
+  {
+    // Runs here and now if |stop| was already requested.
+    std::stop_callback wake(stop, [this, &woken_by_stop]() {
+      woken_by_stop = true;
+      semaphore_.release();
+    });
+    semaphore_.acquire();
+    // Destroying |wake| waits for the callback if it's running, and stops it
+    // from running afterwards, so |woken_by_stop| is settled after this.
+  }
+  if (woken_by_stop) {
+    {
+      QMutexLocker l(&mutex_);
+      if (!notified_) {
+        // NotifyFinished will delete it, and won't release the semaphore.
+        abandoned_ = true;
+        qLog(Debug) << "Abandoned ID" << id();
+        return false;
+      }
+    }
+    // It finished too, so the handler releases the semaphore as well, perhaps
+    // not yet. One of the two releases has been taken; wait for the other, as
+    // releasing it is the last thing the handler does with this object.
+    semaphore_.acquire();
+  }
+  qLog(Debug) << "Acquired ID" << id();
+  return true;
+}
+
 void _MessageReplyBase::Abort() {
   Q_ASSERT(!finished_);
   finished_ = true;

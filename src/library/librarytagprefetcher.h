@@ -21,6 +21,7 @@
 #include <QHash>
 #include <QString>
 #include <QStringList>
+#include <stop_token>
 
 #include "core/tagreaderclient.h"
 
@@ -38,12 +39,16 @@ class LibraryTagPrefetcher {
     virtual ~Reader() {}
     // Starts reading |file|'s tags; returns an id for Finish or Cancel.
     virtual int Start(const QString& file) = 0;
-    // Waits for the read Start returned |id| for and fills |song|.
-    virtual void Finish(int id, const QString& file, Song* song) = 0;
+    // Waits for the read Start returned |id| for and fills |song|, unless
+    // |stop| is requested first.
+    virtual void Finish(int id, const QString& file, Song* song,
+                        std::stop_token stop) = 0;
     // The result of |id| won't be wanted.
     virtual void Cancel(int id) = 0;
-    // Reads |file|'s tags now, without a prefetch.
-    virtual void ReadNow(const QString& file, Song* song) = 0;
+    // Reads |file|'s tags now, without a prefetch, unless |stop| is requested
+    // first.
+    virtual void ReadNow(const QString& file, Song* song,
+                         std::stop_token stop) = 0;
   };
 
   // Requests beyond this wait until earlier ones are used, so a directory of
@@ -51,8 +56,10 @@ class LibraryTagPrefetcher {
   static const int kMaxInFlight;
 
   // |files| are those the loop is expected to read, in the order it will.
-  // |reader| must outlive the prefetcher.
-  LibraryTagPrefetcher(Reader* reader, const QStringList& files);
+  // |reader| must outlive the prefetcher. Reads give up, leaving the song as
+  // it was, once |stop| is requested.
+  LibraryTagPrefetcher(Reader* reader, const QStringList& files,
+                       std::stop_token stop = {});
   // Cancels requests the loop didn't use.
   ~LibraryTagPrefetcher();
 
@@ -72,6 +79,7 @@ class LibraryTagPrefetcher {
 
   Reader* reader_;
   QStringList files_;
+  std::stop_token stop_;
   QHash<QString, int> index_;
   int next_;
   QHash<QString, InFlight> in_flight_;
@@ -81,9 +89,9 @@ class LibraryTagPrefetcher {
 class TagReaderClientPrefetchReader : public LibraryTagPrefetcher::Reader {
  public:
   int Start(const QString& file);
-  void Finish(int id, const QString& file, Song* song);
+  void Finish(int id, const QString& file, Song* song, std::stop_token stop);
   void Cancel(int id);
-  void ReadNow(const QString& file, Song* song);
+  void ReadNow(const QString& file, Song* song, std::stop_token stop);
 
  private:
   QHash<int, TagReaderClient::ReplyType*> replies_;

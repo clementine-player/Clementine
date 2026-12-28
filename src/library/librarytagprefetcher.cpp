@@ -20,8 +20,9 @@
 const int LibraryTagPrefetcher::kMaxInFlight = 32;
 
 LibraryTagPrefetcher::LibraryTagPrefetcher(Reader* reader,
-                                           const QStringList& files)
-    : reader_(reader), files_(files), next_(0) {
+                                           const QStringList& files,
+                                           std::stop_token stop)
+    : reader_(reader), files_(files), stop_(stop), next_(0) {
   for (int i = 0; i < files_.size(); ++i) index_[files_[i]] = i;
   TopUp();
 }
@@ -51,7 +52,7 @@ void LibraryTagPrefetcher::Read(const QString& file, Song* song) {
     // Not prefetched: read it now, and prefetch from here on.
     if (index >= next_) next_ = index + 1;
     TopUp();
-    reader_->ReadNow(file, song);
+    reader_->ReadNow(file, song, stop_);
     return;
   }
 
@@ -59,11 +60,13 @@ void LibraryTagPrefetcher::Read(const QString& file, Song* song) {
   // ever open.
   const int id = it->id;
   in_flight_.erase(it);
-  reader_->Finish(id, file, song);
+  reader_->Finish(id, file, song, stop_);
   TopUp();
 }
 
 void LibraryTagPrefetcher::TopUp() {
+  // Once stopped, the scan won't read anything else.
+  if (stop_.stop_requested()) return;
   while (next_ < files_.size() && in_flight_.size() < kMaxInFlight) {
     const QString& file = files_[next_];
     in_flight_[file] = InFlight{next_, reader_->Start(file)};
@@ -78,8 +81,9 @@ int TagReaderClientPrefetchReader::Start(const QString& file) {
 }
 
 void TagReaderClientPrefetchReader::Finish(int id, const QString& file,
-                                           Song* song) {
-  TagReaderClient::Instance()->ReadFileFinish(replies_.take(id), file, song);
+                                           Song* song, std::stop_token stop) {
+  TagReaderClient::Instance()->ReadFileFinish(replies_.take(id), file, song,
+                                              stop);
 }
 
 void TagReaderClientPrefetchReader::Cancel(int id) {
@@ -87,6 +91,7 @@ void TagReaderClientPrefetchReader::Cancel(int id) {
   replies_.take(id)->Abandon();
 }
 
-void TagReaderClientPrefetchReader::ReadNow(const QString& file, Song* song) {
-  TagReaderClient::Instance()->ReadFileBlocking(file, song);
+void TagReaderClientPrefetchReader::ReadNow(const QString& file, Song* song,
+                                            std::stop_token stop) {
+  TagReaderClient::Instance()->ReadFileBlocking(file, song, stop);
 }

@@ -25,7 +25,7 @@
 namespace {
 
 // Records what the prefetcher asks for, and "reads" a file by setting its
-// title to the file name.
+// title to the file name, unless it's told to stop.
 class FakeReader : public LibraryTagPrefetcher::Reader {
  public:
   int Start(const QString& file) {
@@ -37,11 +37,11 @@ class FakeReader : public LibraryTagPrefetcher::Reader {
     return id;
   }
 
-  void Finish(int id, const QString& file, Song* song) {
+  void Finish(int id, const QString& file, Song* song, std::stop_token stop) {
     EXPECT_TRUE(open_.remove(id)) << "finished a request that wasn't open";
     EXPECT_EQ(files_[id], file);
     finished << file;
-    song->set_title(file);
+    if (!stop.stop_requested()) song->set_title(file);
   }
 
   void Cancel(int id) {
@@ -49,9 +49,9 @@ class FakeReader : public LibraryTagPrefetcher::Reader {
     cancelled << files_[id];
   }
 
-  void ReadNow(const QString& file, Song* song) {
+  void ReadNow(const QString& file, Song* song, std::stop_token stop) {
     read_now << file;
-    song->set_title(file);
+    if (!stop.stop_requested()) song->set_title(file);
   }
 
   int open() const { return open_.size(); }
@@ -193,6 +193,27 @@ TEST(LibraryTagPrefetcherTest, CancelsWhatsLeftWhenDestroyed) {
     prefetcher.Read(files[0], &song);
   }
   EXPECT_EQ(files.mid(1), Sorted(reader.cancelled));
+  EXPECT_EQ(0, reader.open());
+}
+
+TEST(LibraryTagPrefetcherTest, StopsReadingWhenAsked) {
+  FakeReader reader;
+  const QStringList files = Files(LibraryTagPrefetcher::kMaxInFlight + 5);
+  std::stop_source stop;
+  {
+    LibraryTagPrefetcher prefetcher(&reader, files, stop.get_token());
+    Song song;
+    prefetcher.Read(files[0], &song);
+    EXPECT_EQ(files[0], song.title());
+    const int started = reader.started.size();
+
+    stop.request_stop();
+    Song stopped;
+    prefetcher.Read(files[1], &stopped);
+    // The reader was told to give up, and nothing more was requested.
+    EXPECT_TRUE(stopped.title().isEmpty());
+    EXPECT_EQ(started, reader.started.size());
+  }
   EXPECT_EQ(0, reader.open());
 }
 
