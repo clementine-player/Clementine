@@ -59,7 +59,9 @@ bool SuggestionWidget::eventFilter(QObject* object, QEvent* event) {
       QMouseEvent* e = static_cast<QMouseEvent*>(event);
       if (e->button() == Qt::LeftButton) {
         QString text = ui_->name->text();
-        text.replace(QRegularExpression("\\W"), " ");
+        static const QRegularExpression kPunctuation(
+            "[^\\w\\p{M}]", QRegularExpression::UseUnicodePropertiesOption);
+        text.replace(kPunctuation, " ");
 
         emit SuggestionClicked(text.simplified());
       }

@@ -172,6 +172,101 @@ TEST_F(LibraryModelTest, MixedCaseHeaders) {
             model_sorted_->index(2, 0, QModelIndex()).data().toString());
 }
 
+TEST_F(LibraryModelTest, SortTextKeepsLettersInAnyScript) {
+  EXPECT_EQ("érik satie", LibraryModel::SortText("Érik Satie"));
+  EXPECT_EQ("björk", LibraryModel::SortText("Björk"));
+  EXPECT_EQ("кино", LibraryModel::SortText("Кино"));
+  EXPECT_EQ("椎名林檎", LibraryModel::SortText("椎名林檎"));
+  // Combining marks are kept with the letters they're on.
+  EXPECT_EQ("e\u0301rik", LibraryModel::SortText("E\u0301rik"));
+  // Punctuation in any script isn't.
+  EXPECT_EQ("acdc_ été", LibraryModel::SortText("AC/DC_ «Été…»!"));
+}
+
+TEST_F(LibraryModelTest, SortTextTrimsSpacesLeftByPunctuation) {
+  EXPECT_EQ("and the mysterians",
+            LibraryModel::SortTextForArtist("? and the Mysterians"));
+  EXPECT_EQ("band, the", LibraryModel::SortTextForArtist("! The Band"));
+  EXPECT_EQ("beatles, the", LibraryModel::SortTextForArtist("The - Beatles"));
+  EXPECT_EQ("the", LibraryModel::SortTextForArtist("The !"));
+  EXPECT_EQ("unknown", LibraryModel::SortTextForArtist("( Unknown )"));
+  EXPECT_EQ("", LibraryModel::SortTextForArtist("!!!"));
+  // The space at the start keeps those with no name at the top.
+  EXPECT_EQ(" unknown", LibraryModel::SortTextForArtist(""));
+  // Spaces inside a name aren't changed.
+  EXPECT_EQ("simon  garfunkel",
+            LibraryModel::SortTextForArtist("Simon & Garfunkel"));
+}
+
+TEST_F(LibraryModelTest, AccentedAndCyrillicArtists) {
+  const QString precomposed = "Érik Satie";
+  const QString decomposed = "E\u0301tienne";
+  for (const QString& artist :
+       QStringList({"Кино", "Zebra", decomposed, "Fugazi", "Björk", precomposed,
+                    "Eagles", "Blur", "Bzz"})) {
+    AddSong("Title", artist, "Album", 123);
+  }
+  model_->Init(false);
+
+  QStringList rows;
+  for (int i = 0; i < model_sorted_->rowCount(); ++i) {
+    rows << model_sorted_->index(i, 0).data().toString();
+  }
+  EXPECT_EQ(
+      QStringList({"B", "Björk", "Blur", "Bzz", "E", "Eagles", decomposed,
+                   precomposed, "F", "Fugazi", "Z", "Zebra", "К", "Кино"}),
+      rows);
+}
+
+TEST_F(LibraryModelTest, PunctuationArtistsHaveNoDivider) {
+  Song song = AddSong("Title", "!!!", "Album", 123);
+  song.set_id(1);
+  model_->Init(false);
+  ASSERT_EQ(1, model_->rowCount(QModelIndex()));
+
+  const QModelIndex artist = Child(QModelIndex(), "!!!");
+  ASSERT_TRUE(artist.isValid());
+  ASSERT_TRUE(Child(artist, "Album").isValid());
+  backend_->DeleteSongs(SongList() << song);
+  EXPECT_EQ(0, model_->rowCount(QModelIndex()));
+}
+
+TEST_F(LibraryModelTest, DividersOfLettersWithSeveralParts) {
+  // Two accents on one letter, and a letter that's a surrogate pair in UTF-16.
+  Song accents = AddSong("Title", "\u1ebe", "Album", 123);
+  accents.set_id(1);
+  Song surrogates = AddSong("Title", "\U00020000", "Album", 123);
+  surrogates.set_id(2);
+  model_->Init(false);
+
+  ASSERT_EQ(4, model_->rowCount(QModelIndex()));
+  EXPECT_TRUE(Child(QModelIndex(), "E").isValid());
+  int surrogate_rows = 0;
+  for (int i = 0; i < model_->rowCount(QModelIndex()); ++i) {
+    if (model_->index(i, 0).data().toString() == "\U00020000") ++surrogate_rows;
+  }
+  EXPECT_EQ(2, surrogate_rows);  // The divider and the artist.
+
+  // The dividers go when their only artists do.
+  for (int i = 0; i < model_->rowCount(QModelIndex()); ++i) {
+    const QModelIndex artist = model_->index(i, 0);
+    model_->fetchMore(artist);
+    if (model_->rowCount(artist) > 0) {
+      model_->fetchMore(model_->index(0, 0, artist));
+    }
+  }
+  backend_->DeleteSongs(SongList() << accents << surrogates);
+  EXPECT_EQ(0, model_->rowCount(QModelIndex()));
+}
+
+TEST_F(LibraryModelTest, LetterlikeSymbolsShareTheLettersDivider) {
+  AddSong("Title", "\u211d", "Album", 123);
+  AddSong("Title", "Ride", "Album", 123);
+  model_->Init(false);
+  EXPECT_EQ(3, model_->rowCount(QModelIndex()));
+  EXPECT_TRUE(Child(QModelIndex(), "R").isValid());
+}
+
 TEST_F(LibraryModelTest, UnknownArtists) {
   AddSong("Title", "", "Album", 123);
   model_->Init(false);
