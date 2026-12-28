@@ -83,6 +83,25 @@ TEST_F(SyncToDeviceMenuTest, IsHiddenWithNothingToSyncOrNowhereToSyncTo) {
   EXPECT_FALSE(menu_.menuAction()->isVisible());
 }
 
+TEST_F(SyncToDeviceMenuTest, CanBeDisabledWithNothingToSync) {
+  const auto sources = []() { return QList<cpb::remote::SyncSource>(); };
+  const auto disabled = SyncToDeviceMenu::NothingToSync::Disabled;
+
+  // Still hidden with nowhere to sync to.
+  menu_.SetRemotes({Remote("b", "Old phone", false)});
+  menu_.Prepare(false, sources, disabled);
+  EXPECT_FALSE(menu_.menuAction()->isVisible());
+
+  menu_.SetRemotes({Remote("a", "Pixel 9", true)});
+  menu_.Prepare(false, sources, disabled);
+  EXPECT_TRUE(menu_.menuAction()->isVisible());
+  EXPECT_FALSE(menu_.menuAction()->isEnabled());
+
+  menu_.Prepare(true, sources, disabled);
+  EXPECT_TRUE(menu_.menuAction()->isVisible());
+  EXPECT_TRUE(menu_.menuAction()->isEnabled());
+}
+
 TEST_F(SyncToDeviceMenuTest, ChoosingARemoteAddsEachSourceOnce) {
   menu_.SetRemotes(
       {Remote("a", "Pixel 9", true), Remote("c", "iPhone 17", true)});

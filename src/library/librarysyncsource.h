@@ -20,6 +20,7 @@
 
 #include <QList>
 
+#include "core/song.h"
 #include "remotecontrolmessages.pb.h"
 
 class LibraryModel;
@@ -32,5 +33,10 @@ class QModelIndex;
 // such as a genre, a year or the Various artists node.
 QList<cpb::remote::SyncSource> LibrarySyncSources(const LibraryModel& model,
                                                   const QModelIndex& index);
+
+// What a paired remote keeps for each of |songs|, which are from the library,
+// so that they can be synced to one from other menus. Leaves out songs whose
+// file is missing, and tracks of a CUE sheet, which have no file of their own.
+QList<cpb::remote::SyncSource> SongSyncSources(const SongList& songs);
 
 #endif  // LIBRARY_LIBRARYSYNCSOURCE_H_

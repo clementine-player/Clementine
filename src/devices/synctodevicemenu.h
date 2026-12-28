@@ -39,14 +39,19 @@ class SyncToDeviceMenu : public QMenu {
   using QueueEdit = std::function<void(const QString& device_id,
                                        const cpb::remote::SyncEdit& edit)>;
 
+  // How the submenu shows that nothing selected can be synced.
+  enum class NothingToSync { Hidden, Disabled };
+
   // Follows |remote|'s paired remotes, and queues the edits with it.
   explicit SyncToDeviceMenu(NetworkRemote* remote, QWidget* parent = nullptr);
   explicit SyncToDeviceMenu(QueueEdit queue_edit, QWidget* parent = nullptr);
 
   // Call before the menu it's in opens. |syncable| is whether anything
   // selected can be synced, and |sources| finds what, once a remote is chosen.
-  // The submenu is hidden if there's nothing to sync, or nowhere to sync to.
-  void Prepare(bool syncable, Sources sources);
+  // The submenu is hidden if there's nowhere to sync to, and as
+  // |nothing_to_sync| says if there's nothing to.
+  void Prepare(bool syncable, Sources sources,
+               NothingToSync nothing_to_sync = NothingToSync::Hidden);
 
   // Whether any paired remote takes changes.
   bool HasDevices() const;

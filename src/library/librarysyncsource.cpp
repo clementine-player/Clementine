@@ -20,7 +20,6 @@
 #include <QModelIndex>
 #include <QSet>
 
-#include "core/song.h"
 #include "libraryitem.h"
 #include "librarymodel.h"
 #include "networkremote/sync/syncsourceid.h"
@@ -60,9 +59,8 @@ QList<cpb::remote::SyncSource> LibrarySyncSources(const LibraryModel& model,
   switch (model.data(index, LibraryModel::Role_Type).toInt()) {
     case LibraryItem::Type_Song: {
       const SongList songs = model.GetChildSongs(index);
-      if (songs.size() != 1 || songs[0].id() == -1) return {};
-      return {Source(SyncSourceId::ForSong(songs[0].id()), songs[0].title(),
-                     cpb::remote::SYNC_SOURCE_KIND_SONG)};
+      if (songs.size() != 1) return {};
+      return SongSyncSources(songs);
     }
 
     case LibraryItem::Type_SmartPlaylist: {
@@ -106,4 +104,16 @@ QList<cpb::remote::SyncSource> LibrarySyncSources(const LibraryModel& model,
     default:
       return {};
   }
+}
+
+QList<cpb::remote::SyncSource> SongSyncSources(const SongList& songs) {
+  QList<cpb::remote::SyncSource> ret;
+  for (const Song& song : songs) {
+    if (!song.is_library_song() || song.is_unavailable() || song.has_cue()) {
+      continue;
+    }
+    ret << Source(SyncSourceId::ForSong(song.id()), song.PrettyTitle(),
+                  cpb::remote::SYNC_SOURCE_KIND_SONG);
+  }
+  return ret;
 }
