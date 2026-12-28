@@ -106,6 +106,7 @@ macro(add_tagreader_test_file test_source gui_required)
 endmacro (add_tagreader_test_file)
 
 add_test_file(appearance_test.cpp true)
+add_test_file(forcescrollperpixel_test.cpp true)
 add_test_file(asxparser_test.cpp false)
 add_test_file(asxiniparser_test.cpp false)
 add_tagreader_test_file(cueparser_test.cpp false)
