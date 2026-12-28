@@ -21,6 +21,7 @@
 #include <QMutex>
 #include <QObject>
 #include <QSemaphore>
+#include <stop_token>
 
 #include "core/logging.h"
 
@@ -41,6 +42,13 @@ class _MessageReplyBase : public QObject {
   // from the MessageHandler's thread or it will block forever.
   // Returns true if the call was successful.
   bool WaitForFinished();
+
+  // Like WaitForFinished, but gives up as soon as |stop| is requested, for a
+  // caller that may have to stop while the handler is still busy. Returns true
+  // once the reply is finished: then check is_successful(). Returns false if
+  // it was stopped first, and then the reply has been abandoned (see Abandon):
+  // don't use it again.
+  bool WaitForFinishedUnlessStopped(std::stop_token stop);
 
   void Abort();
 

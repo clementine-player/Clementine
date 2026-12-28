@@ -167,15 +167,19 @@ TagReaderReply* TagReaderClient::ReadCloudFile(
   return worker_pool_->SendMessageWithReply(&message);
 }
 
-void TagReaderClient::ReadFileBlocking(const QString& filename, Song* song) {
-  ReadFileFinish(ReadFile(filename), filename, song);
+void TagReaderClient::ReadFileBlocking(const QString& filename, Song* song,
+                                       std::stop_token stop) {
+  ReadFileFinish(ReadFile(filename), filename, song, stop);
 }
 
 void TagReaderClient::ReadFileFinish(ReplyType* reply, const QString& filename,
-                                     Song* song) {
+                                     Song* song, std::stop_token stop) {
   Q_ASSERT(QThread::currentThread() != thread());
 
-  if (reply->WaitForFinished()) {
+  // Otherwise it's been abandoned.
+  if (!reply->WaitForFinishedUnlessStopped(stop)) return;
+
+  if (reply->is_successful()) {
     song->InitFromProtobuf(reply->message().read_file_response().metadata());
     path_parser_->GuessMissingFields(song, filename);
   }
@@ -225,13 +229,17 @@ bool TagReaderClient::UpdateSongRatingBlocking(const Song& metadata) {
   return ret;
 }
 
-bool TagReaderClient::IsMediaFileBlocking(const QString& filename) {
+bool TagReaderClient::IsMediaFileBlocking(const QString& filename,
+                                          std::stop_token stop) {
   Q_ASSERT(QThread::currentThread() != thread());
 
   bool ret = false;
 
   TagReaderReply* reply = IsMediaFile(filename);
-  if (reply->WaitForFinished()) {
+  // Otherwise it's been abandoned.
+  if (!reply->WaitForFinishedUnlessStopped(stop)) return false;
+
+  if (reply->is_successful()) {
     ret = reply->message().is_media_file_response().success();
   }
   reply->deleteLater();

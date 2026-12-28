@@ -391,8 +391,8 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
     }
     files_to_read << file;
   }
-  std::unique_ptr<LibraryTagPrefetcher> prefetcher(
-      new LibraryTagPrefetcher(prefetch_reader_.get(), files_to_read));
+  std::unique_ptr<LibraryTagPrefetcher> prefetcher(new LibraryTagPrefetcher(
+      prefetch_reader_.get(), files_to_read, t->stop_token()));
   prefetcher_ = prefetcher.get();
   // Cleared on every way out of this function, before |prefetcher| goes.
   struct ClearPrefetcher {
@@ -470,7 +470,7 @@ void LibraryWatcher::ScanSubdirectory(const QString& path,
     } else {
       // The song is on disk but not in the DB
       SongList song_list =
-          ScanNewFile(file, path, matching_cue, &cues_processed);
+          ScanNewFile(file, path, matching_cue, &cues_processed, t);
 
       if (song_list.isEmpty()) {
         continue;
@@ -591,7 +591,7 @@ void LibraryWatcher::UpdateNonCueAssociatedSong(const QString& file,
 
   Song song_on_disk;
   song_on_disk.set_directory_id(t->dir_id());
-  ReadTags(file, &song_on_disk);
+  ReadTags(file, &song_on_disk, t);
 
   if (song_on_disk.is_valid()) {
     PreserveUserSetData(file, image, matching_song, &song_on_disk, t);
@@ -600,7 +600,8 @@ void LibraryWatcher::UpdateNonCueAssociatedSong(const QString& file,
 
 SongList LibraryWatcher::ScanNewFile(const QString& file, const QString& path,
                                      const QString& matching_cue,
-                                     QSet<QString>* cues_processed) {
+                                     QSet<QString>* cues_processed,
+                                     ScanTransaction* t) {
   SongList song_list;
 
   uint matching_cue_mtime = GetMtimeForCue(matching_cue);
@@ -619,7 +620,8 @@ SongList LibraryWatcher::ScanNewFile(const QString& file, const QString& path,
     for (const Song& cue_song : cue_parser_->Load(&cue, matching_cue, path)) {
       if (cue_song.url().toLocalFile().normalized(
               QString::NormalizationForm_D) == file_nfd) {
-        if (TagReaderClient::Instance()->IsMediaFileBlocking(file)) {
+        if (TagReaderClient::Instance()->IsMediaFileBlocking(file,
+                                                             t->stop_token())) {
           song_list << cue_song;
         }
       }
@@ -632,7 +634,7 @@ SongList LibraryWatcher::ScanNewFile(const QString& file, const QString& path,
     // it's a normal media file
   } else {
     Song song;
-    ReadTags(file, &song);
+    ReadTags(file, &song, t);
 
     if (song.is_valid()) {
       song_list << song;
@@ -642,11 +644,12 @@ SongList LibraryWatcher::ScanNewFile(const QString& file, const QString& path,
   return song_list;
 }
 
-void LibraryWatcher::ReadTags(const QString& file, Song* song) {
+void LibraryWatcher::ReadTags(const QString& file, Song* song,
+                              ScanTransaction* t) {
   if (prefetcher_) {
     prefetcher_->Read(file, song);
   } else {
-    TagReaderClient::Instance()->ReadFileBlocking(file, song);
+    TagReaderClient::Instance()->ReadFileBlocking(file, song, t->stop_token());
   }
 }
 

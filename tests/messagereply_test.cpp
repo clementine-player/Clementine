@@ -139,4 +139,61 @@ TEST(MessageReplyTest, AbandoningItAfterTheReplyDeletesIt) {
   EXPECT_TRUE(reply.isNull());
 }
 
+TEST(MessageReplyTest, WaitingUnlessStoppedGetsTheReply) {
+  std::unique_ptr<Reply> reply(NewReply(1));
+  std::stop_source stop;
+  std::thread handler([&reply]() { reply->SetReply(Response(1)); });
+
+  EXPECT_TRUE(reply->WaitForFinishedUnlessStopped(stop.get_token()));
+  handler.join();
+  EXPECT_TRUE(reply->is_successful());
+  EXPECT_TRUE(reply->message().is_media_file_response().success());
+}
+
+TEST(MessageReplyTest, StoppingBeforeTheWaitAbandonsTheReply) {
+  QPointer<Reply> reply(NewReply(1));
+  std::stop_source stop;
+  stop.request_stop();
+
+  EXPECT_FALSE(reply->WaitForFinishedUnlessStopped(stop.get_token()));
+  RunDeferredDeletes();
+  ASSERT_FALSE(reply.isNull());
+
+  // The handler can still finish it, and then it deletes itself.
+  Reply* raw = reply.data();
+  std::thread handler([raw]() { raw->SetReply(Response(1)); });
+  handler.join();
+  RunDeferredDeletes();
+  EXPECT_TRUE(reply.isNull());
+}
+
+TEST(MessageReplyTest, StoppingDuringTheWaitEndsIt) {
+  // What the library scan does when Clementine quits while the tag reader is
+  // still reading a file.
+  QPointer<Reply> reply(NewReply(1));
+  std::stop_source stop;
+  std::thread stopper([&stop]() { stop.request_stop(); });
+
+  EXPECT_FALSE(reply->WaitForFinishedUnlessStopped(stop.get_token()));
+  stopper.join();
+
+  Reply* raw = reply.data();
+  std::thread handler([raw]() { raw->SetReply(Response(1)); });
+  handler.join();
+  RunDeferredDeletes();
+  EXPECT_TRUE(reply.isNull());
+}
+
+TEST(MessageReplyTest, StoppingAfterTheReplyStillGivesIt) {
+  std::unique_ptr<Reply> reply(NewReply(1));
+  std::stop_source stop;
+  std::thread handler([&reply]() { reply->SetReply(Response(1)); });
+  handler.join();
+  stop.request_stop();
+
+  // The stop woke the wait as well as the reply, but it finished first.
+  EXPECT_TRUE(reply->WaitForFinishedUnlessStopped(stop.get_token()));
+  EXPECT_TRUE(reply->is_successful());
+}
+
 }  // namespace

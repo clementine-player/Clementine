@@ -24,6 +24,7 @@
 #include <memory.h>
 
 #include <QStringList>
+#include <stop_token>
 
 #include "core/messagehandler.h"
 #include "core/workerpool.h"
@@ -64,15 +65,19 @@ class TagReaderClient : public QObject {
 
   // Convenience functions that call the above functions and wait for a
   // response.  These block the calling thread with a semaphore, and must NOT
-  // be called from the TagReaderClient's thread.
-  void ReadFileBlocking(const QString& filename, Song* song);
+  // be called from the TagReaderClient's thread. Those that take a |stop|
+  // token give up when it's requested, leaving |song| as it was or returning
+  // false.
+  void ReadFileBlocking(const QString& filename, Song* song,
+                        std::stop_token stop = {});
   // Waits for |reply| to ReadFile(|filename|) and fills |song| from it, as
   // ReadFileBlocking does. Takes ownership of |reply|.
-  void ReadFileFinish(ReplyType* reply, const QString& filename, Song* song);
+  void ReadFileFinish(ReplyType* reply, const QString& filename, Song* song,
+                      std::stop_token stop = {});
   bool SaveFileBlocking(const QString& filename, const Song& metadata);
   bool UpdateSongStatisticsBlocking(const Song& metadata);
   bool UpdateSongRatingBlocking(const Song& metadata);
-  bool IsMediaFileBlocking(const QString& filename);
+  bool IsMediaFileBlocking(const QString& filename, std::stop_token stop = {});
   QImage LoadEmbeddedArtBlocking(const QString& filename);
 
   // TODO(David Sansome): Make this not a singleton

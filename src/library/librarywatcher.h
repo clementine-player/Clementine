@@ -214,9 +214,10 @@ class LibraryWatcher : public QObject {
   // has many sections (like a CUE related media file).
   SongList ScanNewFile(const QString& file, const QString& path,
                        const QString& matching_cue,
-                       QSet<QString>* cues_processed);
+                       QSet<QString>* cues_processed, ScanTransaction* t);
   // Reads |file|'s tags, from the directory's prefetcher when there is one.
-  void ReadTags(const QString& file, Song* song);
+  // Gives up, leaving |song| as it was, if the scan is stopped first.
+  void ReadTags(const QString& file, Song* song, ScanTransaction* t);
 
  private:
   LibraryBackend* backend_;
