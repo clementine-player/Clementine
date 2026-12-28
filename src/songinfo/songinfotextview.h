@@ -20,6 +20,8 @@
 
 #include <QTextBrowser>
 
+class QMenu;
+
 class SongInfoTextView : public QTextBrowser {
   Q_OBJECT
 
@@ -45,6 +47,8 @@ class SongInfoTextView : public QTextBrowser {
   void resizeEvent(QResizeEvent* e);
   void wheelEvent(QWheelEvent* e);
   void contextMenuEvent(QContextMenuEvent* e);
+  // Adds this view's own items to its context menu, before the font size.
+  virtual void AddContextMenuActions(QMenu* menu) { Q_UNUSED(menu); }
   QVariant loadResource(int type, const QUrl& name);
 
  private:

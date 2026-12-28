@@ -395,6 +395,8 @@ set(SOURCES
   songinfo/songinfoprovider.cpp
   songinfo/songinfosettingspage.cpp
   songinfo/songinfotextview.cpp
+  songinfo/singalongpainter.cpp
+  songinfo/singalongview.cpp
   songinfo/songinfoview.cpp
   songinfo/songplaystats.cpp
   songinfo/streamdiscoverer.cpp
@@ -752,6 +754,7 @@ set(HEADERS
   songinfo/songinfoprovider.h
   songinfo/songinfosettingspage.h
   songinfo/songinfotextview.h
+  songinfo/singalongview.h
   songinfo/songinfoview.h
   songinfo/songplaystats.h
   songinfo/streamdiscoverer.h

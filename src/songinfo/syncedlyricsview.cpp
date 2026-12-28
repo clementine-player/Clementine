@@ -19,6 +19,7 @@
 
 #include <QAbstractTextDocumentLayout>
 #include <QEvent>
+#include <QMenu>
 #include <QTextBlock>
 #include <QTextCursor>
 #include <algorithm>
@@ -41,6 +42,7 @@ SyncedLyricsView::SyncedLyricsView(const QString& lrc, QWidget* parent)
     times_.removeLast();
   }
 
+  lines_ = lines;
   // One block per line, so a line's block number is its index.
   setPlainText(lines.join('\n'));
   FormatAll();
@@ -99,4 +101,10 @@ void SyncedLyricsView::changeEvent(QEvent* e) {
   SongInfoTextView::changeEvent(e);
   // A new theme: new colours.
   if (e->type() == QEvent::PaletteChange) FormatAll();
+}
+
+void SyncedLyricsView::AddContextMenuActions(QMenu* menu) {
+  menu->addAction(tr("Sing along in full screen"), this,
+                  &SyncedLyricsView::SingAlongRequested);
+  menu->addSeparator();
 }
