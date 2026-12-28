@@ -49,9 +49,10 @@ endmacro(add_pot)
 #     DIRECTORY dir
 #     
 macro(add_po outfiles po_prefix)
-  parse_arguments(ADD_PO
-    "LANGUAGES;DIRECTORY"
+  cmake_parse_arguments(ADD_PO
     ""
+    "DIRECTORY"
+    "LANGUAGES"
     ${ARGN}
   )
 
