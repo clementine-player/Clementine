@@ -15,7 +15,7 @@
    along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "songinfo/singalongpainter.h"
+#include "songinfo/karaokepainter.h"
 
 #include <QColor>
 #include <QFont>
@@ -26,8 +26,8 @@
 #include <algorithm>
 #include <cmath>
 
-const int SingAlongPainter::kScrollMsec = 450;
-const int SingAlongPainter::kBreakMsec = 5000;
+const int KaraokePainter::kScrollMsec = 450;
+const int KaraokePainter::kBreakMsec = 5000;
 
 namespace {
 
@@ -69,28 +69,28 @@ double Clamp01(double value) { return std::min(1.0, std::max(0.0, value)); }
 
 }  // namespace
 
-SingAlongPainter::SingAlongPainter(const QList<qint64>& times,
-                                   const QStringList& lines)
+KaraokePainter::KaraokePainter(const QList<qint64>& times,
+                               const QStringList& lines)
     : times_(times), lines_(lines), length_msec_(0) {
   // Each line needs a time.
   while (lines_.size() > times_.size()) lines_.removeLast();
   while (times_.size() > lines_.size()) times_.removeLast();
 }
 
-void SingAlongPainter::SetSong(const QString& title, const QString& artist,
-                               qint64 length_msec) {
+void KaraokePainter::SetSong(const QString& title, const QString& artist,
+                             qint64 length_msec) {
   title_ = title;
   artist_ = artist;
   length_msec_ = length_msec;
 }
 
-qint64 SingAlongPainter::EndOf(int line) const {
+qint64 KaraokePainter::EndOf(int line) const {
   if (line + 1 < times_.size()) return times_[line + 1];
   if (length_msec_ > times_[line]) return length_msec_;
   return times_[line] + kLastLineMsec;
 }
 
-SingAlongPainter::State SingAlongPainter::StateAt(qint64 msec) const {
+KaraokePainter::State KaraokePainter::StateAt(qint64 msec) const {
   State state;
   if (times_.isEmpty()) return state;
 
@@ -120,8 +120,8 @@ SingAlongPainter::State SingAlongPainter::StateAt(qint64 msec) const {
   return state;
 }
 
-void SingAlongPainter::Paint(QPainter* painter, const QRect& rect,
-                             qint64 msec) const {
+void KaraokePainter::Paint(QPainter* painter, const QRect& rect,
+                           qint64 msec) const {
   const double scale = rect.height() / kDesignHeight;
   painter->save();
   painter->setRenderHint(QPainter::Antialiasing);
@@ -161,8 +161,8 @@ void SingAlongPainter::Paint(QPainter* painter, const QRect& rect,
   painter->restore();
 }
 
-void SingAlongPainter::PaintLines(QPainter* painter, const QRect& rect,
-                                  const State& state) const {
+void KaraokePainter::PaintLines(QPainter* painter, const QRect& rect,
+                                const State& state) const {
   const double scale = rect.height() / kDesignHeight;
   const double row = kRowHeight * scale;
   // The current line sits a little above the middle, leaving room for the
@@ -224,8 +224,8 @@ void SingAlongPainter::PaintLines(QPainter* painter, const QRect& rect,
   }
 }
 
-void SingAlongPainter::PaintDots(QPainter* painter, const QRect& rect, double y,
-                                 double scale, double lit) const {
+void KaraokePainter::PaintDots(QPainter* painter, const QRect& rect, double y,
+                               double scale, double lit) const {
   const double radius = 13 * scale;
   const double spacing = 54 * scale;
   const double middle = rect.left() + rect.width() / 2.0;

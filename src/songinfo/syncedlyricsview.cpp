@@ -104,7 +104,7 @@ void SyncedLyricsView::changeEvent(QEvent* e) {
 }
 
 void SyncedLyricsView::AddContextMenuActions(QMenu* menu) {
-  menu->addAction(tr("Sing along in full screen"), this,
-                  &SyncedLyricsView::SingAlongRequested);
+  menu->addAction(tr("Karaoke in full screen"), this,
+                  &SyncedLyricsView::KaraokeRequested);
   menu->addSeparator();
 }

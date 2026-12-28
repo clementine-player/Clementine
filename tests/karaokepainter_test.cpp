@@ -15,7 +15,7 @@
    along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "songinfo/singalongpainter.h"
+#include "songinfo/karaokepainter.h"
 
 #include <gtest/gtest.h>
 
@@ -30,71 +30,71 @@ namespace {
 const QList<qint64> kTimes = {6000, 9000, 12000, 20000};
 const QStringList kLines = {"First line", "Second line", "", "Last line"};
 
-TEST(SingAlongPainterTest, BeforeTheFirstLine) {
-  SingAlongPainter painter(kTimes, kLines);
-  SingAlongPainter::State state = painter.StateAt(3000);
+TEST(KaraokePainterTest, BeforeTheFirstLine) {
+  KaraokePainter painter(kTimes, kLines);
+  KaraokePainter::State state = painter.StateAt(3000);
   EXPECT_EQ(-1, state.current);
   EXPECT_TRUE(state.in_break);
   EXPECT_DOUBLE_EQ(0.5, state.sung);
   EXPECT_DOUBLE_EQ(-1, state.scroll);
 }
 
-TEST(SingAlongPainterTest, ShortIntroHasNoDots) {
-  SingAlongPainter painter({1000, 2000}, {"One", "Two"});
+TEST(KaraokePainterTest, ShortIntroHasNoDots) {
+  KaraokePainter painter({1000, 2000}, {"One", "Two"});
   EXPECT_FALSE(painter.StateAt(500).in_break);
 }
 
-TEST(SingAlongPainterTest, FillsAcrossTheLine) {
-  SingAlongPainter painter(kTimes, kLines);
+TEST(KaraokePainterTest, FillsAcrossTheLine) {
+  KaraokePainter painter(kTimes, kLines);
   // Sung over 90% of the three seconds to the next line.
-  SingAlongPainter::State state = painter.StateAt(6000 + 1350);
+  KaraokePainter::State state = painter.StateAt(6000 + 1350);
   EXPECT_EQ(0, state.current);
   EXPECT_FALSE(state.in_break);
   EXPECT_DOUBLE_EQ(0.5, state.sung);
   EXPECT_DOUBLE_EQ(1, painter.StateAt(8900).sung);
 }
 
-TEST(SingAlongPainterTest, ScrollsToANewLine) {
-  SingAlongPainter painter(kTimes, kLines);
+TEST(KaraokePainterTest, ScrollsToANewLine) {
+  KaraokePainter painter(kTimes, kLines);
   // Just as the second line starts, the first is still in the middle.
   EXPECT_DOUBLE_EQ(0, painter.StateAt(9000).scroll);
   // Then it eases over.
   const double halfway =
-      painter.StateAt(9000 + SingAlongPainter::kScrollMsec / 2).scroll;
+      painter.StateAt(9000 + KaraokePainter::kScrollMsec / 2).scroll;
   EXPECT_GT(halfway, 0.5);
   EXPECT_LT(halfway, 1);
-  EXPECT_DOUBLE_EQ(
-      1, painter.StateAt(9000 + SingAlongPainter::kScrollMsec).scroll);
+  EXPECT_DOUBLE_EQ(1,
+                   painter.StateAt(9000 + KaraokePainter::kScrollMsec).scroll);
 }
 
-TEST(SingAlongPainterTest, LongGapIsABreak) {
-  SingAlongPainter painter(kTimes, kLines);
-  SingAlongPainter::State state = painter.StateAt(16000);
+TEST(KaraokePainterTest, LongGapIsABreak) {
+  KaraokePainter painter(kTimes, kLines);
+  KaraokePainter::State state = painter.StateAt(16000);
   EXPECT_EQ(2, state.current);
   EXPECT_TRUE(state.in_break);
   EXPECT_DOUBLE_EQ(0.5, state.sung);
 }
 
-TEST(SingAlongPainterTest, ShortGapIsNotABreak) {
-  SingAlongPainter painter({1000, 2000, 3000}, {"One", "", "Two"});
+TEST(KaraokePainterTest, ShortGapIsNotABreak) {
+  KaraokePainter painter({1000, 2000, 3000}, {"One", "", "Two"});
   EXPECT_FALSE(painter.StateAt(2500).in_break);
 }
 
-TEST(SingAlongPainterTest, LastLineEndsWithTheSong) {
-  SingAlongPainter painter(kTimes, kLines);
+TEST(KaraokePainterTest, LastLineEndsWithTheSong) {
+  KaraokePainter painter(kTimes, kLines);
   painter.SetSong("Title", "Artist", 30000);
   EXPECT_DOUBLE_EQ(0.5, painter.StateAt(20000 + 4500).sung);
 }
 
-TEST(SingAlongPainterTest, NoLines) {
-  SingAlongPainter painter({}, {});
-  SingAlongPainter::State state = painter.StateAt(1000);
+TEST(KaraokePainterTest, NoLines) {
+  KaraokePainter painter({}, {});
+  KaraokePainter::State state = painter.StateAt(1000);
   EXPECT_EQ(-1, state.current);
   EXPECT_FALSE(state.in_break);
 }
 
-TEST(SingAlongPainterTest, PaintsTheSungPartInColour) {
-  SingAlongPainter painter({0, 100000}, {"WWWWWWWWWWWWWWWW", "Next"});
+TEST(KaraokePainterTest, PaintsTheSungPartInColour) {
+  KaraokePainter painter({0, 100000}, {"WWWWWWWWWWWWWWWW", "Next"});
   painter.SetSong("Title", "Artist", 200000);
   QImage image(1600, 900, QImage::Format_RGB32);
   {

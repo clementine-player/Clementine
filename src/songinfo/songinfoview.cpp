@@ -25,9 +25,9 @@
 #include "core/player.h"
 #include "core/timeconstants.h"
 #include "engines/enginebase.h"
+#include "songinfo/karaokeview.h"
 #include "songinfo/lastfmtrackinfoprovider.h"
 #include "songinfo/lyricsinfoprovider.h"
-#include "songinfo/singalongview.h"
 #include "songinfo/syncedlyricsview.h"
 
 const char* SongInfoView::kSettingsGroup = "SongInfo";
@@ -84,8 +84,8 @@ void SongInfoView::InfoResultReady(int id,
     synced_lyrics_ = lyrics;
     connect(lyrics, &SyncedLyricsView::CurrentLineMoved, this,
             &SongInfoView::ScrollToLyricsLine);
-    connect(lyrics, &SyncedLyricsView::SingAlongRequested, this,
-            &SongInfoView::OpenSingAlong);
+    connect(lyrics, &SyncedLyricsView::KaraokeRequested, this,
+            &SongInfoView::OpenKaraoke);
     UpdateLyricsTimer();
   }
 }
@@ -143,13 +143,13 @@ void SongInfoView::ScrollToLyricsLine(int y, int height) {
 
 void SongInfoView::ResultReady(int id, const SongInfoFetcher::Result& result) {}
 
-void SongInfoView::OpenSingAlong() {
+void SongInfoView::OpenKaraoke() {
   if (!synced_lyrics_ || !player_) return;
-  if (sing_along_) sing_along_->close();
+  if (karaoke_) karaoke_->close();
 
-  sing_along_ = new SingAlongView(synced_lyrics_->times(),
-                                  synced_lyrics_->lines(), player_);
+  karaoke_ = new KaraokeView(synced_lyrics_->times(), synced_lyrics_->lines(),
+                             player_);
   // They're the song's lyrics: when the next song's replace them, it goes.
-  connect(synced_lyrics_, &QObject::destroyed, sing_along_, &QWidget::close);
-  sing_along_->ShowFullScreen(this);
+  connect(synced_lyrics_, &QObject::destroyed, karaoke_, &QWidget::close);
+  karaoke_->ShowFullScreen(this);
 }

@@ -46,8 +46,8 @@ class SyncedLyricsView : public SongInfoTextView {
  signals:
   // The current line moved to here, in this widget's coordinates.
   void CurrentLineMoved(int y, int height);
-  // Asked for the lyrics full screen, to sing along to.
-  void SingAlongRequested();
+  // Asked for the lyrics full screen as karaoke.
+  void KaraokeRequested();
 
  protected:
   void changeEvent(QEvent* e) override;

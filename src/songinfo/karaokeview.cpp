@@ -15,7 +15,7 @@
    along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include "songinfo/singalongview.h"
+#include "songinfo/karaokeview.h"
 
 #include <QFontMetricsF>
 #include <QGuiApplication>
@@ -37,9 +37,8 @@ const int kFrameMsec = 16;
 const int kHintMsec = 3000;
 }  // namespace
 
-SingAlongView::SingAlongView(const QList<qint64>& times,
-                             const QStringList& lines, Player* player,
-                             QWidget* parent)
+KaraokeView::KaraokeView(const QList<qint64>& times, const QStringList& lines,
+                         Player* player, QWidget* parent)
     : QWidget(parent, Qt::Window),
       painter_(times, lines),
       player_(player),
@@ -47,7 +46,7 @@ SingAlongView::SingAlongView(const QList<qint64>& times,
   setAttribute(Qt::WA_DeleteOnClose);
   setAttribute(Qt::WA_OpaquePaintEvent);
   setMouseTracking(true);
-  setWindowTitle(tr("Sing along"));
+  setWindowTitle(tr("Karaoke"));
 
   if (PlaylistItemPtr item = player_->GetCurrentItem()) {
     const Song song = item->Metadata();
@@ -67,23 +66,23 @@ SingAlongView::SingAlongView(const QList<qint64>& times,
   ShowHint();
 }
 
-void SingAlongView::ShowFullScreen(QWidget* near) {
+void KaraokeView::ShowFullScreen(QWidget* near) {
   if (near && near->screen()) setScreen(near->screen());
   showFullScreen();
   raise();
   activateWindow();
 }
 
-qint64 SingAlongView::PositionMsec() const {
+qint64 KaraokeView::PositionMsec() const {
   return player_->engine()->position_nanosec() / kNsecPerMsec;
 }
 
-void SingAlongView::ShowHint() {
+void KaraokeView::ShowHint() {
   hint_shown_.start();
   unsetCursor();
 }
 
-void SingAlongView::paintEvent(QPaintEvent*) {
+void KaraokeView::paintEvent(QPaintEvent*) {
   QPainter p(this);
   painter_.Paint(&p, rect(), PositionMsec());
 
@@ -101,7 +100,7 @@ void SingAlongView::paintEvent(QPaintEvent*) {
   }
 }
 
-void SingAlongView::keyPressEvent(QKeyEvent* e) {
+void KaraokeView::keyPressEvent(QKeyEvent* e) {
   if (e->key() == Qt::Key_Escape) {
     close();
     return;
@@ -109,9 +108,9 @@ void SingAlongView::keyPressEvent(QKeyEvent* e) {
   QWidget::keyPressEvent(e);
 }
 
-void SingAlongView::mouseMoveEvent(QMouseEvent* e) {
+void KaraokeView::mouseMoveEvent(QMouseEvent* e) {
   ShowHint();
   QWidget::mouseMoveEvent(e);
 }
 
-void SingAlongView::mouseDoubleClickEvent(QMouseEvent*) { close(); }
+void KaraokeView::mouseDoubleClickEvent(QMouseEvent*) { close(); }

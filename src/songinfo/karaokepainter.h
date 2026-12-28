@@ -15,8 +15,8 @@
    along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#ifndef SONGINFO_SINGALONGPAINTER_H_
-#define SONGINFO_SINGALONGPAINTER_H_
+#ifndef SONGINFO_KARAOKEPAINTER_H_
+#define SONGINFO_KARAOKEPAINTER_H_
 
 #include <QList>
 #include <QString>
@@ -25,12 +25,12 @@
 class QPainter;
 class QRect;
 
-// Draws timed lyrics to sing along to: the line being sung large in the
+// Draws timed lyrics as karaoke: the line being sung large in the
 // middle, filling with colour from left to right as it's sung, the lines
 // around it smaller and dimmer, and dots that light up through a long
 // instrumental break. The picture depends only on where the song is, so the
 // same frames can go to the screen or to a video.
-class SingAlongPainter {
+class KaraokePainter {
  public:
   // Where the song is, in terms of its lines.
   struct State {
@@ -53,7 +53,7 @@ class SingAlongPainter {
 
   // times and lines are as SyncedLyricsView has them: one time for each
   // line, in order, with an empty line for a gap.
-  SingAlongPainter(const QList<qint64>& times, const QStringList& lines);
+  KaraokePainter(const QList<qint64>& times, const QStringList& lines);
 
   void SetSong(const QString& title, const QString& artist, qint64 length_msec);
 
@@ -77,4 +77,4 @@ class SingAlongPainter {
   qint64 length_msec_;
 };
 
-#endif  // SONGINFO_SINGALONGPAINTER_H_
+#endif  // SONGINFO_KARAOKEPAINTER_H_

@@ -15,25 +15,25 @@
    along with Clementine.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#ifndef SONGINFO_SINGALONGVIEW_H_
-#define SONGINFO_SINGALONGVIEW_H_
+#ifndef SONGINFO_KARAOKEVIEW_H_
+#define SONGINFO_KARAOKEVIEW_H_
 
 #include <QElapsedTimer>
 #include <QWidget>
 
-#include "songinfo/singalongpainter.h"
+#include "songinfo/karaokepainter.h"
 
 class Player;
 class QTimer;
 
-// Timed lyrics full screen, to sing along to. It follows the player until
+// Timed lyrics full screen as karaoke. It follows the player until
 // it's closed, with Esc or a double click.
-class SingAlongView : public QWidget {
+class KaraokeView : public QWidget {
   Q_OBJECT
 
  public:
-  SingAlongView(const QList<qint64>& times, const QStringList& lines,
-                Player* player, QWidget* parent = nullptr);
+  KaraokeView(const QList<qint64>& times, const QStringList& lines,
+              Player* player, QWidget* parent = nullptr);
 
   // Full screen on the screen that near is on.
   void ShowFullScreen(QWidget* near);
@@ -48,11 +48,11 @@ class SingAlongView : public QWidget {
   void ShowHint();
   qint64 PositionMsec() const;
 
-  SingAlongPainter painter_;
+  KaraokePainter painter_;
   Player* player_;
   QTimer* frame_timer_;
   // Since the mouse last moved: the hint and the pointer show for a while.
   QElapsedTimer hint_shown_;
 };
 
-#endif  // SONGINFO_SINGALONGVIEW_H_
+#endif  // SONGINFO_KARAOKEVIEW_H_
