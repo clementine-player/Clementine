@@ -78,6 +78,7 @@ class CommandlineOptions {
   QString remote_name() const { return remote_name_; }
   bool media_sync() const { return media_sync_; }
   bool remote_encryption() const { return remote_encryption_; }
+  bool karaoke() const { return karaoke_; }
   bool crash() const { return crash_; }
   bool show_osd() const { return show_osd_; }
   bool toggle_pretty_osd() const { return toggle_pretty_osd_; }
@@ -110,6 +111,7 @@ class CommandlineOptions {
     RemoteName,
     MediaSync,
     RemoteEncryption,
+    Karaoke,
     Crash
   };
 
@@ -143,6 +145,8 @@ class CommandlineOptions {
   bool media_sync_;
   // Not serialized: it only matters when Clementine starts.
   bool remote_encryption_;
+  // Not serialized: it only matters when Clementine starts.
+  bool karaoke_;
   bool crash_;
   QString language_;
   QString log_levels_;
