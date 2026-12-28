@@ -19,6 +19,7 @@
 
 #include <gtest/gtest.h>
 
+#include <QMenu>
 #include <QSignalSpy>
 #include <QTextBlock>
 
@@ -108,6 +109,32 @@ TEST(SyncedLyricsViewTest, HighlightsCurrentLine) {
   view.SetPosition(5000);
   EXPECT_EQ(text, LineColour(view, 4));
   EXPECT_NE(text, LineColour(view, 1));
+}
+
+// Lets the tests build the lyrics' own part of the right-click menu.
+class MenuLyricsView : public SyncedLyricsView {
+ public:
+  using SyncedLyricsView::AddContextMenuActions;
+  using SyncedLyricsView::SyncedLyricsView;
+};
+
+TEST(SyncedLyricsViewTest, KaraokeOnlyWithTheFlag) {
+  MenuLyricsView view(kLrc);
+
+  SyncedLyricsView::SetKaraokeEnabled(false);
+  QMenu without;
+  view.AddContextMenuActions(&without);
+  EXPECT_TRUE(without.actions().isEmpty());
+
+  SyncedLyricsView::SetKaraokeEnabled(true);
+  QMenu with;
+  view.AddContextMenuActions(&with);
+  ASSERT_FALSE(with.actions().isEmpty());
+  QSignalSpy requested(&view, &SyncedLyricsView::KaraokeRequested);
+  with.actions().first()->trigger();
+  EXPECT_EQ(1, requested.count());
+
+  SyncedLyricsView::SetKaraokeEnabled(false);
 }
 
 }  // namespace
