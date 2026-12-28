@@ -1860,7 +1860,20 @@ jobs:
           if (-not (Test-Path Uninstall.exe)) {
             throw "WriteUninstaller.exe didn't write Uninstall.exe"
           }
-          Remove-Item WriteUninstaller.exe
+          # Windows (most likely its virus scanner) can still hold the file
+          # for a moment after it exits. Nothing later needs it gone: the
+          # installer doesn't pack it, so a leftover is only a warning.
+          for ($i = 0; Test-Path WriteUninstaller.exe; $i++) {
+            try {
+              Remove-Item WriteUninstaller.exe -ErrorAction Stop
+            } catch {
+              if ($i -ge 9) {
+                Write-Warning "Couldn't delete WriteUninstaller.exe: $_"
+                break
+              }
+              Start-Sleep -Seconds 1
+            }
+          }
 
       # Numbered releases are signed with the policy the
       # SIGNPATH_RELEASE_POLICY variable names (release-signing), which waits
