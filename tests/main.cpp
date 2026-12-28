@@ -19,6 +19,7 @@
 
 #include <QApplication>
 
+#include "core/appearance.h"
 #include "logging_env.h"
 #include "metatypes_env.h"
 #include "resources_env.h"
@@ -32,6 +33,9 @@ int main(int argc, char** argv) {
   QApplication a(argc, argv);
   // Widgets and models load icons when they're made, as in the app.
   IconLoader::Init();
+  // Recorded as the app does at startup. Left as it was before QApplication
+  // existed, it is a dark palette that the platform's light one overrides.
+  const_cast<QPalette&>(Appearance::kDefaultPalette) = QApplication::palette();
 #else
   QCoreApplication a(argc, argv);
 #endif

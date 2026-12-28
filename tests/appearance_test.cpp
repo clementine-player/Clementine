@@ -98,4 +98,73 @@ TEST_F(AppearanceTest, AnalyzerFollowsTheTheme) {
   EXPECT_EQ(dark_window, gap());
 }
 
+// Which base palette each theme gets, given what the system handed us. The
+// system palette is what keeps a desktop colour scheme, such as a KDE one, so
+// it has to survive whenever it already suits the theme.
+class AppearanceBasePaletteTest : public ::testing::Test {
+ protected:
+  void SetUp() override { saved_ = Appearance::kDefaultPalette; }
+
+  void TearDown() override {
+    SetSystemPalette(saved_);
+    appearance_.SetThemeMode(Appearance::ThemeMode_Light);
+  }
+
+  // What main() records from Qt at startup.
+  static void SetSystemPalette(const QPalette& palette) {
+    const_cast<QPalette&>(Appearance::kDefaultPalette) = palette;
+  }
+
+  // A dark colour scheme that isn't ours (KDE's Nord, as in #7859).
+  static QPalette DarkSystemPalette() {
+    QPalette p = Appearance::DarkPalette();
+    p.setColor(QPalette::Window, QColor(0x2e, 0x34, 0x40));
+    p.setColor(QPalette::Base, QColor(0x3b, 0x42, 0x52));
+    return p;
+  }
+
+  // A light colour scheme that isn't ours.
+  static QPalette LightSystemPalette() {
+    QPalette p = Appearance::LightPalette();
+    p.setColor(QPalette::Window, QColor(0xe5, 0xe9, 0xf0));
+    p.setColor(QPalette::Base, QColor(0xfa, 0xfa, 0xfa));
+    return p;
+  }
+
+  static std::string WindowColor(const QPalette& palette) {
+    return palette.color(QPalette::Window).name().toStdString();
+  }
+
+  static std::string WindowColor() {
+    return WindowColor(QApplication::palette());
+  }
+
+  Appearance appearance_;
+  QPalette saved_;
+};
+
+TEST_F(AppearanceBasePaletteTest, DarkKeepsADarkSystemPalette) {
+  SetSystemPalette(DarkSystemPalette());
+  appearance_.SetThemeMode(Appearance::ThemeMode_Dark);
+  EXPECT_EQ(WindowColor(DarkSystemPalette()), WindowColor());
+}
+
+TEST_F(AppearanceBasePaletteTest, DarkReplacesALightSystemPalette) {
+  SetSystemPalette(LightSystemPalette());
+  appearance_.SetThemeMode(Appearance::ThemeMode_Dark);
+  EXPECT_EQ(WindowColor(Appearance::DarkPalette()), WindowColor());
+}
+
+TEST_F(AppearanceBasePaletteTest, LightKeepsALightSystemPalette) {
+  SetSystemPalette(LightSystemPalette());
+  appearance_.SetThemeMode(Appearance::ThemeMode_Light);
+  EXPECT_EQ(WindowColor(LightSystemPalette()), WindowColor());
+}
+
+TEST_F(AppearanceBasePaletteTest, LightReplacesADarkSystemPalette) {
+  SetSystemPalette(DarkSystemPalette());
+  appearance_.SetThemeMode(Appearance::ThemeMode_Light);
+  EXPECT_EQ(WindowColor(Appearance::LightPalette()), WindowColor());
+}
+
 }  // namespace

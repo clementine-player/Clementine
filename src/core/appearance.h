@@ -45,7 +45,8 @@ class Appearance : public QObject {
   void LoadUserTheme();
   // Drop any custom colour set and go back to the plain base palette for the
   // current theme. Despite the name this is not necessarily the *system*
-  // palette any more - in dark mode the base is our dark palette.
+  // palette any more - when the system palette isn't as light or dark as the
+  // theme, the base is one of ours.
   void ResetToSystemDefaultTheme();
   void ChangeForegroundColor(const QColor& color);
   void ChangeBackgroundColor(const QColor& color);
@@ -82,7 +83,8 @@ class Appearance : public QObject {
 
  private:
   // The unmodified palette for the current theme, before any custom colour
-  // set is layered on: the system palette for light, ours for dark.
+  // set is layered on: the system palette when it's as light or dark as the
+  // theme, otherwise ours.
   QPalette BasePalette() const;
   void ApplyTheme();
   // Forces stylesheet-styled widgets to re-resolve against the new palette.

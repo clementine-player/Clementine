@@ -143,8 +143,10 @@ Appearance::ThemeMode Appearance::EffectiveTheme() const {
   }
 #endif
   // Nothing to go on - Qt older than 6.5 can't be asked at all, and distro
-  // builds still on Qt 6.2 (Ubuntu jammy) land here.
-  return ThemeMode_Light;
+  // builds still on Qt 6.2 (Ubuntu jammy) land here. The system palette is
+  // then the best evidence there is: a desktop with a dark colour scheme hands
+  // us a dark one.
+  return IsDarkPalette(kDefaultPalette) ? ThemeMode_Dark : ThemeMode_Light;
 }
 
 bool Appearance::IsDarkPalette(const QPalette& palette) {
@@ -248,14 +250,15 @@ QPalette Appearance::LightPalette() {
 }
 
 QPalette Appearance::BasePalette() const {
-  if (EffectiveTheme() == ThemeMode_Dark) return DarkPalette();
-
-  // The system palette is the right light base nearly always, and preserving
-  // it keeps the app looking native. The exception is a desktop that is
-  // itself dark: there it isn't a light palette at all, so someone who has
-  // explicitly asked for Light would otherwise still get a dark window.
-  if (IsDarkPalette(kDefaultPalette)) return LightPalette();
-  return kDefaultPalette;
+  // The system palette keeps the app looking like the rest of the desktop -
+  // the user's KDE colour scheme, say - so it's used whenever it's already as
+  // light or dark as wanted. Ours only stand in when it isn't: on GNOME, Qt is
+  // handed a light palette even when the desktop is set to dark, and someone
+  // who explicitly asked for Light on a dark desktop shouldn't get a dark
+  // window either.
+  const bool want_dark = EffectiveTheme() == ThemeMode_Dark;
+  if (IsDarkPalette(kDefaultPalette) == want_dark) return kDefaultPalette;
+  return want_dark ? DarkPalette() : LightPalette();
 }
 
 void Appearance::ApplyTheme() {
