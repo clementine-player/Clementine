@@ -94,13 +94,6 @@ if (NOT APPLE)
     DESTINATION share/applications
   )
 
-  install(FILES clementine-itms.protocol
-                clementine-itpc.protocol
-                clementine-feed.protocol
-                clementine-zune.protocol
-    DESTINATION share/kservices5
-  )
-
   install(FILES ${APP_ID}.appdata.xml
     DESTINATION share/metainfo
   )
