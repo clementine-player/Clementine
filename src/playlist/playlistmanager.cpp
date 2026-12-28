@@ -240,7 +240,9 @@ void PlaylistManager::SaveWithUI(int id, const QString& playlist_name) {
       settings.value("last_save_filter", parser()->default_filter()).toString();
 
   QString suggested_filename = playlist_name;
-  suggested_filename.replace(QRegularExpression("\\W"), "");
+  static const QRegularExpression kPunctuation(
+      "[^\\w\\p{M}]", QRegularExpression::UseUnicodePropertiesOption);
+  suggested_filename.replace(kPunctuation, "");
 
   qLog(Debug) << "Using extension:" << extension;
 

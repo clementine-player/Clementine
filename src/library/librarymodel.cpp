@@ -335,12 +335,20 @@ QString LibraryModel::DividerKey(GroupBy type, LibraryItem* item) const {
     case GroupBy_Genre:
     case GroupBy_AlbumArtist:
     case GroupBy_FileType: {
-      QChar c = item->sort_text[0];
-      if (c.isDigit()) return "0";
+      // The first character without its accents. It's decomposed completely
+      // ("\u1ebf" is "\u00ea" with an accent, which is "e" with another), so
+      // that this gives the same key again once the key is prepended to
+      // sort_text.
+      const char32_t first = item->sort_text.left(2).toUcs4()[0];
+      // It's put in lower case again for letters like "\u211d", which only has
+      // a lower case once it's decomposed to "R".
+      const char32_t c =
+          QChar::toLower(QString::fromUcs4(&first, 1)
+                             .normalized(QString::NormalizationForm_KD)
+                             .toUcs4()[0]);
+      if (QChar::isDigit(c)) return "0";
       if (c == ' ') return QString();
-      if (c.decompositionTag() != QChar::NoDecomposition)
-        return QChar(c.decomposition()[0]);
-      return c;
+      return QString::fromUcs4(&c, 1);
     }
 
     case GroupBy_Year:
@@ -1286,25 +1294,30 @@ QString LibraryModel::PrettyYearAlbum(int year, const QString& album) {
 }
 
 QString LibraryModel::SortText(QString text) {
-  if (text.isEmpty()) {
-    text = " unknown";
-  } else {
-    text = text.toLower();
-  }
-  text = text.remove(QRegularExpression("[^\\w ]"));
+  // The leading space sorts songs with no name before the others.
+  if (text.isEmpty()) return " unknown";
 
-  return text;
+  text = text.toLower();
+  // Keep letters and numbers in any script. Some versions of PCRE don't count
+  // combining marks as part of \w, so they're included separately.
+  static const QRegularExpression kPunctuation(
+      "[^\\w\\p{M} ]", QRegularExpression::UseUnicodePropertiesOption);
+  text.remove(kPunctuation);
+
+  // Removing punctuation can leave spaces at the ends, as in "? and the
+  // Mysterians", which would sort before everything else.
+  return text.trimmed();
 }
 
 QString LibraryModel::SortTextForArtist(QString artist) {
   artist = SortText(artist);
 
   if (artist.startsWith("the ")) {
-    artist = artist.right(artist.length() - 4) + ", the";
+    artist = artist.mid(4).trimmed() + ", the";
   } else if (artist.startsWith("a ")) {
-    artist = artist.right(artist.length() - 2) + ", a";
+    artist = artist.mid(2).trimmed() + ", a";
   } else if (artist.startsWith("an ")) {
-    artist = artist.right(artist.length() - 3) + ", an";
+    artist = artist.mid(3).trimmed() + ", an";
   }
 
   return artist;
