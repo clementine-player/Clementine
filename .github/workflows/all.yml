@@ -3361,6 +3361,16 @@ jobs:
           JOBS="$(sysctl -n hw.ncpu)" dist/macos/build_qt_plugins.sh \
             dist/macos/qt-patches "$RUNNER_TEMP/qt-plugins"
           echo "CLEMENTINE_PATCHED_QT_PLUGINS=$RUNNER_TEMP/qt-plugins" >> "$GITHUB_ENV"
+      # For macdeploy.py to bundle instead of Homebrew's, which links all of
+      # FFmpeg's video codecs.
+      - name: Build an audio-only FFmpeg
+        timeout-minutes: 30
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "15.0"
+        run: |
+          JOBS="$(sysctl -n hw.ncpu)" dist/macos/build-audio-ffmpeg.sh \
+            "$RUNNER_TEMP/audio-ffmpeg"
+          echo "CLEMENTINE_AUDIO_FFMPEG=$RUNNER_TEMP/audio-ffmpeg/lib" >> "$GITHUB_ENV"
 
       # Real Developer ID signing runs for pushes to master (release builds)
       # and for PRs opened from branches *within this repo* - so the
@@ -3752,9 +3762,14 @@ jobs:
           test "$count" = 1
       - name: Smoke test - local playback
         timeout-minutes: 5
-        run: >
-          "$RUNNER_TEMP/clementine.app/Contents/MacOS/clementine"
-          --play-and-exit 30 tests/data/beep.mp3
+        run: |
+          set -e
+          # Of these, only the audio-only FFmpeg plays beep.wma.
+          for ext in mp3 flac m4a ogg spx wav wma; do
+            echo "beep.$ext"
+            "$RUNNER_TEMP/clementine.app/Contents/MacOS/clementine" \
+              --play-and-exit 30 "tests/data/beep.$ext"
+          done
       - name: Smoke test - HTTPS playback
         timeout-minutes: 5
         run: >

@@ -168,6 +168,13 @@ for _prefix in HOMEBREW_PREFIXES:
 if os.environ.get('CLEMENTINE_PATCHED_QT_PLUGINS'):
   QT_PLUGINS_SEARCH_PATH.insert(0, os.environ['CLEMENTINE_PATCHED_QT_PLUGINS'])
 
+# The audio-only FFmpeg that dist/macos/build-audio-ffmpeg.sh built, bundled
+# instead of Homebrew's, which links all its video codecs. Its libraries are
+# found by file name, which has their major version, so a binary linking
+# Homebrew's gets these.
+AUDIO_FFMPEG_DIR = os.environ.get('CLEMENTINE_AUDIO_FFMPEG')
+FFMPEG_LIBRARY_RE = re.compile(r'^lib(av|sw|postproc)\w*\.\d+\.dylib$')
+
 GIO_MODULES_SEARCH_PATH = ['/target/lib/gio/modules'] + [
     os.path.join(prefix, 'lib/gio/modules') for prefix in HOMEBREW_PREFIXES
 ]
@@ -393,7 +400,26 @@ def FixAbsoluteRPaths(source_path, target_path):
     commands.append(['codesign', '--force', '-s', '-', target_path])
 
 
+def FindAudioFFmpegLibrary(path):
+  if not AUDIO_FFMPEG_DIR:
+    return None
+  name = os.path.basename(path)
+  if not FFMPEG_LIBRARY_RE.match(name):
+    return None
+  abs_path = os.path.join(AUDIO_FFMPEG_DIR, name)
+  if not os.path.exists(abs_path):
+    # Bundling Homebrew's would bring its video codecs back with it.
+    raise CouldNotFindFrameworkError(
+        '%s, which the audio-only FFmpeg in %s doesn\'t have' %
+        (path, AUDIO_FFMPEG_DIR))
+  return abs_path
+
+
 def FindLibrary(path, referencing_binary=None):
+  ffmpeg_path = FindAudioFFmpegLibrary(path)
+  if ffmpeg_path:
+    LOGGER.debug("Using the audio-only FFmpeg's '%s'", ffmpeg_path)
+    return ffmpeg_path
   if os.path.exists(path):
     return path
   if path.startswith('@rpath/') and referencing_binary:
