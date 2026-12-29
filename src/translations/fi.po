@@ -411,7 +411,7 @@ msgstr "%1: Wiimotedev-moduuli"
 msgid "%L1 other listeners"
 msgstr "%L1 muuta kuuntelijaa"
 
-#: playlist/playlistmanager.cpp:482
+#: playlist/playlistmanager.cpp:484
 #, qt-format
 msgid "%L1 selected of"
 msgstr "Valittuna %L1 /"
@@ -421,7 +421,7 @@ msgstr "Valittuna %L1 /"
 msgid "%L1 total plays"
 msgstr "%L1 soittokertaa"
 
-#: playlist/playlistmanager.cpp:488
+#: playlist/playlistmanager.cpp:490
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 kappaletta"
@@ -588,7 +588,7 @@ msgstr "1 päivä"
 msgid "1 song no longer in your library"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
+#: playlist/playlistmanager.cpp:490 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 kappale"
 
@@ -809,7 +809,7 @@ msgstr "Lisää toinen suoratoisto..."
 msgid "Add directory..."
 msgstr "Lisää kansio..."
 
-#: ui/mainwindow.cpp:2223
+#: ui/mainwindow.cpp:2243
 msgid "Add file"
 msgstr "Lisää tiedosto"
 
@@ -833,7 +833,7 @@ msgstr "Lisää tiedostoja muunnettavaksi"
 msgid "Add files..."
 msgstr "Lisää tiedostoja..."
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2250
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2270
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Lisää kansio"
@@ -938,7 +938,7 @@ msgstr "Lisää kappaleen vuositunniste"
 msgid "Add stream..."
 msgstr "Lisää suoratoisto..."
 
-#: ui/mainwindow.cpp:2012
+#: ui/mainwindow.cpp:2032
 msgid "Add to another playlist"
 msgstr "Lisää toiseen soittolistaan"
 
@@ -1070,7 +1070,7 @@ msgstr "Levyt ilman kansikuvia"
 msgid "All"
 msgstr "Kaikki"
 
-#: ui/mainwindow.cpp:163
+#: ui/mainwindow.cpp:165
 msgid "All Files (*)"
 msgstr "Kaikki tiedostot (*)"
 
@@ -1192,7 +1192,7 @@ msgstr "Vihainen"
 msgid "Appearance"
 msgstr "Ulkoasu"
 
-#: core/commandlineoptions.cpp:207
+#: core/commandlineoptions.cpp:211
 msgid "Append files/URLs to the playlist"
 msgstr "Lisää tiedostoja/verkko-osoitteita soittolistalle"
 
@@ -1234,7 +1234,7 @@ msgstr "Haluatko kirjoittaa kaikki kappaletilastot suoraan kirjastosi tiedostoih
 msgid "Artist"
 msgstr "Esittäjä"
 
-#: ui/mainwindow.cpp:311
+#: ui/mainwindow.cpp:313
 msgid "Artist info"
 msgstr "Artisti"
 
@@ -1482,7 +1482,7 @@ msgstr ""
 msgid "Change cover art"
 msgstr "Vaihda kansikuvaa"
 
-#: songinfo/songinfotextview.cpp:74
+#: songinfo/songinfotextview.cpp:75
 msgid "Change font size..."
 msgstr "Vaihda kirjasinkokoa..."
 
@@ -1502,7 +1502,7 @@ msgstr "Vaihda sekoituksen tilaa"
 msgid "Change the currently playing song"
 msgstr "Vaihda soitettavaa kappaletta"
 
-#: core/commandlineoptions.cpp:213
+#: core/commandlineoptions.cpp:217
 msgid "Change the language"
 msgstr "Vaihda kieltä"
 
@@ -1528,7 +1528,7 @@ msgstr "Tarkista uudet jaksot"
 msgid "Check for updates"
 msgstr "Tarkista päivitykset"
 
-#: ui/mainwindow.cpp:868
+#: ui/mainwindow.cpp:875
 msgid "Check for updates..."
 msgstr "Tarkistaa päivitykset..."
 
@@ -1763,7 +1763,7 @@ msgstr ""
 msgid "Colors"
 msgstr "Värit"
 
-#: core/commandlineoptions.cpp:216
+#: core/commandlineoptions.cpp:220
 msgid "Comma separated list of class:level, level is 0-3"
 msgstr "Pilkuin erotettu lista luokka:taso -määritteitä, jossa taso on väliltä 0-3"
 
@@ -1818,7 +1818,7 @@ msgstr "Subsonic asetukset..."
 msgid "Configure global search..."
 msgstr "Hakuasetukset..."
 
-#: ui/mainwindow.cpp:701
+#: ui/mainwindow.cpp:703
 msgid "Configure library..."
 msgstr "Kirjaston asetukset..."
 
@@ -1963,11 +1963,11 @@ msgid "Copy to clipboard"
 msgstr "Kopioi leikepöydälle"
 
 #: library/libraryview.cpp:437 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:763 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Kopioi laitteelle..."
 
-#: devices/deviceview.cpp:281 ui/mainwindow.cpp:751
+#: devices/deviceview.cpp:281 ui/mainwindow.cpp:753
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Kopioi kirjastoon..."
@@ -2146,7 +2146,7 @@ msgstr "Kansikuva asetettu kohteesta %1"
 msgid "Covers from %1"
 msgstr "Kansikuvat kohteesta %1"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:210
 msgid "Create a new playlist with files/URLs"
 msgstr "Luo uusi soittolista tiedosto tai verkko-osoite"
 
@@ -2229,11 +2229,11 @@ msgstr "Päivää"
 msgid "De&fault"
 msgstr "&Oletus"
 
-#: core/commandlineoptions.cpp:196
+#: core/commandlineoptions.cpp:200
 msgid "Decrease the volume by 4 percent"
 msgstr "Vähennä voimakkuutta 4 prosenttia"
 
-#: core/commandlineoptions.cpp:198
+#: core/commandlineoptions.cpp:202
 msgid "Decrease the volume by <value> percent"
 msgstr "Vähennä voimakkuutta <value> prosentilla"
 
@@ -2268,7 +2268,7 @@ msgid "Delete downloaded data"
 msgstr "Poista ladattu data"
 
 #: devices/deviceview.cpp:609 library/libraryview.cpp:711
-#: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2629 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Poista tiedostot"
 
@@ -2276,7 +2276,7 @@ msgstr "Poista tiedostot"
 msgid "Delete from device..."
 msgstr "Poista laitteelta..."
 
-#: library/libraryview.cpp:441 ui/mainwindow.cpp:764
+#: library/libraryview.cpp:441 ui/mainwindow.cpp:771
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Poista levyltä..."
@@ -2293,7 +2293,7 @@ msgstr "Poista asetus"
 msgid "Delete smart playlist"
 msgstr "Poista älykäs soittolista"
 
-#: core/commandlineoptions.cpp:218
+#: core/commandlineoptions.cpp:222
 msgid "Delete the currently playing song"
 msgstr "Poista nyt soiva kappale"
 
@@ -2309,11 +2309,11 @@ msgstr "Poistetaan tiedostoja"
 msgid "Depth"
 msgstr "Tilaäänen syvyys"
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1941
 msgid "Dequeue selected tracks"
 msgstr "Poista valitut kappaleet jonosta"
 
-#: ui/mainwindow.cpp:1919
+#: ui/mainwindow.cpp:1939
 msgid "Dequeue track"
 msgstr "Poista kappale jonosta"
 
@@ -2346,7 +2346,7 @@ msgstr "Laitteen nimi"
 msgid "Device properties..."
 msgstr "Laitteen lisäasetukset..."
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Devices"
 msgstr "Laitteet"
 
@@ -2429,7 +2429,7 @@ msgstr ""
 msgid "Display options"
 msgstr "Näkymän asetukset"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Display the on-screen-display"
 msgstr "Näytä ilmoituslaatikko"
 
@@ -2628,7 +2628,7 @@ msgstr "Lennosta sekoitus"
 msgid "Edit smart playlist..."
 msgstr "Muokkaa älykästä soittolistaa..."
 
-#: ui/mainwindow.cpp:1971
+#: ui/mainwindow.cpp:1991
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Muokkaa tunnistetta \"%1\"..."
@@ -2799,16 +2799,16 @@ msgstr "Jakson tiedot"
 msgid "Equalizer"
 msgstr "Taajuuskorjain"
 
-#: core/commandlineoptions.cpp:214
+#: core/commandlineoptions.cpp:218
 msgid "Equivalent to --log-levels *:1"
 msgstr "Vastaa --log-levels *:1"
 
-#: core/commandlineoptions.cpp:215
+#: core/commandlineoptions.cpp:219
 msgid "Equivalent to --log-levels *:3"
 msgstr "Vastaa --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:705 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
+#: library/libraryview.cpp:705 ui/mainwindow.cpp:2582 ui/mainwindow.cpp:2765
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Virhe"
@@ -3120,7 +3120,7 @@ msgstr "Tiedostonimi"
 msgid "Filename Preview"
 msgstr "Tiedostonimen esikatselu"
 
-#: ui/mainwindow.cpp:294
+#: ui/mainwindow.cpp:296
 msgid "Files"
 msgstr "Tiedostot"
 
@@ -3542,11 +3542,11 @@ msgstr "Puutteelliset asetukset, varmista että kaikki kentät on täytetty."
 msgid "Inconsistent library checksum across chunks."
 msgstr ""
 
-#: core/commandlineoptions.cpp:195
+#: core/commandlineoptions.cpp:199
 msgid "Increase the volume by 4 percent"
 msgstr "Lisää voimakkuutta 4 prosenttia"
 
-#: core/commandlineoptions.cpp:197
+#: core/commandlineoptions.cpp:201
 msgid "Increase the volume by <value> percent"
 msgstr "Lisää voimakkuutta <value> prosentilla"
 
@@ -3580,7 +3580,7 @@ msgstr "Instrumental"
 msgid "Integrity check"
 msgstr "Eheystarkistus"
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Internet"
 msgstr "Internet"
 
@@ -3652,6 +3652,14 @@ msgstr "Hyppää edelliseen heti"
 #: ../bin/src/ui_mainwindow.h:757
 msgid "Jump to the currently playing track"
 msgstr "Hyppää nyt soitettavaan"
+
+#: songinfo/karaokeview.cpp:49
+msgid "Karaoke"
+msgstr ""
+
+#: songinfo/syncedlyricsview.cpp:121
+msgid "Karaoke in full screen"
+msgstr ""
 
 #: wiimotedev/wiimoteshortcutgrabber.cpp:73
 #, qt-format
@@ -3790,7 +3798,7 @@ msgid ""
 " audio to the device."
 msgstr ""
 
-#: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
+#: ui/mainwindow.cpp:278 ui/mainwindow.cpp:293
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Kirjasto"
@@ -3812,7 +3820,7 @@ msgstr ""
 msgid "Library download timed out."
 msgstr ""
 
-#: ui/mainwindow.cpp:2888
+#: ui/mainwindow.cpp:2908
 msgid "Library rescan notice"
 msgstr "Ilmoitus kirjaston läpikäynnistä"
 
@@ -3927,7 +3935,7 @@ msgstr "Kappaletietoja ladataan"
 msgid "Loading..."
 msgstr "Ladataan..."
 
-#: core/commandlineoptions.cpp:208
+#: core/commandlineoptions.cpp:212
 msgid "Loads files/URLs, replacing current playlist"
 msgstr "Lataa tiedostoja tai osoitteita, korvaten samalla nykyisen soittolistan"
 
@@ -4172,7 +4180,7 @@ msgstr "Liitoskohdat"
 msgid "Move down"
 msgstr "Siirrä alas"
 
-#: ui/mainwindow.cpp:754 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:756 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Siirrä kirjastoon..."
 
@@ -4181,7 +4189,7 @@ msgstr "Siirrä kirjastoon..."
 msgid "Move up"
 msgstr "Siirrä ylös"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2225
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2245
 msgid "Music"
 msgstr "Musiikki"
 
@@ -4275,7 +4283,7 @@ msgstr ""
 msgid "New folder"
 msgstr "Uusi kansio"
 
-#: ui/mainwindow.cpp:2029 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2049 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Uusi soittolista"
 
@@ -4369,7 +4377,7 @@ msgstr "Ei lyhyitä lohkoja"
 msgid "None"
 msgstr "Ei mitään"
 
-#: library/libraryview.cpp:706 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
+#: library/libraryview.cpp:706 ui/mainwindow.cpp:2583 ui/mainwindow.cpp:2766
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Yksikään valitusta ei sovellu kopioitavaksi laitteelle"
 
@@ -4612,7 +4620,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Hallitse tiedostoja"
 
-#: library/libraryview.cpp:434 ui/mainwindow.cpp:757
+#: library/libraryview.cpp:434 ui/mainwindow.cpp:759
 msgid "Organise files..."
 msgstr "Hallitse tiedostoja..."
 
@@ -4643,7 +4651,7 @@ msgstr "Julkaisuvuoden tunnistetuki"
 msgid "Other"
 msgstr "Muu"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Other options"
 msgstr "Muut valinnat"
 
@@ -4753,12 +4761,12 @@ msgstr "Party"
 msgid "Password"
 msgstr "Salasana"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1218 ui/mainwindow.cpp:1823
 #: ui/qtsystemtrayicon.cpp:249 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Keskeytä"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Pause playback"
 msgstr "Keskeytä soitto"
 
@@ -4795,14 +4803,14 @@ msgstr "Pikseliä"
 msgid "Plain sidebar"
 msgstr "Pelkistetty sivupalkki"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
-#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:235
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:720 ui/mainwindow.cpp:1182
+#: ui/mainwindow.cpp:1203 ui/mainwindow.cpp:1827 ui/qtsystemtrayicon.cpp:235
 #: ui/qtsystemtrayicon.cpp:264 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Soita"
 
-#: songinfo/songinfoview.cpp:46
+#: songinfo/songinfoview.cpp:47
 msgid "Play a song to see its lyrics and information about it here."
 msgstr "Soita kappaletta ja näe sanoitukset ja tiedot täällä."
 
@@ -4814,11 +4822,11 @@ msgstr "Soita kappaletta ja näe esittäjän kuvia ja elämänkertaa täällä."
 msgid "Play count"
 msgstr "Soittolaskuri"
 
-#: core/commandlineoptions.cpp:210
+#: core/commandlineoptions.cpp:214
 msgid "Play given playlist"
 msgstr "Soita annettu soittolista"
 
-#: core/commandlineoptions.cpp:189
+#: core/commandlineoptions.cpp:193
 msgid "Play if stopped, pause if playing"
 msgstr "Soita jos pysäytetty, pysäytä jos soi"
 
@@ -4827,7 +4835,7 @@ msgstr "Soita jos pysäytetty, pysäytä jos soi"
 msgid "Play if there is nothing already playing"
 msgstr "Aloita soittaminen, jos mitään ei soi parhaillaan"
 
-#: library/libraryview.cpp:414 ui/mainwindow.cpp:1932
+#: library/libraryview.cpp:414 ui/mainwindow.cpp:1952
 msgid "Play next"
 msgstr "Soita seuraava"
 
@@ -4843,11 +4851,11 @@ msgstr ""
 msgid "Play on another device"
 msgstr "Soita toisessa laitteessa"
 
-#: ui/mainwindow.cpp:1930
+#: ui/mainwindow.cpp:1950
 msgid "Play selected tracks next"
 msgstr "Soita seuraavaksi valitut kappaleet"
 
-#: core/commandlineoptions.cpp:209
+#: core/commandlineoptions.cpp:213
 msgid "Play the <n>th track in the playlist"
 msgstr "Soita soittolistan <n>. kappale"
 
@@ -4859,7 +4867,7 @@ msgstr "Soita/Keskeytä"
 msgid "Playback"
 msgstr "Toisto"
 
-#: core/commandlineoptions.cpp:187
+#: core/commandlineoptions.cpp:191
 msgid "Player options"
 msgstr "Soittimen asetukset"
 
@@ -4884,7 +4892,7 @@ msgstr "Soitetaan %1"
 
 #: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:337
 #: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
-#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:368
+#: playlist/playlistmanager.cpp:610 playlist/playlisttabbar.cpp:368
 msgid "Playlist"
 msgstr "Soittolista"
 
@@ -4892,7 +4900,7 @@ msgstr "Soittolista"
 msgid "Playlist finished"
 msgstr "Soittolista soitettiin loppuun"
 
-#: core/commandlineoptions.cpp:205
+#: core/commandlineoptions.cpp:209
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
 msgstr "Soittolistan valinnat"
@@ -4901,7 +4909,7 @@ msgstr "Soittolistan valinnat"
 msgid "Playlist type"
 msgstr "Soittolistan tyyppi"
 
-#: ui/mainwindow.cpp:297
+#: ui/mainwindow.cpp:299
 msgid "Playlists"
 msgstr "Soittolistat"
 
@@ -5008,6 +5016,10 @@ msgstr "Korkea laatu"
 msgid "Preset:"
 msgstr "Esiasetus:"
 
+#: songinfo/karaokeview.cpp:94
+msgid "Press Esc to leave full screen"
+msgstr ""
+
 #: ../bin/src/ui_wiimoteshortcutgrabber.h:118
 msgid "Press a button combination to use for"
 msgstr "Paina näppäinyhdistelmää käyttääksesi"
@@ -5044,7 +5056,7 @@ msgstr "Edellinen"
 msgid "Previous track"
 msgstr "Edellinen"
 
-#: core/commandlineoptions.cpp:217
+#: core/commandlineoptions.cpp:221
 msgid "Print out version information"
 msgstr "Tulosta versiotiedot"
 
@@ -5085,7 +5097,7 @@ msgstr "Laita kappaleet satunnaiseen järjestykseen"
 msgid "Qt"
 msgstr "Qt"
 
-#: core/commandlineoptions.cpp:219
+#: core/commandlineoptions.cpp:223
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
@@ -5107,12 +5119,12 @@ msgstr "Kysytään tietoja laitteelta..."
 msgid "Queue Manager"
 msgstr "Soittojono"
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1945
 msgid "Queue selected tracks"
 msgstr "Aseta valitut jonoon"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:411
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1943
 msgid "Queue track"
 msgstr "Aseta kappale jonoon"
 
@@ -5420,7 +5432,7 @@ msgstr "Nollaa soittolaskuri"
 msgid "Restart song, then jump to previous if pressed again"
 msgstr "Soita kappale uudelleen, siirtyy edelliseen jos painat uudestaan"
 
-#: core/commandlineoptions.cpp:203
+#: core/commandlineoptions.cpp:207
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
 msgstr "Soita kappale uudelleen tai soita edellinen, jos se on alle 8 s alusta."
@@ -5528,7 +5540,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Tallenna soittolista"
 
-#: playlist/playlistmanager.cpp:266
+#: playlist/playlistmanager.cpp:268
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Tallenna soittolista"
@@ -5561,7 +5573,7 @@ msgstr "Ryhmittely tallennettu"
 msgid "Saving cue files is not yet supported."
 msgstr "Ei vielä tueta cue-tiedostojen tallentamista."
 
-#: library/library.cpp:241
+#: library/library.cpp:248
 msgid "Saving songs statistics into songs files"
 msgstr "Tallennetaan kappaletilastot kappaleen tiedostoihin"
 
@@ -5609,7 +5621,7 @@ msgstr "Seafile"
 msgid "Search"
 msgstr "Haku"
 
-#: ui/mainwindow.cpp:288 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:290 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Haku"
@@ -5646,7 +5658,7 @@ msgstr "Subsonic haku"
 msgid "Search automatically"
 msgstr "Hae automaattisesti"
 
-#: ui/mainwindow.cpp:738
+#: ui/mainwindow.cpp:740
 msgid "Search for album"
 msgstr "Hae äänilevyä"
 
@@ -5659,7 +5671,7 @@ msgstr "Hae kansikuvia..."
 msgid "Search for anything"
 msgstr "Etsi mitä tahansa"
 
-#: ui/mainwindow.cpp:735
+#: ui/mainwindow.cpp:737
 msgid "Search for artist"
 msgstr "Hae esittäjää"
 
@@ -5705,11 +5717,11 @@ msgstr "Kelaa taakse"
 msgid "Seek forward"
 msgstr "Kelaa eteen"
 
-#: core/commandlineoptions.cpp:201
+#: core/commandlineoptions.cpp:205
 msgid "Seek the currently playing track by a relative amount"
 msgstr "Pikakelaus eteen- tai taaksepäin"
 
-#: core/commandlineoptions.cpp:199
+#: core/commandlineoptions.cpp:203
 msgid "Seek the currently playing track to an absolute position"
 msgstr "Pikakelaus eteen- tai taaksepäin tiettyyn kohtaan"
 
@@ -5802,7 +5814,7 @@ msgstr ""
 msgid "Server identity mismatch during re-key."
 msgstr ""
 
-#: ui/mainwindow.cpp:1970
+#: ui/mainwindow.cpp:1990
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Aseta %1 - %2"
@@ -5812,7 +5824,7 @@ msgstr "Aseta %1 - %2"
 msgid "Set target rate"
 msgstr "Aseta tavoitetaajuus"
 
-#: core/commandlineoptions.cpp:194
+#: core/commandlineoptions.cpp:198
 msgid "Set the volume to <value> percent"
 msgstr "Säädä voimakkuudeksi <value> prosenttia"
 
@@ -5896,7 +5908,7 @@ msgstr "Näytä tyylikäs Ilmoituslaatikko"
 msgid "Show above status bar"
 msgstr "Näytä tilapalkin yläpuolella"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show all songs"
 msgstr "Näytä kaikki kappaleet"
 
@@ -5916,12 +5928,12 @@ msgstr "Näytä erottimet"
 msgid "Show fullsize..."
 msgstr "Näytä oikeassa koossa..."
 
-#: library/libraryview.cpp:452 ui/mainwindow.cpp:767
+#: library/libraryview.cpp:452 ui/mainwindow.cpp:774
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Näytä tiedostoselaimessa..."
 
-#: ui/mainwindow.cpp:769
+#: ui/mainwindow.cpp:776
 msgid "Show in library..."
 msgstr "Näytä kirjastossa..."
 
@@ -5933,11 +5945,11 @@ msgstr "Näytä kohdassa \"Useita esittäjiä\""
 msgid "Show moodbar"
 msgstr "Näytä mielialapalkki"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:689
 msgid "Show only duplicates"
 msgstr "Näytä kaksoiskappaleet"
 
-#: ui/mainwindow.cpp:689
+#: ui/mainwindow.cpp:691
 msgid "Show only untagged"
 msgstr "Näytä ilman tunnistetta olevat"
 
@@ -6030,7 +6042,7 @@ msgstr "Koko:"
 msgid "Ska"
 msgstr "Ska"
 
-#: core/commandlineoptions.cpp:192
+#: core/commandlineoptions.cpp:196
 msgid "Skip backwards in playlist"
 msgstr "Siirry soittolistan edelliseen"
 
@@ -6042,11 +6054,11 @@ msgstr "Ohituskerrat"
 msgid "Skip files with these extensions (comma separated, case insensitive)"
 msgstr "Ohita tiedostot, joilla on nämä tiedostopäätteet (pilkuilla erotettuna, kirjainkoosta riippumatta)"
 
-#: core/commandlineoptions.cpp:193
+#: core/commandlineoptions.cpp:197
 msgid "Skip forwards in playlist"
 msgstr "Siirry soittolistan seuraavaan"
 
-#: ui/mainwindow.cpp:1941
+#: ui/mainwindow.cpp:1961
 msgid "Skip selected tracks"
 msgstr "Ohita valitut kappaleet"
 
@@ -6054,7 +6066,7 @@ msgstr "Ohita valitut kappaleet"
 msgid "Skip to the next album"
 msgstr "Siirry seuraavaan levyyn"
 
-#: ui/mainwindow.cpp:1939
+#: ui/mainwindow.cpp:1959
 msgid "Skip track"
 msgstr "Ohita kappale"
 
@@ -6070,7 +6082,7 @@ msgstr "Pieni sivupalkki"
 msgid "Smart playlist"
 msgstr "Älykäs soittolista"
 
-#: library/librarymodel.cpp:1486
+#: library/librarymodel.cpp:1499
 msgid "Smart playlists"
 msgstr "Älykkäitä soittolistoja"
 
@@ -6094,7 +6106,7 @@ msgstr "Kappaleen tiedot"
 msgid "Song Metadata"
 msgstr "Kappaleen metatiedot"
 
-#: ui/mainwindow.cpp:308
+#: ui/mainwindow.cpp:310
 msgid "Song info"
 msgstr "Kappaleen tiedot"
 
@@ -6166,7 +6178,7 @@ msgstr "Tähdelliset levyt"
 msgid "Start ripping"
 msgstr "Aloita kopiointi"
 
-#: core/commandlineoptions.cpp:188
+#: core/commandlineoptions.cpp:192
 msgid "Start the playlist currently playing"
 msgstr "Aloita soittolista alusta"
 
@@ -6204,15 +6216,15 @@ msgstr "Pysäytä jokaisen kappaleen jälkeen"
 msgid "Stop after every track"
 msgstr "Pysäytä jokaisen kappaleen jälkeen"
 
-#: ui/mainwindow.cpp:722 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:724 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Lopeta kappaleen jälkeen"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Stop playback"
 msgstr "Lopeta toisto"
 
-#: core/commandlineoptions.cpp:191
+#: core/commandlineoptions.cpp:195
 msgid "Stop playback after current track"
 msgstr "Lopeta toisto kappaleen jälkeen"
 
@@ -6470,7 +6482,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr "Subsonic-palvelimen kokeilujakso on päättynyt. Tee lahjoitus saadaksesi lisenssiavaimen. Lisätietoja subsonic.org sivustolla."
 
-#: ui/mainwindow.cpp:2879
+#: ui/mainwindow.cpp:2899
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -6516,7 +6528,7 @@ msgid ""
 "continue?"
 msgstr "Nämä tiedostot poistetaan laitteelta, haluatko varmasti jatkaa?"
 
-#: library/libraryview.cpp:712 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
+#: library/libraryview.cpp:712 ui/mainwindow.cpp:2630 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6642,7 +6654,7 @@ msgstr "Vaihda tyylikäs Ilmoituslaatikko päälle tai pois"
 msgid "Toggle fullscreen"
 msgstr "Vaihda kokonäyttöön"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1947
 msgid "Toggle queue status"
 msgstr "Vaihda jonon tila"
 
@@ -6650,7 +6662,7 @@ msgstr "Vaihda jonon tila"
 msgid "Toggle scrobbling"
 msgstr "Vaihda scrobbling lähetystä"
 
-#: core/commandlineoptions.cpp:212
+#: core/commandlineoptions.cpp:216
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "Vaihda tyylikäs ilmoituslaatikko päälle tai pois"
 
@@ -6780,7 +6792,7 @@ msgstr "URL"
 msgid "URL of its Logo:"
 msgstr "Logon osoite:"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "URL(s)"
 msgstr "Osoitteet"
 
@@ -6808,10 +6820,10 @@ msgstr "Kohteen %1 lataus epäonnistui (%2)"
 msgid "Undo change"
 msgstr ""
 
-#: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
-#: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
+#: core/song.cpp:459 library/librarymodel.cpp:394 library/librarymodel.cpp:399
+#: library/librarymodel.cpp:403 library/librarymodel.cpp:1286
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:308
-#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: playlist/playlistmanager.cpp:617 playlist/playlistmanager.cpp:618
 #: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
@@ -6857,11 +6869,11 @@ msgstr ""
 msgid "Unset cover"
 msgstr "Poista kansi"
 
-#: ui/mainwindow.cpp:1937
+#: ui/mainwindow.cpp:1957
 msgid "Unskip selected tracks"
 msgstr "Peru valittujen ohittaminen"
 
-#: ui/mainwindow.cpp:1935
+#: ui/mainwindow.cpp:1955
 msgid "Unskip track"
 msgstr "Peru ohittaminen"
 
@@ -6928,7 +6940,7 @@ msgstr "Päivitetään %1 %..."
 msgid "Updating library"
 msgstr "Päivitetään kirjastoa"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "Usage"
 msgstr "Käyttö"
 
@@ -7046,7 +7058,7 @@ msgid "Variable bit rate"
 msgstr "Vaihteleva bittivirta"
 
 #: devices/remotesongsmodel.cpp:82 globalsearch/globalsearchmodel.cpp:110
-#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
+#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:629
 #: ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Useita esittäjiä"
@@ -7268,7 +7280,7 @@ msgid ""
 "well?"
 msgstr "Haluatko siirtää levyn muut kappaleet luokkaan \"Useita esittäjiä\"?"
 
-#: ui/mainwindow.cpp:2886
+#: ui/mainwindow.cpp:2906
 msgid "Would you like to run a full rescan right now?"
 msgstr "Haluatko suorittaa heti kirjaston läpikäynnin?"
 
@@ -7591,7 +7603,7 @@ msgstr "vanhin ensin"
 msgid "on"
 msgstr "päällä"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "options"
 msgstr "valinnat"
 

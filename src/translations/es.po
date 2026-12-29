@@ -79,7 +79,7 @@ msgid ""
 "You can favorite playlists by clicking the star icon next to a playlist name\n"
 "\n"
 "Favorited playlists will be saved here"
-msgstr "\n\nPuede marcar listas de reproducción como favoritas pulsando en la estrella junto al nombre de una lista\n\nLas listas favoritas se guardarán aquí"
+msgstr "\n\nPuede marcar listas de reproducción como favoritas pulsando la estrella junto al nombre de una lista\n\nLas listas favoritas se guardarán aquí"
 
 #: ../bin/src/ui_transcoderoptionsavaac.h:127
 msgid " ANMR method (experimental)"
@@ -198,7 +198,7 @@ msgstr "Hace %1 días"
 msgid ""
 "%1 didn't accept this computer's pairing key. Make sure this is the "
 "Clementine you paired with, or unpair and pair again."
-msgstr ""
+msgstr "%1 no aceptó la clave de emparejamiento de este equipo. Cerciórese de que este es el Clementine con el que se emparejó, o desempareje y vuelva a emparejar."
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
@@ -462,7 +462,7 @@ msgstr "%1: módulo Wiimotedev"
 msgid "%L1 other listeners"
 msgstr "%L1 oyentes más"
 
-#: playlist/playlistmanager.cpp:482
+#: playlist/playlistmanager.cpp:484
 #, qt-format
 msgid "%L1 selected of"
 msgstr "%L1 seleccionados de"
@@ -472,7 +472,7 @@ msgstr "%L1 seleccionados de"
 msgid "%L1 total plays"
 msgstr "%L1 reproducciones totales"
 
-#: playlist/playlistmanager.cpp:488
+#: playlist/playlistmanager.cpp:490
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 pistas"
@@ -639,7 +639,7 @@ msgstr "1 día"
 msgid "1 song no longer in your library"
 msgstr ""
 
-#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
+#: playlist/playlistmanager.cpp:490 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 pista"
 
@@ -654,7 +654,7 @@ msgstr "192 000 Hz"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:376
 msgid "192.168.1.10 or computer.local"
-msgstr ""
+msgstr "192.168.1.10 o computer.local"
 
 #: analyzers/glanalyzer.cpp:36
 msgid "3D Bars (Amarok)"
@@ -860,7 +860,7 @@ msgstr "Añadir otra transmisión…"
 msgid "Add directory..."
 msgstr "Añadir directorio…"
 
-#: ui/mainwindow.cpp:2223
+#: ui/mainwindow.cpp:2243
 msgid "Add file"
 msgstr "Añadir archivo"
 
@@ -884,7 +884,7 @@ msgstr "Añadir archivos para convertir"
 msgid "Add files..."
 msgstr "Añadir archivos…"
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2250
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2270
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Añadir carpeta"
@@ -989,7 +989,7 @@ msgstr "Añadir etiqueta de año a la canción"
 msgid "Add stream..."
 msgstr "Añadir transmisión…"
 
-#: ui/mainwindow.cpp:2012
+#: ui/mainwindow.cpp:2032
 msgid "Add to another playlist"
 msgstr "Añadir a otra lista de reproducción"
 
@@ -1121,7 +1121,7 @@ msgstr "Álbumes sin portadas"
 msgid "All"
 msgstr "Todo"
 
-#: ui/mainwindow.cpp:163
+#: ui/mainwindow.cpp:165
 msgid "All Files (*)"
 msgstr "Todos los archivos (*)"
 
@@ -1243,7 +1243,7 @@ msgstr "Enojado"
 msgid "Appearance"
 msgstr "Apariencia"
 
-#: core/commandlineoptions.cpp:207
+#: core/commandlineoptions.cpp:211
 msgid "Append files/URLs to the playlist"
 msgstr "Añadir archivos/URL a la lista de reproducción"
 
@@ -1285,7 +1285,7 @@ msgstr "¿Confirma que quiere guardar las estadísticas de las canciones en sus 
 msgid "Artist"
 msgstr "Artista"
 
-#: ui/mainwindow.cpp:311
+#: ui/mainwindow.cpp:313
 msgid "Artist info"
 msgstr "Inf. artista"
 
@@ -1533,7 +1533,7 @@ msgstr ""
 msgid "Change cover art"
 msgstr "Cambiar portada"
 
-#: songinfo/songinfotextview.cpp:74
+#: songinfo/songinfotextview.cpp:75
 msgid "Change font size..."
 msgstr "Cambiar tamaño de letra…"
 
@@ -1553,7 +1553,7 @@ msgstr "Cambiar modo de aleatorización"
 msgid "Change the currently playing song"
 msgstr "Cambiar la canción en reproducción"
 
-#: core/commandlineoptions.cpp:213
+#: core/commandlineoptions.cpp:217
 msgid "Change the language"
 msgstr "Cambiar el idioma"
 
@@ -1579,7 +1579,7 @@ msgstr "Buscar episodios nuevos"
 msgid "Check for updates"
 msgstr "Buscar actualizaciones"
 
-#: ui/mainwindow.cpp:868
+#: ui/mainwindow.cpp:875
 msgid "Check for updates..."
 msgstr "Buscar actualizaciones…"
 
@@ -1808,13 +1808,13 @@ msgstr "Co&mpositor"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:378
 msgid "Code or link"
-msgstr ""
+msgstr "Código o enlace"
 
 #: ../bin/src/ui_appearancesettingspage.h:322
 msgid "Colors"
 msgstr "Colores"
 
-#: core/commandlineoptions.cpp:216
+#: core/commandlineoptions.cpp:220
 msgid "Comma separated list of class:level, level is 0-3"
 msgstr "Lista separada por comas de la clase:nivel, el nivel es 0-3"
 
@@ -1869,7 +1869,7 @@ msgstr "Configurar Subsonic…"
 msgid "Configure global search..."
 msgstr "Configurar búsqueda global…"
 
-#: ui/mainwindow.cpp:701
+#: ui/mainwindow.cpp:703
 msgid "Configure library..."
 msgstr "Configurar fonoteca…"
 
@@ -1939,11 +1939,11 @@ msgstr "Conectando con %1…"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:271
 msgid "Connecting..."
-msgstr ""
+msgstr "Conectando…"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:620
 msgid "Connection closed by remote server."
-msgstr ""
+msgstr "El servidor remoto cerró la conexión."
 
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
@@ -2014,11 +2014,11 @@ msgid "Copy to clipboard"
 msgstr "Copiar en el portapapeles"
 
 #: library/libraryview.cpp:437 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:763 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Copiar en un dispositivo…"
 
-#: devices/deviceview.cpp:281 ui/mainwindow.cpp:751
+#: devices/deviceview.cpp:281 ui/mainwindow.cpp:753
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Copiar en la fonoteca…"
@@ -2197,7 +2197,7 @@ msgstr "Portada definida desde %1"
 msgid "Covers from %1"
 msgstr "Portadas de %1"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:210
 msgid "Create a new playlist with files/URLs"
 msgstr "Crear una lista de reproducción nueva con archivos o URL"
 
@@ -2280,11 +2280,11 @@ msgstr "Días"
 msgid "De&fault"
 msgstr "Pre&determinado"
 
-#: core/commandlineoptions.cpp:196
+#: core/commandlineoptions.cpp:200
 msgid "Decrease the volume by 4 percent"
 msgstr "Disminuir el volumen 4 por ciento"
 
-#: core/commandlineoptions.cpp:198
+#: core/commandlineoptions.cpp:202
 msgid "Decrease the volume by <value> percent"
 msgstr "Disminuir el volumen en <value> por ciento"
 
@@ -2319,7 +2319,7 @@ msgid "Delete downloaded data"
 msgstr "Eliminar datos descargados"
 
 #: devices/deviceview.cpp:609 library/libraryview.cpp:711
-#: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2629 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Eliminar archivos"
 
@@ -2327,7 +2327,7 @@ msgstr "Eliminar archivos"
 msgid "Delete from device..."
 msgstr "Eliminar del dispositivo…"
 
-#: library/libraryview.cpp:441 ui/mainwindow.cpp:764
+#: library/libraryview.cpp:441 ui/mainwindow.cpp:771
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Eliminar del disco…"
@@ -2344,7 +2344,7 @@ msgstr "Eliminar preconfiguración"
 msgid "Delete smart playlist"
 msgstr "Eliminar lista inteligente"
 
-#: core/commandlineoptions.cpp:218
+#: core/commandlineoptions.cpp:222
 msgid "Delete the currently playing song"
 msgstr "Eliminar la canción que suena ahora"
 
@@ -2360,11 +2360,11 @@ msgstr "Eliminando archivos"
 msgid "Depth"
 msgstr "Profundidad"
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1941
 msgid "Dequeue selected tracks"
 msgstr "Quitar las pistas seleccionadas de la cola"
 
-#: ui/mainwindow.cpp:1919
+#: ui/mainwindow.cpp:1939
 msgid "Dequeue track"
 msgstr "Quitar pista de la cola"
 
@@ -2397,7 +2397,7 @@ msgstr "Nombre del dispositivo"
 msgid "Device properties..."
 msgstr "Propiedades del dispositivo…"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Devices"
 msgstr "Dispositivos"
 
@@ -2480,7 +2480,7 @@ msgstr ""
 msgid "Display options"
 msgstr "Opciones de visualización"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Display the on-screen-display"
 msgstr "Mostrar el mensaje en pantalla (OSD)"
 
@@ -2550,11 +2550,11 @@ msgstr "Pulse dos veces para abrir"
 
 #: ../bin/src/ui_behavioursettingspage.h:458
 msgid "Double clicking a song in the playlist will..."
-msgstr "Al pulsar dos veces sobre una canción en la lista..."
+msgstr "Al pulsar dos veces una canción en la lista..."
 
 #: ../bin/src/ui_behavioursettingspage.h:448
 msgid "Double clicking a song will..."
-msgstr "Al pulsar dos veces sobre una canción…"
+msgstr "Al pulsar dos veces una canción…"
 
 #: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
@@ -2679,7 +2679,7 @@ msgstr "Mezcla dinámica al azar"
 msgid "Edit smart playlist..."
 msgstr "Editar lista inteligente…"
 
-#: ui/mainwindow.cpp:1971
+#: ui/mainwindow.cpp:1991
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Editar etiqueta «%1»…"
@@ -2850,16 +2850,16 @@ msgstr "Información del episodio"
 msgid "Equalizer"
 msgstr "Ecualizador"
 
-#: core/commandlineoptions.cpp:214
+#: core/commandlineoptions.cpp:218
 msgid "Equivalent to --log-levels *:1"
 msgstr "Equivalente a --log-levels *:1"
 
-#: core/commandlineoptions.cpp:215
+#: core/commandlineoptions.cpp:219
 msgid "Equivalent to --log-levels *:3"
 msgstr "Equivalente a --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:705 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
+#: library/libraryview.cpp:705 ui/mainwindow.cpp:2582 ui/mainwindow.cpp:2765
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Error"
@@ -3171,7 +3171,7 @@ msgstr "Nombre del archivo"
 msgid "Filename Preview"
 msgstr "Previsualización de nombre de archivo"
 
-#: ui/mainwindow.cpp:294
+#: ui/mainwindow.cpp:296
 msgid "Files"
 msgstr "Archivos"
 
@@ -3593,11 +3593,11 @@ msgstr "Configuración incompleta; cerciórese de que ha rellenado todos los cam
 msgid "Inconsistent library checksum across chunks."
 msgstr ""
 
-#: core/commandlineoptions.cpp:195
+#: core/commandlineoptions.cpp:199
 msgid "Increase the volume by 4 percent"
 msgstr "Aumentar el volumen 4 por ciento"
 
-#: core/commandlineoptions.cpp:197
+#: core/commandlineoptions.cpp:201
 msgid "Increase the volume by <value> percent"
 msgstr "Aumentar el volumen <value> por ciento"
 
@@ -3631,7 +3631,7 @@ msgstr "Instrumental"
 msgid "Integrity check"
 msgstr "Comprobación de integridad"
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Internet"
 msgstr "Internet"
 
@@ -3703,6 +3703,14 @@ msgstr "Saltar de inmediato a la canción anterior"
 #: ../bin/src/ui_mainwindow.h:757
 msgid "Jump to the currently playing track"
 msgstr "Saltar a la pista en reproducción"
+
+#: songinfo/karaokeview.cpp:49
+msgid "Karaoke"
+msgstr ""
+
+#: songinfo/syncedlyricsview.cpp:121
+msgid "Karaoke in full screen"
+msgstr ""
 
 #: wiimotedev/wiimoteshortcutgrabber.cpp:73
 #, qt-format
@@ -3841,7 +3849,7 @@ msgid ""
 " audio to the device."
 msgstr "Permita que un teléfono o una tableta con Mando a distancia de Clementine actúe como altavoz y elija dónde reproduce Clementine: Clementine conserva la lista de reproducción y transmite el audio al dispositivo."
 
-#: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
+#: ui/mainwindow.cpp:278 ui/mainwindow.cpp:293
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Fonoteca"
@@ -3863,7 +3871,7 @@ msgstr ""
 msgid "Library download timed out."
 msgstr ""
 
-#: ui/mainwindow.cpp:2888
+#: ui/mainwindow.cpp:2908
 msgid "Library rescan notice"
 msgstr "Aviso de reanálisis de la fonoteca"
 
@@ -3978,7 +3986,7 @@ msgstr "Cargando información de pistas"
 msgid "Loading..."
 msgstr "Cargando…"
 
-#: core/commandlineoptions.cpp:208
+#: core/commandlineoptions.cpp:212
 msgid "Loads files/URLs, replacing current playlist"
 msgstr "Carga archivos/URL, reemplazando la lista de reproducción actual"
 
@@ -4223,7 +4231,7 @@ msgstr "Puntos de montaje"
 msgid "Move down"
 msgstr "Bajar"
 
-#: ui/mainwindow.cpp:754 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:756 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Mover a la fonoteca…"
 
@@ -4232,7 +4240,7 @@ msgstr "Mover a la fonoteca…"
 msgid "Move up"
 msgstr "Subir"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2225
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2245
 msgid "Music"
 msgstr "Música"
 
@@ -4326,7 +4334,7 @@ msgstr ""
 msgid "New folder"
 msgstr "Carpeta nueva"
 
-#: ui/mainwindow.cpp:2029 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2049 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Lista de reproducción nueva"
 
@@ -4420,7 +4428,7 @@ msgstr "Sin bloques cortos"
 msgid "None"
 msgstr "Ninguno"
 
-#: library/libraryview.cpp:706 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
+#: library/libraryview.cpp:706 ui/mainwindow.cpp:2583 ui/mainwindow.cpp:2766
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Ninguna de las canciones seleccionadas fue apta para copiarse en un dispositivo"
 
@@ -4663,7 +4671,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Organizar archivos"
 
-#: library/libraryview.cpp:434 ui/mainwindow.cpp:757
+#: library/libraryview.cpp:434 ui/mainwindow.cpp:759
 msgid "Organise files..."
 msgstr "Organizar archivos…"
 
@@ -4694,7 +4702,7 @@ msgstr "Compatibilidad con la etiqueta de año original"
 msgid "Other"
 msgstr "Otro"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Other options"
 msgstr "Otras opciones"
 
@@ -4804,12 +4812,12 @@ msgstr "Fiesta"
 msgid "Password"
 msgstr "Contraseña"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1218 ui/mainwindow.cpp:1823
 #: ui/qtsystemtrayicon.cpp:249 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Pausar"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Pause playback"
 msgstr "Pausar la reproducción"
 
@@ -4846,14 +4854,14 @@ msgstr "Píxel"
 msgid "Plain sidebar"
 msgstr "Barra lateral simple"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
-#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:235
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:720 ui/mainwindow.cpp:1182
+#: ui/mainwindow.cpp:1203 ui/mainwindow.cpp:1827 ui/qtsystemtrayicon.cpp:235
 #: ui/qtsystemtrayicon.cpp:264 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Reproducir"
 
-#: songinfo/songinfoview.cpp:46
+#: songinfo/songinfoview.cpp:47
 msgid "Play a song to see its lyrics and information about it here."
 msgstr "Reproduzca una canción para ver información sobre ella y su letra aquí."
 
@@ -4865,11 +4873,11 @@ msgstr "Reproduzca una canción para ver imágenes del artista y su biografía a
 msgid "Play count"
 msgstr "N.º de reproducciones"
 
-#: core/commandlineoptions.cpp:210
+#: core/commandlineoptions.cpp:214
 msgid "Play given playlist"
 msgstr "Reproducir lista indicada"
 
-#: core/commandlineoptions.cpp:189
+#: core/commandlineoptions.cpp:193
 msgid "Play if stopped, pause if playing"
 msgstr "Reproducir si está detenida, pausar si se está reproduciendo"
 
@@ -4878,7 +4886,7 @@ msgstr "Reproducir si está detenida, pausar si se está reproduciendo"
 msgid "Play if there is nothing already playing"
 msgstr "Reproducir si no hay nada en reproducción"
 
-#: library/libraryview.cpp:414 ui/mainwindow.cpp:1932
+#: library/libraryview.cpp:414 ui/mainwindow.cpp:1952
 msgid "Play next"
 msgstr "Reproducir siguiente"
 
@@ -4894,11 +4902,11 @@ msgstr "Reproducir en %1"
 msgid "Play on another device"
 msgstr "Reproducir en otro dispositivo"
 
-#: ui/mainwindow.cpp:1930
+#: ui/mainwindow.cpp:1950
 msgid "Play selected tracks next"
 msgstr "Reproducir a continuación las pistas seleccionadas"
 
-#: core/commandlineoptions.cpp:209
+#: core/commandlineoptions.cpp:213
 msgid "Play the <n>th track in the playlist"
 msgstr "Reproducir la <n>.ª pista de la lista de reproducción"
 
@@ -4910,7 +4918,7 @@ msgstr "Reproducir/pausar"
 msgid "Playback"
 msgstr "Reproducción"
 
-#: core/commandlineoptions.cpp:187
+#: core/commandlineoptions.cpp:191
 msgid "Player options"
 msgstr "Opciones del reproductor"
 
@@ -4935,7 +4943,7 @@ msgstr "Reproduciendo en %1"
 
 #: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:337
 #: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
-#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:368
+#: playlist/playlistmanager.cpp:610 playlist/playlisttabbar.cpp:368
 msgid "Playlist"
 msgstr "Lista de reproducción"
 
@@ -4943,7 +4951,7 @@ msgstr "Lista de reproducción"
 msgid "Playlist finished"
 msgstr "Lista de reproducción finalizada"
 
-#: core/commandlineoptions.cpp:205
+#: core/commandlineoptions.cpp:209
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
 msgstr "Opciones de la lista de reproducción"
@@ -4952,7 +4960,7 @@ msgstr "Opciones de la lista de reproducción"
 msgid "Playlist type"
 msgstr "Tipo de lista de reproducción"
 
-#: ui/mainwindow.cpp:297
+#: ui/mainwindow.cpp:299
 msgid "Playlists"
 msgstr "Listas"
 
@@ -5059,13 +5067,17 @@ msgstr "Tipo de audio prémium"
 msgid "Preset:"
 msgstr "Preconfiguración:"
 
+#: songinfo/karaokeview.cpp:94
+msgid "Press Esc to leave full screen"
+msgstr ""
+
 #: ../bin/src/ui_wiimoteshortcutgrabber.h:118
 msgid "Press a button combination to use for"
 msgstr "Pulse una combinación de botones que usar para"
 
 #: ../bin/src/ui_globalshortcutgrabber.h:71
 msgid "Press a key"
-msgstr "Pulse una tecla"
+msgstr "Presione una tecla"
 
 #: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
@@ -5095,7 +5107,7 @@ msgstr "Anterior"
 msgid "Previous track"
 msgstr "Pista anterior"
 
-#: core/commandlineoptions.cpp:217
+#: core/commandlineoptions.cpp:221
 msgid "Print out version information"
 msgstr "Mostrar información de versión"
 
@@ -5136,7 +5148,7 @@ msgstr "Poner canciones en un orden aleatorio"
 msgid "Qt"
 msgstr "Qt"
 
-#: core/commandlineoptions.cpp:219
+#: core/commandlineoptions.cpp:223
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
@@ -5158,12 +5170,12 @@ msgstr "Consultando dispositivo…"
 msgid "Queue Manager"
 msgstr "Gestor de la cola"
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1945
 msgid "Queue selected tracks"
 msgstr "Añadir las pistas seleccionadas a la cola"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:411
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1943
 msgid "Queue track"
 msgstr "Añadir a la cola de reproducción"
 
@@ -5471,7 +5483,7 @@ msgstr "Reiniciar contador de reproducciones"
 msgid "Restart song, then jump to previous if pressed again"
 msgstr "Reiniciar la canción y, si se pulsa de nuevo, saltar a la anterior"
 
-#: core/commandlineoptions.cpp:203
+#: core/commandlineoptions.cpp:207
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
 msgstr "Reiniciar la pista, o cambiar a la anterior si no han transcurrido 8 segundos desde su comienzo."
@@ -5579,7 +5591,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Guardar lista de reproducción"
 
-#: playlist/playlistmanager.cpp:266
+#: playlist/playlistmanager.cpp:268
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Guardar lista de reproducción"
@@ -5612,7 +5624,7 @@ msgstr "Gestor de agrupamientos guardados"
 msgid "Saving cue files is not yet supported."
 msgstr "Aún no se admite guardar archivos CUE."
 
-#: library/library.cpp:241
+#: library/library.cpp:248
 msgid "Saving songs statistics into songs files"
 msgstr "Guardando las estadísticas de las canciones en los archivos de canciones"
 
@@ -5660,7 +5672,7 @@ msgstr "Seafile"
 msgid "Search"
 msgstr "Buscar"
 
-#: ui/mainwindow.cpp:288 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:290 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Buscar"
@@ -5697,7 +5709,7 @@ msgstr "Buscar en Subsonic"
 msgid "Search automatically"
 msgstr "Buscar automáticamente"
 
-#: ui/mainwindow.cpp:738
+#: ui/mainwindow.cpp:740
 msgid "Search for album"
 msgstr "Buscar álbum"
 
@@ -5710,7 +5722,7 @@ msgstr "Buscar portadas de álbumes…"
 msgid "Search for anything"
 msgstr "Buscar cualquier cosa"
 
-#: ui/mainwindow.cpp:735
+#: ui/mainwindow.cpp:737
 msgid "Search for artist"
 msgstr "Buscar artista"
 
@@ -5756,11 +5768,11 @@ msgstr "Retroceder"
 msgid "Seek forward"
 msgstr "Avanzar"
 
-#: core/commandlineoptions.cpp:201
+#: core/commandlineoptions.cpp:205
 msgid "Seek the currently playing track by a relative amount"
 msgstr "Moverse en la pista actual hacia una posición relativa"
 
-#: core/commandlineoptions.cpp:199
+#: core/commandlineoptions.cpp:203
 msgid "Seek the currently playing track to an absolute position"
 msgstr "Moverse en la pista actual hacia una posición absoluta"
 
@@ -5853,7 +5865,7 @@ msgstr ""
 msgid "Server identity mismatch during re-key."
 msgstr ""
 
-#: ui/mainwindow.cpp:1970
+#: ui/mainwindow.cpp:1990
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Establecer %1 a «%2»…"
@@ -5863,7 +5875,7 @@ msgstr "Establecer %1 a «%2»…"
 msgid "Set target rate"
 msgstr "Establecer tasa objetivo"
 
-#: core/commandlineoptions.cpp:194
+#: core/commandlineoptions.cpp:198
 msgid "Set the volume to <value> percent"
 msgstr "Establecer el volumen en <valor> por ciento"
 
@@ -5947,7 +5959,7 @@ msgstr "Mostrar OSD estético"
 msgid "Show above status bar"
 msgstr "Mostrar sobre la barra de estado"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show all songs"
 msgstr "Mostrar todas las canciones"
 
@@ -5967,12 +5979,12 @@ msgstr "Mostrar divisores"
 msgid "Show fullsize..."
 msgstr "Mostrar a tamaño completo…"
 
-#: library/libraryview.cpp:452 ui/mainwindow.cpp:767
+#: library/libraryview.cpp:452 ui/mainwindow.cpp:774
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Mostrar en el gestor de archivos…"
 
-#: ui/mainwindow.cpp:769
+#: ui/mainwindow.cpp:776
 msgid "Show in library..."
 msgstr "Mostrar en fonoteca…"
 
@@ -5984,11 +5996,11 @@ msgstr "Mostrar en Varios artistas"
 msgid "Show moodbar"
 msgstr "Mostrar barra de ánimo"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:689
 msgid "Show only duplicates"
 msgstr "Mostrar solo los duplicados"
 
-#: ui/mainwindow.cpp:689
+#: ui/mainwindow.cpp:691
 msgid "Show only untagged"
 msgstr "Solo mostrar no etiquetadas"
 
@@ -6081,7 +6093,7 @@ msgstr "Tamaño:"
 msgid "Ska"
 msgstr "Ska"
 
-#: core/commandlineoptions.cpp:192
+#: core/commandlineoptions.cpp:196
 msgid "Skip backwards in playlist"
 msgstr "Saltar hacia atrás en la lista de reproducción"
 
@@ -6093,11 +6105,11 @@ msgstr "N.º de omisiones"
 msgid "Skip files with these extensions (comma separated, case insensitive)"
 msgstr "Omitir archivos con estas extensiones (separadas por comas, sin distinguir mayúsculas)"
 
-#: core/commandlineoptions.cpp:193
+#: core/commandlineoptions.cpp:197
 msgid "Skip forwards in playlist"
 msgstr "Saltar hacia adelante en la lista de reproducción"
 
-#: ui/mainwindow.cpp:1941
+#: ui/mainwindow.cpp:1961
 msgid "Skip selected tracks"
 msgstr "Omitir pistas seleccionadas"
 
@@ -6105,7 +6117,7 @@ msgstr "Omitir pistas seleccionadas"
 msgid "Skip to the next album"
 msgstr "Saltar al siguiente álbum"
 
-#: ui/mainwindow.cpp:1939
+#: ui/mainwindow.cpp:1959
 msgid "Skip track"
 msgstr "Omitir pista"
 
@@ -6121,7 +6133,7 @@ msgstr "Barra lateral pequeña"
 msgid "Smart playlist"
 msgstr "Lista de reproducción inteligente"
 
-#: library/librarymodel.cpp:1486
+#: library/librarymodel.cpp:1499
 msgid "Smart playlists"
 msgstr "Listas de reproducción inteligentes"
 
@@ -6145,7 +6157,7 @@ msgstr "Información de la canción"
 msgid "Song Metadata"
 msgstr "Metadatos de canción"
 
-#: ui/mainwindow.cpp:308
+#: ui/mainwindow.cpp:310
 msgid "Song info"
 msgstr "Inf. canción"
 
@@ -6217,7 +6229,7 @@ msgstr "Álbumes con estrella"
 msgid "Start ripping"
 msgstr "Comenzar extracción"
 
-#: core/commandlineoptions.cpp:188
+#: core/commandlineoptions.cpp:192
 msgid "Start the playlist currently playing"
 msgstr "Iniciar la lista de reproducción actualmente en reproducción"
 
@@ -6255,15 +6267,15 @@ msgstr "Detener después de cada pista"
 msgid "Stop after every track"
 msgstr "Detener después de cada pista"
 
-#: ui/mainwindow.cpp:722 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:724 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Detener reproducción al finalizar la pista"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Stop playback"
 msgstr "Detener reproducción"
 
-#: core/commandlineoptions.cpp:191
+#: core/commandlineoptions.cpp:195
 msgid "Stop playback after current track"
 msgstr "Detener la reproducción después de la pista actual"
 
@@ -6521,7 +6533,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr "Terminó el periodo de prueba del servidor Subsonic. Haga un donativo para obtener una clave de licencia. Visite subsonic.org para más detalles."
 
-#: ui/mainwindow.cpp:2879
+#: ui/mainwindow.cpp:2899
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -6567,7 +6579,7 @@ msgid ""
 "continue?"
 msgstr "Se eliminarán estos archivos del dispositivo. ¿Confirma que quiere continuar?"
 
-#: library/libraryview.cpp:712 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
+#: library/libraryview.cpp:712 ui/mainwindow.cpp:2630 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6647,7 +6659,7 @@ msgstr "Este es un iPod, pero se compiló Clementine sin la compatibilidad con l
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
-msgstr "Esta es la primera vez que conecta este dispositivo.  Clementine analizará el dispositivo ahora para encontrar archivos de música; esto podría tomar algo de tiempo."
+msgstr "Es la primera vez que conecta este dispositivo. Clementine lo analizará para buscar archivos de música. Este proceso puede tardar algo de tiempo."
 
 #: playlist/playlisttabbar.cpp:199
 msgid "This option can be changed in the \"Behavior\" preferences"
@@ -6693,7 +6705,7 @@ msgstr "Alternar OSD estético"
 msgid "Toggle fullscreen"
 msgstr "Alternar pantalla completa"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1947
 msgid "Toggle queue status"
 msgstr "Alternar estado de cola"
 
@@ -6701,7 +6713,7 @@ msgstr "Alternar estado de cola"
 msgid "Toggle scrobbling"
 msgstr "Alternar «scrobbling»"
 
-#: core/commandlineoptions.cpp:212
+#: core/commandlineoptions.cpp:216
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "Alternar visibilidad del OSD estético"
 
@@ -6831,7 +6843,7 @@ msgstr "URL"
 msgid "URL of its Logo:"
 msgstr "URL del logo:"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "URL(s)"
 msgstr "URL"
 
@@ -6859,10 +6871,10 @@ msgstr "No se puede descargar %1 (%2)"
 msgid "Undo change"
 msgstr ""
 
-#: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
-#: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
+#: core/song.cpp:459 library/librarymodel.cpp:394 library/librarymodel.cpp:399
+#: library/librarymodel.cpp:403 library/librarymodel.cpp:1286
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:308
-#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: playlist/playlistmanager.cpp:617 playlist/playlistmanager.cpp:618
 #: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
@@ -6908,11 +6920,11 @@ msgstr ""
 msgid "Unset cover"
 msgstr "Eliminar portada"
 
-#: ui/mainwindow.cpp:1937
+#: ui/mainwindow.cpp:1957
 msgid "Unskip selected tracks"
 msgstr "No omitir pistas seleccionadas"
 
-#: ui/mainwindow.cpp:1935
+#: ui/mainwindow.cpp:1955
 msgid "Unskip track"
 msgstr "No omitir pista"
 
@@ -6979,7 +6991,7 @@ msgstr "Actualizando… (%1 %)"
 msgid "Updating library"
 msgstr "Actualizando fonoteca"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "Usage"
 msgstr "Uso"
 
@@ -7097,7 +7109,7 @@ msgid "Variable bit rate"
 msgstr "Tasa de bits variable"
 
 #: devices/remotesongsmodel.cpp:82 globalsearch/globalsearchmodel.cpp:110
-#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
+#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:629
 #: ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Varios artistas"
@@ -7319,7 +7331,7 @@ msgid ""
 "well?"
 msgstr "¿Quisiera además mover las otras canciones de este álbum a Varios artistas?"
 
-#: ui/mainwindow.cpp:2886
+#: ui/mainwindow.cpp:2906
 msgid "Would you like to run a full rescan right now?"
 msgstr "¿Quiere ejecutar un reanálisis completo ahora?"
 
@@ -7642,7 +7654,7 @@ msgstr "más antiguo primero"
 msgid "on"
 msgstr "en"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "options"
 msgstr "opciones"
 

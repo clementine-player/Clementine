@@ -408,7 +408,7 @@ msgstr "%1: Модуль Wiimotedev"
 msgid "%L1 other listeners"
 msgstr "%L1 інших слухачів"
 
-#: playlist/playlistmanager.cpp:482
+#: playlist/playlistmanager.cpp:484
 #, qt-format
 msgid "%L1 selected of"
 msgstr "вибрано %L1 з"
@@ -418,7 +418,7 @@ msgstr "вибрано %L1 з"
 msgid "%L1 total plays"
 msgstr "%L1 відтворень в цілому"
 
-#: playlist/playlistmanager.cpp:488
+#: playlist/playlistmanager.cpp:490
 #, qt-format
 msgid "%L1 tracks"
 msgstr "%L1 композицій"
@@ -585,7 +585,7 @@ msgstr "1 день"
 msgid "1 song no longer in your library"
 msgstr "1 композиції вже немає у вашій бібліотеці"
 
-#: playlist/playlistmanager.cpp:488 playlist/queue.cpp:235
+#: playlist/playlistmanager.cpp:490 playlist/queue.cpp:235
 msgid "1 track"
 msgstr "1 композиція"
 
@@ -806,7 +806,7 @@ msgstr "Додати інший потік…"
 msgid "Add directory..."
 msgstr "Додати теку…"
 
-#: ui/mainwindow.cpp:2223
+#: ui/mainwindow.cpp:2243
 msgid "Add file"
 msgstr "Додати файл"
 
@@ -830,7 +830,7 @@ msgstr "Додати файли для перекодування"
 msgid "Add files..."
 msgstr "Додати файли…"
 
-#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2250
+#: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2270
 #: ripper/ripcddialog.cpp:338
 msgid "Add folder"
 msgstr "Додати теку"
@@ -935,7 +935,7 @@ msgstr "Додати мітку року пісні"
 msgid "Add stream..."
 msgstr "Додати потік…"
 
-#: ui/mainwindow.cpp:2012
+#: ui/mainwindow.cpp:2032
 msgid "Add to another playlist"
 msgstr "Додати до іншого списку відтворення"
 
@@ -1067,7 +1067,7 @@ msgstr "Альбоми без обкладинок"
 msgid "All"
 msgstr "Усі"
 
-#: ui/mainwindow.cpp:163
+#: ui/mainwindow.cpp:165
 msgid "All Files (*)"
 msgstr "Всі файли (*)"
 
@@ -1189,7 +1189,7 @@ msgstr "Злість"
 msgid "Appearance"
 msgstr "Вигляд"
 
-#: core/commandlineoptions.cpp:207
+#: core/commandlineoptions.cpp:211
 msgid "Append files/URLs to the playlist"
 msgstr "Додати файли/адреси до списку відтворення"
 
@@ -1231,7 +1231,7 @@ msgstr "Ви справді хочете записати статистичні
 msgid "Artist"
 msgstr "Виконавець"
 
-#: ui/mainwindow.cpp:311
+#: ui/mainwindow.cpp:313
 msgid "Artist info"
 msgstr "Виконавець"
 
@@ -1479,7 +1479,7 @@ msgstr "Зміна %1"
 msgid "Change cover art"
 msgstr "Змінити обкладинку"
 
-#: songinfo/songinfotextview.cpp:74
+#: songinfo/songinfotextview.cpp:75
 msgid "Change font size..."
 msgstr "Змінити розмір шрифту…"
 
@@ -1499,7 +1499,7 @@ msgstr "Змінити режим перемішування"
 msgid "Change the currently playing song"
 msgstr "Змінити поточну відтворювану композицію"
 
-#: core/commandlineoptions.cpp:213
+#: core/commandlineoptions.cpp:217
 msgid "Change the language"
 msgstr "Змінити мову"
 
@@ -1525,7 +1525,7 @@ msgstr "Перевіряти наявність нових випусків"
 msgid "Check for updates"
 msgstr "Перевірити наявність оновлень"
 
-#: ui/mainwindow.cpp:868
+#: ui/mainwindow.cpp:875
 msgid "Check for updates..."
 msgstr "Перевірити оновлення…"
 
@@ -1760,7 +1760,7 @@ msgstr "Код або посилання"
 msgid "Colors"
 msgstr "Кольори"
 
-#: core/commandlineoptions.cpp:216
+#: core/commandlineoptions.cpp:220
 msgid "Comma separated list of class:level, level is 0-3"
 msgstr "Список, розділений комами, виду клас:рівень, рівень може бути від 0 до 3"
 
@@ -1815,7 +1815,7 @@ msgstr "Налаштувати Subsonic…"
 msgid "Configure global search..."
 msgstr "Налаштувати загальні правила пошуку…"
 
-#: ui/mainwindow.cpp:701
+#: ui/mainwindow.cpp:703
 msgid "Configure library..."
 msgstr "Налаштувати фонотеку"
 
@@ -1960,11 +1960,11 @@ msgid "Copy to clipboard"
 msgstr "Копіювати до буфера"
 
 #: library/libraryview.cpp:437 internet/podcasts/podcastservice.cpp:475
-#: ui/mainwindow.cpp:761 widgets/fileviewlist.cpp:46
+#: ui/mainwindow.cpp:763 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
 msgstr "Копіювати до пристрою…"
 
-#: devices/deviceview.cpp:281 ui/mainwindow.cpp:751
+#: devices/deviceview.cpp:281 ui/mainwindow.cpp:753
 #: widgets/fileviewlist.cpp:41
 msgid "Copy to library..."
 msgstr "Скопіювати до фонотеки…"
@@ -2143,7 +2143,7 @@ msgstr "Обкладинку встановлено з %1"
 msgid "Covers from %1"
 msgstr "Обкладинки з %1"
 
-#: core/commandlineoptions.cpp:206
+#: core/commandlineoptions.cpp:210
 msgid "Create a new playlist with files/URLs"
 msgstr "Створити список відтворення із файлами або адресами"
 
@@ -2226,11 +2226,11 @@ msgstr "Днів"
 msgid "De&fault"
 msgstr "Ти&пово"
 
-#: core/commandlineoptions.cpp:196
+#: core/commandlineoptions.cpp:200
 msgid "Decrease the volume by 4 percent"
 msgstr "Зменшити гучність на 4 відсотки"
 
-#: core/commandlineoptions.cpp:198
+#: core/commandlineoptions.cpp:202
 msgid "Decrease the volume by <value> percent"
 msgstr "Зменшити гучність на <value> відсотків"
 
@@ -2265,7 +2265,7 @@ msgid "Delete downloaded data"
 msgstr "Вилучити отримані дані"
 
 #: devices/deviceview.cpp:609 library/libraryview.cpp:711
-#: ui/mainwindow.cpp:2609 widgets/fileview.cpp:189
+#: ui/mainwindow.cpp:2629 widgets/fileview.cpp:189
 msgid "Delete files"
 msgstr "Вилучити файли"
 
@@ -2273,7 +2273,7 @@ msgstr "Вилучити файли"
 msgid "Delete from device..."
 msgstr "Вилучити з пристрою…"
 
-#: library/libraryview.cpp:441 ui/mainwindow.cpp:764
+#: library/libraryview.cpp:441 ui/mainwindow.cpp:771
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
 msgstr "Вилучити з диска…"
@@ -2290,7 +2290,7 @@ msgstr "Скинути налаштування"
 msgid "Delete smart playlist"
 msgstr "Видалити розумний список відтворення"
 
-#: core/commandlineoptions.cpp:218
+#: core/commandlineoptions.cpp:222
 msgid "Delete the currently playing song"
 msgstr "Вилучити поточну відтворювану композицію"
 
@@ -2306,11 +2306,11 @@ msgstr "Вилучення файлів"
 msgid "Depth"
 msgstr "Глибина"
 
-#: ui/mainwindow.cpp:1921
+#: ui/mainwindow.cpp:1941
 msgid "Dequeue selected tracks"
 msgstr "Вилучити з черги вибрані композиції"
 
-#: ui/mainwindow.cpp:1919
+#: ui/mainwindow.cpp:1939
 msgid "Dequeue track"
 msgstr "Вилучити композицію з черги"
 
@@ -2343,7 +2343,7 @@ msgstr "Назва пристрою"
 msgid "Device properties..."
 msgstr "Налаштування пристрою…"
 
-#: ui/mainwindow.cpp:304
+#: ui/mainwindow.cpp:306
 msgid "Devices"
 msgstr "Пристрої"
 
@@ -2426,7 +2426,7 @@ msgstr "Скасувати"
 msgid "Display options"
 msgstr "Налаштування відображення"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Display the on-screen-display"
 msgstr "Показувати екранні повідомлення"
 
@@ -2625,7 +2625,7 @@ msgstr "Динамічний випадковий мікс"
 msgid "Edit smart playlist..."
 msgstr "Редагувати розумний список відтворення…"
 
-#: ui/mainwindow.cpp:1971
+#: ui/mainwindow.cpp:1991
 #, qt-format
 msgid "Edit tag \"%1\"..."
 msgstr "Змінити «%1»…"
@@ -2796,16 +2796,16 @@ msgstr "Дані щодо випуску"
 msgid "Equalizer"
 msgstr "Еквалайзер"
 
-#: core/commandlineoptions.cpp:214
+#: core/commandlineoptions.cpp:218
 msgid "Equivalent to --log-levels *:1"
 msgstr "Відповідає --log-levels *:1"
 
-#: core/commandlineoptions.cpp:215
+#: core/commandlineoptions.cpp:219
 msgid "Equivalent to --log-levels *:3"
 msgstr "Відповідає --log-levels *:3"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:281
-#: library/libraryview.cpp:705 ui/mainwindow.cpp:2562 ui/mainwindow.cpp:2745
+#: library/libraryview.cpp:705 ui/mainwindow.cpp:2582 ui/mainwindow.cpp:2765
 #: ripper/ripcddialog.cpp:399
 msgid "Error"
 msgstr "Помилка"
@@ -3117,7 +3117,7 @@ msgstr "Назва файлу"
 msgid "Filename Preview"
 msgstr "Перегляд назви файла"
 
-#: ui/mainwindow.cpp:294
+#: ui/mainwindow.cpp:296
 msgid "Files"
 msgstr "Файли"
 
@@ -3539,11 +3539,11 @@ msgstr "Налаштовування не завершено! Переконай
 msgid "Inconsistent library checksum across chunks."
 msgstr "Несумісні контрольні суми між фрагментами."
 
-#: core/commandlineoptions.cpp:195
+#: core/commandlineoptions.cpp:199
 msgid "Increase the volume by 4 percent"
 msgstr "Збільшити гучність на 4 відсотки"
 
-#: core/commandlineoptions.cpp:197
+#: core/commandlineoptions.cpp:201
 msgid "Increase the volume by <value> percent"
 msgstr "Збільшити гучність на <value> відсотків"
 
@@ -3577,7 +3577,7 @@ msgstr "Інструментальна музика"
 msgid "Integrity check"
 msgstr "Перевірка цілісності даних"
 
-#: ui/mainwindow.cpp:300
+#: ui/mainwindow.cpp:302
 msgid "Internet"
 msgstr "Інтернет"
 
@@ -3649,6 +3649,14 @@ msgstr "Перейти до попередньої композиції нега
 #: ../bin/src/ui_mainwindow.h:757
 msgid "Jump to the currently playing track"
 msgstr "Перейти до відтворюваної композиції"
+
+#: songinfo/karaokeview.cpp:49
+msgid "Karaoke"
+msgstr ""
+
+#: songinfo/syncedlyricsview.cpp:121
+msgid "Karaoke in full screen"
+msgstr ""
 
 #: wiimotedev/wiimoteshortcutgrabber.cpp:73
 #, qt-format
@@ -3787,7 +3795,7 @@ msgid ""
 " audio to the device."
 msgstr "Скористайтеся телефоном або планшетом із встановленим застосунком Clementine Remote як динаміком і обирайте, де саме відтворюватиметься музика: Clementine зберігає список відтворення та транслює звукові дані на цей пристрій."
 
-#: ui/mainwindow.cpp:276 ui/mainwindow.cpp:291
+#: ui/mainwindow.cpp:278 ui/mainwindow.cpp:293
 #: ../bin/src/ui_seafilesettingspage.h:174
 msgid "Library"
 msgstr "Фонотека"
@@ -3809,7 +3817,7 @@ msgstr "Отримання бібліотеки перервано."
 msgid "Library download timed out."
 msgstr "Перевищено час очікування на отримання бібліотеки."
 
-#: ui/mainwindow.cpp:2888
+#: ui/mainwindow.cpp:2908
 msgid "Library rescan notice"
 msgstr "Повідомлення про повторне сканування фонотеки"
 
@@ -3924,7 +3932,7 @@ msgstr "Завантажую дані композицій"
 msgid "Loading..."
 msgstr "Завантаження…"
 
-#: core/commandlineoptions.cpp:208
+#: core/commandlineoptions.cpp:212
 msgid "Loads files/URLs, replacing current playlist"
 msgstr "Завантажити файли/адреси, замінюючи поточний список відтворення"
 
@@ -4169,7 +4177,7 @@ msgstr "Точки монтування"
 msgid "Move down"
 msgstr "Перемістити вниз"
 
-#: ui/mainwindow.cpp:754 widgets/fileviewlist.cpp:43
+#: ui/mainwindow.cpp:756 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
 msgstr "Перемістити до фонотеки…"
 
@@ -4178,7 +4186,7 @@ msgstr "Перемістити до фонотеки…"
 msgid "Move up"
 msgstr "Перемістити вгору"
 
-#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2225
+#: transcoder/transcodedialog.cpp:287 ui/mainwindow.cpp:2245
 msgid "Music"
 msgstr "Музика"
 
@@ -4272,7 +4280,7 @@ msgstr "Новий код"
 msgid "New folder"
 msgstr "Нова тека"
 
-#: ui/mainwindow.cpp:2029 ../bin/src/ui_mainwindow.h:758
+#: ui/mainwindow.cpp:2049 ../bin/src/ui_mainwindow.h:758
 msgid "New playlist"
 msgstr "Новий список відтворення"
 
@@ -4366,7 +4374,7 @@ msgstr "Без коротких блоків"
 msgid "None"
 msgstr "Немає"
 
-#: library/libraryview.cpp:706 ui/mainwindow.cpp:2563 ui/mainwindow.cpp:2746
+#: library/libraryview.cpp:706 ui/mainwindow.cpp:2583 ui/mainwindow.cpp:2766
 msgid "None of the selected songs were suitable for copying to a device"
 msgstr "Жодна з вибраних композицій не придатна для копіювання на пристрій"
 
@@ -4609,7 +4617,7 @@ msgstr "Opus"
 msgid "Organise Files"
 msgstr "Упорядкування файлів"
 
-#: library/libraryview.cpp:434 ui/mainwindow.cpp:757
+#: library/libraryview.cpp:434 ui/mainwindow.cpp:759
 msgid "Organise files..."
 msgstr "Упорядкування файлів…"
 
@@ -4640,7 +4648,7 @@ msgstr "Підтримка мітки року оригіналу"
 msgid "Other"
 msgstr "Інше"
 
-#: core/commandlineoptions.cpp:211
+#: core/commandlineoptions.cpp:215
 msgid "Other options"
 msgstr "Інші налаштування"
 
@@ -4750,12 +4758,12 @@ msgstr "Вечірка"
 msgid "Password"
 msgstr "Пароль"
 
-#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1211 ui/mainwindow.cpp:1816
+#: core/globalshortcuts.cpp:56 ui/mainwindow.cpp:1218 ui/mainwindow.cpp:1823
 #: ui/qtsystemtrayicon.cpp:249 wiimotedev/wiimotesettingspage.cpp:115
 msgid "Pause"
 msgstr "Призупинити"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Pause playback"
 msgstr "Призупинити відтворення"
 
@@ -4792,14 +4800,14 @@ msgstr "Піксель"
 msgid "Plain sidebar"
 msgstr "Звичайна бічна панель"
 
-#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:718 ui/mainwindow.cpp:1175
-#: ui/mainwindow.cpp:1196 ui/mainwindow.cpp:1820 ui/qtsystemtrayicon.cpp:235
+#: core/globalshortcuts.cpp:55 ui/mainwindow.cpp:720 ui/mainwindow.cpp:1182
+#: ui/mainwindow.cpp:1203 ui/mainwindow.cpp:1827 ui/qtsystemtrayicon.cpp:235
 #: ui/qtsystemtrayicon.cpp:264 wiimotedev/wiimotesettingspage.cpp:108
 #: ../bin/src/ui_mainwindow.h:724
 msgid "Play"
 msgstr "Відтворити"
 
-#: songinfo/songinfoview.cpp:46
+#: songinfo/songinfoview.cpp:47
 msgid "Play a song to see its lyrics and information about it here."
 msgstr "Накажіть відтворити композицію, щоб переглянути текст пісні та відомості щодо композиції тут."
 
@@ -4811,11 +4819,11 @@ msgstr "Накажіть відтворити композицію, щоб пе�
 msgid "Play count"
 msgstr "Кількість відтворень"
 
-#: core/commandlineoptions.cpp:210
+#: core/commandlineoptions.cpp:214
 msgid "Play given playlist"
 msgstr "Відтворити вказаний список"
 
-#: core/commandlineoptions.cpp:189
+#: core/commandlineoptions.cpp:193
 msgid "Play if stopped, pause if playing"
 msgstr "Відтворити, якщо зупинено; призупинити, якщо відтворюється"
 
@@ -4824,7 +4832,7 @@ msgstr "Відтворити, якщо зупинено; призупинити,
 msgid "Play if there is nothing already playing"
 msgstr "Відтворювати, якщо зараз нічого не відтворюється"
 
-#: library/libraryview.cpp:414 ui/mainwindow.cpp:1932
+#: library/libraryview.cpp:414 ui/mainwindow.cpp:1952
 msgid "Play next"
 msgstr "Відтворити наступну"
 
@@ -4840,11 +4848,11 @@ msgstr "Відтворення на %1"
 msgid "Play on another device"
 msgstr "Відтворити на іншому пристрої"
 
-#: ui/mainwindow.cpp:1930
+#: ui/mainwindow.cpp:1950
 msgid "Play selected tracks next"
 msgstr "Відтворити наступні позначені композиції"
 
-#: core/commandlineoptions.cpp:209
+#: core/commandlineoptions.cpp:213
 msgid "Play the <n>th track in the playlist"
 msgstr "Відтворити <n> композицію у списку відтворення"
 
@@ -4856,7 +4864,7 @@ msgstr "Відтворити/Призупинити"
 msgid "Playback"
 msgstr "Відтворення"
 
-#: core/commandlineoptions.cpp:187
+#: core/commandlineoptions.cpp:191
 msgid "Player options"
 msgstr "Налаштування програвача"
 
@@ -4881,7 +4889,7 @@ msgstr "Відтворення на %1"
 
 #: playlist/playlistcontainer.cpp:311 playlist/playlistlistcontainer.cpp:337
 #: playlist/playlistmanager.cpp:92 playlist/playlistmanager.cpp:186
-#: playlist/playlistmanager.cpp:608 playlist/playlisttabbar.cpp:368
+#: playlist/playlistmanager.cpp:610 playlist/playlisttabbar.cpp:368
 msgid "Playlist"
 msgstr "Список відтворення"
 
@@ -4889,7 +4897,7 @@ msgstr "Список відтворення"
 msgid "Playlist finished"
 msgstr "Список відтворення завершився"
 
-#: core/commandlineoptions.cpp:205
+#: core/commandlineoptions.cpp:209
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
 msgstr "Налаштування списку відтворення"
@@ -4898,7 +4906,7 @@ msgstr "Налаштування списку відтворення"
 msgid "Playlist type"
 msgstr "Тип списку відтворення"
 
-#: ui/mainwindow.cpp:297
+#: ui/mainwindow.cpp:299
 msgid "Playlists"
 msgstr "Списки"
 
@@ -5005,6 +5013,10 @@ msgstr "Тип звуку вищого класу"
 msgid "Preset:"
 msgstr "Шаблон:"
 
+#: songinfo/karaokeview.cpp:94
+msgid "Press Esc to leave full screen"
+msgstr ""
+
 #: ../bin/src/ui_wiimoteshortcutgrabber.h:118
 msgid "Press a button combination to use for"
 msgstr "Натисніть комбінацію кнопок для"
@@ -5041,7 +5053,7 @@ msgstr "Попередня"
 msgid "Previous track"
 msgstr "Попередня композиція"
 
-#: core/commandlineoptions.cpp:217
+#: core/commandlineoptions.cpp:221
 msgid "Print out version information"
 msgstr "Відобразити дані про версію"
 
@@ -5082,7 +5094,7 @@ msgstr "Виводити композиції у випадковому поря
 msgid "Qt"
 msgstr "Qt"
 
-#: core/commandlineoptions.cpp:219
+#: core/commandlineoptions.cpp:223
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
@@ -5104,12 +5116,12 @@ msgstr "Опитування пристрою…"
 msgid "Queue Manager"
 msgstr "Керування чергою"
 
-#: ui/mainwindow.cpp:1925
+#: ui/mainwindow.cpp:1945
 msgid "Queue selected tracks"
 msgstr "Додати до черги позначені композиції"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:411
-#: ui/mainwindow.cpp:1923
+#: ui/mainwindow.cpp:1943
 msgid "Queue track"
 msgstr "Додати композицію до черги"
 
@@ -5417,7 +5429,7 @@ msgstr "Скинути лічильник відтворень"
 msgid "Restart song, then jump to previous if pressed again"
 msgstr "Перезапустити композицію, потім перейти до попередньої, якщо натиснуто ще раз"
 
-#: core/commandlineoptions.cpp:203
+#: core/commandlineoptions.cpp:207
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
 msgstr "Повторно відтворити композицію або відтворити попередню композицію, якщо було відтворено не більше 8 секунд поточної композиції."
@@ -5525,7 +5537,7 @@ msgctxt "Save playlist menu action."
 msgid "Save playlist"
 msgstr "Зберегти список відтворення"
 
-#: playlist/playlistmanager.cpp:266
+#: playlist/playlistmanager.cpp:268
 msgctxt "Title of the playlist save dialog."
 msgid "Save playlist"
 msgstr "Зберегти список відтворення"
@@ -5558,7 +5570,7 @@ msgstr "Керування збереженими групуваннями"
 msgid "Saving cue files is not yet supported."
 msgstr "Підтримки збереження файлів cue ще не передбачено."
 
-#: library/library.cpp:241
+#: library/library.cpp:248
 msgid "Saving songs statistics into songs files"
 msgstr "Зберігаємо статистичні дані щодо композицій до файлів композицій"
 
@@ -5606,7 +5618,7 @@ msgstr "Seafile"
 msgid "Search"
 msgstr "Пошук"
 
-#: ui/mainwindow.cpp:288 ../bin/src/ui_globalsearchsettingspage.h:139
+#: ui/mainwindow.cpp:290 ../bin/src/ui_globalsearchsettingspage.h:139
 msgctxt "Global search settings dialog title."
 msgid "Search"
 msgstr "Пошук"
@@ -5643,7 +5655,7 @@ msgstr "Шукати на Subsonic"
 msgid "Search automatically"
 msgstr "Шукати автоматично"
 
-#: ui/mainwindow.cpp:738
+#: ui/mainwindow.cpp:740
 msgid "Search for album"
 msgstr "Шукати альбом"
 
@@ -5656,7 +5668,7 @@ msgstr "Пошук обкладинок альбомів…"
 msgid "Search for anything"
 msgstr "Шукати всюди"
 
-#: ui/mainwindow.cpp:735
+#: ui/mainwindow.cpp:737
 msgid "Search for artist"
 msgstr "Шукати виконавця"
 
@@ -5702,11 +5714,11 @@ msgstr "Перемотати назад"
 msgid "Seek forward"
 msgstr "Перемотати вперед"
 
-#: core/commandlineoptions.cpp:201
+#: core/commandlineoptions.cpp:205
 msgid "Seek the currently playing track by a relative amount"
 msgstr "Трохи перемотати поточну композицію"
 
-#: core/commandlineoptions.cpp:199
+#: core/commandlineoptions.cpp:203
 msgid "Seek the currently playing track to an absolute position"
 msgstr "Перемотати поточну композицію на абсолютну позицію"
 
@@ -5799,7 +5811,7 @@ msgstr "Профіль сервера не відповідає посиланн
 msgid "Server identity mismatch during re-key."
 msgstr "Невідповідність профілю сервера під час повторного обміну ключами."
 
-#: ui/mainwindow.cpp:1970
+#: ui/mainwindow.cpp:1990
 #, qt-format
 msgid "Set %1 to \"%2\"..."
 msgstr "Встановити %1 до \"%2\"…"
@@ -5809,7 +5821,7 @@ msgstr "Встановити %1 до \"%2\"…"
 msgid "Set target rate"
 msgstr "Встановити цільову частоту"
 
-#: core/commandlineoptions.cpp:194
+#: core/commandlineoptions.cpp:198
 msgid "Set the volume to <value> percent"
 msgstr "Встановити гучність до <value> відсотків"
 
@@ -5893,7 +5905,7 @@ msgstr "Показувати приємні повідомлення OSD"
 msgid "Show above status bar"
 msgstr "Показати вище, в рядку стану"
 
-#: ui/mainwindow.cpp:685
+#: ui/mainwindow.cpp:687
 msgid "Show all songs"
 msgstr "Показати всі композиції"
 
@@ -5913,12 +5925,12 @@ msgstr "Показати розділювачі"
 msgid "Show fullsize..."
 msgstr "Показати на повний розмір…"
 
-#: library/libraryview.cpp:452 ui/mainwindow.cpp:767
+#: library/libraryview.cpp:452 ui/mainwindow.cpp:774
 #: widgets/fileviewlist.cpp:54
 msgid "Show in file browser..."
 msgstr "Показати в оглядачі файлів…"
 
-#: ui/mainwindow.cpp:769
+#: ui/mainwindow.cpp:776
 msgid "Show in library..."
 msgstr "Показати у фонотеці…"
 
@@ -5930,11 +5942,11 @@ msgstr "Показувати в різних виконавцях"
 msgid "Show moodbar"
 msgstr "Показувати смужку настрою"
 
-#: ui/mainwindow.cpp:687
+#: ui/mainwindow.cpp:689
 msgid "Show only duplicates"
 msgstr "Показати тільки дублікати"
 
-#: ui/mainwindow.cpp:689
+#: ui/mainwindow.cpp:691
 msgid "Show only untagged"
 msgstr "Показати тільки без міток"
 
@@ -6027,7 +6039,7 @@ msgstr "Розмір:"
 msgid "Ska"
 msgstr "Ска"
 
-#: core/commandlineoptions.cpp:192
+#: core/commandlineoptions.cpp:196
 msgid "Skip backwards in playlist"
 msgstr "Перескочити назад в списку композицій"
 
@@ -6039,11 +6051,11 @@ msgstr "Кількість пропусків"
 msgid "Skip files with these extensions (comma separated, case insensitive)"
 msgstr "Пропустити файли із вказаними суфіксами назв (відокремленими комами, без врахування регістру символів)"
 
-#: core/commandlineoptions.cpp:193
+#: core/commandlineoptions.cpp:197
 msgid "Skip forwards in playlist"
 msgstr "Перескочити вперед у списку композицій"
 
-#: ui/mainwindow.cpp:1941
+#: ui/mainwindow.cpp:1961
 msgid "Skip selected tracks"
 msgstr "Пропустити позначені композиції"
 
@@ -6051,7 +6063,7 @@ msgstr "Пропустити позначені композиції"
 msgid "Skip to the next album"
 msgstr "Перейти до наступного альбому"
 
-#: ui/mainwindow.cpp:1939
+#: ui/mainwindow.cpp:1959
 msgid "Skip track"
 msgstr "Пропустити композицію"
 
@@ -6067,7 +6079,7 @@ msgstr "Маленька бічна панель"
 msgid "Smart playlist"
 msgstr "«Розумний» список відтворення"
 
-#: library/librarymodel.cpp:1486
+#: library/librarymodel.cpp:1499
 msgid "Smart playlists"
 msgstr "«Розумні» списки відтворення"
 
@@ -6091,7 +6103,7 @@ msgstr "Про композицію"
 msgid "Song Metadata"
 msgstr "Метадані композиції"
 
-#: ui/mainwindow.cpp:308
+#: ui/mainwindow.cpp:310
 msgid "Song info"
 msgstr "Композиція"
 
@@ -6163,7 +6175,7 @@ msgstr "Альбоми із зірками"
 msgid "Start ripping"
 msgstr "Почати оцифрування"
 
-#: core/commandlineoptions.cpp:188
+#: core/commandlineoptions.cpp:192
 msgid "Start the playlist currently playing"
 msgstr "Запустити список відтворення, що відтворюється на цей час"
 
@@ -6201,15 +6213,15 @@ msgstr "Зупинятися після кожної композиції"
 msgid "Stop after every track"
 msgstr "Зупинятися після будь-якої композиції"
 
-#: ui/mainwindow.cpp:722 ../bin/src/ui_mainwindow.h:728
+#: ui/mainwindow.cpp:724 ../bin/src/ui_mainwindow.h:728
 msgid "Stop after this track"
 msgstr "Зупинити після цієї композиції"
 
-#: core/commandlineoptions.cpp:190
+#: core/commandlineoptions.cpp:194
 msgid "Stop playback"
 msgstr "Зупинити відтворення"
 
-#: core/commandlineoptions.cpp:191
+#: core/commandlineoptions.cpp:195
 msgid "Stop playback after current track"
 msgstr "Зупинити відтворення після поточної композиції"
 
@@ -6467,7 +6479,7 @@ msgid ""
 "license key. Visit subsonic.org for details."
 msgstr "Час тестування сервера Subsonic завершено. Будь ласка, придбайте ліцензійний ключ. Відвідайте subsonic.org, щоб дізнатися більше."
 
-#: ui/mainwindow.cpp:2879
+#: ui/mainwindow.cpp:2899
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
@@ -6513,7 +6525,7 @@ msgid ""
 "continue?"
 msgstr "Ці файли будуть вилучені з пристрою. Ви впевнені? Вилучити їх?"
 
-#: library/libraryview.cpp:712 ui/mainwindow.cpp:2610 widgets/fileview.cpp:190
+#: library/libraryview.cpp:712 ui/mainwindow.cpp:2630 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
@@ -6639,7 +6651,7 @@ msgstr "Змінити режим приємних OSD"
 msgid "Toggle fullscreen"
 msgstr "Повноекранний режим"
 
-#: ui/mainwindow.cpp:1927
+#: ui/mainwindow.cpp:1947
 msgid "Toggle queue status"
 msgstr "Перемикнути статус черги"
 
@@ -6647,7 +6659,7 @@ msgstr "Перемикнути статус черги"
 msgid "Toggle scrobbling"
 msgstr "Змінити режим скроблінгу"
 
-#: core/commandlineoptions.cpp:212
+#: core/commandlineoptions.cpp:216
 msgid "Toggle visibility for the pretty on-screen-display"
 msgstr "Змінити режим видимості приємних OSD"
 
@@ -6777,7 +6789,7 @@ msgstr "Адреса"
 msgid "URL of its Logo:"
 msgstr "Адреса його логотипу:"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "URL(s)"
 msgstr "Адреса(и)"
 
@@ -6805,10 +6817,10 @@ msgstr "Не вдалось завантажити %1 (%2)"
 msgid "Undo change"
 msgstr "Скасувати зміну"
 
-#: core/song.cpp:459 library/librarymodel.cpp:386 library/librarymodel.cpp:391
-#: library/librarymodel.cpp:395 library/librarymodel.cpp:1278
+#: core/song.cpp:459 library/librarymodel.cpp:394 library/librarymodel.cpp:399
+#: library/librarymodel.cpp:403 library/librarymodel.cpp:1286
 #: library/savedgroupingmanager.cpp:105 playlist/playlistdelegates.cpp:308
-#: playlist/playlistmanager.cpp:615 playlist/playlistmanager.cpp:616
+#: playlist/playlistmanager.cpp:617 playlist/playlistmanager.cpp:618
 #: songinfo/streamdiscoverer.cpp:105 ui/albumcoverchoicecontroller.cpp:133
 #: ui/edittagdialog.cpp:468 ui/edittagdialog.cpp:514
 msgid "Unknown"
@@ -6854,11 +6866,11 @@ msgstr "Недоступне"
 msgid "Unset cover"
 msgstr "Вилучити обкладинку"
 
-#: ui/mainwindow.cpp:1937
+#: ui/mainwindow.cpp:1957
 msgid "Unskip selected tracks"
 msgstr "Не пропускати позначені композиції"
 
-#: ui/mainwindow.cpp:1935
+#: ui/mainwindow.cpp:1955
 msgid "Unskip track"
 msgstr "Не пропускати композицію"
 
@@ -6925,7 +6937,7 @@ msgstr "Оновлення %1%…"
 msgid "Updating library"
 msgstr "Оновлення фонотеки"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "Usage"
 msgstr "Використання"
 
@@ -7043,7 +7055,7 @@ msgid "Variable bit rate"
 msgstr "Змінна бітова швидкість"
 
 #: devices/remotesongsmodel.cpp:82 globalsearch/globalsearchmodel.cpp:110
-#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:627
+#: library/librarymodel.cpp:312 playlist/playlistmanager.cpp:629
 #: ui/albumcovermanager.cpp:267
 msgid "Various artists"
 msgstr "Різні виконавці"
@@ -7265,7 +7277,7 @@ msgid ""
 "well?"
 msgstr "Хочете пересунути всі ініші композиції цього альбому до розділу «Різні виконавці»?"
 
-#: ui/mainwindow.cpp:2886
+#: ui/mainwindow.cpp:2906
 msgid "Would you like to run a full rescan right now?"
 msgstr "Бажаєте зараз виконати повторне сканування фонотеки?"
 
@@ -7588,7 +7600,7 @@ msgstr "спочатку найстаріші"
 msgid "on"
 msgstr "на"
 
-#: core/commandlineoptions.cpp:186
+#: core/commandlineoptions.cpp:190
 msgid "options"
 msgstr "налаштування"
 
