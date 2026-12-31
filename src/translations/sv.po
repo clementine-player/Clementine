@@ -53,7 +53,7 @@ msgid ""
 "You can favorite playlists by clicking the star icon next to a playlist name\n"
 "\n"
 "Favorited playlists will be saved here"
-msgstr "\n\nDu kan favoritmarkera spellistor genom att klicka på stjärnan bredvid spellistans namn\n\nFavoritmarkerade spellistor sparas här"
+msgstr "\n\nKlicka på stjärnan bredvid en spellistas namn för att markera den som favorit.\n\nDina favoritspellistor sparas här."
 
 #: ../bin/src/ui_transcoderoptionsavaac.h:127
 msgid " ANMR method (experimental)"
@@ -110,7 +110,7 @@ msgstr " låtar"
 msgid ""
 "%1\n"
 "Not connected now. Clementine listens when this computer joins it."
-msgstr "%1\nDatorn är inte ansluten till nätverket just nu. Clementine börjar lyssna när datorn ansluter till det."
+msgstr "%1\nDatorn är inte ansluten till nätverket just nu. Clementine börjar lyssna när datorn ansluts."
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list, for
 #. a network that was added by hand. %1 is the network, such as
@@ -128,12 +128,12 @@ msgstr "%1\nDen här datorn: %2"
 #: ui/networkremotesettingspage.cpp:666
 #, qt-format
 msgid "%1 (%2), paired %3"
-msgstr ""
+msgstr "%1 (%2), parkopplad %3"
 
 #: ui/playbacksettingspage.cpp:152
 #, qt-format
 msgid "%1 (not connected)"
-msgstr ""
+msgstr "%1 (inte ansluten)"
 
 #: widgets/osd.cpp:196
 #, qt-format
@@ -165,14 +165,14 @@ msgstr "%1 dagar"
 #: core/utilities.cpp:158
 #, qt-format
 msgid "%1 days ago"
-msgstr "%1 dagar sedan"
+msgstr "För %1 dagar sedan"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:295
 #, qt-format
 msgid ""
 "%1 didn't accept this computer's pairing key. Make sure this is the "
 "Clementine you paired with, or unpair and pair again."
-msgstr ""
+msgstr "%1 godkände inte den här datorns parkopplingsnyckel. Kontrollera att du ansluter till samma Clementine-installation som vid parkopplingen. Du kan också ta bort parkopplingen och parkoppla på nytt."
 
 #: airplay/airplaysession.cpp:592
 #, qt-format
@@ -182,7 +182,7 @@ msgstr "%1 tillät inte uppspelning från %2"
 #: airplay/airplaysession.cpp:366 airplay/airplaysession.cpp:374
 #, qt-format
 msgid "%1 didn't pair as AirPlay receivers do"
-msgstr "%1 svarade inte som en AirPlay-mottagare ska vid parkopplingen"
+msgstr "%1 gav ett oväntat svar vid parkopplingen via AirPlay"
 
 #: airplay/airplaysession.cpp:405 airplay/airplaysession.cpp:1179
 #, qt-format
@@ -209,7 +209,7 @@ msgstr "%1 känner inte längre igen Clementine och det gick inte att parkoppla 
 #: devices/syncedmusicdialog.cpp:334
 #, qt-format
 msgid "%1 free"
-msgstr ""
+msgstr "%1 ledigt"
 
 #: networkremote/streaming/rendererregistry.cpp:590
 #, qt-format
@@ -260,23 +260,23 @@ msgstr "%1 håller på att parkopplas med en annan AirPlay-sändare"
 #: devices/syncedmusicdialog.cpp:158
 #, qt-format
 msgid "%1 is no longer kept on the device, so your change wasn't made."
-msgstr ""
+msgstr "%1 sparas inte längre på enheten. Därför genomfördes inte din ändring."
 
 #: airplay/airplaysession.cpp:453
 #, qt-format
 msgid "%1 isn't accepting new AirPlay senders"
-msgstr "%1 tar inte emot några nya AirPlay-sändare"
+msgstr "%1 tillåter inte anslutningar från nya AirPlay-sändare"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:503
 #, qt-format
 msgid "%1 of %2 words entered."
-msgstr ""
+msgstr "Du har angett %1 av %2 ord."
 
 #. TRANSLATORS: In the Synced music dialog. %1 is a size, such as 2.1 GB.
 #: devices/syncedmusicdialog.cpp:330
 #, qt-format
 msgid "%1 of music"
-msgstr ""
+msgstr "Musik: %1"
 
 #: internet/podcasts/gpoddersync.cpp:85
 #, qt-format
@@ -286,7 +286,7 @@ msgstr "%1 på %2"
 #: airplay/airplaysession.cpp:194
 #, qt-format
 msgid "%1 only takes encrypted AirPlay 1 audio, which Clementine can't send"
-msgstr "%1 tar bara emot krypterat ljud via AirPlay 1. Clementine kan inte skicka ljud i det formatet"
+msgstr "%1 tar bara emot krypterat ljud via AirPlay 1. Clementine kan inte skicka sådant ljud"
 
 #: playlistparsers/playlistparser.cpp:101
 #, qt-format
@@ -296,7 +296,7 @@ msgstr "%1 spellistor (%2)"
 #: airplay/airplaysession.cpp:598
 #, qt-format
 msgid "%1 refused %2 (HTTP %3)"
-msgstr "%1 avvisade kommandot %2 (HTTP %3)"
+msgstr "%1 avvisade %2 (HTTP %3)"
 
 #: internet/plex/plexsettingspage.cpp:194
 #, qt-format
@@ -328,7 +328,7 @@ msgstr "%1 nekade parkopplingen efter för många försök"
 #: airplay/airplaysession.cpp:444
 #, qt-format
 msgid "%1 refused to pair after too many attempts. Try again in %2 seconds."
-msgstr "%1 nekade parkopplingen efter för många försök. Försök igen om %2 sekunder."
+msgstr "%1 nekade parkopplingen efter för många försök. Vänta %2 s och försök sedan igen."
 
 #: airplay/airplaysession.cpp:515
 #, qt-format
@@ -355,12 +355,12 @@ msgstr "%1 låtar"
 #: smartplaylists/searchpreview.cpp:120
 #, qt-format
 msgid "%1 songs found"
-msgstr "%1 låtar hittades"
+msgstr "Antal hittade låtar: %1"
 
 #: smartplaylists/searchpreview.cpp:116
 #, qt-format
 msgid "%1 songs found (showing %2)"
-msgstr "%1 låtar hittades (visar %2)"
+msgstr "Antal hittade låtar: %1 (visar %2)"
 
 #: playlist/queue.cpp:235
 #, qt-format
@@ -370,17 +370,17 @@ msgstr "%1 spår"
 #: ui/albumcovermanager.cpp:479
 #, qt-format
 msgid "%1 transferred"
-msgstr "%1 överfört"
+msgstr "Överfört: %1"
 
 #: devices/syncedmusicdialog.cpp:151
 #, qt-format
 msgid "%1 was changed on the device first, so your change wasn't made."
-msgstr ""
+msgstr "Din ändring genomfördes inte eftersom %1 redan hade ändrats på enheten."
 
 #: devices/deviceview.cpp:438 ui/networkremotesettingspage.cpp:712
 #, qt-format
 msgid "%1 will be disconnected, and has to pair again to connect."
-msgstr ""
+msgstr "%1 kopplas från och måste parkopplas på nytt för att kunna ansluta igen."
 
 #. TRANSLATORS: Asked before a device stops keeping something. %1 is
 #. an album, artist, playlist or song, and %2 the device's name.
@@ -389,7 +389,7 @@ msgstr ""
 msgid ""
 "%1 will be removed from %2 the next time it connects. Its songs are deleted "
 "from the device, unless something else it keeps has them."
-msgstr ""
+msgstr "%1 tas bort från %2 nästa gång enheten ansluts. Låtarna raderas från enheten om de inte också ingår i något annat som sparas på den."
 
 #. TRANSLATORS: A row in the Network Remote's "Listen on" list. %1 is
 #. a network interface's name, such as "Wi-Fi" or "eth0", %2 its
@@ -408,7 +408,7 @@ msgstr "%1  %2\nDen här datorn: %3"
 #: ui/networkremotesettingspage.cpp:663
 #, qt-format
 msgid "%1, paired %2"
-msgstr ""
+msgstr "%1, parkopplad %2"
 
 #. TRANSLATORS: In the Synced music dialog, for something whose updates
 #. change when the device connects. %1 is how it will update, such as
@@ -416,14 +416,14 @@ msgstr ""
 #: devices/syncedmusicdialog.cpp:399
 #, qt-format
 msgid "%1, when it connects"
-msgstr ""
+msgstr "%1 (gäller från nästa anslutning)"
 
 #. TRANSLATORS: %1 is a message such as "Living Room didn't allow
 #. Clementine on Laptop to play there".
 #: airplay/airplayengine.cpp:413
 #, qt-format
 msgid "%1. Allow it there, then play again."
-msgstr "%1. Tillåt uppspelning på mottagaren och försök sedan spela upp igen."
+msgstr "%1. Tillåt uppspelning på mottagaren och försök sedan igen."
 
 #: widgets/osd.cpp:243 widgets/osd.cpp:249 widgets/osd.cpp:255
 #: widgets/osd.cpp:261 widgets/osd.cpp:267 widgets/osd.cpp:274
@@ -434,12 +434,12 @@ msgstr "%1: Wiimotedev-modul"
 #: songinfo/lastfmtrackinfoprovider.cpp:101
 #, qt-format
 msgid "%L1 other listeners"
-msgstr "%L1 andra lyssnare"
+msgstr "Andra lyssnare: %L1"
 
 #: playlist/playlistmanager.cpp:484
 #, qt-format
 msgid "%L1 selected of"
-msgstr "%L1 valda av"
+msgstr "%L1 markerade av"
 
 #: songinfo/lastfmtrackinfoprovider.cpp:98
 #, qt-format
@@ -458,7 +458,7 @@ msgstr "%L1 spår"
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes waiting"
-msgstr ""
+msgstr "Väntande ändringar: %Ln"
 
 #. TRANSLATORS: In the Synced music dialog. %Ln is how many changes made in
 #. Clementine the device hasn't made yet.
@@ -466,7 +466,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln changes will be made when the device connects."
-msgstr ""
+msgstr "Antal ändringar som genomförs när enheten ansluts: %Ln"
 
 #. TRANSLATORS: In the Devices tab, after the songs a paired phone
 #. keeps, for the ones that Clementine can't name. %Ln is how many.
@@ -474,7 +474,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "%Ln songs no longer in your library"
-msgstr ""
+msgstr "%Ln låtar finns inte längre i ditt musikbibliotek"
 
 #: ../bin/src/ui_notificationssettingspage.h:433
 msgid "%filename%"
@@ -508,7 +508,7 @@ msgstr "&Centrera"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:228
 msgid "&Custom"
-msgstr "A&npassad"
+msgstr "&Anpassat"
 
 #: ../bin/src/ui_mainwindow.h:795
 msgid "&Extras"
@@ -529,7 +529,7 @@ msgstr "&Dölj %1"
 
 #: playlist/playlistheader.cpp:33
 msgid "&Hide..."
-msgstr "&Dölj..."
+msgstr "&Dölj…"
 
 #: playlist/playlistheader.cpp:47
 msgid "&Left"
@@ -549,7 +549,7 @@ msgstr "&Musik"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:226
 msgid "&None"
-msgstr "I&ngen"
+msgstr "&Inget"
 
 #: ../bin/src/ui_mainwindow.h:793
 msgid "&Playlist"
@@ -585,11 +585,11 @@ msgstr "&År"
 
 #: ui/edittagdialog.cpp:49
 msgid "(different across multiple songs)"
-msgstr "(varierar mellan de valda låtarna)"
+msgstr "(varierar mellan de markerade låtarna)"
 
 #: ui/about.cpp:90
 msgid "...and all the Amarok contributors"
-msgstr "…och alla som har bidragit till Amarok"
+msgstr "… och alla som har bidragit till Amarok"
 
 #: ../bin/src/ui_albumcovermanager.h:227 ../bin/src/ui_albumcovermanager.h:228
 msgid "0"
@@ -611,7 +611,7 @@ msgstr "1 dag"
 #. keeps, for one that Clementine can't name.
 #: devices/remotesongsmodel.cpp:287
 msgid "1 song no longer in your library"
-msgstr ""
+msgstr "1 låt finns inte längre i ditt musikbibliotek"
 
 #: playlist/playlistmanager.cpp:490 playlist/queue.cpp:235
 msgid "1 track"
@@ -628,11 +628,11 @@ msgstr "192 000 Hz"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:376
 msgid "192.168.1.10 or computer.local"
-msgstr ""
+msgstr "192.168.1.10 eller computer.local"
 
 #: analyzers/glanalyzer.cpp:36
 msgid "3D Bars (Amarok)"
-msgstr ""
+msgstr "3D-staplar (Amarok)"
 
 #: ../bin/src/ui_appearancesettingspage.h:346
 msgid "40%"
@@ -666,7 +666,7 @@ msgid ""
 "directly into the file each time they changed.</p><p>Please note it might "
 "not work for every format and, as there is no standard for doing so, other "
 "music players might not be able to read them.</p></body></html>"
-msgstr "<html><head/><body><p>Om detta inte är markerat försöker Clementine spara dina betyg och annan statistik enbart i en separat databas, utan att ändra dina filer.</p><p>Om det är markerat sparas statistiken både i databasen och direkt i filen varje gång den ändras.</p><p>Observera att detta kanske inte fungerar för alla format. Eftersom det saknas en standard för detta kanske andra musikspelare inte kan läsa statistiken.</p></body></html>"
+msgstr "<html><head/><body><p>Om rutan inte är markerad försöker Clementine spara dina betyg och övrig statistik enbart i en separat databas utan att ändra filerna.</p><p>Om rutan är markerad sparas statistiken både i databasen och direkt i filen varje gång den ändras.</p><p>Det här kanske inte fungerar för alla filformat. Eftersom det saknas en gemensam standard är det inte säkert att andra musikspelare kan läsa statistiken.</p></body></html>"
 
 #: ../bin/src/ui_libraryfilterwidget.h:102
 #, qt-format
@@ -690,7 +690,7 @@ msgid ""
 "files tags for all your library's songs.</p><p>This is not needed if the "
 "&quot;Save ratings and statistics in file tags&quot; option has always been "
 "activated.</p></body></html>"
-msgstr "<html><head/><body><p>Detta skriver betyg och statistik till filtaggarna för alla låtar i ditt musikbibliotek.</p><p>Det behövs inte om alternativet &quot;Spara betyg och statistik i filtaggar&quot; alltid har varit aktiverat.</p></body></html>"
+msgstr "<html><head/><body><p>Skriver betyg och statistik till filtaggarna för alla låtar i musikbiblioteket.</p><p>Det behövs inte om båda alternativen för att spara betyg och statistik i filtaggar alltid har varit aktiverade under &quot;Musikbibliotek&quot;.</p></body></html>"
 
 #: songinfo/artistbiography.cpp:292
 #, qt-format
@@ -707,7 +707,7 @@ msgid ""
 "<p>Tokens start with %, for example: %artist %album %title </p>\n"
 "\n"
 "<p>If you surround sections of text that contain a token with curly-braces, that section will be hidden if the token is empty.</p>"
-msgstr "<p>Variabler börjar med %, till exempel: %artist %album %title </p>\n\n<p>Om du omger textavsnitt som innehåller en variabel med klammerparenteser döljs avsnittet när variabeln är tom.</p>"
+msgstr "<p>Variabler börjar med %, till exempel %artist %album %title </p>\n\n<p>Om du sätter klammerparenteser runt ett textavsnitt med en variabel döljs hela avsnittet när variabeln är tom.</p>"
 
 #: ../bin/src/ui_networkremotesettingspage.h:449
 msgid "A client can connect only, if the correct code was entered."
@@ -732,7 +732,7 @@ msgstr "En låt tas med i spellistan om den uppfyller villkoren."
 
 #: ../bin/src/ui_behavioursettingspage.h:467
 msgid "A&utomatic"
-msgstr "A&utomatisk"
+msgstr "A&utomatiska"
 
 #: smartplaylists/searchterm.cpp:431
 msgid "A-Z"
@@ -773,11 +773,11 @@ msgstr "Om %1"
 
 #: ../bin/src/ui_mainwindow.h:739
 msgid "About Clementine..."
-msgstr "Om Clementine..."
+msgstr "Om Clementine…"
 
 #: ../bin/src/ui_mainwindow.h:766
 msgid "About Qt..."
-msgstr "Om Qt..."
+msgstr "Om Qt…"
 
 #: playlist/playlistsaveoptionsdialog.cpp:34
 #: ../bin/src/ui_behavioursettingspage.h:468
@@ -816,7 +816,7 @@ msgstr "Lägg till ström"
 
 #: ../bin/src/ui_notificationssettingspage.h:431
 msgid "Add a new line if supported by the notification type"
-msgstr "Lägg till en ny rad om det stöds av aviseringstypen"
+msgstr "Infoga en radbrytning om aviseringstypen stöder det"
 
 #: ../bin/src/ui_wiimotesettingspage.h:182
 msgid "Add action"
@@ -832,7 +832,7 @@ msgstr "Lägg till en annan ström…"
 
 #: library/librarysettingspage.cpp:67 ../bin/src/ui_transcodedialog.h:230
 msgid "Add directory..."
-msgstr "Lägg till mapp..."
+msgstr "Lägg till mapp…"
 
 #: ui/mainwindow.cpp:2243
 msgid "Add file"
@@ -848,7 +848,7 @@ msgstr "Lägg till filer i omkodaren"
 
 #: ../bin/src/ui_transcodedialog.h:226 ../bin/src/ui_mainwindow.h:741
 msgid "Add file..."
-msgstr "Lägg till fil..."
+msgstr "Lägg till fil…"
 
 #: transcoder/transcodedialog.cpp:285
 msgid "Add files to transcode"
@@ -856,7 +856,7 @@ msgstr "Lägg till filer för omkodning"
 
 #: ../bin/src/ui_googledrivesettingspage.h:148
 msgid "Add files..."
-msgstr "Lägg till filer..."
+msgstr "Lägg till filer…"
 
 #: transcoder/transcodedialog.cpp:366 ui/mainwindow.cpp:2270
 #: ripper/ripcddialog.cpp:338
@@ -865,7 +865,7 @@ msgstr "Lägg till mapp"
 
 #: ../bin/src/ui_mainwindow.h:756
 msgid "Add folder..."
-msgstr "Lägg till mapp..."
+msgstr "Lägg till mapp…"
 
 #: ui/networkremotesettingspage.cpp:415
 msgid "Add network or address"
@@ -877,7 +877,7 @@ msgstr "Lägg till nätverk eller adress…"
 
 #: ../bin/src/ui_librarysettingspage.h:196
 msgid "Add new folder..."
-msgstr "Lägg till ny mapp..."
+msgstr "Lägg till ny mapp…"
 
 #: ../bin/src/ui_addpodcastdialog.h:177
 msgid "Add podcast"
@@ -885,7 +885,7 @@ msgstr "Lägg till podd"
 
 #: internet/podcasts/podcastservice.cpp:452 ../bin/src/ui_mainwindow.h:771
 msgid "Add podcast..."
-msgstr "Lägg till podd..."
+msgstr "Lägg till podd…"
 
 #: smartplaylists/searchtermwidget.cpp:385
 msgid "Add search term"
@@ -937,7 +937,7 @@ msgstr "Infoga namnen på de medverkande"
 
 #: ../bin/src/ui_notificationssettingspage.h:419
 msgid "Add song play count"
-msgstr "Infoga antalet gånger låten har spelats"
+msgstr "Infoga antalet spelningar"
 
 #: ../bin/src/ui_notificationssettingspage.h:425
 msgid "Add song rating"
@@ -1013,17 +1013,17 @@ msgstr "Tillagda de senaste tre månaderna"
 #. will start keeping when it connects.
 #: devices/syncedmusicdialog.cpp:388
 msgid "Adding when it connects"
-msgstr ""
+msgstr "Läggs till när enheten ansluts"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:366
 #: ../bin/src/ui_remoteclementinesettingspage.h:375
 msgid "Address"
-msgstr ""
+msgstr "Adress"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:440
 #, qt-format
 msgid "Address: %1 (port %2)"
-msgstr ""
+msgstr "Adress: %1 (port %2)"
 
 #. TRANSLATORS: Under the pairing code. %1 is a list of this
 #. computer's addresses, such as "192.168.1.20, zem.local", and %2 the
@@ -1031,11 +1031,11 @@ msgstr ""
 #: ui/networkremotesettingspage.cpp:628
 #, qt-format
 msgid "Addresses in the code: %1, port %2"
-msgstr ""
+msgstr "Adresser i koden: %1, port %2"
 
 #: library/libraryfilterwidget.cpp:177
 msgid "Advanced grouping..."
-msgstr "Avancerad gruppering..."
+msgstr "Avancerad gruppering…"
 
 #: ../bin/src/ui_podcastsettingspage.h:274
 msgid "After "
@@ -1043,13 +1043,13 @@ msgstr "Efter "
 
 #: ../bin/src/ui_organisedialog.h:181
 msgid "After copying..."
-msgstr "Efter kopiering..."
+msgstr "Efter kopiering…"
 
 #. TRANSLATORS: How something a device keeps is updated: once enough of
 #. its songs have been played.
 #: devices/syncedmusicdialog.cpp:191
 msgid "After listening"
-msgstr ""
+msgstr "Efter uppspelning"
 
 #: airplay/airplayengine.cpp:501
 msgid "AirPlay PIN"
@@ -1124,7 +1124,7 @@ msgstr "Alla nätverk"
 #. it keeps all its songs.
 #: devices/syncedmusicdialog.cpp:510
 msgid "All of them"
-msgstr ""
+msgstr "Alla låtar"
 
 #: playlistparsers/playlistparser.cpp:88
 #, qt-format
@@ -1145,7 +1145,7 @@ msgstr "Alla spår"
 #: airplay/airplayengine.cpp:241
 #, qt-format
 msgid "Allow %1 on %2 to play there"
-msgstr "Godkänn på %2 att %1 får spela upp musik där"
+msgstr "Godkänn på %2 att %1 får spela upp musik"
 
 #: ../bin/src/ui_networkremotesettingspage.h:464
 msgid "Allow a client to download music from this computer."
@@ -1159,7 +1159,7 @@ msgstr "Tillåt hämtningar"
 msgid ""
 "Allow downloads in Clementine's network remote settings to keep songs on "
 "this phone."
-msgstr "Tillåt hämtningar i inställningarna för Clementines nätverksfjärrkontroll om du vill spara låtar på den här telefonen."
+msgstr "För att spara låtar på den här telefonen behöver du aktivera ”Tillåt hämtningar” under ”Nätverksfjärrkontroll” i Clementines inställningar."
 
 #: ../bin/src/ui_transcoderoptionsaac.h:141
 msgid "Allow mid/side encoding"
@@ -1171,7 +1171,7 @@ msgstr "Tillåt uppspelning på fjärrenheter"
 
 #: ../bin/src/ui_transcodedialog.h:236
 msgid "Alongside the originals"
-msgstr "Vid sidan av originalen"
+msgstr "I samma mapp som originalfilerna"
 
 #: ../bin/src/ui_behavioursettingspage.h:429
 msgid "Alwa&ys hide the main window"
@@ -1242,13 +1242,13 @@ msgstr "Vill du verkligen ta bort förinställningen ”%1”?"
 
 #: ui/edittagdialog.cpp:811
 msgid "Are you sure you want to reset this song's statistics?"
-msgstr "Vill du verkligen återställa statistiken för den här låten?"
+msgstr "Vill du verkligen nollställa statistiken för den här låten?"
 
 #: library/librarysettingspage.cpp:162
 msgid ""
 "Are you sure you want to write song's statistics into song's file for all "
 "the songs of your library?"
-msgstr "Vill du verkligen skriva statistiken till filerna för alla låtar i ditt musikbibliotek?"
+msgstr "Vill du verkligen spara statistiken för alla låtar i musikbiblioteket i respektive ljudfil?"
 
 #: library/savedgroupingmanager.cpp:63 playlist/playlist.cpp:1394
 #: widgets/filenameformatwidget.cpp:49 ../bin/src/ui_groupbydialog.h:171
@@ -1265,7 +1265,7 @@ msgstr "Artistinformation"
 
 #: widgets/filenameformatwidget.cpp:50
 msgid "Artist's initial"
-msgstr "Artistens initial"
+msgstr "Första bokstaven i artistnamnet"
 
 #: ../bin/src/ui_behavioursettingspage.h:470
 msgid "As&k when saving"
@@ -1287,11 +1287,11 @@ msgstr "Ljudutgång"
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:66
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:292
 msgid "Authentication failed"
-msgstr "Autentisering misslyckades"
+msgstr "Autentiseringen misslyckades"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:74
 msgid "Authentication rejected."
-msgstr ""
+msgstr "Autentiseringen avvisades."
 
 #: ../bin/src/ui_episodeinfowidget.h:129 ../bin/src/ui_podcastinfowidget.h:188
 msgid "Author"
@@ -1308,7 +1308,7 @@ msgstr "Auto"
 
 #: playlist/playlistsaveoptionsdialog.cpp:32
 msgid "Automatic"
-msgstr "Automatisk"
+msgstr "Automatiska"
 
 #: ../bin/src/ui_librarysettingspage.h:198
 msgid "Automatic updating"
@@ -1320,7 +1320,7 @@ msgstr "Avgör automatiskt utifrån samplingsfrekvensen."
 
 #: ../bin/src/ui_librarysettingspage.h:217
 msgid "Automatically open single categories in the library tree"
-msgstr "Öppna underkategorier i biblioteksträdet automatiskt när det bara finns en"
+msgstr "Öppna underkategorin automatiskt när det bara finns en i den valda kategorin"
 
 #: widgets/freespacebar.cpp:46
 msgid "Available"
@@ -1381,7 +1381,7 @@ msgstr "Basblå"
 
 #: ../bin/src/ui_digitallyimportedsettingspage.h:171
 msgid "Basic audio type"
-msgstr "Ljudformat för gratiskonton"
+msgstr "Ljudformat för baskonton"
 
 #: ../bin/src/ui_behavioursettingspage.h:414
 msgid "Behavior"
@@ -1444,7 +1444,7 @@ msgstr "Boom-analysator"
 
 #: analyzers/glanalyzer3.cpp:35
 msgid "Bouncing Balls (Amarok)"
-msgstr ""
+msgstr "Studsande bollar (Amarok)"
 
 #: ../bin/src/ui_boxsettingspage.h:96
 msgid "Box"
@@ -1454,7 +1454,7 @@ msgstr "Box"
 #: ../bin/src/ui_podcastsettingspage.h:269
 #: ../bin/src/ui_appearancesettingspage.h:342
 msgid "Browse..."
-msgstr "Bläddra..."
+msgstr "Bläddra…"
 
 #: ../bin/src/ui_playbacksettingspage.h:394
 msgid "Buffer duration"
@@ -1470,7 +1470,7 @@ msgstr "Skapar index för Seafile…"
 
 #: ../bin/src/ui_globalsearchview.h:208
 msgid "But these sources are disabled:"
-msgstr "Men dessa källor är inaktiverade:"
+msgstr "Följande källor är dock inaktiverade:"
 
 #: ../bin/src/ui_wiimotesettingspage.h:181
 msgid "Buttons"
@@ -1486,7 +1486,7 @@ msgstr "CD-enhet"
 
 #: core/song.cpp:446
 msgid "CDDA"
-msgstr "CD-ljud"
+msgstr "CD-ljud (CDDA)"
 
 #: library/library.cpp:140
 msgid "CUE sheet support"
@@ -1501,7 +1501,7 @@ msgstr "Avbryt hämtning"
 #: devices/syncedmusicdialog.cpp:493
 #, qt-format
 msgid "Change %1"
-msgstr ""
+msgstr "Ändra %1"
 
 #: ../bin/src/ui_edittagdialog.h:700
 msgid "Change cover art"
@@ -1509,7 +1509,7 @@ msgstr "Byt omslag"
 
 #: songinfo/songinfotextview.cpp:75
 msgid "Change font size..."
-msgstr "Ändra teckensnittsstorlek..."
+msgstr "Ändra teckenstorlek…"
 
 #: core/globalshortcuts.cpp:81
 msgid "Change repeat mode"
@@ -1517,7 +1517,7 @@ msgstr "Ändra upprepningsläge"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:229
 msgid "Change shortcut..."
-msgstr "Ändra kortkommando..."
+msgstr "Ändra kortkommando…"
 
 #: core/globalshortcuts.cpp:79
 msgid "Change shuffle mode"
@@ -1533,13 +1533,13 @@ msgstr "Ändra språket"
 
 #: ../bin/src/ui_playbacksettingspage.h:406
 msgid "Changes will take place when the next song starts playing"
-msgstr "Ändringarna träder i kraft när nästa låt börjar spelas"
+msgstr "Ändringarna gäller från och med nästa låt"
 
 #: ../bin/src/ui_playbacksettingspage.h:410
 msgid ""
 "Changing mono playback preference will be effective for the next playing "
 "songs"
-msgstr "Ändringar av inställningen för monouppspelning gäller från nästa låt"
+msgstr "Den nya inställningen för uppspelning i mono gäller från och med nästa låt"
 
 #: ../bin/src/ui_streamdetailsdialog.h:135
 msgid "Channels"
@@ -1555,11 +1555,11 @@ msgstr "Sök efter uppdateringar"
 
 #: ui/mainwindow.cpp:875
 msgid "Check for updates..."
-msgstr "Sök efter uppdateringar..."
+msgstr "Sök efter uppdateringar…"
 
 #: internet/googledrive/googledriveservice.cpp:290
 msgid "Checking Google Drive for changes..."
-msgstr "Söker efter ändringar i Google Drive..."
+msgstr "Söker efter ändringar i Google Drive…"
 
 #: internet/jamendo/jamendoservice.cpp:77
 msgid "Chillout"
@@ -1575,11 +1575,11 @@ msgstr "Välj automatiskt"
 
 #: ../bin/src/ui_notificationssettingspage.h:466
 msgid "Choose color..."
-msgstr "Välj färg..."
+msgstr "Välj färg…"
 
 #: ../bin/src/ui_notificationssettingspage.h:467
 msgid "Choose font..."
-msgstr "Välj teckensnitt..."
+msgstr "Välj teckensnitt…"
 
 #: ../bin/src/ui_visualisationselector.h:112
 msgid "Choose from the list"
@@ -1601,7 +1601,7 @@ msgstr "Välj vilka internettjänster du vill visa."
 msgid ""
 "Choose which files Clementine can see.  Clementine will only ever have "
 "access to the files you pick here."
-msgstr "Välj vilka filer Clementine kan se. Clementine får endast tillgång till de filer du väljer här."
+msgstr "Välj vilka filer Clementine ska få åtkomst till. Programmet får bara tillgång till de filer du väljer här."
 
 #. TRANSLATORS: On the Network Remote settings page, under "Use a
 #. network remote control". Chromecasts, and other devices Clementine
@@ -1613,7 +1613,7 @@ msgid ""
 "Chromecasts and other devices you play on get their music from Clementine "
 "through the network remote, so they need it turned on, and listening on an "
 "address in their network."
-msgstr "Chromecast-enheter och andra enheter som du spelar upp musik på hämtar musiken från Clementine via nätverksfjärrkontrollen. Fjärrkontrollen måste därför vara påslagen och lyssna på en adress i enhetens nätverk."
+msgstr "Chromecast-enheter och andra uppspelningsenheter hämtar musik från Clementine via nätverksfjärrkontrollen. Den måste därför vara aktiverad och lyssna på en adress i samma nätverk som enheterna."
 
 #: internet/jamendo/jamendoservice.cpp:78 ui/equalizer.cpp:113
 msgid "Classical"
@@ -1621,7 +1621,7 @@ msgstr "Klassisk musik"
 
 #: ../bin/src/ui_podcastsettingspage.h:270
 msgid "Cleaning up"
-msgstr "Städar upp"
+msgstr "Rensning"
 
 #: transcoder/transcodedialog.cpp:67 widgets/lineedit.cpp:42
 #: ../bin/src/ui_queuemanager.h:155
@@ -1630,7 +1630,7 @@ msgstr "Rensa"
 
 #: ../bin/src/ui_mainwindow.h:730 ../bin/src/ui_mainwindow.h:732
 msgid "Clear playlist"
-msgstr "Rensa spellista"
+msgstr "Töm spellistan"
 
 #: smartplaylists/searchtermwidget.cpp:374
 #: visualisations/visualisationcontainer.cpp:226
@@ -1655,7 +1655,7 @@ msgstr "Clementine-visualisering"
 msgid ""
 "Clementine can automatically convert the music you copy to this device into "
 "a format that it can play."
-msgstr "Clementine kan automatiskt konvertera musiken du kopierar till den här enheten till ett format som den kan spela."
+msgstr "När du kopierar musik till den här enheten kan Clementine automatiskt konvertera den till ett format som enheten kan spela upp."
 
 #: ../bin/src/ui_boxsettingspage.h:97
 msgid "Clementine can play music that you have uploaded to Box"
@@ -1694,7 +1694,7 @@ msgstr "Clementine kunde inte läsa in några projectM-visualiseringar. Kontroll
 msgid ""
 "Clementine crashed last time it was running. Send a crash report to the "
 "developers so they can fix the problem?"
-msgstr ""
+msgstr "Clementine kraschade förra gången du använde programmet. Vill du skicka en kraschrapport till utvecklarna så att de kan åtgärda problemet?"
 
 #: widgets/prettyimage.cpp:204
 msgid "Clementine image viewer"
@@ -1707,17 +1707,17 @@ msgstr "Clementine på %1"
 
 #: core/crashreporting.cpp:231
 msgid "Clementine quit unexpectedly"
-msgstr ""
+msgstr "Clementine avslutades oväntat"
 
 #: ../bin/src/ui_songinfosettingspage.h:128
 msgid ""
 "Clementine shows the lyrics in a song's tags, or in a .lrc or .txt file with"
 " the same name next to it."
-msgstr "Clementine visar låttexten från en låts taggar eller från en .lrc- eller .txt-fil med samma namn i samma mapp."
+msgstr "Clementine visar låttexten från låtens taggar eller från en .lrc- eller .txt-fil i samma mapp som ljudfilen. Filerna ska ha samma namn bortsett från filändelsen."
 
 #: ../bin/src/ui_trackselectiondialog.h:205
 msgid "Clementine was unable to find results for this file"
-msgstr "Clementine kunde inte hitta resultat för den här filen"
+msgstr "Clementine fick inga träffar för den här filen"
 
 #: ../bin/src/ui_globalsearchview.h:207
 msgid "Clementine will find music in:"
@@ -1737,7 +1737,7 @@ msgstr "Klicka här för att lägga till musik"
 msgid ""
 "Click here to favorite this playlist so it will be saved and remain "
 "accessible through the \"Playlists\" panel on the left side bar"
-msgstr "Klicka här för att favoritmarkera spellistan. Då sparas den och du kan öppna den från panelen ”Spellistor” i det vänstra sidofältet."
+msgstr "Klicka här för att markera spellistan som favorit. Då sparas den och du kan öppna den från panelen ”Spellistor” i det vänstra sidofältet."
 
 #: ../bin/src/ui_trackslider.h:68
 msgid "Click to toggle between remaining time and total time"
@@ -1750,7 +1750,7 @@ msgstr "Klicka för att växla mellan återstående tid och total tid"
 msgid ""
 "Clicking the Login button will open a web browser.  You should return to "
 "Clementine after you have logged in."
-msgstr "När du klickar på knappen Logga in öppnas webbläsaren. Gå tillbaka till Clementine när du har loggat in."
+msgstr "När du klickar på ”Logga in” öppnas webbläsaren. Gå tillbaka till Clementine när du har loggat in."
 
 #: widgets/didyoumean.cpp:37
 msgid "Close"
@@ -1758,7 +1758,7 @@ msgstr "Stäng"
 
 #: playlist/playlisttabbar.cpp:57
 msgid "Close playlist"
-msgstr "Stäng spellista"
+msgstr "Stäng spellistan"
 
 #: visualisations/visualisationcontainer.cpp:129
 msgid "Close visualization"
@@ -1782,7 +1782,7 @@ msgstr "Ko&mpositör"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:378
 msgid "Code or link"
-msgstr ""
+msgstr "Kod eller länk"
 
 #: ../bin/src/ui_appearancesettingspage.h:322
 msgid "Colors"
@@ -1790,7 +1790,7 @@ msgstr "Färger"
 
 #: core/commandlineoptions.cpp:220
 msgid "Comma separated list of class:level, level is 0-3"
-msgstr "Kommaseparerad lista över klass:nivå, där nivån är 0–3"
+msgstr "Kommaseparerad lista med poster i formatet class:level, där level är 0–3"
 
 #: ../bin/src/ui_behavioursettingspage.h:475
 msgid "Comma separated list of prefix words to ignore when sorting"
@@ -1811,7 +1811,7 @@ msgstr "Fyll i taggar automatiskt"
 
 #: ../bin/src/ui_mainwindow.h:769
 msgid "Complete tags automatically..."
-msgstr "Fyll i taggar automatiskt..."
+msgstr "Fyll i taggar automatiskt…"
 
 #: library/savedgroupingmanager.cpp:75 playlist/playlist.cpp:1413
 #: widgets/filenameformatwidget.cpp:52 ../bin/src/ui_groupbydialog.h:173
@@ -1825,11 +1825,11 @@ msgstr "Konfigurera Magnatune…"
 
 #: internet/plex/plexservice.cpp:127
 msgid "Configure Plex..."
-msgstr "Konfigurera Plex..."
+msgstr "Konfigurera Plex…"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:186
 msgid "Configure Remote Clementine..."
-msgstr ""
+msgstr "Konfigurera Clementine på en annan dator…"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:214
 msgid "Configure Shortcuts"
@@ -1837,11 +1837,11 @@ msgstr "Konfigurera kortkommandon"
 
 #: internet/subsonic/subsonicservice.cpp:148
 msgid "Configure Subsonic..."
-msgstr "Konfigurera Subsonic..."
+msgstr "Konfigurera Subsonic…"
 
 #: globalsearch/globalsearchview.cpp:151 globalsearch/globalsearchview.cpp:481
 msgid "Configure global search..."
-msgstr "Konfigurera global sökning..."
+msgstr "Konfigurera global sökning…"
 
 #: ui/mainwindow.cpp:703
 msgid "Configure library..."
@@ -1850,7 +1850,7 @@ msgstr "Konfigurera musikbiblioteket…"
 #: internet/podcasts/addpodcastdialog.cpp:78
 #: internet/podcasts/podcastservice.cpp:491
 msgid "Configure podcasts..."
-msgstr "Konfigurera poddar..."
+msgstr "Konfigurera poddar…"
 
 #: internet/core/cloudfileservice.cpp:106
 #: internet/digitally/digitallyimportedservicebase.cpp:205
@@ -1863,7 +1863,7 @@ msgstr "Konfigurera…"
 
 #: ../bin/src/ui_wiimotesettingspage.h:175
 msgid "Connect Wii Remotes using active/deactive action"
-msgstr "Anslut Wii-kontroller med åtgärden aktivera/inaktivera"
+msgstr "Anslut Wii-kontroller med åtgärden ”Aktivera/inaktivera Wii-kontrollen”"
 
 #: devices/devicemanager.cpp:286 devices/devicemanager.cpp:291
 msgid "Connect device"
@@ -1871,18 +1871,18 @@ msgstr "Anslut enhet"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:380
 msgid "Connect to this non-local address anyway"
-msgstr ""
+msgstr "Anslut ändå till den här adressen utanför det lokala nätverket"
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it's connected to Clementine.
 #: devices/remotedevicelister.cpp:141
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:266
 msgid "Connected"
-msgstr ""
+msgstr "Ansluten"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:274
 msgid "Connected (streaming unavailable)"
-msgstr ""
+msgstr "Ansluten (strömning är inte möjlig)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:278
 #, qt-format
@@ -1890,7 +1890,7 @@ msgid ""
 "Connected to %1, but media sync or downloads are disabled on the remote "
 "Clementine. Enable \"Allow downloads\" and start it with --media-sync to "
 "stream tracks."
-msgstr ""
+msgstr "Ansluten till %1, men mediesynkronisering eller hämtningar är avstängda i Clementine på den andra datorn. Om du vill strömma spår måste du aktivera ”Tillåt hämtningar” och starta Clementine med --media-sync på den datorn."
 
 #: internet/plex/plexsettingspage.cpp:183
 #, qt-format
@@ -1904,20 +1904,20 @@ msgstr "Ansluten till %1."
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Connected  %Ln songs"
-msgstr ""
+msgstr "Ansluten · Antal låtar: %Ln"
 
 #: internet/plex/plexsettingspage.cpp:186
 #, qt-format
 msgid "Connecting to %1..."
-msgstr "Ansluter till %1..."
+msgstr "Ansluter till %1…"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:271
 msgid "Connecting..."
-msgstr ""
+msgstr "Ansluter…"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:620
 msgid "Connection closed by remote server."
-msgstr ""
+msgstr "Fjärrservern stängde anslutningen."
 
 #: internet/subsonic/subsonicsettingspage.cpp:129
 msgid ""
@@ -1927,20 +1927,20 @@ msgstr "Servern nekade anslutningen. Kontrollera serverns URL. Exempel: http://l
 
 #: songinfo/streamdiscoverer.cpp:136
 msgid "Connection timed out"
-msgstr "Anslutningens tidsgräns överskreds"
+msgstr "Tidsgränsen för anslutningen överskreds"
 
 #: internet/subsonic/subsonicsettingspage.cpp:141
 msgid ""
 "Connection timed out, check server URL. Example: http://localhost:4040/"
-msgstr "Anslutningens tidsgräns överskreds. Kontrollera serverns URL. Exempel: http://localhost:4040/"
+msgstr "Tidsgränsen för anslutningen överskreds. Kontrollera serverns URL. Exempel: http://localhost:4040/"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:506
 msgid "Connection to remote Clementine failed."
-msgstr ""
+msgstr "Det gick inte att ansluta till Clementine på den andra datorn."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:647
 msgid "Connection to remote Clementine timed out."
-msgstr ""
+msgstr "Tidsgränsen för anslutningen till Clementine på den andra datorn överskreds."
 
 #: ../bin/src/ui_console.h:125 ../bin/src/ui_mainwindow.h:750
 msgid "Console"
@@ -1952,7 +1952,7 @@ msgstr "Konstant bithastighet"
 
 #: internet/plex/plexsettingspage.cpp:115
 msgid "Contacting plex.tv..."
-msgstr "Kontaktar plex.tv..."
+msgstr "Kontaktar plex.tv…"
 
 #: ../bin/src/ui_deviceproperties.h:378
 msgid "Convert all music"
@@ -1974,14 +1974,14 @@ msgstr "Konvertera förlustfria filer"
 #. they can be pasted into Clementine Remote.
 #: ui/networkremotesettingspage.cpp:137
 msgid "Copy code"
-msgstr ""
+msgstr "Kopiera kod"
 
 #. TRANSLATORS: A button beside the pairing code, which copies the
 #. clementine-remote://pair link (the same link held in the QR code), so it
 #. can be pasted into another Clementine instance.
 #: ui/networkremotesettingspage.cpp:143
 msgid "Copy link"
-msgstr ""
+msgstr "Kopiera länk"
 
 #: internet/core/internetservice.cpp:82
 msgid "Copy to clipboard"
@@ -1990,7 +1990,7 @@ msgstr "Kopiera till urklipp"
 #: library/libraryview.cpp:437 internet/podcasts/podcastservice.cpp:475
 #: ui/mainwindow.cpp:763 widgets/fileviewlist.cpp:46
 msgid "Copy to device..."
-msgstr "Kopiera till enhet..."
+msgstr "Kopiera till enhet…"
 
 #: devices/deviceview.cpp:281 ui/mainwindow.cpp:753
 #: widgets/fileviewlist.cpp:41
@@ -2002,7 +2002,7 @@ msgid ""
 "Copy your user token from your <a "
 "href=\"https://listenbrainz.org/settings/\">ListenBrainz settings</a> and "
 "click Login."
-msgstr ""
+msgstr "Kopiera din användartoken från <a href=\"https://listenbrainz.org/settings/\">inställningarna i ListenBrainz</a> och klicka på ”Logga in”."
 
 #: ../bin/src/ui_podcastinfowidget.h:190
 msgid "Copyright"
@@ -2010,7 +2010,7 @@ msgstr "Upphovsrätt"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:338
 msgid "Could not allocate a temporary file for library download."
-msgstr ""
+msgstr "Det gick inte att skapa en tillfällig fil för hämtning av musikbiblioteket."
 
 #: internet/subsonic/subsonicsettingspage.cpp:97
 msgid ""
@@ -2020,7 +2020,7 @@ msgstr "Det gick inte att ansluta till Subsonic. Kontrollera serverns URL. Exemp
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:426
 msgid "Could not connect to remote server."
-msgstr ""
+msgstr "Det gick inte att ansluta till fjärrservern."
 
 #: transcoder/transcoder.cpp:69
 #, qt-format
@@ -2055,15 +2055,15 @@ msgstr "Det gick inte att logga in på Last.fm. Försök igen."
 #: playlistparsers/playlistparser.cpp:187
 #, qt-format
 msgid "Could not open playlist %1"
-msgstr ""
+msgstr "Det gick inte att öppna spellistan %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:346
 msgid "Could not open temporary file for library download."
-msgstr ""
+msgstr "Det gick inte att öppna den tillfälliga filen för hämtning av musikbiblioteket."
 
 #: internet/listenbrainz/listenbrainzsettingspage.cpp:68
 msgid "Could not validate ListenBrainz user token."
-msgstr ""
+msgstr "Det gick inte att verifiera din användartoken för ListenBrainz."
 
 #: airplay/airplaysession.cpp:619
 #, qt-format
@@ -2088,7 +2088,7 @@ msgstr "Det gick inte att dekryptera det som AirPlay-mottagaren skickade"
 #: internet/plex/plexauthenticator.cpp:167
 #, qt-format
 msgid "Couldn't fetch your Plex servers: %1"
-msgstr "Det gick inte att hämta dina Plex-servrar: %1"
+msgstr "Det gick inte att hämta listan över dina Plex-servrar: %1"
 
 #: transcoder/transcoder.cpp:509
 #, qt-format
@@ -2118,7 +2118,7 @@ msgstr "Det gick inte att öppna utdatafilen %1"
 msgid ""
 "Couldn't reach %1. Check that the remote Clementine is running and reachable"
 " on the network."
-msgstr ""
+msgstr "Det gick inte att nå %1. Kontrollera att Clementine körs på den andra datorn och går att nå via nätverket."
 
 #: internet/plex/plexsettingspage.cpp:189
 #, qt-format
@@ -2134,7 +2134,7 @@ msgstr "Det gick inte att nå plex.tv: %1"
 
 #: internet/jamendo/jamendoservice.cpp:79
 msgid "Country"
-msgstr "Land"
+msgstr "Country"
 
 #: internet/core/cloudfileservice.cpp:103
 #: internet/googledrive/googledriveservice.cpp:461
@@ -2146,7 +2146,7 @@ msgstr "Omslagshanterare"
 
 #: ui/edittagdialog.cpp:490
 msgid "Cover art from embedded image"
-msgstr "Omslagsbild från inbäddad bild"
+msgstr "Inbäddad omslagsbild"
 
 #: ui/edittagdialog.cpp:492
 #, qt-format
@@ -2164,7 +2164,7 @@ msgstr "Ingen omslagsbild har angetts"
 #: ui/edittagdialog.cpp:488
 #, qt-format
 msgid "Cover art set from %1"
-msgstr "Manuellt vald omslagsbild från %1"
+msgstr "Omslagsbilden hämtades från %1"
 
 #: covers/coversearchstatisticsdialog.cpp:62 ui/albumcoversearcher.cpp:101
 #, qt-format
@@ -2177,11 +2177,11 @@ msgstr "Skapa en ny spellista med filer eller URL:er"
 
 #: ../bin/src/ui_playbacksettingspage.h:377
 msgid "Cross-fade when changing tracks automatically"
-msgstr "Övertona vid automatiskt byte av spår"
+msgstr "Använd övertoning vid automatiska spårbyten"
 
 #: ../bin/src/ui_playbacksettingspage.h:376
 msgid "Cross-fade when changing tracks manually"
-msgstr "Övertona vid manuellt byte av spår"
+msgstr "Använd övertoning vid manuella spårbyten"
 
 #: ../bin/src/ui_queuemanager.h:148
 msgid "Ctrl+Down"
@@ -2205,11 +2205,11 @@ msgstr "Anpassad bild:"
 
 #: ../bin/src/ui_notificationssettingspage.h:451
 msgid "Custom message settings"
-msgstr "Anpassade meddelandeinställningar"
+msgstr "Inställningar för egna meddelanden"
 
 #: ../bin/src/ui_notificationssettingspage.h:463
 msgid "Custom..."
-msgstr "Anpassad..."
+msgstr "Anpassad…"
 
 #: devices/udisks2lister.cpp:98
 msgid "D-Bus path"
@@ -2217,11 +2217,11 @@ msgstr "D-Bus-sökväg"
 
 #: internet/jamendo/jamendoservice.cpp:80 ui/equalizer.cpp:117
 msgid "Dance"
-msgstr "Dans"
+msgstr "Dansmusik"
 
 #: ../bin/src/ui_appearancesettingspage.h:326
 msgid "Dark"
-msgstr "Mörk"
+msgstr "Mörkt"
 
 #: ../bin/src/ui_console.h:128
 msgid "Database"
@@ -2232,7 +2232,7 @@ msgid ""
 "Database corruption detected. Please read https://github.com/clementine-"
 "player/Clementine/wiki/Database-Corruption for instructions on how to "
 "recover your database"
-msgstr "Databasen är skadad. Läs https://github.com/clementine-player/Clementine/wiki/Database-Corruption för instruktioner om hur du återställer databasen"
+msgstr "Databasen är skadad. Anvisningar för hur du återställer den finns på https://github.com/clementine-player/Clementine/wiki/Database-Corruption"
 
 #: ../bin/src/ui_episodeinfowidget.h:130
 msgid "Date"
@@ -2299,12 +2299,12 @@ msgstr "Ta bort filer"
 
 #: devices/deviceview.cpp:284
 msgid "Delete from device..."
-msgstr "Ta bort från enhet..."
+msgstr "Ta bort från enheten…"
 
 #: library/libraryview.cpp:441 ui/mainwindow.cpp:771
 #: widgets/fileviewlist.cpp:48
 msgid "Delete from disk..."
-msgstr "Ta bort från disk..."
+msgstr "Ta bort från disk…"
 
 #: ../bin/src/ui_podcastsettingspage.h:271
 msgid "Delete played episodes"
@@ -2332,11 +2332,11 @@ msgstr "Tar bort filer"
 
 #: ../bin/src/ui_streamdetailsdialog.h:141
 msgid "Depth"
-msgstr "Djup"
+msgstr "Bitdjup"
 
 #: ui/mainwindow.cpp:1941
 msgid "Dequeue selected tracks"
-msgstr "Ta bort valda spår från kön"
+msgstr "Ta bort markerade spår från kön"
 
 #: ui/mainwindow.cpp:1939
 msgid "Dequeue track"
@@ -2349,7 +2349,7 @@ msgstr "Mål"
 
 #: ../bin/src/ui_transcodedialog.h:244
 msgid "Details..."
-msgstr "Detaljer..."
+msgstr "Detaljer…"
 
 #: ../bin/src/ui_playbacksettingspage.h:413
 msgid "Detect"
@@ -2369,7 +2369,7 @@ msgstr "Enhetsnamn"
 
 #: devices/deviceview.cpp:266
 msgid "Device properties..."
-msgstr "Enhetsegenskaper..."
+msgstr "Enhetsegenskaper…"
 
 #: ui/mainwindow.cpp:306
 msgid "Devices"
@@ -2380,7 +2380,7 @@ msgstr "Enheter"
 msgid ""
 "Devices that haven't paired, and older versions of Clementine Remote, are "
 "refused while this is on."
-msgstr ""
+msgstr "När det här alternativet är aktiverat nekas anslutningar från enheter som inte är parkopplade och från äldre versioner av Clementine Remote."
 
 #: ../bin/src/ui_ripcddialog.h:324
 msgid "Dialog"
@@ -2417,7 +2417,7 @@ msgstr "Ingen tidsgräns"
 
 #: ../bin/src/ui_appearancesettingspage.h:351
 msgid "Disable moodbar generation"
-msgstr "Inaktivera generering av stämningsdiagram"
+msgstr "Skapa inga stämningsdiagram"
 
 #: ../bin/src/ui_notificationssettingspage.h:439
 msgctxt "Refers to a disabled notification type in Notification settings."
@@ -2438,7 +2438,7 @@ msgstr "Skiva"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:94
 msgid "Disconnected by remote server."
-msgstr ""
+msgstr "Fjärrservern bröt anslutningen."
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:232
 msgid "Discontinuous transmission"
@@ -2447,7 +2447,7 @@ msgstr "Diskontinuerlig sändning"
 #. TRANSLATORS: Button that hides the list of changes a device didn't make.
 #: devices/syncedmusicdialog.cpp:243
 msgid "Dismiss"
-msgstr ""
+msgstr "Dölj"
 
 #: internet/icecast/icecastfilterwidget.cpp:36
 #: library/libraryfilterwidget.cpp:96 ../bin/src/ui_librarysettingspage.h:216
@@ -2470,7 +2470,7 @@ msgstr "Sök igenom allt på nytt"
 #: internet/googledrive/googledriveservice.cpp:458
 #: internet/skydrive/skydriveservice.cpp:234
 msgid "Do a full rescan..."
-msgstr "Sök igenom allt på nytt..."
+msgstr "Sök igenom allt på nytt…"
 
 #: ../bin/src/ui_deviceproperties.h:376
 msgid "Do not convert any music"
@@ -2486,7 +2486,7 @@ msgid ""
 "Doing a full rescan will lose any metadata you've saved in Clementine such "
 "as cover art, play counts and ratings.  Clementine will rescan all your "
 "music in %1 which may take some time."
-msgstr "En fullständig omsökning gör att alla metadata som du har sparat i Clementine går förlorade, till exempel omslagsbilder, antal spelningar och betyg. Clementine söker igenom all din musik i %1 på nytt, vilket kan ta en stund."
+msgstr "Om du söker igenom allt på nytt förlorar du alla metadata som du har sparat i Clementine, till exempel omslagsbilder, antal spelningar och betyg. Clementine söker igenom all din musik i %1 igen. Det kan ta en stund."
 
 #: widgets/osd.cpp:306 ../bin/src/ui_playlistsequence.h:108
 msgid "Don't repeat"
@@ -2494,7 +2494,7 @@ msgstr "Upprepa inte"
 
 #: core/crashreporting.cpp:243
 msgid "Don't send"
-msgstr ""
+msgstr "Skicka inte"
 
 #: library/libraryview.cpp:458
 msgid "Don't show in various artists"
@@ -2524,11 +2524,11 @@ msgstr "Dubbelklicka för att öppna"
 
 #: ../bin/src/ui_behavioursettingspage.h:458
 msgid "Double clicking a song in the playlist will..."
-msgstr "När du dubbelklickar på en låt i spellistan..."
+msgstr "När du dubbelklickar på en låt i spellistan…"
 
 #: ../bin/src/ui_behavioursettingspage.h:448
 msgid "Double clicking a song will..."
-msgstr "När du dubbelklickar på en låt..."
+msgstr "När du dubbelklickar på en låt…"
 
 #: internet/podcasts/podcastservice.cpp:581
 #, c-format, qt-plural-format
@@ -2575,13 +2575,13 @@ msgstr "Hämta det här avsnittet"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:1004
 msgid "Downloaded library failed SHA-1 verification."
-msgstr ""
+msgstr "SHA-1-kontrollen av det hämtade musikbiblioteket misslyckades."
 
 #. TRANSLATORS: In the "Synced by" menu for songs a paired phone keeps, when
 #. the user downloaded them on the phone itself.
 #: devices/deviceview.cpp:523
 msgid "Downloaded on the device"
-msgstr ""
+msgstr "Hämtade direkt på enheten"
 
 #: internet/podcasts/podcastservice.cpp:313
 #: internet/podcasts/podcastservice.cpp:353
@@ -2603,7 +2603,7 @@ msgstr "Hämtar metadata"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:79
 msgid "Downloads are disabled on the remote Clementine."
-msgstr ""
+msgstr "Hämtningar är inaktiverade i Clementine på den andra datorn."
 
 #: ui/notificationssettingspage.cpp:40
 msgid "Drag to reposition"
@@ -2623,7 +2623,7 @@ msgstr "Spara graf"
 
 #: ../bin/src/ui_gstenginedebug.h:65
 msgid "Dump Pipeline Graph"
-msgstr "Spara graf över GStreamer-pipelinen"
+msgstr "Spara en graf över bearbetningskedjan i GStreamer"
 
 #: ../bin/src/ui_console.h:129
 msgid "Dump To Logs"
@@ -2639,7 +2639,7 @@ msgstr "Längd"
 #. headphones.
 #: ui/behavioursettingspage.cpp:54
 msgid "During playback"
-msgstr "Under uppspelning"
+msgstr "Vid uppspelning på den här datorn"
 
 #: ../bin/src/ui_dynamicplaylistcontrols.h:105
 msgid "Dynamic mode is on"
@@ -2651,7 +2651,7 @@ msgstr "Dynamisk slumpmix"
 
 #: library/libraryview.cpp:426
 msgid "Edit smart playlist..."
-msgstr "Redigera smart spellista..."
+msgstr "Redigera smart spellista…"
 
 #: ui/mainwindow.cpp:1991
 #, qt-format
@@ -2660,7 +2660,7 @@ msgstr "Redigera taggen ”%1”…"
 
 #: ../bin/src/ui_mainwindow.h:737
 msgid "Edit tag..."
-msgstr "Redigera tagg..."
+msgstr "Redigera tagg…"
 
 #: ../bin/src/ui_edittagdialog.h:732
 msgid "Edit tags"
@@ -2673,17 +2673,17 @@ msgstr "Redigera spårinformation"
 #: library/libraryview.cpp:446 widgets/fileviewlist.cpp:52
 #: ../bin/src/ui_mainwindow.h:734
 msgid "Edit track information..."
-msgstr "Redigera spårinformation..."
+msgstr "Redigera information om spåret…"
 
 #: library/libraryview.cpp:449
 msgid "Edit tracks information..."
-msgstr "Redigera spårinformation..."
+msgstr "Redigera information om flera spår…"
 
 #. TRANSLATORS: Button in the Synced music dialog that changes whether
 #. something the device keeps is updated.
 #: devices/syncedmusicdialog.cpp:221 internet/internetradio/savedradio.cpp:111
 msgid "Edit..."
-msgstr "Redigera..."
+msgstr "Redigera…"
 
 #: internet/jamendo/jamendoservice.cpp:81
 msgid "Electronic"
@@ -2691,15 +2691,15 @@ msgstr "Elektronisk musik"
 
 #: ../bin/src/ui_seafilesettingspage.h:168
 msgid "Email"
-msgstr "E-post"
+msgstr "E-postadress"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:379
 msgid "Empty sync source ID."
-msgstr ""
+msgstr "Synkroniseringskällan saknar ID."
 
 #: ../bin/src/ui_wiimotesettingspage.h:172
 msgid "Enable Wii Remote support"
-msgstr "Aktivera stöd för Wii-kontroll"
+msgstr "Aktivera stöd för Wii-kontroller"
 
 #: ../bin/src/ui_equalizer.h:168
 msgid "Enable equalizer"
@@ -2707,11 +2707,11 @@ msgstr "Aktivera equalizern"
 
 #: ../bin/src/ui_wiimotesettingspage.h:176
 msgid "Enable shortcuts only when Clementine is focused"
-msgstr "Aktivera kortkommandon endast när Clementine har fokus"
+msgstr "Använd bara kortkommandon när Clementine har fokus"
 
 #: ../bin/src/ui_behavioursettingspage.h:435
 msgid "Enable song metadata inline edition with click"
-msgstr "Redigera låtmetadata direkt i spellistan med ett klick"
+msgstr "Redigera låtens metadata direkt i spellistan med ett klick"
 
 #: ../bin/src/ui_globalsearchsettingspage.h:141
 msgid ""
@@ -2768,7 +2768,7 @@ msgstr "Ange ett nytt namn för den här spellistan"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:370
 msgid "Enter address manually..."
-msgstr ""
+msgstr "Ange adress manuellt…"
 
 #: ../bin/src/ui_networkremotesettingspage.h:454
 #: ../bin/src/ui_networkremotesettingspage.h:459
@@ -2778,20 +2778,20 @@ msgstr "Ange en av dessa adresser i appen för att ansluta till Clementine."
 #: ../bin/src/ui_globalsearchview.h:206
 msgid ""
 "Enter search terms above to find music on your computer and on the internet"
-msgstr "Ange söktermer ovan för att hitta musik på datorn och på internet"
+msgstr "Skriv i sökfältet ovan för att hitta musik på datorn och på nätet"
 
 #: ../bin/src/ui_itunessearchpage.h:70
 msgid "Enter search terms below to find podcasts on Apple Podcasts"
-msgstr "Ange söktermer nedan för att hitta poddar på Apple Podcasts"
+msgstr "Skriv i sökfältet nedan för att hitta poddar på Apple Podcasts"
 
 #: ../bin/src/ui_gpoddersearchpage.h:70
 msgid "Enter search terms below to find podcasts on gpodder.net"
-msgstr "Ange söktermer nedan för att hitta poddar på gpodder.net"
+msgstr "Skriv i sökfältet nedan för att hitta poddar på gpodder.net"
 
 #: ../bin/src/ui_libraryfilterwidget.h:104
 #: ../bin/src/ui_albumcovermanager.h:223
 msgid "Enter search terms here"
-msgstr "Ange söktermer här"
+msgstr "Skriv dina sökord här"
 
 #: airplay/airplayengine.cpp:505
 #, qt-format
@@ -2800,13 +2800,13 @@ msgstr "Ange PIN-koden som visas på %1:"
 
 #: ../bin/src/ui_addstreamdialog.h:124
 msgid "Enter the URL of an internet radio stream:"
-msgstr "Ange URL:n till en internetradioström:"
+msgstr "Ange URL:en till en internetradioström:"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:373
 msgid ""
 "Enter the eight-word pairing code or paste a link from the remote "
 "Clementine's Network Remote settings."
-msgstr ""
+msgstr "Ange parkopplingskoden på åtta ord eller klistra in en länk från inställningarna för nätverksfjärrkontrollen i Clementine på den andra datorn."
 
 #: playlist/playlistlistcontainer.cpp:272
 msgid "Enter the name of the folder"
@@ -2876,7 +2876,7 @@ msgstr "Fel vid inläsning av ljud-CD"
 
 #: library/library.cpp:84
 msgid "Ever played"
-msgstr "Har spelats någon gång"
+msgstr "Tidigare spelade"
 
 #: ../bin/src/ui_podcastsettingspage.h:259
 msgid "Every 10 minutes"
@@ -2906,7 +2906,7 @@ msgstr "Var 6:e timme"
 #. number of hours.
 #: devices/syncedmusicdialog.cpp:187
 msgid "Every few hours"
-msgstr ""
+msgstr "Med några timmars mellanrum"
 
 #: ../bin/src/ui_podcastsettingspage.h:262
 msgid "Every hour"
@@ -2916,7 +2916,7 @@ msgstr "Varje timme"
 #. device connects to Clementine.
 #: devices/syncedmusicdialog.cpp:183
 msgid "Every time it connects"
-msgstr ""
+msgstr "Varje gång enheten ansluts"
 
 #: ../bin/src/ui_playbacksettingspage.h:378
 msgid "Except between tracks on the same album or in the same CUE sheet"
@@ -2928,7 +2928,7 @@ msgstr "Befintliga omslag"
 
 #: ../bin/src/ui_dynamicplaylistcontrols.h:107
 msgid "Expand"
-msgstr "Utöka"
+msgstr "Utöka spellistan"
 
 #: widgets/loginstatewidget.cpp:148
 #, qt-format
@@ -2962,7 +2962,7 @@ msgstr "Exporterade %1 av %2 omslag (hoppade över %3)"
 
 #: ../bin/src/ui_playbacksettingspage.h:415
 msgid "F32LE (32-bit)"
-msgstr "F32LE (32-bitars)"
+msgstr "F32LE (32 bitar)"
 
 #: ../bin/src/ui_mainwindow.h:789
 msgid "F9"
@@ -2994,7 +2994,7 @@ msgstr "Toningens längd"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:987
 msgid "Failed flushing downloaded library to disk."
-msgstr ""
+msgstr "Det gick inte att skriva klart det hämtade musikbiblioteket till disken."
 
 #: ripper/ripcddialog.cpp:400
 msgid "Failed reading CD drive"
@@ -3002,7 +3002,7 @@ msgstr "Det gick inte att läsa från CD-enheten"
 
 #: songinfo/streamdiscoverer.cpp:62
 msgid "Failed to discover stream"
-msgstr ""
+msgstr "Det gick inte att identifiera strömmen"
 
 #: internet/podcasts/gpoddertoptagspage.cpp:75
 msgid "Failed to fetch directory"
@@ -3043,7 +3043,7 @@ msgstr "Det gick inte att tolka XML-koden för det här RSS-flödet"
 #: songinfo/streamdiscoverer.cpp:49
 #, qt-format
 msgid "Failed to start discovering %1"
-msgstr ""
+msgstr "Det gick inte att starta identifieringen av %1"
 
 #: internet/icecast/icecastservice.cpp:128
 #, qt-format
@@ -3055,11 +3055,11 @@ msgstr "Det gick inte att uppdatera Icecast-katalogen:\n%1"
 #: ui/trackselectiondialog.cpp:252
 #, qt-format
 msgid "Failed to write new auto-tags to '%1'"
-msgstr "Det gick inte att skriva nya automatiska taggar till ”%1”"
+msgstr "Det gick inte att spara de nya automatiskt föreslagna taggarna i ”%1”"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:971
 msgid "Failed writing downloaded library to disk."
-msgstr ""
+msgstr "Det gick inte att skriva det hämtade musikbiblioteket till disk."
 
 #: ../bin/src/ui_transcoderoptionsflac.h:90
 #: ../bin/src/ui_transcoderoptionsmp3.h:197
@@ -3092,7 +3092,7 @@ msgstr "Hämtar musikbiblioteket från Plex"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:1152
 msgid "Fetching Remote Clementine library"
-msgstr ""
+msgstr "Hämtar musikbiblioteket från Clementine på den andra datorn"
 
 #: internet/subsonic/subsonicservice.cpp:333
 msgid "Fetching Subsonic library"
@@ -3159,7 +3159,7 @@ msgstr "Filer för omkodning"
 
 #: smartplaylists/querywizardplugin.cpp:83
 msgid "Find songs in your library that match the criteria you specify."
-msgstr "Hitta låtar i ditt musikbibliotek som matchar de kriterier du anger."
+msgstr "Hitta låtar i musikbiblioteket som uppfyller dina villkor."
 
 #: musicbrainz/tagfetcher.cpp:58
 msgid "Fingerprinting song"
@@ -3183,21 +3183,21 @@ msgstr "Folkmusik"
 
 #: ../bin/src/ui_appearancesettingspage.h:324
 msgid "Follow system"
-msgstr "Följ systemet"
+msgstr "Följ systemets tema"
 
 #: ../bin/src/ui_songinfosettingspage.h:124
 msgid "Font size"
-msgstr "Teckensnittsstorlek"
+msgstr "Teckenstorlek"
 
 #: ../bin/src/ui_transcoderoptionsmp3.h:201
 msgid "Force mono encoding"
-msgstr "Tvinga kodning i mono"
+msgstr "Koda alltid i mono"
 
 #. TRANSLATORS: A button under the list of paired devices, which removes the
 #. selected one. It has to pair again to connect.
 #: ui/networkremotesettingspage.cpp:148
 msgid "Forget"
-msgstr ""
+msgstr "Glöm"
 
 #: devices/deviceview.cpp:261 devices/deviceview.cpp:409
 #: devices/deviceview.cpp:414
@@ -3207,19 +3207,19 @@ msgstr "Glöm enhet"
 #: airplay/airplayengine.cpp:187
 #, qt-format
 msgid "Forget pairing with %1"
-msgstr "Glöm parkopplingen med %1"
+msgstr "Ta bort parkopplingen med %1"
 
 #. TRANSLATORS: The title of the question asked before forgetting a
 #. paired device.
 #: devices/deviceview.cpp:434 ui/networkremotesettingspage.cpp:708
 msgid "Forget this device?"
-msgstr ""
+msgstr "Vill du glömma den här enheten?"
 
 #: devices/deviceview.cpp:410
 msgid ""
 "Forgetting a device will remove it from this list and Clementine will have "
 "to rescan all the songs again next time you connect it."
-msgstr "När du glömmer en enhet tas den bort från listan, och Clementine måste skanna om alla låtar nästa gång du ansluter den."
+msgstr "Om du väljer att glömma enheten tas den bort från listan. Nästa gång du ansluter den måste Clementine söka igenom alla låtar på nytt."
 
 #: ../bin/src/ui_deviceviewcontainer.h:94 ../bin/src/ui_gstenginedebug.h:63
 #: ../bin/src/ui_searchproviderstatuswidget.h:90
@@ -3356,11 +3356,11 @@ msgstr "Hämtade %1 av %2 omslag (%3 kunde inte hämtas)"
 
 #: ../bin/src/ui_behavioursettingspage.h:438
 msgid "Grey out non existent songs in my playlists"
-msgstr "Tona ned saknade låtar i mina spellistor"
+msgstr "Gråmarkera saknade låtar i mina spellistor"
 
 #: ../bin/src/ui_groupbydialog.h:167
 msgid "Group Library by..."
-msgstr "Gruppera musikbiblioteket efter..."
+msgstr "Gruppera musikbiblioteket efter…"
 
 #: globalsearch/globalsearchview.cpp:478 library/libraryfilterwidget.cpp:85
 msgid "Group by"
@@ -3427,15 +3427,15 @@ msgstr "Glad"
 
 #: ../bin/src/ui_deviceproperties.h:370
 msgid "Hardware information"
-msgstr "Hårdvaruinformation"
+msgstr "Information om maskinvaran"
 
 #: ../bin/src/ui_deviceproperties.h:371
 msgid "Hardware information is only available while the device is connected."
-msgstr "Hårdvaruinformation är endast tillgänglig när enheten är ansluten."
+msgstr "Information om maskinvaran visas bara när enheten är ansluten."
 
 #: ../bin/src/ui_appearancesettingspage.h:354
 msgid "Hide playlist filter toolbar"
-msgstr "Dölj verktygsfältet för spellistefiltrering"
+msgstr "Dölj verktygsfältet för filtrering av spellistan"
 
 #: ../bin/src/ui_transcoderoptionsmp3.h:199
 msgid "High"
@@ -3457,7 +3457,7 @@ msgstr "Hiphop"
 
 #: internet/subsonic/subsonicsettingspage.cpp:135
 msgid "Host not found, check server URL. Example: http://localhost:4040/"
-msgstr "Värden hittades inte. Kontrollera serverns URL. Exempel: http://localhost:4040/"
+msgstr "Det gick inte att hitta värddatorn. Kontrollera serverns URL. Exempel: http://localhost:4040/"
 
 #: smartplaylists/searchterm.cpp:452
 msgid "Hours"
@@ -3485,7 +3485,7 @@ msgstr "Ikoner längst upp"
 
 #: musicbrainz/tagfetcher.cpp:90
 msgid "Identifying song"
-msgstr "Identifierar låt"
+msgstr "Identifierar låten"
 
 #: ../bin/src/ui_behavioursettingspage.h:433
 msgid ""
@@ -3504,11 +3504,11 @@ msgstr "När alternativet är aktiverat tas originalfilerna bort. Om de omkodade
 msgid ""
 "If you continue, this device will work slowly and songs copied to it may not"
 " work."
-msgstr "Om du fortsätter kommer enheten att arbeta långsamt, och låtar som du kopierar till den kanske inte går att spela upp."
+msgstr "Om du fortsätter kommer enheten att fungera långsamt och det är inte säkert att låtarna du kopierar till den går att spela upp."
 
 #: ../bin/src/ui_addpodcastbyurl.h:70
 msgid "If you know the URL of a podcast, enter it below and press Go."
-msgstr "Om du känner till poddens URL kan du ange den nedan och trycka på Gå."
+msgstr "Om du känner till poddens URL kan du ange den nedan och trycka på ”Gå”."
 
 #: ../bin/src/ui_filenameformatwidget.h:122
 msgid "Ignore \"The\" in artist names"
@@ -3541,7 +3541,7 @@ msgstr "Om %1 veckor"
 msgid ""
 "In dynamic mode new tracks will be chosen and added to the playlist every "
 "time a song finishes."
-msgstr "I dynamiskt läge väljs nya spår och läggs till i spellistan varje gång en låt tar slut."
+msgstr "I dynamiskt läge väljer Clementine nya spår och lägger till dem i spellistan varje gång en låt tar slut."
 
 #: ../bin/src/ui_notificationssettingspage.h:450
 msgid "Include album art in the notification"
@@ -3553,19 +3553,19 @@ msgstr "Inkludera alla låtar"
 
 #: internet/subsonic/subsonicsettingspage.cpp:107
 msgid "Incompatible Subsonic REST protocol version. Client must upgrade."
-msgstr "Inkompatibel version av Subsonics REST-protokoll. Klienten måste uppgraderas."
+msgstr "Den här versionen av Subsonics REST-protokoll stöds inte. Uppgradera klienten."
 
 #: internet/subsonic/subsonicsettingspage.cpp:112
 msgid "Incompatible Subsonic REST protocol version. Server must upgrade."
-msgstr "Inkompatibel version av Subsonics REST-protokoll. Servern måste uppgraderas."
+msgstr "Den här versionen av Subsonics REST-protokoll stöds inte. Uppgradera servern."
 
 #: internet/subsonic/subsonicsettingspage.cpp:152
 msgid "Incomplete configuration, please ensure all fields are populated."
-msgstr "Ofullständig konfiguration. Kontrollera att alla fält är ifyllda."
+msgstr "Konfigurationen är ofullständig. Kontrollera att alla fält är ifyllda."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:954
 msgid "Inconsistent library checksum across chunks."
-msgstr ""
+msgstr "Kontrollsumman för musikbiblioteket skiljer sig åt mellan de hämtade delarna."
 
 #: core/commandlineoptions.cpp:199
 msgid "Increase the volume by 4 percent"
@@ -3590,11 +3590,11 @@ msgstr "Information"
 
 #: ../bin/src/ui_ripcddialog.h:325
 msgid "Input options"
-msgstr "Inmatningsalternativ"
+msgstr "Alternativ för indata"
 
 #: ../bin/src/ui_filenameformatwidget.h:121
 msgid "Insert..."
-msgstr "Infoga..."
+msgstr "Infoga…"
 
 #: networkremote/outgoingdatacreator.cpp:577
 #: songinfo/lyricsinfoprovider.cpp:55
@@ -3616,11 +3616,11 @@ msgstr "Internettjänster"
 
 #: widgets/osd.cpp:321 ../bin/src/ui_playlistsequence.h:113
 msgid "Intro tracks"
-msgstr "Spela spårens inledningar"
+msgstr "Spela början av varje spår"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:107
 msgid "Invalid ListenBrainz token."
-msgstr ""
+msgstr "Ogiltig användartoken för ListenBrainz."
 
 #: songinfo/streamdiscoverer.cpp:134
 msgid "Invalid URL"
@@ -3628,7 +3628,7 @@ msgstr "Ogiltig URL"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:267
 msgid "Invalid credentials."
-msgstr ""
+msgstr "Ogiltiga inloggningsuppgifter."
 
 #: ripper/ripcddialog.cpp:477
 msgid "Invalid format"
@@ -3637,19 +3637,19 @@ msgstr "Ogiltigt format"
 #: internet/remoteclementine/remoteclementineconnection.cpp:194
 #: internet/remoteclementine/remoteclementineconnection.cpp:200
 msgid "Invalid pairing code."
-msgstr ""
+msgstr "Ogiltig parkopplingskod."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:234
 msgid "Invalid pairing link."
-msgstr ""
+msgstr "Ogiltig parkopplingslänk."
 
 #: airplay/airplayrtspconnection.cpp:272
 msgid "Invalid response from the AirPlay receiver"
-msgstr ""
+msgstr "Ogiltigt svar från AirPlay-mottagaren"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:190
 msgid "Invalid server host or port."
-msgstr ""
+msgstr "Ogiltig serveradress eller port."
 
 #: ../bin/src/ui_ripcddialog.h:329
 msgid "Invert Selection"
@@ -3680,27 +3680,27 @@ msgstr "Hoppa till spåret som spelas"
 
 #: songinfo/karaokeview.cpp:49
 msgid "Karaoke"
-msgstr ""
+msgstr "Karaoke"
 
 #: songinfo/syncedlyricsview.cpp:121
 msgid "Karaoke in full screen"
-msgstr ""
+msgstr "Karaoke i helskärmsläge"
 
 #: wiimotedev/wiimoteshortcutgrabber.cpp:73
 #, qt-format
 msgid "Keep buttons for %1 second..."
-msgstr "Håll knapparna intryckta i %1 sekund..."
+msgstr "Håll knapparna intryckta i %1 sekund…"
 
 #: wiimotedev/wiimoteshortcutgrabber.cpp:76
 #: wiimotedev/wiimoteshortcutgrabber.cpp:118
 #: ../bin/src/ui_wiimoteshortcutgrabber.h:121
 #, qt-format
 msgid "Keep buttons for %1 seconds..."
-msgstr "Håll knapparna intryckta i %1 sekunder..."
+msgstr "Håll knapparna intryckta i %1 sekunder…"
 
 #: ../bin/src/ui_behavioursettingspage.h:417
 msgid "Keep running in the background when the window is closed"
-msgstr "Fortsätt köra i bakgrunden när fönstret är stängt"
+msgstr "Fortsätt köra i bakgrunden när fönstret stängs"
 
 #: ../bin/src/ui_behavioursettingspage.h:431
 msgid "Keep the computer awake"
@@ -3714,7 +3714,7 @@ msgstr "Behåll originalfilerna"
 #. the system shows in its list of what's stopping it from sleeping.
 #: core/sleepinhibitor.cpp:150
 msgid "Keeping the computer awake while Clementine is open"
-msgstr "Håller datorn vaken medan Clementine är öppet"
+msgstr "Håller datorn vaken så länge Clementine körs"
 
 #. TRANSLATORS: The tooltip of "While visualizations are full screen",
 #. under "Keep the computer awake". As well as keeping the computer
@@ -3728,7 +3728,7 @@ msgstr "Håller även skärmen tänd"
 #. artist, playlist or song the device keeps.
 #: devices/syncedmusicdialog.cpp:253
 msgid "Kept"
-msgstr ""
+msgstr "Sparat på enheten"
 
 #: ../bin/src/ui_mainwindow.h:749
 msgctxt "Label for buton to enable/disable kittens in the now playing widget"
@@ -3769,7 +3769,7 @@ msgstr "Stort sidofält"
 
 #: library/library.cpp:98
 msgid "Last played"
-msgstr "Senast spelad"
+msgstr "Senast spelade"
 
 #: playlist/playlist.cpp:1426 ../bin/src/ui_edittagdialog.h:707
 msgctxt "A playlist's tag."
@@ -3786,7 +3786,7 @@ msgstr "Last.fm-autentisering"
 
 #: songinfo/lastfmtrackinfoprovider.cpp:81
 msgid "Last.fm play counts"
-msgstr "Antal spelningar från Last.fm"
+msgstr "Antal spelningar enligt Last.fm"
 
 #: songinfo/lastfmtrackinfoprovider.cpp:136
 msgid "Last.fm tags"
@@ -3835,15 +3835,15 @@ msgstr "Avancerad gruppering i musikbiblioteket"
 #: internet/remoteclementine/remoteclementineconnection.cpp:900
 #: internet/remoteclementine/remoteclementineconnection.cpp:964
 msgid "Library download failed."
-msgstr ""
+msgstr "Det gick inte att hämta musikbiblioteket."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:894
 msgid "Library download interrupted."
-msgstr ""
+msgstr "Hämtningen av musikbiblioteket avbröts."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:906
 msgid "Library download timed out."
-msgstr ""
+msgstr "Tidsgränsen för hämtning av musikbiblioteket överskreds."
 
 #: ui/mainwindow.cpp:2908
 msgid "Library rescan notice"
@@ -3855,7 +3855,7 @@ msgstr "Sökning i musikbiblioteket"
 
 #: ../bin/src/ui_appearancesettingspage.h:325
 msgid "Light"
-msgstr "Ljus"
+msgstr "Ljust"
 
 #: ../bin/src/ui_querysortpage.h:138
 msgid "Limits"
@@ -3867,11 +3867,11 @@ msgstr "Lyssna på"
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:126
 msgid "ListenBrainz"
-msgstr ""
+msgstr "ListenBrainz"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:309
 msgid "ListenBrainz token is invalid or unauthorized."
-msgstr ""
+msgstr "Din användartoken för ListenBrainz är ogiltig eller saknar behörighet."
 
 #. TRANSLATORS: The tooltip of the information icon beside "All
 #. networks" in the Network Remote's "Listen on" list. %1 is a list, one
@@ -3898,7 +3898,7 @@ msgstr "Läs in omslag från URL"
 
 #: ui/albumcoverchoicecontroller.cpp:72
 msgid "Load cover from URL..."
-msgstr "Läs in omslag från URL..."
+msgstr "Läs in omslag från URL…"
 
 #: ui/albumcoverchoicecontroller.cpp:112
 msgid "Load cover from disk"
@@ -3906,7 +3906,7 @@ msgstr "Läs in omslag från disk"
 
 #: ui/albumcoverchoicecontroller.cpp:67
 msgid "Load cover from disk..."
-msgstr "Läs in omslag från disk..."
+msgstr "Läs in omslag från disk…"
 
 #: playlist/playlistcontainer.cpp:315
 msgid "Load playlist"
@@ -3914,7 +3914,7 @@ msgstr "Läs in spellista"
 
 #: ../bin/src/ui_mainwindow.h:760
 msgid "Load playlist..."
-msgstr "Läs in spellista..."
+msgstr "Läs in spellista…"
 
 #: internet/jamendo/jamendoservice.cpp:216
 #, qt-format
@@ -3958,7 +3958,7 @@ msgstr "Läser in spårinformation"
 #: widgets/widgetfadehelper.cpp:97 ../bin/src/ui_addpodcastdialog.h:178
 #: ../bin/src/ui_searchpreview.h:103 ../bin/src/ui_organisedialog.h:187
 msgid "Loading..."
-msgstr "Läser in..."
+msgstr "Läser in…"
 
 #: core/commandlineoptions.cpp:212
 msgid "Loads files/URLs, replacing current playlist"
@@ -4107,7 +4107,7 @@ msgstr "Markera som nytt"
 
 #: ../bin/src/ui_querysearchpage.h:115
 msgid "Match every search term (AND)"
-msgstr "Matcha varje sökterm (OCH)"
+msgstr "Matcha alla söktermer (OCH)"
 
 #: ../bin/src/ui_querysearchpage.h:116
 msgid "Match one or more search terms (OR)"
@@ -4119,7 +4119,7 @@ msgstr "Högsta bithastighet"
 
 #: ../bin/src/ui_songmetadatasettingspage.h:89
 msgid "Maximum number of child processes for tag handling (requires restart)"
-msgstr "Maximalt antal underprocesser för tagghantering (kräver omstart)"
+msgstr "Högsta antal underprocesser för tagghantering (kräver omstart)"
 
 #: analyzers/analyzercontainer.cpp:70
 #: visualisations/visualisationcontainer.cpp:117
@@ -4165,7 +4165,7 @@ msgstr "Monkey's Audio"
 
 #: ../bin/src/ui_playbacksettingspage.h:412
 msgid "Mono playback"
-msgstr "Monouppspelning"
+msgstr "Uppspelning i mono"
 
 #: smartplaylists/searchterm.cpp:458
 msgid "Months"
@@ -4207,7 +4207,7 @@ msgstr "Flytta nedåt"
 
 #: ui/mainwindow.cpp:756 widgets/fileviewlist.cpp:43
 msgid "Move to library..."
-msgstr "Flytta till musikbiblioteket..."
+msgstr "Flytta till musikbiblioteket…"
 
 #: ../bin/src/ui_globalsearchsettingspage.h:142
 #: ../bin/src/ui_queuemanager.h:139
@@ -4224,7 +4224,7 @@ msgstr "Musikbibliotek"
 
 #: ../bin/src/ui_networkremotesettingspage.h:482
 msgid "Music extensions remotely visible"
-msgstr "Filändelser för musikfiler som visas i fjärrkontrollen"
+msgstr "Filändelser för musikfiler som fjärrkontrollen får visa"
 
 #: core/globalshortcuts.cpp:71 wiimotedev/wiimotesettingspage.cpp:114
 #: ../bin/src/ui_mainwindow.h:767
@@ -4263,7 +4263,7 @@ msgstr "Nätverksfjärrkontroll"
 #. name.
 #: widgets/outputbutton.cpp:227
 msgid "Network Remote Settings..."
-msgstr "Inställningar för nätverksfjärrkontrollen..."
+msgstr "Inställningar för nätverksfjärrkontrollen…"
 
 #. TRANSLATORS: In the dialog that adds a network, or a single
 #. address, to the Network Remote's "Listen on" list.
@@ -4290,7 +4290,7 @@ msgstr "Starta aldrig uppspelningen"
 
 #: networkremote/incomingdataparser.cpp:486
 msgid "New Playlist"
-msgstr ""
+msgstr "Ny spellista"
 
 #: internet/jamendo/jamendoservice.cpp:162
 msgid "New albums"
@@ -4300,7 +4300,7 @@ msgstr "Nya album"
 #. new one.
 #: ui/networkremotesettingspage.cpp:134
 msgid "New code"
-msgstr ""
+msgstr "Ny kod"
 
 #: playlist/playlistlistcontainer.cpp:162
 #: playlist/playlistlistcontainer.cpp:271
@@ -4314,7 +4314,7 @@ msgstr "Ny spellista"
 
 #: library/libraryview.cpp:423
 msgid "New smart playlist..."
-msgstr "Ny smart spellista..."
+msgstr "Ny smart spellista…"
 
 #: widgets/freespacebar.cpp:47
 msgid "New songs"
@@ -4351,7 +4351,7 @@ msgstr "Nästa vecka"
 
 #: internet/plex/plexsettingspage.cpp:162
 msgid "No Plex Media Servers were found on your account."
-msgstr "Hittade ingen Plex Media Server på ditt konto."
+msgstr "Ingen Plex Media Server hittades på ditt konto."
 
 #: analyzers/analyzercontainer.cpp:89
 msgid "No analyzer"
@@ -4367,11 +4367,11 @@ msgstr "Inga omslag att exportera."
 
 #: devices/deviceview.cpp:236
 msgid "No devices"
-msgstr ""
+msgstr "Inga enheter"
 
 #: ui/networkremotesettingspage.cpp:675
 msgid "No devices paired yet"
-msgstr ""
+msgstr "Inga enheter har parkopplats än"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:145
 msgid "No long blocks"
@@ -4391,7 +4391,7 @@ msgstr "Inga inställningar finns för den här typen."
 msgid ""
 "No settings page available for encoder element <b>%1</b>. Please report this"
 " issue:<br><a href=\"%2\">%2</a>"
-msgstr "Ingen inställningssida finns för kodarelementet <b>%1</b>. Rapportera problemet:<br><a href=\"%2\">%2</a>"
+msgstr "Kodarelementet <b>%1</b> saknar en inställningssida. Rapportera problemet här:<br><a href=\"%2\">%2</a>"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:144
 msgid "No short blocks"
@@ -4404,7 +4404,7 @@ msgstr "Ingen"
 
 #: library/libraryview.cpp:706 ui/mainwindow.cpp:2583 ui/mainwindow.cpp:2766
 msgid "None of the selected songs were suitable for copying to a device"
-msgstr "Ingen av de valda låtarna kan kopieras till en enhet"
+msgstr "Ingen av de markerade låtarna kan kopieras till en enhet"
 
 #: moodbar/moodbarrenderer.cpp:174
 msgid "Normal"
@@ -4420,11 +4420,11 @@ msgstr "Normal speltid (minst 4 minuter eller halva spårets längd)"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:429
 msgid "Not a valid Clementine pairing link."
-msgstr ""
+msgstr "Ogiltig parkopplingslänk för Clementine."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:76
 msgid "Not authenticated."
-msgstr ""
+msgstr "Inte autentiserad."
 
 #: playlist/playlistsequence.cpp:208
 msgid "Not available while using a dynamic playlist"
@@ -4438,11 +4438,11 @@ msgstr "Inte ansluten"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:329
 msgid "Not connected to a remote server."
-msgstr ""
+msgstr "Inte ansluten till någon fjärrserver."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:388
 msgid "Not connected to remote server."
-msgstr ""
+msgstr "Inte ansluten till fjärrservern."
 
 #. TRANSLATORS: Under a paired phone's name in the Devices tab,
 #. while it isn't connected to Clementine. %Ln is how many songs
@@ -4451,7 +4451,7 @@ msgstr ""
 #, c-format, qt-plural-format
 msgctxt ""
 msgid "Not connected  %Ln songs"
-msgstr ""
+msgstr "Inte ansluten · Antal låtar: %Ln"
 
 #: globalsearch/globalsearchsettingspage.cpp:123
 #: globalsearch/searchproviderstatuswidget.cpp:48
@@ -4492,7 +4492,7 @@ msgstr "Av"
 
 #: ../bin/src/ui_behavioursettingspage.h:419
 msgid "Offer to send a crash report after Clementine crashes"
-msgstr ""
+msgstr "Fråga om en kraschrapport ska skickas när Clementine har kraschat"
 
 #: core/song.cpp:430
 msgid "Ogg FLAC"
@@ -4533,7 +4533,7 @@ msgid ""
 "and from link-local and private IPv6 addresses.\n"
 "\n"
 "When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address, connections from that range count as local too."
-msgstr "Tillåt endast anslutningar från klienter inom IP-intervallen:\n10.x.x.x\n172.16.0.0 - 172.31.255.255\n192.168.x.x\noch från länklokala och privata IPv6-adresser.\n\nNär en vald lyssningsadress ligger inom 100.64.0.0/10, till exempel en Tailscale-adress, räknas även anslutningar från det intervallet som lokala."
+msgstr "Tillåt endast anslutningar från klienter inom IP-intervallen:\n10.x.x.x\n172.16.0.0 - 172.31.255.255\n192.168.x.x\noch från länklokala och privata IPv6-adresser.\n\nOm Clementine lyssnar på en vald adress i intervallet 100.64.0.0/10, till exempel en Tailscale-adress, räknas även anslutningar från det intervallet som lokala."
 
 #: ../bin/src/ui_networkremotesettingspage.h:447
 msgid "Only allow connections from the local network"
@@ -4542,7 +4542,7 @@ msgstr "Tillåt endast anslutningar från det lokala nätverket"
 #. TRANSLATORS: A setting on the Network Remote settings page.
 #: ui/networkremotesettingspage.cpp:151
 msgid "Only allow paired devices"
-msgstr ""
+msgstr "Tillåt endast parkopplade enheter"
 
 #: ui/networkremotesettingspage.cpp:487
 #, qt-format
@@ -4572,7 +4572,7 @@ msgstr "Öppna %1 i webbläsaren"
 
 #: ../bin/src/ui_mainwindow.h:744
 msgid "Open &audio CD..."
-msgstr "Öppna &ljud-CD..."
+msgstr "Öppna &ljud-CD…"
 
 #: internet/podcasts/addpodcastdialog.cpp:247
 msgid "Open OPML file"
@@ -4580,7 +4580,7 @@ msgstr "Öppna OPML-fil"
 
 #: internet/podcasts/addpodcastdialog.cpp:85
 msgid "Open OPML file..."
-msgstr "Öppna OPML-fil..."
+msgstr "Öppna OPML-fil…"
 
 #: transcoder/transcodedialog.cpp:302
 msgid "Open a directory to import music from"
@@ -4592,7 +4592,7 @@ msgstr "Öppna enhet"
 
 #: ../bin/src/ui_mainwindow.h:743
 msgid "Open file..."
-msgstr "Öppna fil..."
+msgstr "Öppna fil…"
 
 #: internet/googledrive/googledriveservice.cpp:451
 msgid "Open in Google Drive"
@@ -4602,12 +4602,12 @@ msgstr "Öppna i Google Drive"
 #: internet/core/internetservice.cpp:65 library/libraryview.cpp:407
 #: widgets/fileviewlist.cpp:37
 msgid "Open in new playlist"
-msgstr "Öppna i ny spellista"
+msgstr "Öppna i en ny spellista"
 
 #: ../bin/src/ui_behavioursettingspage.h:451
 msgctxt "Refers to behavior settings in Clementine settings page."
 msgid "Open in new playlist"
-msgstr "Öppna i ny spellista"
+msgstr "Öppna i en ny spellista"
 
 #: songinfo/artistbiography.cpp:109 songinfo/artistbiography.cpp:287
 msgid "Open in your browser"
@@ -4621,7 +4621,7 @@ msgstr "Öppna på Jamendo"
 #: ../bin/src/ui_globalshortcutssettingspage.h:219
 #: ../bin/src/ui_globalshortcutssettingspage.h:221
 msgid "Open..."
-msgstr "Öppna..."
+msgstr "Öppna…"
 
 #: ../bin/src/ui_transcoderoptionsmp3.h:192
 msgid "Optimize for bitrate"
@@ -4635,7 +4635,7 @@ msgstr "Optimera för kvalitet"
 #: ../bin/src/ui_networkremotesettingspage.h:474
 #: ../bin/src/ui_ripcddialog.h:349
 msgid "Options..."
-msgstr "Inställningar…"
+msgstr "Alternativ…"
 
 #: transcoder/transcodersettingspage.cpp:35
 msgid "Opus"
@@ -4647,7 +4647,7 @@ msgstr "Organisera filer"
 
 #: library/libraryview.cpp:434 ui/mainwindow.cpp:759
 msgid "Organise files..."
-msgstr "Organisera filer..."
+msgstr "Organisera filer…"
 
 #: core/organise.cpp:72
 msgid "Organising files"
@@ -4670,7 +4670,7 @@ msgstr "Ursprungligt utgivningsår – album"
 
 #: library/library.cpp:141
 msgid "Original year tag support"
-msgstr "Stöd för taggen för ursprungligt utgivningsår"
+msgstr "Stöd för taggen ”Ursprungligt utgivningsår”"
 
 #: ../bin/src/ui_appearancesettingspage.h:352
 msgid "Other"
@@ -4684,7 +4684,7 @@ msgstr "Övriga alternativ"
 msgid ""
 "Otherwise, look for them on LRCLIB (sends the song's artist, title, album "
 "and length to lrclib.net)"
-msgstr "Sök annars efter låttexter på LRCLIB (skickar låtens artist, titel, album och längd till lrclib.net)"
+msgstr "Sök annars efter låttexten på LRCLIB (låtens artist, titel, album och längd skickas till lrclib.net)"
 
 #: ../bin/src/ui_albumcoverexport.h:201
 msgid "Output"
@@ -4692,7 +4692,7 @@ msgstr "Export"
 
 #: ../bin/src/ui_playbacksettingspage.h:393
 msgid "Output device"
-msgstr "Ljudutgång"
+msgstr "Uppspelningsenhet"
 
 #: ../bin/src/ui_transcodedialog.h:232 ../bin/src/ui_ripcddialog.h:345
 msgid "Output options"
@@ -4717,58 +4717,58 @@ msgstr "Ägare"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 #: ../bin/src/ui_remoteclementinesettingspage.h:381
 msgid "Pair"
-msgstr ""
+msgstr "Parkoppla"
 
 #. TRANSLATORS: %1 is an AirPlay receiver, such as a Mac. Pairing means it
 #. shows a PIN once, after which it lets Clementine play without asking.
 #: airplay/airplayengine.cpp:183
 #, qt-format
 msgid "Pair with %1..."
-msgstr "Parkoppla med %1..."
+msgstr "Parkoppla med %1…"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:372
 msgid "Pair with a remote Clementine"
-msgstr ""
+msgstr "Parkoppla med Clementine på en annan dator"
 
 #: ../bin/src/ui_networkremotesettingspage.h:435
 msgid "Paired devices"
-msgstr ""
+msgstr "Parkopplade enheter"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:363
 msgid "Paired server"
-msgstr ""
+msgstr "Parkopplad server"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:515
 msgid "Pairing code looks valid."
-msgstr ""
+msgstr "Parkopplingskoden verkar giltig."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:509
 #, qt-format
 msgid "Pairing codes have exactly %1 words (%2 entered)."
-msgstr ""
+msgstr "Parkopplingskoden ska bestå av exakt %1 ord. Du har angett %2."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:328
 #, qt-format
 msgid "Pairing failed: %1"
-msgstr ""
+msgstr "Parkopplingen misslyckades: %1"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:638
 msgid "Pairing rejected. Check the pairing code and try again."
-msgstr ""
+msgstr "Parkopplingen nekades. Kontrollera parkopplingskoden och försök igen."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:88
 msgid "Pairing was refused by the remote Clementine."
-msgstr ""
+msgstr "Clementine på den andra datorn nekade parkopplingen."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:229
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:238
 #, qt-format
 msgid "Pairing with %1..."
-msgstr ""
+msgstr "Parkopplar med %1…"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:553
 msgid "Pairing..."
-msgstr ""
+msgstr "Parkopplar…"
 
 #: devices/udisks2lister.cpp:101
 msgid "Partition label"
@@ -4793,7 +4793,7 @@ msgstr "Pausa"
 
 #: core/commandlineoptions.cpp:194
 msgid "Pause playback"
-msgstr "Pausa uppspelning"
+msgstr "Pausa uppspelningen"
 
 #: widgets/osd.cpp:158
 msgid "Paused"
@@ -4810,15 +4810,15 @@ msgstr "Medverkande"
 msgid ""
 "Phones, music players, USB drives and audio CDs appear here when you connect"
 " them."
-msgstr ""
+msgstr "Telefoner, musikspelare och USB-enheter visas här när du ansluter dem. Här visas också de ljud-CD-skivor du sätter i."
 
 #: ../bin/src/ui_gstenginedebug.h:64
 msgid "Pipeline"
-msgstr "Pipeline"
+msgstr "Bearbetningskedja"
 
 #: ../bin/src/ui_transcodelogdialog.h:106
 msgid "Pipelines"
-msgstr "Pipelines"
+msgstr "Bearbetningskedjor"
 
 #: ../bin/src/ui_albumcoverexport.h:212
 msgid "Pixel"
@@ -4853,12 +4853,12 @@ msgstr "Spela angiven spellista"
 
 #: core/commandlineoptions.cpp:193
 msgid "Play if stopped, pause if playing"
-msgstr "Starta uppspelningen om den är stoppad, pausa om den pågår"
+msgstr "Starta uppspelningen om den har stoppats eller pausa den om den pågår"
 
 #: ../bin/src/ui_behavioursettingspage.h:441
 #: ../bin/src/ui_behavioursettingspage.h:455
 msgid "Play if there is nothing already playing"
-msgstr "Spela om inget redan spelas"
+msgstr "Starta uppspelningen om inget redan spelas"
 
 #: library/libraryview.cpp:414 ui/mainwindow.cpp:1952
 msgid "Play next"
@@ -4878,7 +4878,7 @@ msgstr "Spela på en annan enhet"
 
 #: ui/mainwindow.cpp:1950
 msgid "Play selected tracks next"
-msgstr "Spela valda spår härnäst"
+msgstr "Spela markerade spår härnäst"
 
 #: core/commandlineoptions.cpp:213
 msgid "Play the <n>th track in the playlist"
@@ -4894,7 +4894,7 @@ msgstr "Uppspelning"
 
 #: core/commandlineoptions.cpp:191
 msgid "Player options"
-msgstr "Spelaralternativ"
+msgstr "Alternativ för spelaren"
 
 #. TRANSLATORS: Why Clementine is keeping the computer awake, which
 #. the system shows in its list of what's stopping it from sleeping.
@@ -4928,7 +4928,7 @@ msgstr "Spellistan är slut"
 #: core/commandlineoptions.cpp:209
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:92
 msgid "Playlist options"
-msgstr "Alternativ för spellista"
+msgstr "Alternativ för spellistor"
 
 #: smartplaylists/wizard.cpp:72
 msgid "Playlist type"
@@ -5019,7 +5019,7 @@ msgstr "Inställningar"
 
 #: ../bin/src/ui_mainwindow.h:738
 msgid "Preferences..."
-msgstr "Inställningar..."
+msgstr "Inställningar…"
 
 #: ../bin/src/ui_librarysettingspage.h:211
 msgid "Preferred album art filenames (comma separated)"
@@ -5043,11 +5043,11 @@ msgstr "Förinställning:"
 
 #: songinfo/karaokeview.cpp:94
 msgid "Press Esc to leave full screen"
-msgstr ""
+msgstr "Tryck på Esc för att lämna helskärmsläget"
 
 #: ../bin/src/ui_wiimoteshortcutgrabber.h:118
 msgid "Press a button combination to use for"
-msgstr "Tryck på en knappkombination som ska användas för"
+msgstr "Tryck på den knappkombination du vill använda för"
 
 #: ../bin/src/ui_globalshortcutgrabber.h:71
 msgid "Press a key"
@@ -5056,11 +5056,11 @@ msgstr "Tryck på en tangent"
 #: ui/globalshortcutgrabber.cpp:43 ../bin/src/ui_globalshortcutgrabber.h:72
 #, qt-format
 msgid "Press a key combination to use for %1..."
-msgstr "Tryck på en tangentkombination att använda för %1…"
+msgstr "Tryck på den tangentkombination du vill använda för %1…"
 
 #: ../bin/src/ui_behavioursettingspage.h:444
 msgid "Pressing \"Previous\" in player will..."
-msgstr "När du trycker på ”Föregående” i spelaren..."
+msgstr "När du trycker på ”Föregående” i spelaren…"
 
 #: ../bin/src/ui_notificationssettingspage.h:458
 msgid "Pretty OSD options"
@@ -5083,7 +5083,7 @@ msgstr "Föregående spår"
 
 #: core/commandlineoptions.cpp:221
 msgid "Print out version information"
-msgstr "Skriv ut versionsinformation"
+msgstr "Visa versionsinformation"
 
 #: ../bin/src/ui_transcoderoptionsaac.h:134
 msgid "Profile"
@@ -5126,7 +5126,7 @@ msgstr "Qt"
 msgid ""
 "Qt's logging rules can turn debug messages off; "
 "QT_LOGGING_RULES=clementine.debug=true turns them back on"
-msgstr "Qt:s loggningsregler kan stänga av felsökningsmeddelanden. QT_LOGGING_RULES=clementine.debug=true aktiverar dem igen"
+msgstr "Qt:s loggningsregler kan dölja felsökningsmeddelanden. Visa dem igen med QT_LOGGING_RULES=clementine.debug=true"
 
 #: ../bin/src/ui_transcoderoptionsflac.h:89
 #: ../bin/src/ui_transcoderoptionsmp3.h:191
@@ -5138,7 +5138,7 @@ msgstr "Kvalitet"
 
 #: ../bin/src/ui_deviceproperties.h:382
 msgid "Querying device..."
-msgstr "Hämtar information från enheten..."
+msgstr "Hämtar information från enheten…"
 
 #: ../bin/src/ui_queuemanager.h:137 ../bin/src/ui_mainwindow.h:765
 msgid "Queue Manager"
@@ -5146,7 +5146,7 @@ msgstr "Köhanterare"
 
 #: ui/mainwindow.cpp:1945
 msgid "Queue selected tracks"
-msgstr "Lägg till valda spår i kön"
+msgstr "Lägg till markerade spår i kön"
 
 #: globalsearch/globalsearchview.cpp:465 library/libraryview.cpp:411
 #: ui/mainwindow.cpp:1943
@@ -5155,7 +5155,7 @@ msgstr "Lägg till spår i kön"
 
 #: ../bin/src/ui_lovedialog.h:114
 msgid "Quickly rate the playing track"
-msgstr "Betygsätt snabbt spåret som spelas"
+msgstr "Sätt snabbt betyg på spåret som spelas"
 
 #: ../bin/src/ui_playbacksettingspage.h:387
 msgid "Radio (equal loudness for all tracks)"
@@ -5188,7 +5188,7 @@ msgstr "Slumpmässig visualisering"
 
 #: core/globalshortcuts.cpp:94
 msgid "Rate the current song 0 stars"
-msgstr "Betygsätt den aktuella låten med 0 stjärnor"
+msgstr "Ge den aktuella låten 0 stjärnor"
 
 #: core/globalshortcuts.cpp:95
 msgid "Rate the current song 1 star"
@@ -5221,7 +5221,7 @@ msgstr "Vill du verkligen avbryta?"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:942
 msgid "Received out-of-order library chunks."
-msgstr ""
+msgstr "Delarna av musikbiblioteket togs emot i fel ordning."
 
 #: internet/subsonic/subsonicservice.cpp:115
 msgid "Recently Played Albums"
@@ -5251,7 +5251,7 @@ msgstr "Uppdatera kanaler"
 
 #: internet/icecast/icecastservice.cpp:312
 msgid "Refresh station list"
-msgstr "Uppdatera kanallistan"
+msgstr "Uppdatera stationslistan"
 
 #: internet/digitally/digitallyimportedservicebase.cpp:201
 msgid "Refresh streams"
@@ -5259,7 +5259,7 @@ msgstr "Uppdatera strömmar"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:562
 msgid "Refreshing catalogue..."
-msgstr ""
+msgstr "Uppdaterar katalogen…"
 
 #: internet/jamendo/jamendoservice.cpp:91 ui/equalizer.cpp:147
 msgid "Reggae"
@@ -5276,7 +5276,7 @@ msgstr "Kom ihåg Wii-kontrollens rörelse"
 
 #: ../bin/src/ui_behavioursettingspage.h:430
 msgid "Remember from &last time"
-msgstr "Kom ihåg från &förra gången"
+msgstr "Som &förra gången"
 
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:97
 msgid "Remember my choice"
@@ -5285,35 +5285,35 @@ msgstr "Kom ihåg mitt val"
 #: internet/remoteclementine/remoteclementineservice.cpp:220
 #: ../bin/src/ui_remoteclementinesettingspage.h:362
 msgid "Remote Clementine"
-msgstr ""
+msgstr "Clementine på en annan dator"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:82
 msgid "Remote Clementine only accepts local network connections."
-msgstr ""
+msgstr "Clementine på den andra datorn tillåter bara anslutningar från det lokala nätverket."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:72
 msgid "Remote Clementine shut down."
-msgstr ""
+msgstr "Clementine avslutades på den andra datorn."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:613
 msgid "Remote server closed the connection."
-msgstr ""
+msgstr "Fjärrservern stängde anslutningen."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:849
 msgid "Remote server requires setup before streaming."
-msgstr ""
+msgstr "Fjärrservern måste konfigureras innan du kan strömma musik."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:695
 msgid "Remote server returned invalid pairing data."
-msgstr ""
+msgstr "Fjärrservern skickade ogiltiga parkopplingsuppgifter."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:883
 msgid "Remote server sent an oversized library chunk."
-msgstr ""
+msgstr "Fjärrservern skickade ett för stort block med data från musikbiblioteket."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:600
 msgid "Remote server sent an oversized message."
-msgstr ""
+msgstr "Fjärrservern skickade ett för stort meddelande."
 
 #: internet/internetradio/savedradio.cpp:108
 #: ../bin/src/ui_savedgroupingmanager.h:103 ../bin/src/ui_queuemanager.h:151
@@ -5347,7 +5347,7 @@ msgstr "Ta bort från spellistan"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:461
 msgid "Remove from this device?"
-msgstr ""
+msgstr "Ta bort från den här enheten?"
 
 #: ../bin/src/ui_transcodedialog.h:242
 msgid "Remove or replace original files "
@@ -5369,17 +5369,17 @@ msgstr "Ta bort otillgängliga spår från spellistan"
 #. keeping something.
 #: devices/syncedmusicdialog.cpp:224
 msgid "Remove..."
-msgstr ""
+msgstr "Ta bort…"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:301
 msgid "Removed by server"
-msgstr ""
+msgstr "Borttagen av servern"
 
 #. TRANSLATORS: In the Synced music dialog, for something the device
 #. will stop keeping when it connects.
 #: devices/syncedmusicdialog.cpp:393
 msgid "Removing when it connects"
-msgstr ""
+msgstr "Tas bort när enheten ansluts"
 
 #: playlist/playlisttabbar.cpp:148
 msgid "Rename playlist"
@@ -5413,7 +5413,7 @@ msgstr "Upprepa spåret"
 #: internet/core/internetservice.cpp:58 library/libraryview.cpp:404
 #: widgets/fileviewlist.cpp:35
 msgid "Replace current playlist"
-msgstr "Ersätt aktuell spellista"
+msgstr "Ersätt den aktuella spellistan"
 
 #: ../bin/src/ui_behavioursettingspage.h:450
 msgid "Replace the playlist"
@@ -5443,7 +5443,7 @@ msgstr "Kräv autentiseringskod"
 msgid ""
 "Requires Network Remote and Allow downloads to be enabled on the remote "
 "Clementine."
-msgstr ""
+msgstr "Aktivera ”Använd en nätverksfjärrkontroll” och ”Tillåt hämtningar” i Clementine på den andra datorn."
 
 #: widgets/lineedit.cpp:53
 msgid "Reset"
@@ -5455,12 +5455,12 @@ msgstr "Nollställ antalet spelningar"
 
 #: ../bin/src/ui_behavioursettingspage.h:446
 msgid "Restart song, then jump to previous if pressed again"
-msgstr "Starta om låten och hoppa till föregående om du trycker igen"
+msgstr "Spela låten från början och hoppa till föregående låt om du trycker igen"
 
 #: core/commandlineoptions.cpp:207
 msgid ""
 "Restart the track, or play the previous track if within 8 seconds of start."
-msgstr "Spela föregående spår om mindre än 8 sekunder har gått. Börja annars om från början av det aktuella spåret."
+msgstr "Om det har gått mindre än 8 sekunder av spåret spelas föregående spår. Annars spelas det aktuella spåret från början."
 
 #: ../bin/src/ui_radiobrowsersettingspage.h:80
 msgid "Restore Default Server"
@@ -5508,7 +5508,7 @@ msgstr "Kör"
 
 #: ../bin/src/ui_playbacksettingspage.h:414
 msgid "S16LE (16-bit)"
-msgstr "S16LE (16-bitars)"
+msgstr "S16LE (16 bitar)"
 
 #: core/song.cpp:448
 msgid "SNES SPC700"
@@ -5520,7 +5520,7 @@ msgstr "SOCKS-proxy"
 
 #: internet/subsonic/subsonicsettingspage.cpp:147
 msgid "SSL handshake error, verify server configuration."
-msgstr ""
+msgstr "Fel vid SSL-handskakningen. Kontrollera serverkonfigurationen."
 
 #: devices/deviceview.cpp:259
 msgid "Safely remove device"
@@ -5572,7 +5572,7 @@ msgstr "Spara spellista"
 
 #: playlist/playlisttabbar.cpp:61 ../bin/src/ui_mainwindow.h:759
 msgid "Save playlist..."
-msgstr "Spara spellista..."
+msgstr "Spara spellista…"
 
 #: ui/equalizer.cpp:210 ../bin/src/ui_equalizer.h:163
 msgid "Save preset"
@@ -5600,7 +5600,7 @@ msgstr "Det går ännu inte att spara CUE-filer."
 
 #: library/library.cpp:248
 msgid "Saving songs statistics into songs files"
-msgstr "Sparar låtstatistik i låtfiler"
+msgstr "Sparar statistiken för varje låt i motsvarande fil"
 
 #: ui/edittagdialog.cpp:718 ui/trackselectiondialog.cpp:260
 msgid "Saving tracks"
@@ -5621,7 +5621,7 @@ msgstr "Skala om bilderna"
 msgid ""
 "Scan this code with the device's camera, or type these words in Clementine "
 "Remote."
-msgstr ""
+msgstr "Skanna koden med enhetens kamera eller skriv in orden i Clementine Remote."
 
 #: playlist/playlist.cpp:1428 ../bin/src/ui_edittagdialog.h:709
 msgid "Score"
@@ -5673,7 +5673,7 @@ msgstr "Sök i Plex"
 
 #: internet/remoteclementine/remoteclementineservice.cpp:169
 msgid "Search Remote Clementine"
-msgstr ""
+msgstr "Sök i Clementine på den andra datorn"
 
 #: internet/subsonic/subsonicservice.cpp:128
 msgid "Search Subsonic"
@@ -5689,12 +5689,12 @@ msgstr "Sök efter album"
 
 #: ui/albumcoverchoicecontroller.cpp:75
 msgid "Search for album covers..."
-msgstr "Sök efter albumomslag..."
+msgstr "Sök efter albumomslag…"
 
 #: ../bin/src/ui_globalsearchview.h:205
 #: ../bin/src/ui_playlistlistcontainer.h:125
 msgid "Search for anything"
-msgstr "Sök efter vad som helst"
+msgstr "Sök efter vad du vill"
 
 #: ui/mainwindow.cpp:737
 msgid "Search for artist"
@@ -5792,15 +5792,15 @@ msgstr "Välj visualiseringar"
 
 #: visualisations/visualisationcontainer.cpp:125
 msgid "Select visualizations..."
-msgstr "Välj visualiseringar..."
+msgstr "Välj visualiseringar…"
 
 #: ../bin/src/ui_transcodedialog.h:238 ../bin/src/ui_ripcddialog.h:348
 msgid "Select..."
-msgstr "Välj..."
+msgstr "Välj…"
 
 #: core/crashreporting.cpp:242
 msgid "Send report"
-msgstr ""
+msgstr "Skicka rapport"
 
 #. TRANSLATORS: Why Clementine is keeping the computer awake, which
 #. the system shows in its list of what's stopping it from sleeping.
@@ -5824,7 +5824,7 @@ msgstr "Server"
 #: ../bin/src/ui_subsonicsettingspage.h:123
 #: ../bin/src/ui_radiobrowsersettingspage.h:79
 msgid "Server URL"
-msgstr "Server-URL"
+msgstr "Serverns URL"
 
 #: ../bin/src/ui_subsonicsettingspage.h:122
 #: ../bin/src/ui_radiobrowsersettingspage.h:78
@@ -5833,11 +5833,11 @@ msgstr "Serveruppgifter"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:703
 msgid "Server identity does not match the pairing link."
-msgstr ""
+msgstr "Serverns identitet stämmer inte överens med uppgifterna i parkopplingslänken."
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:731
 msgid "Server identity mismatch during re-key."
-msgstr ""
+msgstr "Vid nyckelbytet hade servern en annan identitet än väntat."
 
 #: ui/mainwindow.cpp:1990
 #, qt-format
@@ -5860,7 +5860,7 @@ msgstr "Konfigurera %1 i Clementines inställningar på datorn"
 
 #: ../bin/src/ui_globalshortcutssettingspage.h:218
 msgid "Set up..."
-msgstr ""
+msgstr "Konfigurera…"
 
 #: ../bin/src/ui_mainwindow.h:736
 msgid "Set value for all selected tracks..."
@@ -5899,7 +5899,7 @@ msgstr "Visa skärmavisering"
 
 #: ../bin/src/ui_playbacksettingspage.h:373
 msgid "Show a glowing animation on the current track"
-msgstr "Visa en glödande animering på det aktuella spåret"
+msgstr "Markera spåret som spelas med en animerad ljuseffekt"
 
 #: ../bin/src/ui_appearancesettingspage.h:348
 msgid "Show a moodbar in the track progress bar"
@@ -5907,11 +5907,11 @@ msgstr "Visa ett stämningsdiagram i spårets förloppsindikator"
 
 #: ../bin/src/ui_notificationssettingspage.h:440
 msgid "Show a native desktop notification"
-msgstr "Visa en inbyggd skrivbordsavisering"
+msgstr "Visa en avisering via skrivbordsmiljön"
 
 #: ../bin/src/ui_notificationssettingspage.h:448
 msgid "Show a notification when I change the repeat/shuffle mode"
-msgstr "Visa en avisering när jag ändrar läge för upprepning eller blandning"
+msgstr "Visa en avisering när jag ändrar upprepnings- eller blandningsläge"
 
 #: ../bin/src/ui_notificationssettingspage.h:447
 msgid "Show a notification when I change the volume"
@@ -5939,7 +5939,7 @@ msgstr "Visa alla låtar"
 
 #: ../bin/src/ui_querysortpage.h:139
 msgid "Show all the songs"
-msgstr "Visa alla låtarna"
+msgstr "Visa alla låtar"
 
 #: ../bin/src/ui_librarysettingspage.h:218
 msgid "Show cover art in library"
@@ -5951,7 +5951,7 @@ msgstr "Visa avgränsare"
 
 #: ui/albumcoverchoicecontroller.cpp:79 widgets/prettyimage.cpp:192
 msgid "Show fullsize..."
-msgstr "Visa i full storlek..."
+msgstr "Visa i full storlek…"
 
 #: library/libraryview.cpp:452 ui/mainwindow.cpp:774
 #: widgets/fileviewlist.cpp:54
@@ -5960,7 +5960,7 @@ msgstr "Visa i filhanteraren…"
 
 #: ui/mainwindow.cpp:776
 msgid "Show in library..."
-msgstr "Visa i musikbiblioteket..."
+msgstr "Visa i musikbiblioteket…"
 
 #: library/libraryview.cpp:455
 msgid "Show in various artists"
@@ -5976,7 +5976,7 @@ msgstr "Visa endast dubbletter"
 
 #: ui/mainwindow.cpp:691
 msgid "Show only untagged"
-msgstr "Visa endast otaggade"
+msgstr "Visa endast låtar utan taggar"
 
 #: ../bin/src/ui_mainwindow.h:782
 msgid "Show or hide the sidebar"
@@ -5988,7 +5988,7 @@ msgstr "Visa sökförslag"
 
 #: ../bin/src/ui_mainwindow.h:780
 msgid "Show sidebar"
-msgstr "Visa sidofält"
+msgstr "Visa sidofältet"
 
 #: ../bin/src/ui_lastfmsettingspage.h:133
 msgid "Show the \"love\" button"
@@ -6000,7 +6000,7 @@ msgstr "Visa skrobblingsknappen i huvudfönstret"
 
 #: ../bin/src/ui_behavioursettingspage.h:415
 msgid "Show tray icon"
-msgstr "Visa ikon i systemfältet"
+msgstr "Visa en ikon i systemfältet"
 
 #: ../bin/src/ui_globalsearchsettingspage.h:146
 msgid "Show which sources are enabled and disabled"
@@ -6051,7 +6051,7 @@ msgstr "Logga ut"
 
 #: ../bin/src/ui_loginstatewidget.h:168
 msgid "Signing in..."
-msgstr "Loggar in..."
+msgstr "Loggar in…"
 
 #. TRANSLATORS: Column heading in the Synced music dialog: how much space
 #. the songs take.
@@ -6077,7 +6077,7 @@ msgstr "Antal överhoppningar"
 
 #: ../bin/src/ui_librarysettingspage.h:210
 msgid "Skip files with these extensions (comma separated, case insensitive)"
-msgstr "Hoppa över filer med dessa filändelser (avgränsa med kommatecken, skiftläge saknar betydelse)"
+msgstr "Hoppa över filer med följande filändelser. Avgränsa med kommatecken. Stora och små bokstäver behandlas lika."
 
 #: core/commandlineoptions.cpp:197
 msgid "Skip forwards in playlist"
@@ -6138,13 +6138,13 @@ msgstr "Låtinformation"
 #. TRANSLATORS: Column heading in the Synced music dialog: how many songs.
 #: devices/syncedmusicdialog.cpp:258
 msgid "Songs"
-msgstr ""
+msgstr "Låtar"
 
 #. TRANSLATORS: Label for how many songs a device keeps of an album,
 #. artist or playlist.
 #: devices/syncedmusicdialog.cpp:523
 msgid "Songs to keep"
-msgstr ""
+msgstr "Antal låtar att spara"
 
 #: analyzers/sonogram.cpp:32
 msgid "Sonogram"
@@ -6156,15 +6156,15 @@ msgstr "Tyvärr"
 
 #: ../bin/src/ui_icecastfilterwidget.h:72
 msgid "Sort by genre (alphabetically)"
-msgstr "Sortera efter genre (alfabetiskt)"
+msgstr "Sortera efter genre i alfabetisk ordning"
 
 #: ../bin/src/ui_icecastfilterwidget.h:73
 msgid "Sort by genre (by popularity)"
-msgstr "Sortera efter genre (i popularitetsordning)"
+msgstr "Sortera efter genre i popularitetsordning"
 
 #: ../bin/src/ui_icecastfilterwidget.h:74
 msgid "Sort by station name"
-msgstr "Sortera efter kanalnamn"
+msgstr "Sortera efter stationsnamn"
 
 #: ../bin/src/ui_querysortpage.h:137
 msgid "Sort songs by"
@@ -6218,11 +6218,11 @@ msgstr "Startar %1"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:136
 msgid "Starting..."
-msgstr "Startar..."
+msgstr "Startar…"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:368
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: core/globalshortcuts.cpp:59 wiimotedev/wiimotesettingspage.cpp:109
 #: ../bin/src/ui_mainwindow.h:725
@@ -6251,7 +6251,7 @@ msgstr "Stoppa uppspelningen"
 
 #: core/commandlineoptions.cpp:195
 msgid "Stop playback after current track"
-msgstr "Stoppa uppspelningen efter aktuellt spår"
+msgstr "Stoppa uppspelningen efter det aktuella spåret"
 
 #: ../bin/src/ui_behavioursettingspage.h:437
 msgid "Stop playback if song fails to play"
@@ -6259,12 +6259,12 @@ msgstr "Stoppa uppspelningen om en låt inte kan spelas"
 
 #: core/globalshortcuts.cpp:61
 msgid "Stop playing after current track"
-msgstr "Stoppa uppspelningen efter aktuellt spår"
+msgstr "Stoppa uppspelningen efter det aktuella spåret"
 
 #: widgets/osd.cpp:175
 #, qt-format
 msgid "Stop playing after track: %1"
-msgstr "Stoppa uppspelningen efter spår: %1"
+msgstr "Stoppa uppspelningen efter spåret %1"
 
 #: widgets/osd.cpp:169
 msgid "Stopped"
@@ -6280,7 +6280,7 @@ msgstr "Ströminformation"
 
 #: songinfo/streamdiscoverer.cpp:41
 msgid "Stream discoverer failed to initialise"
-msgstr ""
+msgstr "Det gick inte att starta strömidentifieraren"
 
 #: internet/subsonic/subsonicsettingspage.cpp:51
 msgid ""
@@ -6335,32 +6335,32 @@ msgstr "Format som stöds"
 
 #: analyzers/glanalyzer2.cpp:34
 msgid "Swirls (Amarok)"
-msgstr ""
+msgstr "Virvlar (Amarok)"
 
 #. TRANSLATORS: In right-click menus: a submenu of the paired phones, to
 #. have one keep the selected music to play offline.
 #: devices/synctodevicemenu.cpp:44
 msgid "Sync to device"
-msgstr ""
+msgstr "Synkronisera till enhet"
 
 #: devices/deviceview.cpp:288
 msgid "Synced by"
-msgstr ""
+msgstr "Synkroniseras via"
 
 #. TRANSLATORS: Title of the dialog listing the music a paired device keeps
 #. to play offline. %1 is the device's name.
 #: devices/syncedmusicdialog.cpp:231
 #, qt-format
 msgid "Synced music on %1"
-msgstr ""
+msgstr "Synkroniserad musik på %1"
 
 #: devices/deviceview.cpp:255
 msgid "Synced music..."
-msgstr ""
+msgstr "Synkroniserad musik…"
 
 #: ../bin/src/ui_librarysettingspage.h:209
 msgid "Synchronize statistics to files now"
-msgstr "Synkronisera statistiken till filerna nu"
+msgstr "Skriv statistiken till filerna nu"
 
 #: moodbar/moodbarrenderer.cpp:182
 msgid "System colors"
@@ -6413,7 +6413,7 @@ msgstr "AirPlay-mottagaren svarade inte inom %1 s"
 #: chromecast/castmediaplayer.cpp:215
 #, qt-format
 msgid "The Cast device couldn't play the track (%1)"
-msgstr "Cast-enheten kunde inte spela spåret (%1)"
+msgstr "Cast-enheten kunde inte spela upp spåret (%1)"
 
 #: chromecast/castmediaplayer.cpp:185
 #, qt-format
@@ -6422,7 +6422,7 @@ msgstr "Cast-enheten kunde inte starta uppspelningen: %1"
 
 #: chromecast/castmediaplayer.cpp:305
 msgid "The Cast device stopped playing because of an error"
-msgstr "Cast-enheten slutade spela på grund av ett fel"
+msgstr "Cast-enheten avbröt uppspelningen på grund av ett fel"
 
 #: ../bin/src/ui_appearancesettingspage.h:337
 msgid "The album cover of the currently playing song"
@@ -6433,18 +6433,18 @@ msgstr "Albumomslaget för låten som spelas"
 #: devices/syncedmusicdialog.cpp:164
 #, qt-format
 msgid "The device already keeps %1."
-msgstr ""
+msgstr "Enheten sparar redan %1."
 
 #: devices/syncedmusicdialog.cpp:169
 #, qt-format
 msgid "The device couldn't make your change to %1."
-msgstr ""
+msgstr "Enheten kunde inte genomföra din ändring av %1."
 
 #. TRANSLATORS: In the Synced music dialog, for a change the device didn't
 #. make to something Clementine no longer knows the name of.
 #: devices/syncedmusicdialog.cpp:143
 msgid "The device didn't make one of your changes."
-msgstr ""
+msgstr "En av dina ändringar genomfördes inte på enheten."
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:106
 #, qt-format
@@ -6457,13 +6457,13 @@ msgstr "Strömidentifieraren är upptagen"
 
 #: ../bin/src/ui_playbacksettingspage.h:418
 msgid "The format is only updated when a pipeline starts."
-msgstr "Formatet uppdateras endast när en pipeline startas."
+msgstr "Formatet uppdateras bara när en bearbetningskedja startar."
 
 #: ../bin/src/ui_behavioursettingspage.h:421
 msgid ""
 "The next time Clementine starts after a crash, ask whether to send a report "
 "so the problem can be fixed. Takes effect when Clementine restarts."
-msgstr ""
+msgstr "Fråga vid nästa start efter en krasch om en rapport ska skickas så att problemet kan åtgärdas. Inställningen börjar gälla när Clementine startas om."
 
 #: upnp/upnpmediaplayer.cpp:484
 msgid "The renderer couldn't play it"
@@ -6479,7 +6479,7 @@ msgid ""
 "The report says what Clementine was doing when it crashed. It can include "
 "file names and the titles of songs you were playing. You'll be asked again "
 "each time Clementine crashes, and you can turn this off in Preferences."
-msgstr ""
+msgstr "Rapporten visar vad Clementine gjorde när programmet kraschade. Den kan innehålla filnamn och titlar på låtar som du spelade. Du får frågan igen varje gång Clementine kraschar. Du kan stänga av funktionen under Inställningar."
 
 #: smartplaylists/searchtermwidget.cpp:375
 msgid "The second value must be greater than the first one!"
@@ -6487,7 +6487,7 @@ msgstr "Det andra värdet måste vara större än det första!"
 
 #: internet/intergalacticfm/intergalacticfmservice.cpp:140
 msgid "The server didn't list any channels"
-msgstr "Servern angav inga kanaler"
+msgstr "Servern listade inga kanaler"
 
 #: internet/plex/plexauthenticator.cpp:126
 msgid "The sign-in request expired. Please try again."
@@ -6499,7 +6499,7 @@ msgstr "Den begärda webbplatsen finns inte!"
 
 #: ui/coverfromurldialog.cpp:84
 msgid "The site you requested is not an image!"
-msgstr "Den begärda resursen är inte en bild!"
+msgstr "Adressen du angav leder inte till en bild!"
 
 #: internet/subsonic/subsonicsettingspage.cpp:117
 msgid ""
@@ -6511,7 +6511,7 @@ msgstr "Provperioden för Subsonic-servern är slut. Donera för att få en lice
 msgid ""
 "The version of Clementine you've just updated to requires a full library "
 "rescan because of the new features listed below:"
-msgstr "Den version av Clementine du precis uppdaterat till kräver en fullständig genomsökning av musikbiblioteket på grund av de nya funktionerna nedan:"
+msgstr "Du har uppdaterat Clementine till en version som kräver att hela musikbiblioteket söks igenom på nytt. Det beror på följande nya funktioner:"
 
 #: ../bin/src/ui_appearancesettingspage.h:323
 msgid "Theme:"
@@ -6525,43 +6525,43 @@ msgstr "Det finns andra låtar på det här albumet"
 #: internet/podcasts/gpoddertoptagsmodel.cpp:104
 #: internet/podcasts/gpoddertoptagspage.cpp:76
 msgid "There was a problem communicating with gpodder.net"
-msgstr "Ett problem uppstod vid kommunikationen med gpodder.net"
+msgstr "Det gick inte att kommunicera med gpodder.net"
 
 #: internet/magnatune/magnatunedownloaddialog.cpp:185
 msgid "There was a problem fetching the metadata from Magnatune"
-msgstr "Ett problem uppstod när metadata hämtades från Magnatune"
+msgstr "Det gick inte att hämta metadata från Magnatune"
 
 #: internet/podcasts/itunessearchpage.cpp:85
 msgid "There was a problem parsing the response from Apple Podcasts"
-msgstr "Ett problem uppstod när svaret från Apple Podcasts skulle tolkas"
+msgstr "Det gick inte att tolka svaret från Apple Podcasts"
 
 #: ui/organiseerrordialog.cpp:56
 msgid ""
 "There were problems copying some songs.  The following files could not be "
 "copied:"
-msgstr "Fel uppstod vid kopiering av några låtar. Följande filer kunde inte kopieras:"
+msgstr "Det uppstod problem när vissa låtar skulle kopieras. Följande filer kunde inte kopieras:"
 
 #: ui/organiseerrordialog.cpp:63
 msgid ""
 "There were problems deleting some songs.  The following files could not be "
 "deleted:"
-msgstr "Problem uppstod när vissa låtar skulle tas bort. Följande filer kunde inte tas bort:"
+msgstr "Det uppstod problem när vissa låtar skulle tas bort. Följande filer kunde inte tas bort:"
 
 #: devices/deviceview.cpp:610
 msgid ""
 "These files will be deleted from the device, are you sure you want to "
 "continue?"
-msgstr "Dessa filer kommer att tas bort från enheten. Är du säker på att du vill fortsätta?"
+msgstr "De här filerna tas bort från enheten. Vill du verkligen fortsätta?"
 
 #: library/libraryview.cpp:712 ui/mainwindow.cpp:2630 widgets/fileview.cpp:190
 msgid ""
 "These files will be permanently deleted from disk, are you sure you want to "
 "continue?"
-msgstr "Dessa filer tas bort permanent från disken. Vill du verkligen fortsätta?"
+msgstr "De här filerna tas bort permanent från disken. Vill du verkligen fortsätta?"
 
 #: ../bin/src/ui_librarysettingspage.h:195
 msgid "These folders will be scanned for music to make up your library"
-msgstr "Dessa mappar söks igenom efter musik som ska ingå i ditt musikbibliotek"
+msgstr "Clementine söker igenom de här mapparna efter musik att lägga till i musikbiblioteket"
 
 #: ../bin/src/ui_transcodersettingspage.h:58
 msgid ""
@@ -6583,7 +6583,7 @@ msgstr "Det här albumet är inte tillgängligt i det begärda formatet"
 
 #: ../bin/src/ui_playlistsaveoptionsdialog.h:95
 msgid "This can be changed later through the preferences"
-msgstr "Detta kan ändras senare i inställningarna"
+msgstr "Du kan ändra det här senare i inställningarna"
 
 #: widgets/outputbutton.cpp:79
 msgid "This computer"
@@ -6592,25 +6592,25 @@ msgstr "Den här datorn"
 #: internet/remoteclementine/remoteclementineconnection.cpp:91
 #: internet/remoteclementine/remoteclementineservice.cpp:637
 msgid "This computer was removed from the remote Clementine's paired devices."
-msgstr ""
+msgstr "Den här datorn har tagits bort från listan över parkopplade enheter i Clementine på den andra datorn."
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:303
 msgid ""
 "This computer was removed from the remote Clementine's paired devices. Pair "
 "again to reconnect."
-msgstr ""
+msgstr "Den här datorn har tagits bort från listan över parkopplade enheter i Clementine på den andra datorn. Parkoppla på nytt för att ansluta igen."
 
 #: devices/syncedmusicdialog.cpp:323
 msgid ""
 "This device hasn't said what it keeps yet. It will the next time it "
 "connects."
-msgstr ""
+msgstr "Enheten har ännu inte meddelat vilken musik den sparar. Det gör den nästa gång den ansluts."
 
 #: ../bin/src/ui_deviceproperties.h:380
 msgid ""
 "This device must be connected and opened before Clementine can see what file"
 " formats it supports."
-msgstr "Den här enheten måste vara ansluten och öppnad innan Clementine kan se vilka filformat den stöder."
+msgstr "Anslut och öppna enheten så att Clementine kan avgöra vilka filformat den stöder."
 
 #: ../bin/src/ui_deviceproperties.h:374
 msgid "This device supports the following file formats:"
@@ -6633,7 +6633,7 @@ msgstr "Det här är en iPod, men Clementine har kompilerats utan stöd för lib
 msgid ""
 "This is the first time you have connected this device.  Clementine will now "
 "scan the device to find music files - this may take some time."
-msgstr "Det här är första gången du ansluter den här enheten. Clementine söker nu igenom enheten efter musikfiler – det kan ta en stund."
+msgstr "Det är första gången du ansluter den här enheten. Clementine söker nu igenom den efter musikfiler. Det kan ta en stund."
 
 #: playlist/playlisttabbar.cpp:199
 msgid "This option can be changed in the \"Behavior\" preferences"
@@ -6642,7 +6642,7 @@ msgstr "Det här alternativet kan ändras under ”Beteende” i inställningarn
 #: networkremote/sync/mediasync.cpp:220
 #, qt-format
 msgid "This sync exceeds Clementine's %1-song offer limit per remote."
-msgstr ""
+msgstr "Synkroniseringen omfattar för många låtar. Clementine kan erbjuda högst %1 låtar per fjärrenhet."
 
 #: devices/devicemanager.cpp:605
 #, qt-format
@@ -6659,7 +6659,7 @@ msgstr "Tidssteg"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:404
 msgid "Timed out waiting for remote track list."
-msgstr ""
+msgstr "Tidsgränsen överskreds i väntan på spårlistan från fjärrservern."
 
 #: playlist/playlist.cpp:1392 widgets/filenameformatwidget.cpp:47
 #: ../bin/src/ui_about.h:140 ../bin/src/ui_edittagdialog.h:719
@@ -6681,11 +6681,11 @@ msgstr "Växla helskärmsläge"
 
 #: ui/mainwindow.cpp:1947
 msgid "Toggle queue status"
-msgstr "Växla köstatus"
+msgstr "Växla köstatus för markerade spår"
 
 #: ../bin/src/ui_mainwindow.h:770
 msgid "Toggle scrobbling"
-msgstr "Aktivera/inaktivera skrobbling"
+msgstr "Aktivera eller inaktivera skrobbling"
 
 #: core/commandlineoptions.cpp:216
 msgid "Toggle visibility for the pretty on-screen-display"
@@ -6697,7 +6697,7 @@ msgstr "Imorgon"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:85
 msgid "Too many failed authentication attempts."
-msgstr ""
+msgstr "För många misslyckade autentiseringsförsök."
 
 #: internet/podcasts/podcasturlloader.cpp:117
 #: internet/podcasts/podcasturlloader.cpp:123
@@ -6718,7 +6718,7 @@ msgstr "Totalt antal överförda byte"
 
 #: covers/coversearchstatisticsdialog.cpp:70
 msgid "Total network requests made"
-msgstr "Totalt antal nätverksbegäranden"
+msgstr "Totalt antal skickade nätverksförfrågningar"
 
 #: ../bin/src/ui_edittagdialog.h:720
 msgid "Trac&k"
@@ -6731,7 +6731,7 @@ msgstr "Spår"
 
 #: internet/remoteclementine/remoteclementineconnection.cpp:838
 msgid "Track or album is no longer available on the remote server."
-msgstr ""
+msgstr "Spåret eller albumet är inte längre tillgängligt på fjärrservern."
 
 #: ../bin/src/ui_transcodedialog.h:221 ../bin/src/ui_mainwindow.h:755
 msgid "Transcode Music"
@@ -6739,7 +6739,7 @@ msgstr "Koda om musik"
 
 #: ../bin/src/ui_transcodelogdialog.h:105
 msgid "Transcoder Details"
-msgstr "Omkodarinformation"
+msgstr "Information om omkodaren"
 
 #: ../bin/src/ui_transcodersettingspage.h:57
 msgid "Transcoding"
@@ -6789,7 +6789,7 @@ msgstr "Stäng av"
 #. remote isn't running.
 #: ui/networkremotesettingspage.cpp:580
 msgid "Turn on the network remote control and save to pair a device."
-msgstr ""
+msgstr "Aktivera nätverksfjärrkontrollen och spara inställningarna för att parkoppla en enhet."
 
 #. TRANSLATORS: Below the message saying the network remote is off,
 #. which a Chromecast or other device needs to play. Turning it on
@@ -6843,7 +6843,7 @@ msgstr "Det går inte att hämta %1 (%2)"
 #. that's waiting for the device.
 #: devices/syncedmusicdialog.cpp:227
 msgid "Undo change"
-msgstr ""
+msgstr "Ångra ändring"
 
 #: core/song.cpp:459 library/librarymodel.cpp:394 library/librarymodel.cpp:399
 #: library/librarymodel.cpp:403 library/librarymodel.cpp:1286
@@ -6860,7 +6860,7 @@ msgstr "Okänd innehållstyp"
 
 #: ui/playbacksettingspage.cpp:149
 msgid "Unknown device"
-msgstr ""
+msgstr "Okänd enhet"
 
 #: internet/digitally/digitallyimportedclient.cpp:78
 msgid "Unknown error"
@@ -6875,32 +6875,32 @@ msgstr "Okänd filtyp: %1"
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:495
 #, qt-format
 msgid "Unknown pairing word: \"%1\""
-msgstr ""
+msgstr "Okänt ord i parkopplingskoden: ”%1”"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:498
 #, qt-format
 msgid "Unknown pairing words: %1"
-msgstr ""
+msgstr "Okända ord i parkopplingskoden: %1"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:371
 msgid "Unpair"
-msgstr ""
+msgstr "Ta bort parkopplingen"
 
 #: internet/remoteclementine/remoteclementinesettingspage.cpp:284
 msgid "Unreachable"
-msgstr ""
+msgstr "Kan inte nås"
 
 #: ui/albumcoverchoicecontroller.cpp:77
 msgid "Unset cover"
-msgstr "Ta bort omslag"
+msgstr "Välj bort omslaget"
 
 #: ui/mainwindow.cpp:1957
 msgid "Unskip selected tracks"
-msgstr "Inkludera markerade spår i uppspelningen"
+msgstr "Hoppa inte över de markerade spåren"
 
 #: ui/mainwindow.cpp:1955
 msgid "Unskip track"
-msgstr "Inkludera spåret i uppspelningen"
+msgstr "Hoppa inte över spåret"
 
 #: internet/podcasts/addpodcastdialog.cpp:71
 #: internet/podcasts/podcastservice.cpp:480
@@ -6912,7 +6912,7 @@ msgstr "Avsluta prenumerationen"
 #: devices/syncedmusicdialog.cpp:348
 msgid ""
 "Update Clementine Remote on this device to change what it keeps from here."
-msgstr ""
+msgstr "Uppdatera Clementine Remote på enheten. Då kan du från den här datorn välja vilken musik som ska sparas på enheten."
 
 #: internet/podcasts/podcastservice.cpp:454
 msgid "Update all podcasts"
@@ -6925,7 +6925,7 @@ msgstr "Uppdatera ändrade mappar i musikbiblioteket"
 #. TRANSLATORS: Label for when a device updates something it keeps.
 #: devices/syncedmusicdialog.cpp:520
 msgid "Update it"
-msgstr ""
+msgstr "Uppdateras"
 
 #: ../bin/src/ui_librarysettingspage.h:199
 msgid "Update the library when Clementine starts"
@@ -6939,13 +6939,13 @@ msgstr "Uppdatera den här podden"
 #. last updated it.
 #: devices/syncedmusicdialog.cpp:264
 msgid "Updated"
-msgstr ""
+msgstr "Senast uppdaterad"
 
 #. TRANSLATORS: Column heading in the Synced music dialog: when the device
 #. updates what it keeps.
 #: devices/syncedmusicdialog.cpp:256
 msgid "Updates"
-msgstr ""
+msgstr "Uppdateras"
 
 #: ../bin/src/ui_podcastsettingspage.h:256
 msgid "Updating"
@@ -6992,7 +6992,7 @@ msgstr "Använd Wii-kontroll"
 
 #: ../bin/src/ui_appearancesettingspage.h:329
 msgid "Use a custom color set"
-msgstr "Använd en anpassad färguppsättning"
+msgstr "Använd egna färger"
 
 #: ../bin/src/ui_notificationssettingspage.h:452
 msgid "Use a custom message for notifications"
@@ -7052,11 +7052,11 @@ msgstr "Användargränssnitt"
 
 #: internet/listenbrainz/listenbrainzservice.cpp:82
 msgid "User token cannot be empty."
-msgstr ""
+msgstr "Ange en användartoken."
 
 #: ../bin/src/ui_listenbrainzsettingspage.h:127
 msgid "User token:"
-msgstr ""
+msgstr "Användartoken:"
 
 #: ../bin/src/ui_magnatunesettingspage.h:165
 #: ../bin/src/ui_subsonicsettingspage.h:124
@@ -7067,7 +7067,7 @@ msgstr "Användarnamn"
 
 #: ../bin/src/ui_behavioursettingspage.h:439
 msgid "Using the menu to add a song will..."
-msgstr "När du lägger till en låt via menyn..."
+msgstr "När du lägger till en låt via menyn…"
 
 #: ../bin/src/ui_magnatunedownloaddialog.h:140
 #: ../bin/src/ui_magnatunesettingspage.h:173
@@ -7119,7 +7119,7 @@ msgstr "Visualiseringar"
 
 #: ../bin/src/ui_visualisationoverlay.h:181
 msgid "Visualizations Settings"
-msgstr "Visualiseringsinställningar"
+msgstr "Inställningar för visualiseringar"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:231
 msgid "Voice activity detection"
@@ -7152,18 +7152,18 @@ msgstr "Varna mig när jag stänger en spellisteflik"
 msgid ""
 "Warning: %1 is not on a private, local, or Tailscale network. Only pair if "
 "you expect this Clementine to be reachable over the public internet."
-msgstr ""
+msgstr "Varning: %1 finns inte i ett privat nätverk, ett lokalt nätverk eller ett Tailscale-nätverk. Parkoppla bara om det är meningen att den här installationen av Clementine ska kunna nås via det öppna internet."
 
 #: transcoder/transcoderoptionsflac.cpp:46
 msgid ""
 "Warning: This compression level is outside of the streamable subset. This "
 "means that a decoder may not be able to start playing it mid-stream. It may "
 "also affect the performance of hardware decoders."
-msgstr "Varning: Den här komprimeringsnivån ligger utanför den delmängd av formatet som stöder strömning. Det innebär att en avkodare kanske inte kan börja spela mitt i strömmen. Det kan även påverka maskinvaruavkodares prestanda."
+msgstr "Varning: Den här komprimeringsnivån ligger utanför den del av formatet som är avsedd för strömning. En avkodare kan därför ha svårt att starta uppspelningen mitt i en ström. Det kan också påverka prestandan hos maskinvaruavkodare."
 
 #: core/song.cpp:440 transcoder/transcoder.cpp:318
 msgid "Wav"
-msgstr "Wav"
+msgstr "WAV"
 
 #: core/song.cpp:442
 msgid "WavPack"
@@ -7201,7 +7201,7 @@ msgstr "Vid sortering av artister, album och titlar"
 
 #: ../bin/src/ui_globalsearchsettingspage.h:145
 msgid "When the list is empty..."
-msgstr "När listan är tom..."
+msgstr "När listan är tom…"
 
 #. TRANSLATORS: An option under "Keep the computer awake" on the
 #. Behavior settings page, and read with it: keep the computer awake
@@ -7235,7 +7235,7 @@ msgstr "När visualiseringar visas i helskärmsläge"
 
 #: ../bin/src/ui_globalsearchview.h:209
 msgid "Why not try..."
-msgstr "Prova gärna..."
+msgstr "Prova gärna…"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:227
 msgid "Wide band (WB)"
@@ -7254,7 +7254,7 @@ msgstr "Wii-kontroll %1: ansluten"
 #: widgets/osd.cpp:276
 #, qt-format
 msgid "Wii Remote %1: critical battery (%2%) "
-msgstr "Wii-kontroll %1: kritisk batterinivå (%2 %) "
+msgstr "Wii-kontroll %1: kritiskt låg batterinivå (%2 %) "
 
 #: widgets/osd.cpp:251
 #, qt-format
@@ -7289,7 +7289,7 @@ msgstr "Windows Media 64 kbit/s"
 
 #: core/song.cpp:420 transcoder/transcoder.cpp:315
 msgid "Windows Media audio"
-msgstr "Windows Media-ljud"
+msgstr "Windows Media Audio"
 
 #: ../bin/src/ui_albumcovermanager.h:226
 msgid "Without cover:"
@@ -7307,11 +7307,11 @@ msgstr "Vill du även flytta de andra låtarna på det här albumet till Diverse
 
 #: ui/mainwindow.cpp:2906
 msgid "Would you like to run a full rescan right now?"
-msgstr "Vill du söka igenom hela musikbiblioteket på nytt nu?"
+msgstr "Vill du starta en ny genomsökning av hela musikbiblioteket nu?"
 
 #: library/librarysettingspage.cpp:161
 msgid "Write all songs statistics into songs' files"
-msgstr "Skriv låtstatistiken till alla låtfiler"
+msgstr "Skriv statistiken för varje låt till motsvarande fil"
 
 #: ../bin/src/ui_behavioursettingspage.h:471
 msgid "Write metadata"
@@ -7335,7 +7335,7 @@ msgstr "År – album"
 
 #: playlist/playlist.cpp:1406
 msgid "Year - original"
-msgstr "År – ursprungligt utgivningsår"
+msgstr "År (ursprunglig utgivning)"
 
 #: smartplaylists/searchterm.cpp:460
 msgid "Years"
@@ -7353,13 +7353,13 @@ msgstr "Du är på väg att hämta följande album"
 #, qt-format
 msgid ""
 "You are about to remove %1 playlists from your favorites, are you sure?"
-msgstr "Du är på väg att ta bort %1 spellistor från dina favoriter. Vill du verkligen fortsätta?"
+msgstr "Vill du verkligen ta bort %1 spellistor från dina favoriter?"
 
 #: playlist/playlisttabbar.cpp:188
 msgid ""
 "You are about to remove a playlist which is not part of your favorite playlists: the playlist will be deleted (this action cannot be undone). \n"
 "Are you sure you want to continue?"
-msgstr "Du är på väg att ta bort en spellista som inte finns bland dina favoritspellistor. Spellistan kommer att raderas och åtgärden kan inte ångras.\nVill du verkligen fortsätta?"
+msgstr "Du är på väg att ta bort en spellista som inte finns bland dina favoriter. Spellistan raderas permanent och det går inte att ångra.\nVill du verkligen fortsätta?"
 
 #: ../bin/src/ui_loginstatewidget.h:165
 msgid "You are not signed in."
@@ -7386,7 +7386,7 @@ msgstr "Du kan lyssna på musik från Magnatune gratis utan konto. Om du köper 
 
 #: ../bin/src/ui_backgroundstreamssettingspage.h:53
 msgid "You can listen to background streams at the same time as other music."
-msgstr "Du kan lyssna på bakgrundsströmmar samtidigt som du lyssnar på annan musik."
+msgstr "Du kan spela upp bakgrundsströmmar samtidigt som du lyssnar på annan musik."
 
 #: ../bin/src/ui_wiimotesettingspage.h:173
 msgid ""
@@ -7408,7 +7408,7 @@ msgid ""
 "You need to launch System Preferences and allow Clementine to \"<span "
 "style=\"font-style:italic\">control your computer</span>\" to use global "
 "shortcuts in Clementine."
-msgstr "Du måste öppna Systeminställningar och tillåta att Clementine ”<span style=\"font-style:italic\">styr datorn</span>” för att kunna använda globala kortkommandon i Clementine."
+msgstr "För att använda globala kortkommandon måste du öppna Systeminställningar och tillåta att Clementine ”<span style=\"font-style:italic\">styr datorn</span>”."
 
 #: ../bin/src/ui_behavioursettingspage.h:426
 msgid "You will need to restart Clementine if you change the language."
@@ -7431,20 +7431,20 @@ msgstr "Din Plex-inloggning har gått ut. Logga in igen."
 msgid ""
 "Your browser should now show plex.tv. If it asks for a code, enter "
 "<b>%1</b>."
-msgstr "Webbläsaren bör nu visa plex.tv. Om en kod efterfrågas anger du <b>%1</b>."
+msgstr "Webbläsaren bör nu visa plex.tv. Om du blir ombedd att ange en kod skriver du <b>%1</b>."
 
 #: ui/globalshortcutssettingspage.cpp:124
 #: ../bin/src/ui_globalshortcutssettingspage.h:217
 msgid ""
 "Your desktop handles Clementine's global shortcuts, so you choose their keys"
 " in its settings."
-msgstr ""
+msgstr "Skrivbordsmiljön hanterar Clementines globala kortkommandon. Du väljer tangentkombinationer i skrivbordsmiljöns inställningar."
 
 #: ui/globalshortcutssettingspage.cpp:128
 msgid ""
 "Your desktop handles Clementine's global shortcuts. They're off until you "
 "set them up and choose their keys."
-msgstr ""
+msgstr "Skrivbordsmiljön hanterar Clementines globala kortkommandon. De är inaktiverade tills du har konfigurerat dem och valt tangentkombinationer."
 
 #: library/libraryview.cpp:376
 msgid "Your library is empty!"
@@ -7462,7 +7462,7 @@ msgstr "Dina skrobblingar: %1"
 
 #: visualisations/visualisationcontainer.cpp:159
 msgid "Your system is missing OpenGL support, visualizations are unavailable."
-msgstr "Ditt system saknar stöd för OpenGL. Visualiseringar är inte tillgängliga."
+msgstr "Systemet saknar stöd för OpenGL. Därför kan du inte använda visualiseringar."
 
 #: smartplaylists/searchterm.cpp:431
 msgid "Z-A"
@@ -7495,7 +7495,7 @@ msgstr "och"
 #: devices/syncedmusicdialog.cpp:339
 #, qt-format
 msgid "as of %1"
-msgstr ""
+msgstr "senast rapporterat %1"
 
 #: ../bin/src/ui_transcoderoptionsspeex.h:219
 msgid "automatic"
@@ -7515,13 +7515,13 @@ msgstr "största först"
 
 #: playlist/playlistview.cpp:258 ui/edittagdialog.cpp:507
 msgid "bpm"
-msgstr "slag/minut"
+msgstr "slag/min"
 
 #: ../bin/src/ui_networkremotesettingspage.h:480
 msgid ""
 "comma-separated list of the allowed extensions that will be visible from the"
 " network remote (ex: m3u,mp3,flac,ogg,wav)"
-msgstr "kommaseparerad lista med tillåtna filändelser som ska vara synliga via nätverksfjärrkontrollen (t.ex. m3u,mp3,flac,ogg,wav)"
+msgstr "kommaseparerad lista med filändelser som nätverksfjärrkontrollen får visa (t.ex. m3u,mp3,flac,ogg,wav)"
 
 #: smartplaylists/searchterm.cpp:282
 msgid "contains"
@@ -7548,7 +7548,7 @@ msgstr "dumpa"
 
 #: ../bin/src/ui_remoteclementinesettingspage.h:379
 msgid "eight-word code or clementine-remote://pair?..."
-msgstr ""
+msgstr "kod med åtta ord eller clementine-remote://pair?..."
 
 #: smartplaylists/searchterm.cpp:298
 msgid "empty"
@@ -7576,7 +7576,7 @@ msgstr "som är större än"
 
 #: ../bin/src/ui_deviceviewcontainer.h:95
 msgid "iPods and USB devices currently don't work on Windows.  Sorry!"
-msgstr "iPod- och USB-enheter fungerar tyvärr inte på Windows för närvarande."
+msgstr "iPod- och USB-enheter fungerar tyvärr inte i Windows för närvarande."
 
 #: smartplaylists/searchterm.cpp:270
 msgid "in the last"
