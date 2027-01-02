@@ -206,9 +206,9 @@ void RemoteClient::ParseMessage(const QByteArray& data) {
     }
     return;
   }
-  // With encryption on, media sync is only for paired remotes, so that
-  // everything it does is authenticated.
-  if (pairing_ && link_.kind != remotekeys::KeyKind::Device &&
+  // Media sync is only for paired remotes, so that everything it does is
+  // authenticated.
+  if (link_.kind != remotekeys::KeyKind::Device &&
       (msg.type() == cpb::remote::REQUEST_SYNC_SOURCES ||
        msg.type() == cpb::remote::REQUEST_SYNC_MANIFEST ||
        msg.type() == cpb::remote::REPORT_PLAYS ||

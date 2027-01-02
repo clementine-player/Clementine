@@ -128,7 +128,7 @@ def _run(
     streaming: bool,
     extra_config: str = "",
     auth_code: int | None = None,
-    encryption: bool = False,
+    paired: bool = False,
     device_removed: bool = False,
 ) -> Iterator[Clementine]:
     # The tests add the music by file, so it's in the Files tab's folder.
@@ -139,7 +139,7 @@ def _run(
         extra_config,
         auth_code,
         files_root=next(iter(music.values())).parent,
-        encryption=encryption,
+        paired=paired,
         device_removed=device_removed,
     )
     instance.start()
@@ -206,22 +206,22 @@ def clementine_with_auth_code(
 
 
 @pytest.fixture
-def clementine_with_encryption(
+def clementine_with_paired_device(
     tmp_path: Path, music: dict[str, Path]
 ) -> Iterator[Clementine]:
-    """Clementine that takes TLS, with harness.DEVICE_SECRET paired."""
-    yield from _run(tmp_path / "profile", music, streaming=True, encryption=True)
+    """Clementine with harness.DEVICE_SECRET paired."""
+    yield from _run(tmp_path / "profile", music, streaming=True, paired=True)
 
 
 @pytest.fixture
 def clementine_that_removed_the_device(
     tmp_path: Path, music: dict[str, Path]
 ) -> Iterator[Clementine]:
-    """Clementine that takes TLS, and removed harness.DEVICE_SECRET's device."""
+    """Clementine that removed harness.DEVICE_SECRET's device."""
     yield from _run(
         tmp_path / "profile",
         music,
         streaming=False,
-        encryption=True,
+        paired=True,
         device_removed=True,
     )

@@ -68,8 +68,8 @@ class NetworkRemoteSettingsPage : public SettingsPage {
   void UpdateListenWarning();
   void UpdateRemoveButton();
 
-  // The paired phones and the pairing code, while remote encryption is on
-  // and the server has started; otherwise null.
+  // The paired phones and the pairing code. Null until the server first
+  // starts.
   RemotePairing* pairing() const;
   // Shows the current pairing code and paired phones. The code changes when
   // a phone pairs with it or it runs out, and phones pair from elsewhere, so

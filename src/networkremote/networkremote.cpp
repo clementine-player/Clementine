@@ -109,9 +109,6 @@ QString sRemoteName;
 // From --media-sync.
 bool sMediaSyncEnabled = false;
 
-// From --remote-encryption.
-bool sEncryptionEnabled = false;
-
 bool InSharedSubnet(const QHostAddress& address) {
   for (const char* subnet : kSharedSubnets) {
     if (address.isInSubnet(QHostAddress::parseSubnet(subnet))) return true;
@@ -558,7 +555,7 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
       covers_(nullptr),
       artist_images_(nullptr),
       media_sync_(nullptr),
-      encryption_(false),
+      shared_pairing_(nullptr),
       only_paired_remotes_(false),
       allow_streaming_(false),
       app_(app),
@@ -629,12 +626,6 @@ void NetworkRemote::SetMediaSyncEnabled(bool enabled) {
 }
 
 bool NetworkRemote::MediaSyncEnabled() { return sMediaSyncEnabled; }
-
-void NetworkRemote::SetEncryptionEnabled(bool enabled) {
-  sEncryptionEnabled = enabled;
-}
-
-bool NetworkRemote::EncryptionEnabled() { return sEncryptionEnabled; }
 
 QList<QHostAddress> NetworkRemote::ListenAddresses(
     bool all, const QStringList& networks, const QList<QHostAddress>& present) {
@@ -1041,12 +1032,12 @@ void NetworkRemote::StartServer() {
 
   qLog(Info) << "Starting network remote";
 
-  encryption_ = EncryptionEnabled() && remotetls::Available();
-  if (EncryptionEnabled() && !encryption_) {
-    qLog(Warning) << "Remote encryption needs a TLS backend with TLS 1.3 and "
-                     "pre-shared keys, which this Qt doesn't have";
+  if (!remotetls::Available()) {
+    qLog(Error) << "Remotes can't pair or connect securely: that needs a TLS "
+                   "backend with TLS 1.3 and pre-shared keys, which this Qt "
+                   "doesn't have";
   }
-  if (encryption_ && !pairing_) {
+  if (!pairing_) {
     std::unique_ptr<RemotePairing> pairing(
         new RemotePairing(kPairingSettingsGroup, NetworkRemoteServerId()));
     pairing->Load();
@@ -1064,6 +1055,7 @@ void NetworkRemote::StartServer() {
       sync_edits->RemoveAllExcept(paired);
     }
     pairing_ = std::move(pairing);
+    shared_pairing_.store(pairing_.get());
     sync_states_ = std::move(sync_states);
     sync_edits_ = std::move(sync_edits);
     if (sync_edits_) {
@@ -1078,7 +1070,6 @@ void NetworkRemote::StartServer() {
     }
     SendPairedRemotes();
   }
-  outgoing_data_creator_->SetEncryptionEnabled(encryption_);
 
   // Cast devices and the like fetch media over HTTP on the same port.
   if (renderer_registry_) {
@@ -1086,7 +1077,6 @@ void NetworkRemote::StartServer() {
         renderer_registry_->items(), renderer_registry_->event_callbacks()));
     if (media_sync_) media_http_server_->SetSyncItems(media_sync_->items());
     media_http_server_->SetSleepInhibitor(app_->sleep_inhibitor());
-    media_http_server_->SetSyncNeedsPairing(encryption_);
   }
   // Remotes can sync once there's somewhere to download from.
   outgoing_data_creator_->SetSyncEnabled(media_sync_ && media_http_server_);
@@ -1150,8 +1140,7 @@ bool NetworkRemote::Bind() {
 
     // TLS starts on a socket that's already been read from, which only a
     // QSslSocket from the start can do.
-    std::unique_ptr<QTcpServer> server(encryption_ ? new remotetls::SslTcpServer
-                                                   : new QTcpServer);
+    std::unique_ptr<QTcpServer> server(new remotetls::SslTcpServer);
     server->setProxy(QNetworkProxy::NoProxy);
     connect(server.get(), SIGNAL(newConnection()), this,
             SLOT(AcceptConnection()));
@@ -1197,10 +1186,8 @@ void NetworkRemote::Advertise() {
       // connecting to each one it sees. See "Finding Clementine" in
       // docs/remote-protocol.md.
       Zeroconf::TxtRecord txt;
-      if (pairing_) {
-        txt << qMakePair(QByteArray("sid"),
-                         remotekeys::ZeroconfTag(pairing_->server_id()));
-      }
+      txt << qMakePair(QByteArray("sid"),
+                       remotekeys::ZeroconfTag(pairing_->server_id()));
       Zeroconf::GetZeroconf()->Publish(
           "local", "_clementine._tcp", name, port_,
           listen_on_all_addresses_ ? QList<QHostAddress>() : listening_, txt);
@@ -1380,7 +1367,6 @@ void NetworkRemote::SaveSyncState(int client_id, const QString& device_id,
 void NetworkRemote::SavePushRegistration(const QString& device_id,
                                          const QByteArray& registration) {
   Q_ASSERT(QThread::currentThread() == thread());
-  if (!pairing_) return;
   cpb::remote::RequestReportPushRegistration report;
   if (!report.ParseFromArray(registration.constData(), registration.size())) {
     return;
@@ -1432,7 +1418,7 @@ void NetworkRemote::SendSyncEdits(const QString& device_id) {
 void NetworkRemote::QueueSyncEdit(const QString& device_id,
                                   const cpb::remote::SyncEdit& edit) {
   PostTo(this, [this, device_id, edit]() {
-    if (!sync_edits_ || !pairing_) return;
+    if (!sync_edits_) return;
     if (sync_edits_->Add(device_id, edit).isEmpty()) return;
     SendPairedRemotes();
     SendSyncedMusic(device_id);
@@ -1464,7 +1450,7 @@ void NetworkRemote::ClearNotAppliedSyncEdits(const QString& device_id) {
 
 void NetworkRemote::SendSyncedMusic(const QString& device_id) {
   Q_ASSERT(QThread::currentThread() == thread());
-  if (!sync_states_ || !pairing_) return;
+  if (!sync_states_) return;
   RemoteSyncedMusic kept;
   kept.device_id = device_id;
   kept.reported = sync_states_->Get(device_id, &kept.state);
@@ -1615,7 +1601,7 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
     return;
   }
 
-  if (!TakesInTheClear(protocol, encryption_, only_paired_remotes_)) {
+  if (!TakesInTheClear(protocol, only_paired_remotes_)) {
     Refuse(socket, protocol, cpb::remote::Not_Authenticated);
     return;
   }
@@ -1633,11 +1619,8 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
       break;
 
     case ProtocolSniffer::Tls:
-      if (encryption_) {
-        StartTls(socket);
-        return;
-      }
-      break;
+      StartTls(socket);
+      return;
 
     case ProtocolSniffer::Unknown:
       break;
@@ -1650,13 +1633,12 @@ void NetworkRemote::SniffProtocol(QTcpSocket* socket) {
 }
 
 bool NetworkRemote::TakesInTheClear(ProtocolSniffer::Protocol protocol,
-                                    bool encryption, bool only_paired_remotes) {
+                                    bool only_paired_remotes) {
   // Only a remote is ever paired. Speakers and renderers fetch their media
   // over plain HTTP, as they can't do TLS: each URL they're given works only
   // from that speaker's address, and the media server refuses a remote's
   // sync downloads outside its TLS by itself.
-  return protocol != ProtocolSniffer::Remote || !encryption ||
-         !only_paired_remotes;
+  return protocol != ProtocolSniffer::Remote || !only_paired_remotes;
 }
 
 bool NetworkRemote::TakesDecrypted(ProtocolSniffer::Protocol protocol,
@@ -1681,7 +1663,7 @@ bool NetworkRemote::TakesDecrypted(ProtocolSniffer::Protocol protocol,
 
 void NetworkRemote::StartTls(QTcpSocket* socket) {
   QSslSocket* ssl = qobject_cast<QSslSocket*>(socket);
-  if (!ssl || !pairing_) {
+  if (!ssl || !remotetls::Available()) {
     socket->abort();
     socket->deleteLater();
     return;
@@ -1769,7 +1751,8 @@ void NetworkRemote::AcceptRemote(QTcpSocket* socket,
 }
 
 void NetworkRemote::ForgetPairedRemote(const QString& device_id) {
-  if (!pairing_ || !pairing_->Forget(device_id)) return;
+  RemotePairing* pairing = this->pairing();
+  if (!pairing || !pairing->Forget(device_id)) return;
   // The rest on this object's thread, where the clients and sync states are.
   PostTo(this, [this, device_id]() {
     if (sync_states_) sync_states_->Remove(device_id);

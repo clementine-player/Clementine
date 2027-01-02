@@ -844,7 +844,7 @@ class SyncDownloadTest : public MediaSyncTest {
   MediaHttpServer http_{std::make_shared<StreamItemTable>()};
   QTcpServer server_;
   // Whether connections come as TLS from a paired remote.
-  bool paired_ = false;
+  bool paired_ = true;
   cpb::remote::SyncItem item_;
 };
 
@@ -893,8 +893,8 @@ TEST_F(SyncDownloadTest, OnlyTheRemoteItWasGivenToCanDownload) {
   EXPECT_TRUE(Get(elsewhere.url()).startsWith("HTTP/1.1 403"));
 }
 
-TEST_F(SyncDownloadTest, WithEncryptionOnlyPairedRemotesCanDownload) {
-  http_.SetSyncNeedsPairing(true);
+TEST_F(SyncDownloadTest, OnlyPairedRemotesCanDownload) {
+  paired_ = false;
   EXPECT_TRUE(Get(item_.url()).startsWith("HTTP/1.1 403"));
   ASSERT_TRUE(item_.has_art());
   EXPECT_TRUE(Get(item_.art().url()).startsWith("HTTP/1.1 403"));

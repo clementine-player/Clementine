@@ -31,18 +31,18 @@ accepted.
 
 ### Finding Clementine
 
-With encryption on, the Zeroconf service's TXT record carries `sid`, a tag
-of Clementine's server id: the first 12 bytes of HKDF(salt
-`clementine-remote-zeroconf-v1`, IKM the server id in UTF-8), in unpadded
-base64url (16 characters). A paired client computes the tag for each server
-id it holds a secret for, and so finds its Clementine among the services it
-sees without connecting to each one. The tag doesn't give the server id
-away, so it can't be used to pair or to answer as that Clementine.
+The Zeroconf service's TXT record carries `sid`, a tag of Clementine's server
+id: the first 12 bytes of HKDF(salt `clementine-remote-zeroconf-v1`, IKM the
+server id in UTF-8), in unpadded base64url (16 characters). A paired client
+computes the tag for each server id it holds a secret for, and so finds its
+Clementine among the services it sees without connecting to each one. The tag
+doesn't give the server id away, so it can't be used to pair or to answer as
+that Clementine.
 
 The tag is a hint, not proof. Anyone can publish any tag, so a client still
 connects with its device identity and trusts only the handshake. A client
-that sees no tag, from an older Clementine or one with encryption off, falls
-back to the address it last used.
+that sees no tag, from an older Clementine, falls back to the address it
+last used.
 
 ## Framing
 
@@ -558,8 +558,8 @@ break their phones.
 Plain HTTP for speakers and renderers (UPnP, Chromecast, Sonos, AirPlay) is
 unaffected, with no setting: they can't do TLS, and each URL they're given
 works only from that speaker's address. The setting doesn't open anything
-else to HTTP in the clear: sync downloads (`/d/`) get 403 there whenever
-encryption is on, whatever the setting.
+else to HTTP in the clear: sync downloads (`/d/`) get 403 there whatever the
+setting.
 
 #### The auth code
 

@@ -33,17 +33,12 @@
 #include <QUrl>
 #include <algorithm>
 
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 10, 0))
-#include <QRandomGenerator>
-#endif
-
 #include "core/application.h"
 #include "core/utilities.h"
 #include "networkremote/networkremote.h"
 #include "networkremote/networkremotehelper.h"
 #include "networkremote/pairing/pairinglink.h"
 #include "networkremote/pairing/remotepairing.h"
-#include "networkremote/pairing/remotetls.h"
 #include "remotecontrolmessages.pb.h"
 #include "transcoder/transcoder.h"
 #include "transcoder/transcoderoptionsdialog.h"
@@ -113,10 +108,7 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
 
   ui_->play_store->installEventFilter(this);
 
-  // Pairing, behind --remote-encryption while it's being built.
-  const bool pairing_offered =
-      NetworkRemote::EncryptionEnabled() && remotetls::Available();
-  ui_->pairing_container->setVisible(pairing_offered);
+  // Pairing.
   ui_->pairing_container->setEnabled(false);
   connect(ui_->use_remote, &QCheckBox::toggled, ui_->pairing_container,
           &QWidget::setEnabled);
@@ -153,10 +145,6 @@ NetworkRemoteSettingsPage::NetworkRemoteSettingsPage(SettingsDialog* dialog)
       // TRANSLATORS: The tooltip of "Only allow paired devices".
       tr("Devices that haven't paired, and older versions of Clementine "
          "Remote, are refused while this is on."));
-  // Pairing replaces the auth code, so it's no longer offered. One that was
-  // set before keeps working for devices that haven't paired.
-  ui_->use_auth_code->setVisible(!pairing_offered);
-  ui_->auth_code->setVisible(!pairing_offered);
   connect(ui_->new_pairing_code, SIGNAL(clicked()), SLOT(NewPairingCode()));
   connect(ui_->copy_pairing_code, SIGNAL(clicked()), SLOT(CopyPairingCode()));
   connect(ui_->copy_pairing_link, SIGNAL(clicked()), SLOT(CopyPairingLink()));
@@ -214,16 +202,6 @@ void NetworkRemoteSettingsPage::Load() {
                                    NetworkRemote::PresentAddresses()));
   UpdateListenWarning();
   UpdateRemoveButton();
-
-  // Auth Code, 5 digits
-  ui_->use_auth_code->setChecked(s.value("use_auth_code", false).toBool());
-#if (QT_VERSION < QT_VERSION_CHECK(5, 10, 0))
-  ui_->auth_code->setValue(s.value("auth_code", qrand() % 100000).toInt());
-#else
-  ui_->auth_code->setValue(
-      s.value("auth_code", QRandomGenerator::global()->bounded(100000))
-          .toInt());
-#endif
 
   // NetworkRemote saves the default: on for new installs.
   ui_->only_paired_remotes->setChecked(
@@ -507,13 +485,10 @@ void NetworkRemoteSettingsPage::Save() {
     }
   }
   s.setValue("listen_networks", listen_networks);
-  if (!ui_->use_auth_code->isHidden()) {
-    s.setValue("use_auth_code", ui_->use_auth_code->isChecked());
-    s.setValue("auth_code", ui_->auth_code->value());
-  }
-  if (ui_->pairing_container->isVisible()) {
-    s.setValue("only_paired_remotes", ui_->only_paired_remotes->isChecked());
-  }
+  // Pairing replaces the auth code, so it isn't offered here. One that was
+  // set before is left as it is, and keeps working for devices that haven't
+  // paired.
+  s.setValue("only_paired_remotes", ui_->only_paired_remotes->isChecked());
   s.setValue("allow_downloads", ui_->allow_downloads->isChecked());
   s.setValue("allow_streaming", ui_->allow_streaming->isChecked());
   s.setValue("convert_lossless", ui_->convert_lossless->isChecked());
@@ -551,10 +526,8 @@ void NetworkRemoteSettingsPage::Options() {
 
 void NetworkRemoteSettingsPage::showEvent(QShowEvent* event) {
   SettingsPage::showEvent(event);
-  if (ui_->pairing_container->isVisible()) {
-    UpdatePairing();
-    pairing_timer_->start();
-  }
+  UpdatePairing();
+  pairing_timer_->start();
 }
 
 void NetworkRemoteSettingsPage::hideEvent(QHideEvent* event) {

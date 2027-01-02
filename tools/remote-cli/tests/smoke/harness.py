@@ -31,7 +31,7 @@ E = TypeVar("E", bound=Event)
 HOST = "127.0.0.1"
 TIMEOUT = 20.0
 
-# The device a Clementine with encryption on has paired already.
+# The device a Clementine with |paired| set has paired already.
 SERVER_ID = "srv_smoke-0b5c2f3e-7a41-4d8e-9c1f-2a6b8d4e0f13"
 DEVICE_ID = "c21va2UtZGV2aWNlLWlk"
 DEVICE_SECRET = bytes(range(32))
@@ -63,9 +63,8 @@ class Clementine:
     """A Clementine with a throwaway profile, listening on 127.0.0.1 only.
 
     Remote streaming is allowed in its settings if |streaming| is set, and
-    remotes have to give |auth_code| if it's set. With |encryption|, it takes
-    TLS (--remote-encryption), with DEVICE_SECRET paired already, as
-    removed if |device_removed|.
+    remotes have to give |auth_code| if it's set. With |paired|,
+    DEVICE_SECRET is paired already, as removed if |device_removed|.
     """
 
     def __init__(
@@ -76,7 +75,7 @@ class Clementine:
         extra_config: str = "",
         auth_code: int | None = None,
         files_root: Path | None = None,
-        encryption: bool = False,
+        paired: bool = False,
         device_removed: bool = False,
     ) -> None:
         self.binary = binary
@@ -88,7 +87,7 @@ class Clementine:
         # The Files tab's folder: a remote may add files from there, and
         # from the library, but nowhere else.
         self.files_root = files_root
-        self.encryption = encryption
+        self.paired = paired
         self.device_removed = device_removed
         self.port = free_port()
         self.log_path = root / "clementine.log"
@@ -119,7 +118,7 @@ server_id={SERVER_ID}
 [GstEngine]
 sink={sink}
 
-{self.pairing_config() if self.encryption else ""}
+{self.pairing_config() if self.paired else ""}
 {self.extra_config}
 """
         )
@@ -157,7 +156,6 @@ clients\\1\\paired_at=2026-12-01T00:00:00Z
                 str(self.binary),
                 "--log-levels",
                 "*:3",
-                *(["--remote-encryption"] if self.encryption else []),
             ],
             env=env,
             stdout=self.log_path.open("wb"),
