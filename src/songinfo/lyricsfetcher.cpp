@@ -29,6 +29,7 @@
 #include <QUrlQuery>
 
 #include "core/logging.h"
+#include "core/machinedefaults.h"
 #include "core/network.h"
 #include "core/timeconstants.h"
 #include "songinfo/lrcparser.h"
@@ -80,13 +81,20 @@ LyricsFetcher::LyricsFetcher(QObject* parent)
   qRegisterMetaType<Lyrics>("Lyrics");
 }
 
+bool LyricsFetcher::OnlineEnabled() {
+  QSettings s;
+  s.beginGroup(kSettingsGroup);
+  return s
+      .value(kOnlineLyricsKey,
+             MachineDefaults::Value(kSettingsGroup, kOnlineLyricsKey, true))
+      .toBool();
+}
+
 int LyricsFetcher::Fetch(const Song& song) {
   const int id = next_id_++;
 
   Lyrics local = FromLocal(song);
-  QSettings s;
-  s.beginGroup(kSettingsGroup);
-  const bool online = s.value(kOnlineLyricsKey, true).toBool();
+  const bool online = OnlineEnabled();
 
   if (!local.IsEmpty() || !online || song.artist().isEmpty() ||
       song.title().isEmpty() || LrclibWaiting()) {
