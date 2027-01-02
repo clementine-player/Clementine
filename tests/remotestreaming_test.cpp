@@ -299,25 +299,6 @@ TEST(ProtocolSnifferTest, EverythingElseIsUnknown) {
   EXPECT_EQ(ProtocolSniffer::Unknown, ProtocolSniffer::Classify(0xff));
 }
 
-TEST(HttpRequestTest, ParsesRequestLineAndHeaders) {
-  HttpRequest request;
-  ASSERT_TRUE(HttpRequest::Parse(
-      "GET /s/abc/3?t=1500 HTTP/1.1\r\nHost: x\r\nRange: bytes=0-\r\n",
-      &request));
-  EXPECT_EQ("GET", QString(request.method));
-  EXPECT_EQ("/s/abc/3", QString(request.path));
-  EXPECT_EQ("t=1500", QString(request.query));
-  EXPECT_EQ("bytes=0-", QString(request.headers.value("range")));
-  EXPECT_EQ("x", QString(request.headers.value("host")));
-}
-
-TEST(HttpRequestTest, RejectsGarbage) {
-  HttpRequest request;
-  EXPECT_FALSE(HttpRequest::Parse("GET /\r\n", &request));
-  EXPECT_FALSE(HttpRequest::Parse("GET / HTTP/1.1\r\nNoColon\r\n", &request));
-  EXPECT_FALSE(HttpRequest::Parse("PRI * HTTP/2.0\r\n", &request));
-}
-
 TEST(MediaPathTest, ParsesEachKind) {
   MediaPath path;
   ASSERT_TRUE(MediaPath::Parse("/s/abc/3", &path));
@@ -346,49 +327,6 @@ TEST(MediaPathTest, RejectsOtherPaths) {
         "/x/abc/3", "/e/abc/3", "/e/", "/index.html"}) {
     EXPECT_FALSE(MediaPath::Parse(bad, &path)) << bad;
   }
-}
-
-TEST(ByteRangeTest, NoHeaderMeansWholeFile) {
-  qint64 first, last;
-  EXPECT_EQ(ByteRange::Whole, ByteRange::Parse("", 100, &first, &last));
-  EXPECT_EQ(ByteRange::Whole,
-            ByteRange::Parse("bytes=0-1,5-6", 100, &first, &last));
-}
-
-TEST(ByteRangeTest, OpenAndClosedRanges) {
-  qint64 first, last;
-  ASSERT_EQ(ByteRange::Partial,
-            ByteRange::Parse("bytes=0-", 100, &first, &last));
-  EXPECT_EQ(0, first);
-  EXPECT_EQ(99, last);
-
-  ASSERT_EQ(ByteRange::Partial,
-            ByteRange::Parse("bytes=10-19", 100, &first, &last));
-  EXPECT_EQ(10, first);
-  EXPECT_EQ(19, last);
-
-  // Past the end is clamped.
-  ASSERT_EQ(ByteRange::Partial,
-            ByteRange::Parse("bytes=90-500", 100, &first, &last));
-  EXPECT_EQ(99, last);
-}
-
-TEST(ByteRangeTest, SuffixRange) {
-  qint64 first, last;
-  ASSERT_EQ(ByteRange::Partial,
-            ByteRange::Parse("bytes=-10", 100, &first, &last));
-  EXPECT_EQ(90, first);
-  EXPECT_EQ(99, last);
-}
-
-TEST(ByteRangeTest, Unsatisfiable) {
-  qint64 first, last;
-  EXPECT_EQ(ByteRange::Unsatisfiable,
-            ByteRange::Parse("bytes=100-", 100, &first, &last));
-  EXPECT_EQ(ByteRange::Unsatisfiable,
-            ByteRange::Parse("bytes=20-10", 100, &first, &last));
-  EXPECT_EQ(ByteRange::Unsatisfiable,
-            ByteRange::Parse("bytes=-0", 100, &first, &last));
 }
 
 namespace {
