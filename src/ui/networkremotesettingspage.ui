@@ -87,6 +87,12 @@
           </item>
           <item>
            <widget class="QLabel" name="pairing_hosts">
+            <property name="textFormat">
+             <enum>Qt::PlainText</enum>
+            </property>
+            <property name="textInteractionFlags">
+             <set>Qt::TextSelectableByMouse</set>
+            </property>
             <property name="wordWrap">
              <bool>true</bool>
             </property>

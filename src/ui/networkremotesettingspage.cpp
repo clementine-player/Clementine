@@ -594,13 +594,14 @@ void NetworkRemoteSettingsPage::UpdatePairing() {
     // Two lines of four, as the phones show them.
     ui_->pairing_code->setText(words.mid(0, 4).join(' ') + "\n" +
                                words.mid(4).join(' '));
+    // A heading, then one address per line, since there can be several long
+    // IPv6 addresses that are hard to read in a sentence.
     ui_->pairing_hosts->setText(
-        // TRANSLATORS: Under the pairing code. %1 is a list of this
-        // computer's addresses, such as "192.168.1.20, zem.local", and %2 the
-        // port number.
-        tr("Addresses in the code: %1, port %2")
-            .arg(QLocale().createSeparatedList(hosts))
-            .arg(port));
+        // TRANSLATORS: Under the pairing code, above a list of this
+        // computer's addresses, one per line, such as "192.168.1.20" and
+        // "zem.local". %1 is the port number.
+        tr("Addresses in the code, port %1:").arg(port) + "\n" +
+        hosts.join('\n'));
   }
 
   QStringList phones;
