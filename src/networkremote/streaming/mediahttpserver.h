@@ -26,6 +26,7 @@
 #include <memory>
 
 #include "convertresponder.h"
+#include "core/httpmessage.h"
 #include "core/lazy.h"
 #include "relayresponder.h"
 
@@ -35,33 +36,6 @@ class SleepInhibitor;
 class StreamItemTable;
 class StreamResponder;
 struct StreamItem;
-
-// A parsed HTTP/1.x request head.
-struct HttpRequest {
-  QByteArray method;
-  QByteArray path;
-  QByteArray query;
-  // Lower-case names.
-  QMap<QByteArray, QByteArray> headers;
-
-  // Parses everything up to (not including) the blank line.
-  static bool Parse(const QByteArray& head, HttpRequest* request);
-};
-
-// A single byte range from a Range header.
-struct ByteRange {
-  enum Result {
-    // No usable Range header: send the whole file.
-    Whole,
-    // Send [first, last].
-    Partial,
-    // 416 Range Not Satisfiable.
-    Unsatisfiable,
-  };
-
-  static Result Parse(const QByteArray& header, qint64 size, qint64* first,
-                      qint64* last);
-};
 
 // A media URL's path: /<prefix>/<token>[/<item id>].
 struct MediaPath {

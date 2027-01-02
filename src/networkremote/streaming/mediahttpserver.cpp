@@ -63,61 +63,6 @@ const char* kPairedProperty = "clementine_http_paired";
 
 }  // namespace
 
-bool HttpRequest::Parse(const QByteArray& head, HttpRequest* request) {
-  const QList<QByteArray> lines = head.split('\n');
-  if (lines.isEmpty()) return false;
-
-  const QList<QByteArray> parts = lines[0].trimmed().split(' ');
-  if (parts.size() != 3 || !parts[2].startsWith("HTTP/1.")) return false;
-
-  request->method = parts[0];
-  const QByteArray target = parts[1];
-  const int question = target.indexOf('?');
-  request->path = question == -1 ? target : target.left(question);
-  request->query = question == -1 ? QByteArray() : target.mid(question + 1);
-
-  for (int i = 1; i < lines.size(); ++i) {
-    const QByteArray line = lines[i].trimmed();
-    if (line.isEmpty()) continue;
-    const int colon = line.indexOf(':');
-    if (colon <= 0) return false;
-    request->headers[line.left(colon).trimmed().toLower()] =
-        line.mid(colon + 1).trimmed();
-  }
-  return true;
-}
-
-ByteRange::Result ByteRange::Parse(const QByteArray& header, qint64 size,
-                                   qint64* first, qint64* last) {
-  if (!header.startsWith("bytes=")) return Whole;
-  const QByteArray spec = header.mid(6).trimmed();
-  // Multiple ranges are allowed to be answered with the whole file.
-  if (spec.contains(',')) return Whole;
-
-  const int dash = spec.indexOf('-');
-  if (dash == -1) return Whole;
-  const QByteArray start = spec.left(dash).trimmed();
-  const QByteArray end = spec.mid(dash + 1).trimmed();
-
-  bool ok = true;
-  if (start.isEmpty()) {
-    // bytes=-N: the last N bytes.
-    const qint64 suffix = end.toLongLong(&ok);
-    if (!ok || suffix <= 0) return Unsatisfiable;
-    *first = qMax(0ll, size - suffix);
-    *last = size - 1;
-  } else {
-    *first = start.toLongLong(&ok);
-    if (!ok) return Whole;
-    *last = end.isEmpty() ? size - 1 : end.toLongLong(&ok);
-    if (!ok) return Whole;
-    *last = qMin(*last, size - 1);
-  }
-
-  if (size == 0 || *first >= size || *first > *last) return Unsatisfiable;
-  return Partial;
-}
-
 MediaHttpServer::MediaHttpServer(std::shared_ptr<StreamItemTable> items,
                                  std::shared_ptr<EventCallbackTable> events,
                                  QObject* parent)

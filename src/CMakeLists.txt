@@ -114,6 +114,7 @@ set(SOURCES
   core/globalshortcutbackend.cpp
   core/globalshortcuts.cpp
   core/gnomeglobalshortcutbackend.cpp
+  core/httpmessage.cpp
   core/kglobalaccelglobalshortcutbackend.cpp
   core/mergedproxymodel.cpp
   core/metatypes.cpp
