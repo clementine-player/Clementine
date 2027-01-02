@@ -26,6 +26,7 @@
 #include <QTimer>
 #include <QVBoxLayout>
 
+#include "core/machinedefaults.h"
 #include "core/network.h"
 #include "songinfo/songinfoprovider.h"
 
@@ -35,7 +36,10 @@ const char* SongInfoBase::kOnlineInfoKey = "online_info";
 bool SongInfoBase::OnlineInfoEnabled() {
   QSettings s;
   s.beginGroup(kSettingsGroup);
-  return s.value(kOnlineInfoKey, true).toBool();
+  return s
+      .value(kOnlineInfoKey,
+             MachineDefaults::Value(kSettingsGroup, kOnlineInfoKey, true))
+      .toBool();
 }
 
 SongInfoBase::SongInfoBase(QWidget* parent)

@@ -51,11 +51,7 @@ void SongInfoSettingsPage::Load() {
       s.value("font_size", SongInfoTextView::kDefaultFontSize).toReal());
   s.endGroup();
 
-  s.beginGroup(LyricsFetcher::kSettingsGroup);
-  ui_->online_lyrics->setChecked(
-      s.value(LyricsFetcher::kOnlineLyricsKey, true).toBool());
-  s.endGroup();
-
+  ui_->online_lyrics->setChecked(LyricsFetcher::OnlineEnabled());
   ui_->online_info->setChecked(SongInfoBase::OnlineInfoEnabled());
 }
 
