@@ -242,9 +242,10 @@ void SongSender::SendTotalFileSize() {
     total += QFileInfo(local_file).size();
   }
 
-  // Cap at INT32_MAX because ResponseDownloadTotalSize::total_size is int32.
+  // total_size is int32, so older remotes get it capped at INT32_MAX.
   response->set_total_size(static_cast<qint32>(
       qMin<qint64>(total, std::numeric_limits<qint32>::max())));
+  response->set_total_size_64(total);
 
   client_->SendData(&msg);
 }
