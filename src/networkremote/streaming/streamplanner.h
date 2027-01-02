@@ -78,6 +78,27 @@ struct RendererCaps {
   QStringList mime_types() const;
 };
 
+// How a remote that syncs asked for its songs, from RequestSyncManifest.
+struct SyncSettings {
+  // What the server can convert to, from StreamPlanner::EncodeFormats()
+  // whose encoders are installed. Empty: only originals are sent.
+  QStringList encodable_mime_types;
+  // SYNC_QUALITY_ALWAYS_CONVERT.
+  bool always_convert = false;
+  // SYNC_QUALITY_SAVE_SPACE: convert anything over max_bitrate_kbps.
+  bool save_space = false;
+  // SYNC_LOSSLESS_CONVERT.
+  bool convert_lossless = false;
+  // 0 = the encoder's default.
+  int max_bitrate_kbps = 0;
+  // Tried first, if the remote plays it too. Empty = the server's choice.
+  QString preferred_mime_type;
+
+  static SyncSettings FromSyncManifest(
+      const cpb::remote::RequestSyncManifest& pb,
+      const QStringList& encodable_mime_types);
+};
+
 struct StreamSettings {
   // Convert lossless files even when the renderer could play them. Shared
   // with the remote's download setting.
@@ -100,6 +121,9 @@ struct StreamPlan {
     // The original file, byte for byte, fetched from the Internet service
     // it's on, such as Plex. Only for remotes that sync.
     Relay,
+    // Converted to a file, as Pipeline would encode it, which is then sent
+    // like Direct. Only for remotes that sync. See SyncConverter.
+    Convert,
   };
   enum Output {
     // Remux the source codec without decoding it.
@@ -114,12 +138,16 @@ struct StreamPlan {
   // What the renderer receives.
   QString mime_type;
 
-  // Pipeline only: caps at which uridecodebin stops decoding. "audio/x-raw"
-  // for Encode.
+  // Pipeline and Convert: caps at which uridecodebin stops decoding.
+  // "audio/x-raw" for Encode.
   QString decode_caps;
-  // Pipeline only: gst-launch description of the elements between the
-  // decoder and the appsink.
+  // Pipeline and Convert: gst-launch description of the elements between the
+  // decoder and the appsink, or the file.
   QString tail;
+  // Encode only: the bitrate it's encoded at.
+  int bitrate_kbps = 0;
+  // Convert only: the file name extension of what it's converted to.
+  QString extension;
 
   // Where the track starts and ends within the source, for cue sheets.
   qint64 beginning_nanosec = 0;
@@ -137,12 +165,22 @@ class StreamPlanner {
                          const RendererCaps& caps,
                          const StreamSettings& settings);
 
-  // For a remote that syncs, which takes original files only: Direct for a
-  // local file it can play, Relay for a file it can play on an Internet
-  // service, and Unplayable for anything else. |type| is what the file is,
-  // as songs on services often don't say.
+  // For a remote that syncs: Direct for a local file it can play, Relay for
+  // a file it can play on an Internet service, Convert for one it can't (or
+  // |settings| say to convert) when the server can convert, and Unplayable
+  // for anything else. |type| is what the file is, as songs on services
+  // often don't say.
   static StreamPlan PlanDownload(const Song& song, Song::FileType type,
-                                 const RendererCaps& caps);
+                                 const RendererCaps& caps,
+                                 const SyncSettings& settings);
+
+  // The MIME types the encoders can make, best first, with what they're
+  // made of: each entry's elements, which must all be installed.
+  struct EncodeFormat {
+    QString mime_type;
+    QStringList elements;
+  };
+  static QList<EncodeFormat> EncodeFormats();
 };
 
 #endif  // NETWORKREMOTE_STREAMING_STREAMPLANNER_H_

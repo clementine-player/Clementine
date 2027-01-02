@@ -25,6 +25,7 @@
 #include <QObject>
 #include <memory>
 
+#include "convertresponder.h"
 #include "core/lazy.h"
 #include "relayresponder.h"
 
@@ -110,6 +111,11 @@ class MediaHttpServer : public QObject {
   void SetRelayResolver(const RelayResolver& resolver) {
     relay_resolver_ = resolver;
   }
+  // Converts synced songs that remotes can't play as they are. Without one,
+  // those songs aren't found.
+  void SetConversionWaiter(const ConversionWaiter& waiter) {
+    conversion_waiter_ = waiter;
+  }
   // Keeps the computer awake while a remote downloads from /d/, if set.
   void SetSleepInhibitor(SleepInhibitor* inhibitor) {
     sleep_inhibitor_ = inhibitor;
@@ -176,6 +182,7 @@ class MediaHttpServer : public QObject {
   std::shared_ptr<EventCallbackTable> events_;
   std::shared_ptr<StreamItemTable> sync_items_;
   RelayResolver relay_resolver_;
+  ConversionWaiter conversion_waiter_;
   // For fetching songs from services. Made when it's first needed, on this
   // thread.
   Lazy<QNetworkAccessManager> network_;

@@ -35,6 +35,17 @@ class DirectResponder : public StreamResponder {
                   QObject* parent);
   ~DirectResponder();
 
+ protected:
+  // For a subclass that has the file to send only later: it calls Serve()
+  // once it has.
+  DirectResponder(QTcpSocket* socket, const QByteArray& token, QObject* parent);
+
+  // Sends the file at |path| as |content_type|, with |etag| if it's not
+  // empty.
+  void Serve(const QString& path, const QString& content_type,
+             const QByteArray& etag, const QByteArray& range, bool head_only,
+             const QByteArray& extra_headers);
+
  private slots:
   void Pump();
 

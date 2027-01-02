@@ -25,6 +25,7 @@
 #include <QList>
 #include <QObject>
 #include <QSet>
+#include <QStringList>
 #include <functional>
 #include <memory>
 
@@ -56,6 +57,15 @@ class MediaSync : public QObject {
     std::function<const UrlHandler*(const Song&)> url_handler;
     // Whether the network remote's settings let remotes download songs.
     std::function<bool()> downloads_allowed;
+    // Converts songs a remote can't play as they are, if set. See
+    // SyncConverter.
+    struct Conversions {
+      // What songs can be converted to.
+      QStringList mime_types;
+      // Given a manifest's songs to convert, in order, returns each one's
+      // converted size, or 0 if it's not converted yet.
+      std::function<QList<qint64>(const QList<StreamItem>&)> prepare;
+    } conversions;
   };
 
   // The most songs one remote may have on offer at once, across its

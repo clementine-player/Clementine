@@ -16,6 +16,8 @@
 
 #include "networkremote/sync/mediasync.h"
 
+#include <gst/gst.h>
+
 #include <QBuffer>
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -31,6 +33,7 @@
 
 #include "core/database.h"
 #include "core/song.h"
+#include "core/taskmanager.h"
 #include "core/timeconstants.h"
 #include "core/urlhandler.h"
 #include "gtest/gtest.h"
@@ -41,6 +44,7 @@
 #include "networkremote/outgoingdatacreator.h"
 #include "networkremote/streaming/mediahttpserver.h"
 #include "networkremote/sync/serverid.h"
+#include "networkremote/sync/syncconverter.h"
 #include "networkremote/sync/syncresolver.h"
 #include "networkremote/sync/syncsong.h"
 #include "networkremote/sync/syncsourceid.h"
@@ -787,7 +791,7 @@ TEST_F(MediaSyncTest, ListsAnAlbumsSongsToDownload) {
 }
 
 TEST_F(MediaSyncTest, SkipsWhatTheRemoteCantPlay) {
-  // Converting comes later: for now, only files the remote plays as they are.
+  // Without a converter, only files the remote plays as they are.
   const cpb::remote::ResponseSyncManifest manifest = Manifest(
       SyncSourceId::ForAlbum("Pixies", "Doolittle"), 1, {"audio/mpeg"});
   EXPECT_EQ(cpb::remote::SYNC_MANIFEST_STATE_READY, manifest.state());
@@ -1349,6 +1353,482 @@ TEST_F(SyncRelayTest, SaysWhenTheSongCantBeFound) {
   // Nor anything but the web.
   service_url_ = QUrl::fromLocalFile("/etc/passwd");
   EXPECT_TRUE(Get().startsWith("HTTP/1.1 502"));
+}
+
+// A FLAC song, for planning.
+Song FlacSong() {
+  Song song;
+  song.Init("Debaser", "Pixies", "Doolittle", kThreeMinutesNanosec);
+  song.set_url(QUrl::fromLocalFile("/music/Debaser.flac"));
+  song.set_filetype(Song::Type_Flac);
+  song.set_bitrate(900);
+  return song;
+}
+
+RendererCaps Caps(const QStringList& mime_types) {
+  RendererCaps caps;
+  for (const QString& mime_type : mime_types) {
+    RendererCaps::Format format;
+    format.mime_type = mime_type;
+    caps.formats << format;
+  }
+  return caps;
+}
+
+const char kOpus[] = "audio/ogg; codecs=opus";
+
+SyncSettings Encodable() {
+  SyncSettings settings;
+  settings.encodable_mime_types = QStringList{kOpus, "audio/mpeg"};
+  return settings;
+}
+
+TEST(SyncPlanTest, SendsWhatTheRemotePlaysAsItIs) {
+  const StreamPlan plan = StreamPlanner::PlanDownload(
+      FlacSong(), Song::Type_Flac, Caps({"audio/flac", kOpus}), Encodable());
+  EXPECT_EQ(StreamPlan::Direct, plan.mode);
+  EXPECT_EQ("audio/flac", plan.mime_type);
+}
+
+TEST(SyncPlanTest, ConvertsWhatTheRemoteCantPlay) {
+  const StreamPlan plan = StreamPlanner::PlanDownload(
+      FlacSong(), Song::Type_Flac, Caps({"audio/mpeg"}), Encodable());
+  EXPECT_EQ(StreamPlan::Convert, plan.mode);
+  EXPECT_EQ("audio/mpeg", plan.mime_type);
+  EXPECT_EQ("mp3", plan.extension);
+  EXPECT_EQ("audio/x-raw", plan.decode_caps);
+  EXPECT_TRUE(plan.tail.contains("lamemp3enc")) << plan.tail.toStdString();
+}
+
+TEST(SyncPlanTest, SkipsWhatCantBeConverted) {
+  // Without a converter.
+  EXPECT_EQ(StreamPlan::Unplayable,
+            StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac,
+                                        Caps({"audio/mpeg"}), SyncSettings())
+                .mode);
+
+  // Nor to something whose encoder isn't installed.
+  SyncSettings opus_only;
+  opus_only.encodable_mime_types = QStringList{kOpus};
+  EXPECT_EQ(StreamPlan::Unplayable,
+            StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac,
+                                        Caps({"audio/mpeg"}), opus_only)
+                .mode);
+}
+
+TEST(SyncPlanTest, ConvertsToWhatTheRemotePrefers) {
+  SyncSettings settings = Encodable();
+  EXPECT_EQ(kOpus,
+            StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac,
+                                        Caps({"audio/mpeg", kOpus}), settings)
+                .mime_type);
+
+  settings.preferred_mime_type = "audio/mpeg";
+  EXPECT_EQ("audio/mpeg",
+            StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac,
+                                        Caps({"audio/mpeg", kOpus}), settings)
+                .mime_type);
+}
+
+TEST(SyncPlanTest, ConvertsWhenTheRemoteAsks) {
+  const RendererCaps caps = Caps({"audio/flac", kOpus});
+
+  SyncSettings lossless = Encodable();
+  lossless.convert_lossless = true;
+  EXPECT_EQ(
+      StreamPlan::Convert,
+      StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac, caps, lossless)
+          .mode);
+
+  SyncSettings always = Encodable();
+  always.always_convert = true;
+  EXPECT_EQ(StreamPlan::Convert, StreamPlanner::PlanDownload(
+                                     FlacSong(), Song::Type_Flac, caps, always)
+                                     .mode);
+
+  SyncSettings save_space = Encodable();
+  save_space.save_space = true;
+  save_space.max_bitrate_kbps = 96;
+  const StreamPlan smaller = StreamPlanner::PlanDownload(
+      FlacSong(), Song::Type_Flac, caps, save_space);
+  EXPECT_EQ(StreamPlan::Convert, smaller.mode);
+  EXPECT_EQ(96, smaller.bitrate_kbps);
+  // A song under the bitrate is sent as it is.
+  save_space.max_bitrate_kbps = 1000;
+  EXPECT_EQ(
+      StreamPlan::Direct,
+      StreamPlanner::PlanDownload(FlacSong(), Song::Type_Flac, caps, save_space)
+          .mode);
+}
+
+TEST(SyncPlanTest, ConvertsATrackCutFromALargerFile) {
+  Song song = FlacSong();
+  song.set_cue_path("/music/Doolittle.cue");
+  song.set_beginning_nanosec(kNsecPerSec);
+  song.set_end_nanosec(2 * kNsecPerSec);
+  const StreamPlan plan = StreamPlanner::PlanDownload(
+      song, Song::Type_Flac, Caps({"audio/flac", kOpus}), Encodable());
+  EXPECT_EQ(StreamPlan::Convert, plan.mode);
+  EXPECT_EQ(kNsecPerSec, plan.beginning_nanosec);
+  EXPECT_EQ(2 * kNsecPerSec, plan.end_nanosec);
+}
+
+TEST(SyncPlanTest, TakesTheSettingsARemoteSent) {
+  cpb::remote::RequestSyncManifest req;
+  req.set_quality(cpb::remote::SYNC_QUALITY_ALWAYS_CONVERT);
+  req.set_lossless(cpb::remote::SYNC_LOSSLESS_CONVERT);
+  req.set_max_bitrate_kbps(64);
+  req.set_preferred_mime_type("audio/mpeg");
+  const SyncSettings settings =
+      SyncSettings::FromSyncManifest(req, QStringList{kOpus});
+  EXPECT_EQ(QStringList{kOpus}, settings.encodable_mime_types);
+  EXPECT_TRUE(settings.always_convert);
+  EXPECT_FALSE(settings.save_space);
+  EXPECT_TRUE(settings.convert_lossless);
+  EXPECT_EQ(64, settings.max_bitrate_kbps);
+  EXPECT_EQ("audio/mpeg", settings.preferred_mime_type);
+}
+
+TEST_F(MediaSyncTest, ListsSongsToConvert) {
+  QList<StreamItem> prepared;
+  MediaSync::Hooks hooks;
+  hooks.playlists = playlists_;
+  hooks.downloads_allowed = []() { return true; };
+  hooks.conversions.mime_types = QStringList{kOpus};
+  hooks.conversions.prepare = [&prepared](const QList<StreamItem>& items) {
+    prepared = items;
+    // The second is converted already.
+    return QList<qint64>{0, 4321, 0};
+  };
+  sync_.reset(new MediaSync(library_.get(), hooks, items_));
+  sent_.reset(
+      new QSignalSpy(sync_.get(), SIGNAL(SendToClient(int, QByteArray))));
+
+  const cpb::remote::ResponseSyncManifest manifest =
+      Manifest(SyncSourceId::ForAlbum("Pixies", "Doolittle"), 1, {kOpus});
+  EXPECT_EQ(0, manifest.skipped());
+  ASSERT_EQ(3, manifest.items_size());
+  ASSERT_EQ(3, prepared.size());
+
+  const cpb::remote::SyncItem& debaser = manifest.items(0);
+  EXPECT_EQ(cpb::remote::SYNC_DELIVERY_CONVERTED, debaser.delivery());
+  EXPECT_EQ(kOpus, debaser.mime_type());
+  EXPECT_EQ(0, debaser.size_bytes());
+  EXPECT_EQ(4321, manifest.items(1).size_bytes());
+  // Kept apart from the original.
+  const Song song = Find("Debaser");
+  EXPECT_NE(SyncSong::ItemVersion(song).toStdString(), debaser.version());
+
+  StreamItem item;
+  QHostAddress peer;
+  ASSERT_TRUE(Fetch(debaser.url(), &item, &peer));
+  EXPECT_EQ(StreamPlan::Convert, item.plan.mode);
+  EXPECT_EQ(item.etag, prepared[0].etag);
+  EXPECT_EQ("Debaser", prepared[0].song.title());
+}
+
+// Writes |seconds| of a tone as a WAV file.
+void WriteWav(const QString& path, int seconds) {
+  const int rate = 8000;
+  const int samples = rate * seconds;
+  QByteArray data;
+  for (int i = 0; i < samples; ++i) {
+    const qint16 sample = qint16((i % 40 < 20) ? 8000 : -8000);
+    data.append(char(sample & 0xff));
+    data.append(char((sample >> 8) & 0xff));
+  }
+  auto u32 = [](quint32 v) {
+    return QByteArray(1, char(v & 0xff)) + char((v >> 8) & 0xff) +
+           char((v >> 16) & 0xff) + char((v >> 24) & 0xff);
+  };
+  auto u16 = [](quint16 v) {
+    return QByteArray(1, char(v & 0xff)) + char((v >> 8) & 0xff);
+  };
+  QByteArray wav = "RIFF" + u32(36 + data.size()) + "WAVEfmt " + u32(16) +
+                   u16(1) + u16(1) + u32(rate) + u32(rate * 2) + u16(2) +
+                   u16(16) + "data" + u32(data.size()) + data;
+  QFile file(path);
+  ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+  file.write(wav);
+}
+
+class SyncConverterTest : public ::testing::Test {
+ protected:
+  static void SetUpTestSuite() { gst_init(nullptr, nullptr); }
+
+  void SetUp() override {
+    if (!SyncConverter::EncodableMimeTypes().contains(kOpus)) {
+      GTEST_SKIP() << "No Opus encoder";
+    }
+    ASSERT_TRUE(music_.isValid());
+    ASSERT_TRUE(cache_.isValid());
+    Reset(SyncConverter::kDefaultMaxCacheBytes);
+  }
+
+  void Reset(qint64 max_cache_bytes) {
+    converter_.reset(new SyncConverter(cache_.path(), &tasks_, RelayResolver(),
+                                       max_cache_bytes, 1));
+  }
+
+  // A song the remote can't play as it is, of |seconds|.
+  StreamItem Item(const QString& name, int seconds = 1) {
+    const QString path = music_.filePath(name + ".wav");
+    if (!QFile::exists(path)) WriteWav(path, seconds);
+    Song song;
+    song.Init(name, "Pixies", "Doolittle", seconds * kNsecPerSec);
+    song.set_url(QUrl::fromLocalFile(path));
+    song.set_filetype(Song::Type_Wav);
+
+    StreamItem item;
+    item.song = song;
+    item.req = MediaPlaybackRequest(song.url());
+    item.etag = "\"url/" + name.toUtf8() + ":1\"";
+    item.plan = StreamPlanner::PlanDownload(
+        song, Song::Type_Wav, Caps({kOpus}),
+        SyncSettings::FromSyncManifest(cpb::remote::RequestSyncManifest(),
+                                       SyncConverter::EncodableMimeTypes()));
+    EXPECT_EQ(StreamPlan::Convert, item.plan.mode);
+    return item;
+  }
+
+  // Converts |item|, and gives the path it's converted to, or empty.
+  QString Convert(const StreamItem& item) {
+    bool done = false;
+    QString path;
+    converter_->Convert(item, [&](const QString& converted) {
+      done = true;
+      path = converted;
+    });
+    EXPECT_TRUE(QTest::qWaitFor([&]() { return done; }, 10000));
+    return path;
+  }
+
+  // Waits for everything queued to be converted.
+  void WaitForAll() {
+    EXPECT_TRUE(
+        QTest::qWaitFor([&]() { return tasks_.GetTasks().isEmpty(); }, 10000));
+  }
+
+  static QByteArray Contents(const QString& path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return QByteArray();
+    return file.readAll();
+  }
+
+  QTemporaryDir music_;
+  QTemporaryDir cache_;
+  TaskManager tasks_;
+  std::unique_ptr<SyncConverter> converter_;
+};
+
+TEST_F(SyncConverterTest, ConvertsASong) {
+  const StreamItem item = Item("Debaser");
+  EXPECT_EQ(QList<qint64>{0}, converter_->Prepare({item}));
+
+  bool done = false;
+  QString path;
+  converter_->Convert(item, [&](const QString& converted) {
+    done = true;
+    path = converted;
+  });
+  // Shown in the task manager while it works.
+  ASSERT_EQ(1, tasks_.GetTasks().size());
+  EXPECT_EQ("Converting songs for remotes", tasks_.GetTasks()[0].name);
+  EXPECT_EQ(1, tasks_.GetTasks()[0].progress_max);
+
+  ASSERT_TRUE(QTest::qWaitFor([&]() { return done; }, 10000));
+  EXPECT_EQ(converter_->PathFor(item), path);
+  EXPECT_TRUE(Contents(path).startsWith("OggS"));
+  EXPECT_TRUE(tasks_.GetTasks().isEmpty());
+  EXPECT_EQ(QList<qint64>{QFileInfo(path).size()}, converter_->Prepare({item}));
+  // Nothing half-written is left.
+  EXPECT_EQ(QStringList{QFileInfo(path).fileName()},
+            QDir(cache_.path()).entryList(QDir::Files));
+}
+
+TEST_F(SyncConverterTest, AConvertedSongIsReadyAtOnce) {
+  const StreamItem item = Item("Debaser");
+  const QString path = Convert(item);
+  ASSERT_FALSE(path.isEmpty());
+
+  // Even after a restart.
+  Reset(SyncConverter::kDefaultMaxCacheBytes);
+  QString again;
+  converter_->Convert(item,
+                      [&](const QString& converted) { again = converted; });
+  EXPECT_EQ(path, again);
+  EXPECT_TRUE(tasks_.GetTasks().isEmpty());
+}
+
+TEST_F(SyncConverterTest, ConvertsTheNextSongsAhead) {
+  const QList<StreamItem> items = {Item("Debaser"), Item("Tame"),
+                                   Item("Wave of Mutilation"), Item("Hey")};
+  converter_->Prepare(items);
+  ASSERT_FALSE(Convert(items[0]).isEmpty());
+  WaitForAll();
+
+  ASSERT_EQ(2, SyncConverter::kConvertAhead);
+  EXPECT_TRUE(QFile::exists(converter_->PathFor(items[1])));
+  EXPECT_TRUE(QFile::exists(converter_->PathFor(items[2])));
+  EXPECT_FALSE(QFile::exists(converter_->PathFor(items[3])));
+}
+
+TEST_F(SyncConverterTest, SaysWhenASongCantBeConverted) {
+  StreamItem item = Item("Debaser");
+  QFile file(item.req.MediaUrl().toLocalFile());
+  ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+  file.write("not a song");
+  file.close();
+
+  EXPECT_TRUE(Convert(item).isEmpty());
+  EXPECT_TRUE(QDir(cache_.path()).entryList(QDir::Files).isEmpty());
+  EXPECT_TRUE(tasks_.GetTasks().isEmpty());
+}
+
+TEST_F(SyncConverterTest, ConvertsATrackCutFromALargerFile) {
+  const StreamItem whole = Item("Doolittle", 3);
+  StreamItem track = whole;
+  track.etag = "\"library/7:1\"";
+  track.plan.beginning_nanosec = kNsecPerSec;
+  track.plan.end_nanosec = 2 * kNsecPerSec;
+
+  const QString whole_path = Convert(whole);
+  const QString track_path = Convert(track);
+  ASSERT_FALSE(whole_path.isEmpty());
+  ASSERT_FALSE(track_path.isEmpty());
+  EXPECT_NE(whole_path, track_path);
+  EXPECT_TRUE(Contents(track_path).startsWith("OggS"));
+  // A third of the song, give or take the headers.
+  EXPECT_LT(QFileInfo(track_path).size(), QFileInfo(whole_path).size() / 2);
+}
+
+TEST_F(SyncConverterTest, KeepsTheCacheUnderItsLimit) {
+  Reset(1);
+  const StreamItem first = Item("Debaser");
+  const StreamItem second = Item("Tame");
+  const QString first_path = Convert(first);
+  ASSERT_FALSE(first_path.isEmpty());
+  EXPECT_TRUE(QFile::exists(first_path));
+
+  // The one used longest ago goes, but not the one just converted.
+  const QString second_path = Convert(second);
+  ASSERT_FALSE(second_path.isEmpty());
+  EXPECT_FALSE(QFile::exists(first_path));
+  EXPECT_TRUE(QFile::exists(second_path));
+}
+
+TEST_F(SyncConverterTest, AnswersFromAnyThread) {
+  const StreamItem item = Item("Debaser");
+  const ConversionWaiter waiter = converter_->Waiter();
+  QString path;
+  bool done = false;
+  std::unique_ptr<QThread> thread(QThread::create([&]() {
+    waiter(item, [&](const QString& converted) {
+      path = converted;
+      done = true;
+    });
+  }));
+  thread->start();
+  thread->wait();
+  ASSERT_TRUE(QTest::qWaitFor([&]() { return done; }, 10000));
+  EXPECT_EQ(converter_->PathFor(item), path);
+
+  // Once it's gone, nothing answers.
+  converter_.reset();
+  bool answered = false;
+  waiter(item, [&](const QString&) { answered = true; });
+  QCoreApplication::processEvents();
+  EXPECT_FALSE(answered);
+}
+
+class SyncConvertDownloadTest : public SyncConverterTest {
+ protected:
+  void SetUp() override {
+    SyncConverterTest::SetUp();
+    if (IsSkipped()) return;
+    item_ = Item("Debaser");
+    item_.id = 1;
+    items_->Set(kToken, QHostAddress::LocalHost, {item_});
+
+    http_.SetSyncItems(items_);
+    http_.SetConversionWaiter(converter_->Waiter());
+    ASSERT_TRUE(server_.listen(QHostAddress::LocalHost));
+    QObject::connect(&server_, &QTcpServer::newConnection, [this]() {
+      while (QTcpSocket* socket = server_.nextPendingConnection()) {
+        http_.HandleConnection(socket, true);
+      }
+    });
+  }
+
+  QByteArray Get(const QByteArray& headers = "") {
+    QTcpSocket socket;
+    socket.connectToHost(QHostAddress::LocalHost, server_.serverPort());
+    EXPECT_TRUE(socket.waitForConnected(2000));
+    socket.write("GET /d/" + kToken + "/1 HTTP/1.1\r\nHost: localhost\r\n" +
+                 headers + "\r\n");
+    QByteArray response;
+    EXPECT_TRUE(QTest::qWaitFor(
+        [&]() {
+          response += socket.readAll();
+          return socket.state() == QAbstractSocket::UnconnectedState;
+        },
+        10000));
+    return response + socket.readAll();
+  }
+
+  static QByteArray Body(const QByteArray& response) {
+    return response.mid(response.indexOf("\r\n\r\n") + 4);
+  }
+
+  static const QByteArray kToken;
+  StreamItem item_;
+  std::shared_ptr<StreamItemTable> items_ = std::make_shared<StreamItemTable>();
+  MediaHttpServer http_{std::make_shared<StreamItemTable>()};
+  QTcpServer server_;
+};
+
+const QByteArray SyncConvertDownloadTest::kToken =
+    "0123456789abcdef0123456789abcdef";
+
+TEST_F(SyncConvertDownloadTest, DownloadsTheConvertedSong) {
+  const QByteArray response = Get();
+  ASSERT_TRUE(response.startsWith("HTTP/1.1 200 OK\r\n")) << response.data();
+  EXPECT_TRUE(response.contains("Content-Type: audio/ogg; codecs=opus\r\n"));
+  const QString path = converter_->PathFor(item_);
+  EXPECT_TRUE(response.contains(
+      "ETag: " + ConvertResponder::FileETag(item_, path) + "\r\n"))
+      << response.data();
+  EXPECT_EQ(Contents(path), Body(response));
+}
+
+TEST_F(SyncConvertDownloadTest, ResumesTheSameConversion) {
+  ASSERT_TRUE(Get().startsWith("HTTP/1.1 200"));
+  const QString path = converter_->PathFor(item_);
+  const QByteArray etag = ConvertResponder::FileETag(item_, path);
+
+  const QByteArray resumed =
+      Get("Range: bytes=5-\r\nIf-Range: " + etag + "\r\n");
+  EXPECT_TRUE(resumed.startsWith("HTTP/1.1 206")) << resumed.data();
+  EXPECT_EQ(Contents(path).mid(5), Body(resumed));
+
+  // Another conversion of it, such as the original's ETag, starts over.
+  const QByteArray other =
+      Get("Range: bytes=5-\r\nIf-Range: " + item_.etag + "\r\n");
+  EXPECT_TRUE(other.startsWith("HTTP/1.1 200 OK")) << other.data();
+  EXPECT_EQ(Contents(path), Body(other));
+}
+
+TEST_F(SyncConvertDownloadTest, SaysWhenTheSongCantBeConverted) {
+  QFile file(item_.req.MediaUrl().toLocalFile());
+  ASSERT_TRUE(file.open(QIODevice::WriteOnly));
+  file.write("not a song");
+  file.close();
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 500"));
+}
+
+TEST_F(SyncConvertDownloadTest, NotFoundWithoutAConverter) {
+  http_.SetConversionWaiter(ConversionWaiter());
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 404"));
 }
 
 }  // namespace

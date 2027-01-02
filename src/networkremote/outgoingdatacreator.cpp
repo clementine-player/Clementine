@@ -192,6 +192,9 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
   RemoteClient* client = FindClient(client_id);
   if (sync_enabled_ && client && !client->device_id().isEmpty()) {
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC);
+    for (const QString& mime_type : sync_encodable_formats_) {
+      info->add_encodable_formats()->set_mime_type(mime_type.toStdString());
+    }
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_STATE);
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_EDITS);
     info->add_features(cpb::remote::SERVER_FEATURE_PUSH);

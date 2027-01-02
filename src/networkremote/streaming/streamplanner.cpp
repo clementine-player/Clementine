@@ -67,13 +67,63 @@ struct EncodeTarget {
   const char* tail;
   int default_kbps;
   int bitrate_multiplier;
+  // For a file of it.
+  const char* extension;
+  // What the tail needs installed.
+  const char* elements[2];
 };
 
 const EncodeTarget kEncodeTargets[] = {
-    {"audio/ogg; codecs=opus", "opusenc bitrate=%1 ! oggmux", 128, 1000},
-    {"audio/mpeg", "lamemp3enc target=bitrate cbr=true bitrate=%1", 192, 1},
-    {"audio/ogg; codecs=vorbis", "vorbisenc bitrate=%1 ! oggmux", 160, 1000},
+    {"audio/ogg; codecs=opus",
+     "opusenc bitrate=%1 ! oggmux",
+     128,
+     1000,
+     "opus",
+     {"opusenc", "oggmux"}},
+    {"audio/mpeg",
+     "lamemp3enc target=bitrate cbr=true bitrate=%1",
+     192,
+     1,
+     "mp3",
+     {"lamemp3enc", nullptr}},
+    {"audio/ogg; codecs=vorbis",
+     "vorbisenc bitrate=%1 ! oggmux",
+     160,
+     1000,
+     "ogg",
+     {"vorbisenc", "oggmux"}},
 };
+
+// Fills in |plan| to encode with |target| for |format|, at no more than
+// |max_kbps| if that's set.
+void Encode(const EncodeTarget& target, const RendererCaps::Format& format,
+            int max_kbps, StreamPlan* plan) {
+  int kbps = target.default_kbps;
+  if (max_kbps > 0) kbps = qMin(kbps, max_kbps);
+
+  // audioresample picks the allowed rate nearest the source's.
+  QString raw = "audioconvert ! audioresample";
+  QStringList limits;
+  if (!format.sample_rates_hz.isEmpty()) {
+    QStringList rates;
+    for (int hz : format.sample_rates_hz) rates << QString::number(hz);
+    limits << QString("rate=(int){ %1 }").arg(rates.join(", "));
+  }
+  if (format.max_channels > 0) {
+    limits << QString("channels=(int)[1,%1]").arg(format.max_channels);
+  }
+  if (!limits.isEmpty()) {
+    raw += " ! audio/x-raw, " + limits.join(", ");
+  }
+
+  plan->output = StreamPlan::Encode;
+  plan->bitrate_kbps = kbps;
+  plan->mime_type = target.mime;
+  plan->extension = target.extension;
+  plan->decode_caps = "audio/x-raw";
+  plan->tail =
+      raw + " ! " + QString(target.tail).arg(kbps * target.bitrate_multiplier);
+}
 
 // "audio/ogg; codecs=opus" -> ("audio/ogg", "opus")
 void SplitMime(const QString& mime, QString* type, QString* codecs) {
@@ -183,29 +233,106 @@ QStringList RendererCaps::mime_types() const {
   return ret;
 }
 
+SyncSettings SyncSettings::FromSyncManifest(
+    const cpb::remote::RequestSyncManifest& pb,
+    const QStringList& encodable_mime_types) {
+  SyncSettings settings;
+  settings.encodable_mime_types = encodable_mime_types;
+  settings.always_convert =
+      pb.quality() == cpb::remote::SYNC_QUALITY_ALWAYS_CONVERT;
+  settings.save_space = pb.quality() == cpb::remote::SYNC_QUALITY_SAVE_SPACE;
+  settings.convert_lossless =
+      pb.lossless() == cpb::remote::SYNC_LOSSLESS_CONVERT;
+  settings.max_bitrate_kbps = qMax(0, pb.max_bitrate_kbps());
+  if (pb.preferred_mime_type().size() <=
+      size_t(RendererCaps::kMaxMimeTypeLength)) {
+    settings.preferred_mime_type =
+        QString::fromStdString(pb.preferred_mime_type());
+  }
+  return settings;
+}
+
 StreamPlan StreamPlanner::PlanDownload(const Song& song, Song::FileType type,
-                                       const RendererCaps& caps) {
+                                       const RendererCaps& caps,
+                                       const SyncSettings& settings) {
   StreamPlan plan;
   plan.length_nanosec = song.length_nanosec();
 
   const CodecInfo* codec = FindCodec(type);
-  // A part of a file, such as a track of a CUE sheet, has no file of its own.
-  if (song.has_cue() || song.beginning_nanosec() > 0 || !codec ||
-      !*codec->file_mime) {
+  const bool cut = song.has_cue() || song.beginning_nanosec() > 0;
+  const bool lossless = type == Song::Type_Flac || type == Song::Type_OggFlac ||
+                        type == Song::Type_Wav || type == Song::Type_Aiff;
+  const bool over_bitrate = settings.save_space &&
+                            settings.max_bitrate_kbps > 0 &&
+                            song.bitrate() > settings.max_bitrate_kbps;
+  const bool as_is = !cut && !settings.always_convert && !over_bitrate &&
+                     !(settings.convert_lossless && lossless);
+
+  if (as_is && codec && *codec->file_mime) {
+    const RendererCaps::Format* format = caps.Find(codec->file_mime);
+    if (format && format->AcceptsSampleRate(song.samplerate())) {
+      plan.mime_type = codec->file_mime;
+      if (song.url().isLocalFile()) {
+        plan.mode = StreamPlan::Direct;
+        plan.reason = "local file the remote can play";
+      } else {
+        plan.mode = StreamPlan::Relay;
+        plan.reason = "file on a service the remote can play";
+      }
+      return plan;
+    }
+  }
+
+  if (settings.encodable_mime_types.isEmpty()) {
+    plan.reason = "the remote can't play the file as it is";
     return plan;
   }
-  const RendererCaps::Format* format = caps.Find(codec->file_mime);
-  if (!format || !format->AcceptsSampleRate(song.samplerate())) return plan;
 
-  plan.mime_type = codec->file_mime;
-  if (song.url().isLocalFile()) {
-    plan.mode = StreamPlan::Direct;
-    plan.reason = "local file the remote can play";
-  } else {
-    plan.mode = StreamPlan::Relay;
-    plan.reason = "file on a service the remote can play";
+  // The preferred format first, then the rest in order.
+  RendererCaps preferred;
+  if (!settings.preferred_mime_type.isEmpty()) {
+    RendererCaps::Format format;
+    format.mime_type = settings.preferred_mime_type;
+    preferred.formats << format;
   }
+  QList<const EncodeTarget*> targets;
+  for (const EncodeTarget& target : kEncodeTargets) {
+    if (!settings.encodable_mime_types.contains(target.mime)) continue;
+    if (preferred.Accepts(target.mime)) {
+      targets.prepend(&target);
+    } else {
+      targets << &target;
+    }
+  }
+
+  for (const EncodeTarget* target : targets) {
+    const RendererCaps::Format* format = caps.Find(target->mime);
+    if (!format) continue;
+
+    plan.mode = StreamPlan::Convert;
+    plan.beginning_nanosec = song.beginning_nanosec();
+    plan.end_nanosec = song.end_nanosec();
+    Encode(*target, *format, settings.max_bitrate_kbps, &plan);
+    plan.reason = as_is ? "convert: the remote can't play the file"
+                        : "convert: the remote asked for it";
+    return plan;
+  }
+
+  plan.reason = "the remote accepts none of the formats we can encode";
   return plan;
+}
+
+QList<StreamPlanner::EncodeFormat> StreamPlanner::EncodeFormats() {
+  QList<EncodeFormat> ret;
+  for (const EncodeTarget& target : kEncodeTargets) {
+    EncodeFormat format;
+    format.mime_type = target.mime;
+    for (const char* element : target.elements) {
+      if (element) format.elements << element;
+    }
+    ret << format;
+  }
+  return ret;
 }
 
 StreamPlan StreamPlanner::Plan(const MediaPlaybackRequest& req,
@@ -265,29 +392,7 @@ StreamPlan StreamPlanner::Plan(const MediaPlaybackRequest& req,
     const RendererCaps::Format* format = caps.Find(target.mime);
     if (!format) continue;
 
-    int kbps = target.default_kbps;
-    if (caps.max_bitrate_kbps > 0) kbps = qMin(kbps, caps.max_bitrate_kbps);
-
-    // audioresample picks the allowed rate nearest the source's.
-    QString raw = "audioconvert ! audioresample";
-    QStringList limits;
-    if (!format->sample_rates_hz.isEmpty()) {
-      QStringList rates;
-      for (int hz : format->sample_rates_hz) rates << QString::number(hz);
-      limits << QString("rate=(int){ %1 }").arg(rates.join(", "));
-    }
-    if (format->max_channels > 0) {
-      limits << QString("channels=(int)[1,%1]").arg(format->max_channels);
-    }
-    if (!limits.isEmpty()) {
-      raw += " ! audio/x-raw, " + limits.join(", ");
-    }
-
-    plan.output = StreamPlan::Encode;
-    plan.mime_type = target.mime;
-    plan.decode_caps = "audio/x-raw";
-    plan.tail = raw + " ! " +
-                QString(target.tail).arg(kbps * target.bitrate_multiplier);
+    Encode(target, *format, caps.max_bitrate_kbps, &plan);
     plan.reason = settings.force_encode ? "encode: retrying after an error"
                   : cut              ? "encode: track is cut from a larger file"
                   : convert_lossless ? "encode: converting a lossless file"

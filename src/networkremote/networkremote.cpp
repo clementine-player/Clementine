@@ -37,6 +37,7 @@
 #include "core/mergedproxymodel.h"
 #include "core/network.h"
 #include "core/player.h"
+#include "core/utilities.h"
 #include "covers/albumcoverloader.h"
 #include "covers/currentartloader.h"
 #include "engines/enginerouter.h"
@@ -64,6 +65,7 @@
 #include "networkremote/streaming/rendererregistry.h"
 #include "networkremote/sync/mediasync.h"
 #include "networkremote/sync/serverid.h"
+#include "networkremote/sync/syncconverter.h"
 #include "networkremote/sync/synceditqueue.h"
 #include "networkremote/sync/syncsong.h"
 #include "networkremote/sync/syncsourceid.h"
@@ -557,6 +559,7 @@ NetworkRemote::NetworkRemote(Application* app, QObject* parent)
       covers_(nullptr),
       artist_images_(nullptr),
       media_sync_(nullptr),
+      sync_converter_(nullptr),
       shared_pairing_(nullptr),
       only_paired_remotes_(false),
       allow_streaming_(false),
@@ -580,6 +583,7 @@ NetworkRemote::~NetworkRemote() {
   if (covers_) covers_->deleteLater();
   if (artist_images_) artist_images_->deleteLater();
   if (media_sync_) media_sync_->deleteLater();
+  if (sync_converter_) sync_converter_->deleteLater();
 }
 
 void NetworkRemote::ReadSettings() {
@@ -759,6 +763,10 @@ void NetworkRemote::SetupServer() {
   if (media_sync_) {
     media_sync_->deleteLater();
     media_sync_ = nullptr;
+  }
+  if (sync_converter_) {
+    sync_converter_->deleteLater();
+    sync_converter_ = nullptr;
   }
 
   incoming_data_parser_.reset(new IncomingDataParser(app_));
@@ -1004,6 +1012,22 @@ void NetworkRemote::SetupMediaSync() {
     return s.value("allow_downloads", false).toBool();
   };
 
+  Player* player = app->player();
+  SyncConverter* converter = new SyncConverter(
+      Utilities::GetConfigPath(Utilities::Path_CacheRoot) + "/remotesync",
+      app->task_manager(),
+      SyncSong::Resolver(player, [player](const QUrl& url) {
+        return player->HandlerForUrl(url);
+      }));
+  converter->moveToThread(QCoreApplication::instance()->thread());
+  sync_converter_ = converter;
+  hooks.conversions.mime_types = SyncConverter::EncodableMimeTypes();
+  // Called on the main thread, where the converter is.
+  hooks.conversions.prepare = [converter](const QList<StreamItem>& items) {
+    return converter->Prepare(items);
+  };
+  outgoing_data_creator_->SetSyncEncodableFormats(hooks.conversions.mime_types);
+
   media_sync_ = new MediaSync(app_->library_backend(), hooks,
                               std::make_shared<StreamItemTable>());
   media_sync_->moveToThread(QCoreApplication::instance()->thread());
@@ -1087,6 +1111,9 @@ void NetworkRemote::StartServer() {
       media_http_server_->SetRelayResolver(SyncSong::Resolver(
           player,
           [player](const QUrl& url) { return player->HandlerForUrl(url); }));
+      if (sync_converter_) {
+        media_http_server_->SetConversionWaiter(sync_converter_->Waiter());
+      }
     }
     media_http_server_->SetSleepInhibitor(app_->sleep_inhibitor());
   }

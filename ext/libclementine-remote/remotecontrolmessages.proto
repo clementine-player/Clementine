@@ -1039,7 +1039,7 @@ enum SyncQuality {
   SYNC_QUALITY_UNSPECIFIED = 0;
   // The original file when the client plays its format, otherwise converted.
   SYNC_QUALITY_ORIGINAL = 1;
-  // Not yet honored: convert anything over max_bitrate_kbps.
+  // Convert anything over max_bitrate_kbps.
   SYNC_QUALITY_SAVE_SPACE = 2;
   // Convert everything to preferred_mime_type.
   SYNC_QUALITY_ALWAYS_CONVERT = 3;
