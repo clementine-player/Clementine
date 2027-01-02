@@ -31,12 +31,15 @@ namespace pairinglink {
 
 namespace {
 
-// Networks that a home or office LAN, or Tailscale, gives out.
-const char* kLocalNetworks[] = {"10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
-                                "100.64.0.0/10", "fc00::/7"};
+// Networks that a home or office LAN gives out, then Tailscale's.
+const char* kPrivateNetworks[] = {"10.0.0.0/8", "172.16.0.0/12",
+                                  "192.168.0.0/16"};
+const char* kSharedNetworks[] = {"100.64.0.0/10"};
+const char* kUniqueLocalNetworks[] = {"fc00::/7"};
 
-bool OnLocalNetwork(const QHostAddress& address) {
-  for (const char* network : kLocalNetworks) {
+template <size_t N>
+bool InAny(const QHostAddress& address, const char* const (&networks)[N]) {
+  for (const char* network : networks) {
     if (address.isInSubnet(QHostAddress::parseSubnet(network))) return true;
   }
   return false;
@@ -44,8 +47,19 @@ bool OnLocalNetwork(const QHostAddress& address) {
 
 // Lower is likelier to be what the phone can reach.
 int Rank(const QHostAddress& address) {
-  const bool v4 = address.protocol() == QAbstractSocket::IPv4Protocol;
-  return (v4 ? 0 : 2) + (OnLocalNetwork(address) ? 0 : 1);
+  if (address.protocol() == QAbstractSocket::IPv4Protocol) {
+    if (InAny(address, kPrivateNetworks)) return 0;
+    if (InAny(address, kSharedNetworks)) return 1;
+    return 2;
+  }
+  return InAny(address, kUniqueLocalNetworks) ? 3 : 4;
+}
+
+// The address's 16 bytes, with an IPv4 address mapped into IPv6, so that
+// addresses of one rank sort by their numbers.
+QByteArray SortKey(const QHostAddress& address) {
+  const Q_IPV6ADDR bytes = address.toIPv6Address();
+  return QByteArray(reinterpret_cast<const char*>(bytes.c), 16);
 }
 
 // 32 bytes in unpadded base64url.
@@ -79,10 +93,15 @@ QStringList Hosts(const QList<QHostAddress>& addresses,
     plain.setScopeId(QString());
     if (!usable.contains(plain)) usable << plain;
   }
-  std::stable_sort(usable.begin(), usable.end(),
-                   [](const QHostAddress& left, const QHostAddress& right) {
-                     return Rank(left) < Rank(right);
-                   });
+  // By rank, then by number, so that the same addresses always give the
+  // same list, and the same link, whatever order the system gave them in.
+  std::sort(usable.begin(), usable.end(),
+            [](const QHostAddress& left, const QHostAddress& right) {
+              const int left_rank = Rank(left);
+              const int right_rank = Rank(right);
+              if (left_rank != right_rank) return left_rank < right_rank;
+              return SortKey(left) < SortKey(right);
+            });
 
   QStringList hosts;
   for (const QHostAddress& address : usable.mid(0, kMaxAddresses)) {

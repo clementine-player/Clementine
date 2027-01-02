@@ -27,6 +27,7 @@
 #include <QSslSocket>
 #include <QTemporaryDir>
 #include <QTest>
+#include <algorithm>
 #include <atomic>
 #include <functional>
 #include <string>
@@ -277,6 +278,20 @@ TEST(PairingLinkTest, HostsPutLikelyAddressesFirst) {
                           QHostAddress("10.0.0.5")},
                          "zem.local"));
   EXPECT_EQ(QStringList({"2001:db8::7"}), pairinglink::Hosts({zoned}, ""));
+}
+
+TEST(PairingLinkTest, HostsDontDependOnTheOrderGiven) {
+  const QList<QHostAddress> addresses = {
+      QHostAddress("fd7a:115c:a1e0::2"), QHostAddress("192.168.86.31"),
+      QHostAddress("100.80.182.49"),     QHostAddress("fd7a:115c:a1e0::1"),
+      QHostAddress("10.0.0.2"),
+  };
+  const QStringList expected = {"10.0.0.2", "192.168.86.31", "100.80.182.49",
+                                "fd7a:115c:a1e0::1", "zem.local"};
+  QList<QHostAddress> reversed = addresses;
+  std::reverse(reversed.begin(), reversed.end());
+  EXPECT_EQ(expected, pairinglink::Hosts(addresses, "zem"));
+  EXPECT_EQ(expected, pairinglink::Hosts(reversed, "zem"));
 }
 
 TEST(PairingLinkTest, LinkCarriesEveryHostAndTheSecret) {

@@ -32,8 +32,10 @@ namespace pairinglink {
 constexpr int kMaxAddresses = 4;
 
 // The hosts to put in a link, most likely first: up to kMaxAddresses of
-// |addresses|, IPv4 before IPv6 and private networks first, then
-// |host_name| as a .local name if there is one. Loopback, link-local and
+// |addresses|, IPv4 before IPv6, private networks first and Tailscale's
+// next, and by number among those alike, so that the order doesn't depend on
+// the order they're given in. Then |host_name| as a .local name if there is
+// one. Loopback, link-local and
 // unspecified addresses are left out, since a phone can't use them.
 QStringList Hosts(const QList<QHostAddress>& addresses,
                   const QString& host_name);
