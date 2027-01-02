@@ -28,6 +28,7 @@
 #include <QMenu>
 #include <QObject>
 #include <QUrl>
+#include <memory>
 
 #include "core/lazy.h"
 #include "core/song.h"
@@ -38,7 +39,11 @@
 
 class Application;
 class InternetModel;
+class LibraryBackend;
 class LibraryFilterWidget;
+class LibraryModel;
+class QSortFilterProxyModel;
+class SyncToDeviceMenu;
 class QJsonDocument;
 class QNetworkReply;
 class QStandardItem;
@@ -51,7 +56,7 @@ class InternetService : public QObject {
   // should be user-friendly (like 'DigitallyImported' or 'Last.fm').
   InternetService(const QString& name, Application* app, InternetModel* model,
                   QObject* parent = nullptr);
-  virtual ~InternetService() {}
+  virtual ~InternetService();
 
   // Convenient method that shows URL in a QMessageBox. Used by several Internet
   // services
@@ -93,6 +98,10 @@ class InternetService : public QObject {
   // settings. Expanding it in the sidebar then opens its settings, and a
   // remote browsing it is told to set it up on the computer.
   virtual bool NeedsSetup() { return ConfigRequired(); }
+
+  // The library the service keeps of its songs, for services such as Plex
+  // that keep one, or null. Paired remotes can sync from it.
+  LibraryBackend* own_library() const { return own_library_.backend; }
 
  signals:
   void StreamError(const QString& message);
@@ -145,6 +154,15 @@ class InternetService : public QObject {
   // Adds the 'indexes' elements to playlist using the 'add_mode' mode.
   void AddItemsToPlaylist(const QModelIndexList& indexes, AddMode add_mode);
 
+  // Says the service keeps its songs in |backend|, shown in the sidebar
+  // through |model| and then |sort_model|, so that they can be synced to a
+  // paired remote (with --media-sync).
+  void SetOwnLibrary(LibraryBackend* backend, LibraryModel* model,
+                     QSortFilterProxyModel* sort_model);
+  // Shows context_menu_, with "Sync to device" for what's selected in the
+  // service's own library, if it has one.
+  void PopupContextMenu(const QPoint& global_pos);
+
   // Convenient function for creating a item representing a song.
   // Set some common properties (type=track, url, etc.)
   QStandardItem* CreateSongItem(const Song& song);
@@ -161,6 +179,17 @@ class InternetService : public QObject {
   Lazy<QAction> replace_playlist_;
   Lazy<QAction> open_in_new_playlist_;
   Lazy<QAction> separator_;
+
+  struct OwnLibrary {
+    LibraryBackend* backend = nullptr;
+    LibraryModel* model = nullptr;
+    QSortFilterProxyModel* sort_model = nullptr;
+  };
+  OwnLibrary own_library_;
+  // With --media-sync, for a service with its own library. Added to
+  // context_menu_ the first time it's shown.
+  std::unique_ptr<SyncToDeviceMenu> sync_to_device_;
+  bool sync_to_device_added_ = false;
 };
 
 Q_DECLARE_METATYPE(InternetService*)

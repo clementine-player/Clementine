@@ -42,6 +42,7 @@
 #include "engines/enginerouter.h"
 #include "globalsearch/globalsearch.h"
 #include "internet/core/internetmodel.h"
+#include "internet/core/internetservice.h"
 #include "internet/internetradio/savedradio.h"
 #include "library/librarybackend.h"
 #include "library/librarymodel.h"
@@ -989,6 +990,10 @@ void NetworkRemote::SetupMediaSync() {
       sources << source;
     }
     return sources;
+  };
+  hooks.services.library = [](const QString& name) -> LibraryBackend* {
+    InternetService* service = InternetModel::ServiceByName(name);
+    return service ? service->own_library() : nullptr;
   };
   hooks.url_handler = [app](const Song& song) {
     return app->player()->HandlerForUrl(song.url());

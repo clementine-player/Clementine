@@ -27,10 +27,12 @@
 #include "smartplaylists/search.h"
 
 SyncResolver::SyncResolver(LibraryBackend* library, const Playlists& playlists,
-                           const SmartPlaylists& smart_playlists)
+                           const SmartPlaylists& smart_playlists,
+                           const Services& services)
     : library_(library),
       playlists_(playlists),
-      smart_playlists_(smart_playlists) {}
+      smart_playlists_(smart_playlists),
+      services_(services) {}
 
 SyncResolver::Result SyncResolver::Resolve(const SyncSourceId& source,
                                            bool has_seed, qint64 seed) const {
@@ -39,7 +41,7 @@ SyncResolver::Result SyncResolver::Resolve(const SyncSourceId& source,
     case SyncSourceId::Kind::Song:
     case SyncSourceId::Kind::Album:
     case SyncSourceId::Kind::Artist:
-      return Library(source);
+      return Library(library_, source);
 
     case SyncSourceId::Kind::Playlist:
       if (playlists_.songs && playlists_.songs(source.id(), &result.songs)) {
@@ -101,8 +103,7 @@ SyncResolver::Result SyncResolver::Resolve(const SyncSourceId& source,
     }
 
     case SyncSourceId::Kind::InternetNode:
-      result.state = State::Unsupported;
-      return result;
+      return InternetNode(source);
 
     case SyncSourceId::Kind::Invalid:
       break;
@@ -110,10 +111,49 @@ SyncResolver::Result SyncResolver::Resolve(const SyncSourceId& source,
   return result;
 }
 
-SyncResolver::Result SyncResolver::Library(const SyncSourceId& source) const {
+SyncResolver::Result SyncResolver::InternetNode(
+    const SyncSourceId& source) const {
+  Result result;
+  result.state = State::Unsupported;
+  // Only services that keep a library, in the forms SyncSourceId describes.
+  const SyncSourceId in_library = SyncSourceId::Parse(source.parts()[1]);
+  const QUrl song_url(source.parts()[1]);
+  const bool song = !in_library.is_valid() && song_url.isValid() &&
+                    !song_url.scheme().isEmpty();
+  if (!song && in_library.kind() != SyncSourceId::Kind::Album &&
+      in_library.kind() != SyncSourceId::Kind::Artist) {
+    return result;
+  }
+
+  LibraryBackend* library =
+      services_.library ? services_.library(source.parts()[0]) : nullptr;
+  if (!library) return result;
+
+  // A service that isn't set up, or hasn't loaded its library yet, has none:
+  // the source isn't gone from it.
+  LibraryQuery any;
+  any.SetColumnSpec("ROWID");
+  any.SetLimit(1);
+  if (!library->ExecQuery(&any) || !any.Next()) {
+    result.state = State::ServiceUnavailable;
+    return result;
+  }
+
+  if (!song) return Library(library, in_library);
+  result.state = State::Gone;
+  const Song found = library->GetSongByUrl(song_url);
+  if (found.is_valid() && !found.is_unavailable()) {
+    result.state = State::Ready;
+    result.songs << found;
+  }
+  return result;
+}
+
+SyncResolver::Result SyncResolver::Library(LibraryBackend* library,
+                                           const SyncSourceId& source) {
   Result result;
   if (source.kind() == SyncSourceId::Kind::Song) {
-    const Song song = library_->GetSongById(source.id());
+    const Song song = library->GetSongById(source.id());
     if (song.is_valid() && !song.is_unavailable()) {
       result.state = State::Ready;
       result.songs << song;
@@ -133,7 +173,7 @@ SyncResolver::Result SyncResolver::Library(const SyncSourceId& source) const {
     query.AddWhere("artist", source.parts()[0]);
     query.SetOrderBy("year, album, disc, track, title");
   }
-  result.songs = library_->ExecLibraryQuery(&query);
+  result.songs = library->ExecLibraryQuery(&query);
   // An album or artist with no songs left has gone from the library.
   if (!result.songs.isEmpty()) result.state = State::Ready;
   return result;

@@ -29,14 +29,21 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QNetworkReply>
+#include <QPersistentModelIndex>
 #include <QPushButton>
+#include <QSortFilterProxyModel>
 #include <QStandardItem>
+#include <algorithm>
 
 #include "core/application.h"
+#include "core/closure.h"
 #include "core/logging.h"
 #include "core/mergedproxymodel.h"
 #include "core/mimedata.h"
+#include "devices/synctodevicemenu.h"
 #include "internet/core/internetmodel.h"
+#include "library/librarysyncsource.h"
+#include "networkremote/networkremote.h"
 #include "ui/iconloader.h"
 
 InternetService::InternetService(const QString& name, Application* app,
@@ -88,12 +95,67 @@ void InternetService::ShowUrlBox(const QString& title, const QString& url) {
   }
 }
 
+InternetService::~InternetService() {}
+
 void InternetService::ShowContextMenu(const QPoint& global_pos) {
   if (!context_menu_) {
     context_menu_.reset(new QMenu);
     PopulateContextMenu();
   }
   UpdateContextMenu();
+  PopupContextMenu(global_pos);
+}
+
+void InternetService::SetOwnLibrary(LibraryBackend* backend,
+                                    LibraryModel* model,
+                                    QSortFilterProxyModel* sort_model) {
+  own_library_.backend = backend;
+  own_library_.model = model;
+  own_library_.sort_model = sort_model;
+
+  // Once the rest of Clementine has been made, so that it follows the paired
+  // remotes before the menu first opens.
+  if (NetworkRemote::MediaSyncEnabled() && !sync_to_device_) {
+    PostTo(this, [this]() {
+      if (!sync_to_device_) {
+        sync_to_device_.reset(new SyncToDeviceMenu(app_->network_remote()));
+      }
+    });
+  }
+}
+
+void InternetService::PopupContextMenu(const QPoint& global_pos) {
+  if (own_library_.model && sync_to_device_) {
+    if (!sync_to_device_added_) {
+      context_menu_->addSeparator();
+      context_menu_->addMenu(sync_to_device_.get());
+      sync_to_device_added_ = true;
+    }
+
+    // What's selected in the library, as it is when the menu opens.
+    QList<QPersistentModelIndex> selected;
+    for (const QModelIndex& index : model()->selected_indexes()) {
+      if (index.model() != own_library_.sort_model) continue;
+      selected << own_library_.sort_model->mapToSource(index);
+    }
+    const LibraryModel* library = own_library_.model;
+    const QString service = name();
+    auto sources = [library, service, selected]() {
+      QList<cpb::remote::SyncSource> ret;
+      for (const QPersistentModelIndex& index : selected) {
+        ret << ServiceSyncSources(*library, index, service);
+      }
+      return ret;
+    };
+    const bool syncable =
+        sync_to_device_->HasDevices() &&
+        std::any_of(
+            selected.begin(), selected.end(),
+            [library, service](const QPersistentModelIndex& index) {
+              return !ServiceSyncSources(*library, index, service).isEmpty();
+            });
+    sync_to_device_->Prepare(syncable, sources);
+  }
   context_menu_->popup(global_pos);
 }
 

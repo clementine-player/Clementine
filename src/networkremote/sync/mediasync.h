@@ -48,6 +48,7 @@ class MediaSync : public QObject {
   struct Hooks {
     SyncResolver::Playlists playlists;
     SyncResolver::SmartPlaylists smart_playlists;
+    SyncResolver::Services services;
     // The playlists and smart playlists a remote can keep, for
     // REQUEST_SYNC_SOURCES.
     std::function<QList<cpb::remote::SyncSource>()> sources;

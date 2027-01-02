@@ -170,6 +170,7 @@ RemoteClementineService::RemoteClementineService(Application* app,
   library_filter_->SetAgeFilterEnabled(false);
 
   library_sort_model_->setSourceModel(library_model_);
+  SetOwnLibrary(library_backend_.get(), library_model_, library_sort_model_);
   library_sort_model_->setSortRole(LibraryModel::Role_SortText);
   library_sort_model_->setDynamicSortFilter(true);
   library_sort_model_->setSortLocaleAware(true);
@@ -261,7 +262,7 @@ void RemoteClementineService::ShowContextMenu(const QPoint& global_pos) {
     refresh_action_->setEnabled(connection_->IsConnected() &&
                                 !sync_in_progress_);
   }
-  context_menu_->popup(global_pos);
+  PopupContextMenu(global_pos);
 }
 
 QWidget* RemoteClementineService::HeaderWidget() const {

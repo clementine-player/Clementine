@@ -49,6 +49,9 @@ class SyncSourceId {
   static SyncSourceId ForPlaylist(int playlist_id);
   static SyncSourceId ForSmartPlaylist(const QString& backend,
                                        const QString& uuid);
+  // |key| is the service's own: for a service that keeps a library of its
+  // songs, such as Plex, a song's URL, or an album's or artist's id as in
+  // the library ("library/album/<albumartist>/<album>").
   static SyncSourceId ForInternetNode(const QString& service,
                                       const QString& key);
 

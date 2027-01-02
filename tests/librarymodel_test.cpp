@@ -605,6 +605,45 @@ TEST_F(LibraryModelTest, OnlyLibrarySongsWithAFileOfTheirOwnAreSynced) {
   EXPECT_EQ("Debaser", sources[0].title());
   EXPECT_EQ(cpb::remote::SYNC_SOURCE_KIND_SONG, sources[0].kind());
   EXPECT_EQ("library/song/4", sources[1].source_id());
+
+  // A service's song isn't a library song, whatever its id.
+  Song plex = song(5, "Hey");
+  plex.set_url(QUrl("plex://server/library/metadata/5"));
+  EXPECT_TRUE(SongSyncSources({plex}).isEmpty());
+}
+
+TEST_F(LibraryModelTest, ServicesSongsAreSyncedFromTheirLibrary) {
+  Song song;
+  song.Init("Debaser", "Pixies", "Doolittle", 123);
+  song.set_url(QUrl("plex://server/library/metadata/1"));
+  AddSong(song);
+  model_->Init(false);
+
+  const QModelIndex artist = Child(QModelIndex(), "Pixies");
+  ASSERT_TRUE(artist.isValid());
+  const QModelIndex album = Child(artist, "Doolittle");
+  ASSERT_TRUE(album.isValid());
+  const QList<cpb::remote::SyncSource> albums =
+      ServiceSyncSources(*model_, album, "Plex");
+  ASSERT_EQ(1, albums.size());
+  EXPECT_EQ("browse/Plex/library%2Falbum%2FPixies%2FDoolittle",
+            albums[0].source_id());
+  EXPECT_EQ("Doolittle", albums[0].title());
+  EXPECT_EQ(cpb::remote::SYNC_SOURCE_KIND_ALBUM, albums[0].kind());
+
+  // A song by its URL, which stays the same when the service reloads.
+  const QList<cpb::remote::SyncSource> songs =
+      ServiceSyncSources(*model_, model_->index(0, 0, album), "Plex");
+  ASSERT_EQ(1, songs.size());
+  EXPECT_EQ(
+      SyncSourceId::ForInternetNode("Plex", "plex://server/library/metadata/1")
+          .ToString()
+          .toStdString(),
+      songs[0].source_id());
+  EXPECT_EQ(cpb::remote::SYNC_SOURCE_KIND_SONG, songs[0].kind());
+
+  EXPECT_TRUE(ServiceSyncSources(*model_, album, "").isEmpty());
+  EXPECT_TRUE(ServiceSyncSources(*model_, QModelIndex(), "Plex").isEmpty());
 }
 
 TEST_F(LibraryModelTest,

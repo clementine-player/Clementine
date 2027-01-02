@@ -37,6 +37,9 @@ class SyncResolver {
     Gone,
     // A kind of source this Clementine can't sync yet.
     Unsupported,
+    // On an Internet service that isn't there now: not set up, or its
+    // library not loaded yet. It may be later, so the source isn't gone.
+    ServiceUnavailable,
   };
 
   struct Result {
@@ -60,18 +63,29 @@ class SyncResolver {
         generator;
   };
 
+  // Where the libraries of Internet services that keep one, such as Plex,
+  // come from.
+  struct Services {
+    // The library of the service called |name|, or null if there's none.
+    std::function<LibraryBackend*(const QString& name)> library;
+  };
+
   SyncResolver(LibraryBackend* library, const Playlists& playlists,
-               const SmartPlaylists& smart_playlists = SmartPlaylists());
+               const SmartPlaylists& smart_playlists = SmartPlaylists(),
+               const Services& services = Services());
 
   Result Resolve(const SyncSourceId& source, bool has_seed = false,
                  qint64 seed = 0) const;
 
  private:
-  Result Library(const SyncSourceId& source) const;
+  // A song, album or artist in |library|.
+  static Result Library(LibraryBackend* library, const SyncSourceId& source);
+  Result InternetNode(const SyncSourceId& source) const;
 
   LibraryBackend* library_;
   Playlists playlists_;
   SmartPlaylists smart_playlists_;
+  Services services_;
 };
 
 #endif  // NETWORKREMOTE_SYNC_SYNCRESOLVER_H_

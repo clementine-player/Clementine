@@ -34,9 +34,18 @@ class QModelIndex;
 QList<cpb::remote::SyncSource> LibrarySyncSources(const LibraryModel& model,
                                                   const QModelIndex& index);
 
+// As LibrarySyncSources, for an item in the library that the Internet service
+// called |service| keeps of its songs, such as Plex's: a song, or an album or
+// artist as in the library. Empty for smart playlists, and anything the
+// library's would be empty for.
+QList<cpb::remote::SyncSource> ServiceSyncSources(const LibraryModel& model,
+                                                  const QModelIndex& index,
+                                                  const QString& service);
+
 // What a paired remote keeps for each of |songs|, which are from the library,
 // so that they can be synced to one from other menus. Leaves out songs whose
-// file is missing, and tracks of a CUE sheet, which have no file of their own.
+// file is missing, tracks of a CUE sheet, which have no file of their own, and
+// songs of services, which are synced from the Internet tab.
 QList<cpb::remote::SyncSource> SongSyncSources(const SongList& songs);
 
 #endif  // LIBRARY_LIBRARYSYNCSOURCE_H_
