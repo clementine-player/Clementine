@@ -1953,6 +1953,19 @@ jobs:
           name: windows-installer-contents
           path: dist/windows/
           retention-days: 1
+      # Installs, upgrades and uninstalls it for real, on this runner. Signed
+      # builds make their installer in installer_mingw, so this builds one of
+      # its own to test, once the contents above are uploaded without it.
+      - name: Test the installer
+        timeout-minutes: 10
+        shell: pwsh
+        working-directory: dist/windows
+        run: |
+          if (-not (Test-Path ClementineSetup*.exe)) {
+            makensis /DPREBUILT_UNINSTALLER clementine.nsi
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          ./test-installer.ps1 (Get-Item ClementineSetup*.exe).FullName
       # The packaged app, with the runner's own profile: nobody else uses it.
       - name: Take screenshots
         timeout-minutes: 10
