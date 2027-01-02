@@ -41,7 +41,7 @@ ConvertResponder::ConvertResponder(QTcpSocket* socket, const QByteArray& token,
       timeout_(new QTimer(this)) {
   if (!waiter) {
     answered_ = true;
-    MediaHttpServer::WriteError(socket_, 404, "Not Found");
+    MediaHttpServer::WriteError(socket_, HttpStatus::NotFound);
     return;
   }
 
@@ -70,7 +70,7 @@ void ConvertResponder::Converted(const QString& path) {
   timeout_->stop();
 
   if (path.isEmpty()) {
-    MediaHttpServer::WriteError(socket_, 500, "Internal Server Error");
+    MediaHttpServer::WriteError(socket_, HttpStatus::InternalServerError);
     return;
   }
 
@@ -78,12 +78,12 @@ void ConvertResponder::Converted(const QString& path) {
   // A download resumes only from the same file: otherwise it starts over.
   const QByteArray range =
       !if_range_.isEmpty() && if_range_ != etag ? QByteArray() : range_;
-  Serve(path, item_.ContentType(), etag, range, head_only_, QByteArray());
+  Serve(path, item_.ContentType(), etag, range, head_only_, HttpHeaderList());
 }
 
 void ConvertResponder::TimedOut() {
   if (answered_) return;
   answered_ = true;
   qLog(Info) << "A song for a remote is still converting";
-  MediaHttpServer::WriteError(socket_, 503, "Service Unavailable");
+  MediaHttpServer::WriteError(socket_, HttpStatus::ServiceUnavailable);
 }

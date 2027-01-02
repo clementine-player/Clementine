@@ -20,6 +20,7 @@
 
 #include <gst/gst.h>
 
+#include "core/httpmessage.h"
 #include "streamitemtable.h"
 #include "streamresponder.h"
 
@@ -38,9 +39,11 @@ class PipelineResponder : public StreamResponder {
  public:
   // Takes ownership of |socket|. |start_ms| is where to start within the
   // item, for seeking; it must be between 0 and the item's length.
+  // |http_version| is the request's: only HTTP/1.1 gets a chunked body.
   PipelineResponder(QTcpSocket* socket, const QByteArray& token,
                     const StreamItem& item, qint64 start_ms, bool head_only,
-                    const QByteArray& extra_headers, QObject* parent);
+                    const QByteArray& http_version,
+                    const HttpHeaderList& extra_headers, QObject* parent);
   ~PipelineResponder();
 
   // The gst-launch description for |plan|, without the source URI.
@@ -60,7 +63,10 @@ class PipelineResponder : public StreamResponder {
   void Finish();
 
   StreamItem item_;
-  const QByteArray extra_headers_;
+  const HttpHeaderList extra_headers_;
+  // Otherwise the end of the connection is the end of the body, as DLNA
+  // renderers expect and HTTP/1.0 has to.
+  const bool chunked_;
   qint64 start_nanosec_;
   qint64 stop_nanosec_;  // -1: to the end
 

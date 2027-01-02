@@ -99,11 +99,13 @@ class MediaHttpServer : public QObject {
   // says it's TLS from a paired remote.
   void HandleConnection(QTcpSocket* socket, bool paired = false);
 
-  static void WriteError(QTcpSocket* socket, int code, const char* reason);
-  // DLNA's response headers for |item|, each ending in CRLF: for DLNA
-  // renderers, and for any request that asks for them.
-  static QByteArray DlnaHeaders(const StreamItem& item,
-                                const HttpRequest& request);
+  // Answers with |status|, and |headers| if any, and closes the connection.
+  static void WriteError(QTcpSocket* socket, HttpStatus status,
+                         const HttpHeaderList& headers = HttpHeaderList());
+  // DLNA's response headers for |item|: for DLNA renderers, and for any
+  // request that asks for them.
+  static HttpHeaderList DlnaHeaders(const StreamItem& item,
+                                    const HttpRequest& request);
 
   // Limits on what one renderer (one token), and everyone together, may have
   // open at once. Each pipeline is a decoder and an encoder with their own

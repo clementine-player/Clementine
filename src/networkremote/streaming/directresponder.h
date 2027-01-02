@@ -20,6 +20,7 @@
 
 #include <QFile>
 
+#include "core/httpmessage.h"
 #include "streamitemtable.h"
 #include "streamresponder.h"
 
@@ -31,7 +32,7 @@ class DirectResponder : public StreamResponder {
   // Takes ownership of |socket|.
   DirectResponder(QTcpSocket* socket, const QByteArray& token,
                   const StreamItem& item, const QByteArray& range,
-                  bool head_only, const QByteArray& extra_headers,
+                  bool head_only, const HttpHeaderList& extra_headers,
                   QObject* parent);
   ~DirectResponder();
 
@@ -44,7 +45,7 @@ class DirectResponder : public StreamResponder {
   // empty.
   void Serve(const QString& path, const QString& content_type,
              const QByteArray& etag, const QByteArray& range, bool head_only,
-             const QByteArray& extra_headers);
+             const HttpHeaderList& extra_headers);
 
  private slots:
   void Pump();

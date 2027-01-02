@@ -358,7 +358,8 @@ TEST(StreamItemTest, ContentType) {
 
 // Fetches |path| from |server|, as a renderer at 127.0.0.1 would.
 QByteArray Fetch(MediaHttpServer* server, const QByteArray& method,
-                 const QByteArray& path) {
+                 const QByteArray& path,
+                 const QByteArray& version = "HTTP/1.1") {
   QTcpServer listener;
   if (!listener.listen(QHostAddress::LocalHost)) return QByteArray();
   QObject::connect(&listener, &QTcpServer::newConnection, [&]() {
@@ -377,7 +378,7 @@ QByteArray Fetch(MediaHttpServer* server, const QByteArray& method,
           5000)) {
     return QByteArray();
   }
-  socket.write(method + " " + path + " HTTP/1.1\r\nHost: x\r\n\r\n");
+  socket.write(method + " " + path + " " + version + "\r\nHost: x\r\n\r\n");
   QTest::qWaitFor(
       [&]() { return socket.state() == QAbstractSocket::UnconnectedState; },
       5000);
@@ -402,13 +403,26 @@ TEST(StreamItemTest, DlnaFeatures) {
       item.DlnaFeatures().toStdString());
 }
 
+namespace {
+
+// DLNA's headers as they'd be sent.
+std::string DlnaHeaders(const StreamItem& item, const HttpRequest& request) {
+  std::string ret;
+  for (const auto& header : MediaHttpServer::DlnaHeaders(item, request)) {
+    ret += (header.first + ": " + header.second + "\r\n").toStdString();
+  }
+  return ret;
+}
+
+}  // namespace
+
 TEST(MediaHttpServerTest, DlnaHeaders) {
   StreamItem item;
   item.plan.mode = StreamPlan::Direct;
   item.plan.mime_type = "audio/flac";
   HttpRequest plain;
   ASSERT_TRUE(HttpRequest::Parse("GET /s/t/1 HTTP/1.1\r\nHost: x", &plain));
-  EXPECT_TRUE(MediaHttpServer::DlnaHeaders(item, plain).isEmpty());
+  EXPECT_TRUE(DlnaHeaders(item, plain).empty());
 
   // Asked for, as Rygel does.
   HttpRequest asking;
@@ -418,22 +432,23 @@ TEST(MediaHttpServerTest, DlnaHeaders) {
   EXPECT_EQ(
       "contentFeatures.dlna.org: DLNA.ORG_OP=01;DLNA.ORG_CI=0;"
       "DLNA.ORG_FLAGS=01700000000000000000000000000000\r\n",
-      MediaHttpServer::DlnaHeaders(item, asking).toStdString());
+      DlnaHeaders(item, asking));
   HttpRequest mode;
   ASSERT_TRUE(HttpRequest::Parse(
       "GET /s/t/1 HTTP/1.1\r\ntransferMode.dlna.org: Background", &mode));
-  EXPECT_EQ("transferMode.dlna.org: Background\r\n",
-            MediaHttpServer::DlnaHeaders(item, mode).toStdString());
+  EXPECT_EQ("transferMode.dlna.org: Background\r\n", DlnaHeaders(item, mode));
   // Not one audio can be.
   ASSERT_TRUE(HttpRequest::Parse(
       "GET /s/t/1 HTTP/1.1\r\ntransferMode.dlna.org: Interactive", &mode));
-  EXPECT_TRUE(MediaHttpServer::DlnaHeaders(item, mode).isEmpty());
+  EXPECT_TRUE(DlnaHeaders(item, mode).empty());
 
   // Always, for a DLNA renderer's.
   item.dlna = true;
-  const QByteArray headers = MediaHttpServer::DlnaHeaders(item, plain);
-  EXPECT_TRUE(headers.contains("contentFeatures.dlna.org: DLNA.ORG_OP=01"));
-  EXPECT_TRUE(headers.contains("transferMode.dlna.org: Streaming\r\n"));
+  const std::string headers = DlnaHeaders(item, plain);
+  EXPECT_NE(std::string::npos,
+            headers.find("contentFeatures.dlna.org: DLNA.ORG_OP=01"));
+  EXPECT_NE(std::string::npos,
+            headers.find("transferMode.dlna.org: Streaming\r\n"));
 }
 
 TEST(MediaHttpServerTest, ServesDlnaHeaders) {
@@ -481,7 +496,17 @@ TEST(MediaHttpServerTest, ServesCovers) {
   EXPECT_TRUE(head.startsWith("HTTP/1.1 200 OK\r\n"));
   EXPECT_TRUE(head.endsWith("\r\n\r\n"));
 
+  // Renderers may speak HTTP/1.0.
+  EXPECT_TRUE(Fetch(&server, "GET", "/a/token/1", "HTTP/1.0")
+                  .startsWith("HTTP/1.1 200 OK\r\n"));
+
   EXPECT_TRUE(Fetch(&server, "GET", "/a/token/2").startsWith("HTTP/1.1 404"));
+  // An error to HEAD has no body.
+  EXPECT_TRUE(Fetch(&server, "HEAD", "/a/token/2").endsWith("\r\n\r\n"));
+  EXPECT_TRUE(Fetch(&server, "GET", "/a/token/2").endsWith("Not Found\n"));
+  // Other methods are told which they can use.
+  EXPECT_TRUE(
+      Fetch(&server, "POST", "/a/token/1").contains("Allow: GET, HEAD\r\n"));
   EXPECT_TRUE(Fetch(&server, "GET", "/a/other/1").startsWith("HTTP/1.1 404"));
   EXPECT_TRUE(Fetch(&server, "GET", "/b/token/1").startsWith("HTTP/1.1 404"));
 

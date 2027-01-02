@@ -1832,7 +1832,7 @@ void NetworkRemote::Refuse(QTcpSocket* socket,
       return;
 
     case ProtocolSniffer::Http:
-      MediaHttpServer::WriteError(socket, 403, "Forbidden");
+      MediaHttpServer::WriteError(socket, HttpStatus::Forbidden);
       return;
 
     case ProtocolSniffer::Tls:

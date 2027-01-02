@@ -23,6 +23,7 @@
 #include <functional>
 #include <memory>
 
+#include "core/httpmessage.h"
 #include "core/replyslot.h"
 #include "streamitemtable.h"
 #include "streamresponder.h"
@@ -72,7 +73,7 @@ class RelayResponder : public StreamResponder {
   // whole.
   void End(bool failed);
   // Sends an error instead, if nothing has been sent yet.
-  void Fail(int code, const char* reason);
+  void Fail(HttpStatus status);
 
   QNetworkAccessManager* network_;
   const QByteArray content_type_;
