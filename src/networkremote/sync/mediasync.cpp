@@ -152,12 +152,10 @@ void MediaSync::Manifest(Client* client,
       return;
   }
 
-  const RendererCaps caps = RendererCaps::FromSyncManifest(req);
   // Desktop sync currently only serves original files (SYNC_DELIVERY_ORIGINAL)
-  // and leaves ResponseClementineInfo.encodable_formats unset; keep transcode
-  // flags disabled so convert requests serve playable originals instead of
-  // dropping 100% of tracks.
-  StreamSettings settings;
+  // and leaves ResponseClementineInfo.encodable_formats unset, so convert
+  // requests get playable originals too.
+  const RendererCaps caps = RendererCaps::FromSyncManifest(req);
 
   QSet<int> old_ids = client->source_items.value(source_key);
   QSet<int> new_ids;
@@ -174,11 +172,14 @@ void MediaSync::Manifest(Client* client,
         hooks_.url_handler ? hooks_.url_handler(song) : nullptr;
     const QString key = SyncSong::ItemKey(song);
     const MediaPlaybackRequest playback(song.url());
-    const StreamPlan plan = StreamPlanner::Plan(playback, song, caps, settings);
+    // A song on a service, such as Plex, is fetched from it as it's
+    // downloaded.
+    const StreamPlan plan =
+        StreamPlanner::PlanDownload(song, SyncSong::FileType(song), caps);
     if (key.isEmpty() ||
         SyncSong::Downloadability(song, handler) !=
             UrlHandler::Downloadability::Downloadable ||
-        plan.mode != StreamPlan::Direct) {
+        plan.mode == StreamPlan::Unplayable) {
       ++skipped;
       continue;
     }

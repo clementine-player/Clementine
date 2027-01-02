@@ -64,6 +64,7 @@
 #include "networkremote/sync/mediasync.h"
 #include "networkremote/sync/serverid.h"
 #include "networkremote/sync/synceditqueue.h"
+#include "networkremote/sync/syncsong.h"
 #include "networkremote/sync/syncsourceid.h"
 #include "networkremote/sync/syncstatestore.h"
 #include "networkremote/zeroconf.h"
@@ -1075,7 +1076,13 @@ void NetworkRemote::StartServer() {
   if (renderer_registry_) {
     media_http_server_.reset(new MediaHttpServer(
         renderer_registry_->items(), renderer_registry_->event_callbacks()));
-    if (media_sync_) media_http_server_->SetSyncItems(media_sync_->items());
+    if (media_sync_) {
+      media_http_server_->SetSyncItems(media_sync_->items());
+      Player* player = app_->player();
+      media_http_server_->SetRelayResolver(SyncSong::Resolver(
+          player,
+          [player](const QUrl& url) { return player->HandlerForUrl(url); }));
+    }
     media_http_server_->SetSleepInhibitor(app_->sleep_inhibitor());
   }
   // Remotes can sync once there's somewhere to download from.

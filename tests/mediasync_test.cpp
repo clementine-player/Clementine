@@ -240,7 +240,124 @@ TEST(SyncSongTest, ItemKeys) {
       MakeSong(QUrl("plex://server/library/1"), kThreeMinutesNanosec);
   EXPECT_EQ("url/plex%3A%2F%2Fserver%2Flibrary%2F1", SyncSong::ItemKey(plex));
 
+  // A service that keeps its own library gives its songs ids in its own
+  // table, which could be a library song's.
+  Song own_table = plex;
+  own_table.set_id(17);
+  EXPECT_EQ("url/plex%3A%2F%2Fserver%2Flibrary%2F1",
+            SyncSong::ItemKey(own_table));
+
   EXPECT_TRUE(SyncSong::ItemKey(Song()).isEmpty());
+}
+
+TEST(SyncSongTest, FileTypeFromTheFileName) {
+  Song song = MakeSong(QUrl("plex://server/library/1"), kThreeMinutesNanosec);
+  EXPECT_EQ(Song::Type_Mpeg, SyncSong::FileType(song));
+
+  // Services often don't say.
+  song.set_filetype(Song::Type_Unknown);
+  EXPECT_EQ(Song::Type_Unknown, SyncSong::FileType(song));
+  song.set_basefilename("01 Debaser.FLAC");
+  EXPECT_EQ(Song::Type_Flac, SyncSong::FileType(song));
+
+  // Or the URL has one.
+  Song url = MakeSong(QUrl("https://example.com/files/a.opus?token=x"),
+                      kThreeMinutesNanosec);
+  url.set_filetype(Song::Type_Unknown);
+  EXPECT_EQ(Song::Type_OggOpus, SyncSong::FileType(url));
+}
+
+// Answers StartLoading with |result|'s media URL, at once or later.
+class LoadingUrlHandler : public UrlHandler {
+ public:
+  QString scheme() const override { return "fake"; }
+  LoadResult StartLoading(const QUrl& url) override {
+    ++loads_;
+    if (async_) return LoadResult(url, LoadResult::WillLoadAsynchronously);
+    return Result(url);
+  }
+  LoadResult Result(const QUrl& url) const {
+    LoadResult result(url, LoadResult::TrackAvailable,
+                      QUrl("https://service.example/file.flac"));
+    result.auth_header_ = "Bearer secret";
+    return result;
+  }
+
+  bool async_ = false;
+  int loads_ = 0;
+};
+
+// What a resolver says for |song|, once the events it posted have run.
+RelaySource Resolve(const RelayResolver& resolver, const Song& song) {
+  RelaySource found;
+  bool done = false;
+  resolver(song, [&](const RelaySource& source) {
+    found = source;
+    done = true;
+  });
+  QCoreApplication::processEvents();
+  EXPECT_TRUE(done);
+  return found;
+}
+
+TEST(SyncSongTest, ResolvesWithTheSongsHandler) {
+  QObject context;
+  LoadingUrlHandler handler;
+  const RelayResolver resolver =
+      SyncSong::Resolver(&context, [&](const QUrl& url) -> UrlHandler* {
+        return url.scheme() == "fake" ? &handler : nullptr;
+      });
+
+  const RelaySource source =
+      Resolve(resolver, MakeSong(QUrl("fake://1"), kThreeMinutesNanosec));
+  EXPECT_EQ(QUrl("https://service.example/file.flac"), source.url);
+  EXPECT_EQ("Bearer secret", source.authorization);
+  EXPECT_EQ(1, handler.loads_);
+
+  // Without one, the song is where its URL says.
+  const QUrl plain("https://example.com/a.mp3");
+  EXPECT_EQ(plain,
+            Resolve(resolver, MakeSong(plain, kThreeMinutesNanosec)).url);
+}
+
+TEST(SyncSongTest, ResolvesWhenTheHandlerAnswersLater) {
+  QObject context;
+  LoadingUrlHandler handler;
+  handler.async_ = true;
+  const RelayResolver resolver = SyncSong::Resolver(
+      &context, [&](const QUrl&) -> UrlHandler* { return &handler; });
+
+  bool done = false;
+  RelaySource found;
+  resolver(MakeSong(QUrl("fake://1"), kThreeMinutesNanosec),
+           [&](const RelaySource& source) {
+             found = source;
+             done = true;
+           });
+  QCoreApplication::processEvents();
+  EXPECT_FALSE(done);
+
+  // Another song's answer isn't this one's.
+  emit handler.AsyncLoadComplete(handler.Result(QUrl("fake://2")));
+  EXPECT_FALSE(done);
+  emit handler.AsyncLoadComplete(handler.Result(QUrl("fake://1")));
+  EXPECT_TRUE(done);
+  EXPECT_EQ(QUrl("https://service.example/file.flac"), found.url);
+
+  // And only once.
+  done = false;
+  emit handler.AsyncLoadComplete(handler.Result(QUrl("fake://1")));
+  EXPECT_FALSE(done);
+}
+
+TEST(SyncSongTest, ResolvesNothingForAHandlerThatFails) {
+  QObject context;
+  FakeUrlHandler handler(Downloadability::Downloadable);
+  const RelayResolver resolver = SyncSong::Resolver(
+      &context, [&](const QUrl&) -> UrlHandler* { return &handler; });
+  EXPECT_FALSE(
+      Resolve(resolver, MakeSong(QUrl("fake://1"), kThreeMinutesNanosec))
+          .url.isValid());
 }
 
 TEST(SyncSongTest, ItemVersionChangesWithTheFileAndPreset) {
@@ -602,6 +719,38 @@ TEST_F(MediaSyncTest, SkipsWhatCantBeDownloaded) {
   EXPECT_EQ(1, manifest.skipped());
 }
 
+TEST_F(MediaSyncTest, ListsSongsOnServices) {
+  // A Plex song, as Plex keeps them: an id in its own table, and no filetype.
+  Song plex;
+  plex.Init("Hey", "Pixies", "Doolittle", kThreeMinutesNanosec);
+  plex.set_id(Find("Tame").id());
+  plex.set_url(QUrl("plex://server/library/metadata/1"));
+  plex.set_basefilename("Hey.flac");
+  plex.set_filesize(2000);
+  playlist_ << Find("Tame") << plex;
+
+  const cpb::remote::ResponseSyncManifest manifest =
+      Manifest(SyncSourceId::ForPlaylist(7));
+  EXPECT_EQ(0, manifest.skipped());
+  ASSERT_EQ(2, manifest.items_size());
+  const cpb::remote::SyncItem& hey = manifest.items(1);
+  EXPECT_EQ(SyncSong::ItemKey(plex).toStdString(), hey.item_key());
+  EXPECT_NE(manifest.items(0).item_key(), hey.item_key());
+  EXPECT_NE(manifest.items(0).url(), hey.url());
+  EXPECT_EQ("audio/flac", hey.mime_type());
+  EXPECT_EQ(2000, hey.size_bytes());
+
+  StreamItem item;
+  QHostAddress peer;
+  ASSERT_TRUE(Fetch(hey.url(), &item, &peer));
+  EXPECT_EQ(StreamPlan::Relay, item.plan.mode);
+  EXPECT_EQ(plex.url(), item.song.url());
+
+  // But not one the remote can't play as it is.
+  EXPECT_EQ(
+      2, Manifest(SyncSourceId::ForPlaylist(7), 1, {"audio/mpeg"}).skipped());
+}
+
 TEST_F(MediaSyncTest, StopsAtTheLimits) {
   limit_items_ = 2;
   EXPECT_EQ(2, Manifest(SyncSourceId::ForArtist("Pixies")).items_size());
@@ -923,6 +1072,178 @@ TEST_F(SyncDownloadTest, OnlyTheRemoteItWasGivenToCanDownloadTheCover) {
   // Nor once the remote has gone.
   sync_->ClientDisconnected(1);
   EXPECT_TRUE(Get(item_.art().url()).startsWith("HTTP/1.1 404"));
+}
+
+// A remote downloading a song that's on a service, which Clementine fetches
+// from the service as it sends it.
+class SyncRelayTest : public MediaSyncTest {
+ protected:
+  void SetUp() override {
+    MediaSyncTest::SetUp();
+    peer_ = "127.0.0.1";
+
+    // The service: answers each request as |answer_| says.
+    ASSERT_TRUE(service_.listen(QHostAddress::LocalHost));
+    QObject::connect(&service_, &QTcpServer::newConnection, [this]() {
+      while (QTcpSocket* socket = service_.nextPendingConnection()) {
+        QObject::connect(socket, &QTcpSocket::readyRead, [this, socket]() {
+          request_ += socket->readAll();
+          if (!request_.contains("\r\n\r\n")) return;
+          socket->write(answer_(request_));
+          socket->disconnectFromHost();
+        });
+      }
+    });
+
+    http_.SetSyncItems(sync_->items());
+    http_.SetRelayResolver(
+        [this](const Song& song, std::function<void(const RelaySource&)> done) {
+          resolved_ << song.url();
+          RelaySource source;
+          if (service_url_.isValid()) {
+            source.url = service_url_;
+            source.authorization = "Bearer secret";
+          }
+          done(source);
+        });
+    ASSERT_TRUE(server_.listen(QHostAddress::LocalHost));
+    QObject::connect(&server_, &QTcpServer::newConnection, [this]() {
+      while (QTcpSocket* socket = server_.nextPendingConnection()) {
+        http_.HandleConnection(socket, true);
+      }
+    });
+
+    service_url_ = QUrl(QString("http://127.0.0.1:%1/library/parts/1/file.flac")
+                            .arg(service_.serverPort()));
+    Song plex;
+    plex.Init("Hey", "Pixies", "Doolittle", kThreeMinutesNanosec);
+    plex.set_url(QUrl("plex://server/library/metadata/1"));
+    plex.set_basefilename("Hey.flac");
+    plex.set_filesize(kContents.size());
+    playlist_ << plex;
+    item_ = Manifest(SyncSourceId::ForPlaylist(7)).items(0);
+  }
+
+  // The whole response: head and body.
+  QByteArray Get(const QByteArray& headers = "",
+                 const QByteArray& method = "GET") {
+    request_.clear();
+    QTcpSocket socket;
+    socket.connectToHost(QHostAddress::LocalHost, server_.serverPort());
+    EXPECT_TRUE(socket.waitForConnected(2000));
+    socket.write(method + " " + QByteArray::fromStdString(item_.url()) +
+                 " HTTP/1.1\r\nHost: localhost\r\n" + headers + "\r\n");
+    QByteArray response;
+    EXPECT_TRUE(QTest::qWaitFor(
+        [&]() {
+          response += socket.readAll();
+          return socket.state() == QAbstractSocket::UnconnectedState;
+        },
+        5000));
+    return response + socket.readAll();
+  }
+
+  static QByteArray Body(const QByteArray& response) {
+    return response.mid(response.indexOf("\r\n\r\n") + 4);
+  }
+
+  // What the service sends: the file, or the part a Range asks for.
+  static QByteArray File(const QByteArray& request) {
+    if (request.contains("Range: bytes=5-")) {
+      return "HTTP/1.1 206 Partial Content\r\n"
+             "Content-Range: bytes 5-21/22\r\n"
+             "Content-Length: 17\r\n\r\n" +
+             kContents.mid(5);
+    }
+    return "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n"
+           "Content-Length: 22\r\n\r\n" +
+           kContents;
+  }
+
+  static const QByteArray kContents;
+  QTcpServer service_;
+  std::function<QByteArray(const QByteArray&)> answer_ = &File;
+  QByteArray request_;
+  QUrl service_url_;
+  QList<QUrl> resolved_;
+  MediaHttpServer http_{std::make_shared<StreamItemTable>()};
+  QTcpServer server_;
+  cpb::remote::SyncItem item_;
+};
+
+const QByteArray SyncRelayTest::kContents = "fLaC and then the song";
+
+TEST_F(SyncRelayTest, FetchesTheSongFromTheService) {
+  const QByteArray response = Get();
+  EXPECT_TRUE(response.startsWith("HTTP/1.1 200 OK\r\n")) << response;
+  EXPECT_TRUE(response.contains("Content-Type: audio/flac\r\n")) << response;
+  EXPECT_TRUE(response.contains("Content-Length: 22\r\n")) << response;
+  EXPECT_TRUE(response.contains("ETag: \"")) << response;
+  EXPECT_EQ(kContents, Body(response));
+
+  // Where the song's URL said, as the service wants it asked.
+  EXPECT_EQ(QList<QUrl>{QUrl("plex://server/library/metadata/1")}, resolved_);
+  EXPECT_TRUE(request_.startsWith("GET /library/parts/1/file.flac HTTP/1.1"))
+      << request_;
+  EXPECT_TRUE(request_.contains("Authorization: Bearer secret\r\n"))
+      << request_;
+}
+
+TEST_F(SyncRelayTest, Resumes) {
+  const QByteArray etag = QByteArray::fromStdString(
+      '"' + item_.item_key() + ':' + item_.version() + '"');
+  const QByteArray resumed =
+      Get("Range: bytes=5-\r\nIf-Range: " + etag + "\r\n");
+  EXPECT_TRUE(resumed.startsWith("HTTP/1.1 206 Partial Content\r\n"))
+      << resumed;
+  EXPECT_TRUE(resumed.contains("Content-Range: bytes 5-21/22\r\n")) << resumed;
+  EXPECT_EQ(kContents.mid(5), Body(resumed));
+  EXPECT_FALSE(request_.contains("If-Range")) << request_;
+
+  // A song that's changed since starts over.
+  const QByteArray changed =
+      Get("Range: bytes=5-\r\nIf-Range: \"url/x:0-0\"\r\n");
+  EXPECT_TRUE(changed.startsWith("HTTP/1.1 200 OK\r\n")) << changed;
+  EXPECT_FALSE(request_.contains("Range:")) << request_;
+  EXPECT_EQ(kContents, Body(changed));
+}
+
+TEST_F(SyncRelayTest, AnswersAHeadWithoutTheSong) {
+  const QByteArray head = Get("", "HEAD");
+  EXPECT_TRUE(head.startsWith("HTTP/1.1 200 OK\r\n")) << head;
+  EXPECT_TRUE(head.endsWith("\r\n\r\n")) << head;
+  EXPECT_TRUE(request_.startsWith("HEAD ")) << request_;
+}
+
+TEST_F(SyncRelayTest, SaysWhenTheServiceFails) {
+  answer_ = [](const QByteArray&) -> QByteArray {
+    return "HTTP/1.1 500 Internal Server Error\r\nContent-Length: 0\r\n\r\n";
+  };
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 502"));
+
+  answer_ = [](const QByteArray&) -> QByteArray {
+    return "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n\r\n";
+  };
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 404"));
+}
+
+TEST_F(SyncRelayTest, ASongCutShortIsntWhole) {
+  answer_ = [](const QByteArray&) -> QByteArray {
+    return "HTTP/1.1 200 OK\r\nContent-Length: 22\r\n\r\n" + kContents.left(8);
+  };
+  // The connection is cut, so the remote can't take the part for the whole.
+  const QByteArray response = Get();
+  EXPECT_FALSE(response.endsWith(kContents)) << response;
+  EXPECT_LT(Body(response).size(), kContents.size());
+}
+
+TEST_F(SyncRelayTest, SaysWhenTheSongCantBeFound) {
+  service_url_ = QUrl();
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 502"));
+
+  // Nor anything but the web.
+  service_url_ = QUrl::fromLocalFile("/etc/passwd");
+  EXPECT_TRUE(Get().startsWith("HTTP/1.1 502"));
 }
 
 }  // namespace

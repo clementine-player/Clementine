@@ -25,6 +25,7 @@
 #include <QUrlQuery>
 
 #include "core/logging.h"
+#include "core/network.h"
 #include "core/sleepinhibitor.h"
 #include "core/timeconstants.h"
 #include "directresponder.h"
@@ -123,11 +124,16 @@ MediaHttpServer::MediaHttpServer(std::shared_ptr<StreamItemTable> items,
     : QObject(parent),
       items_(items),
       events_(events),
+      network_([]() { return new NetworkAccessManager; }),
       sleep_inhibitor_(nullptr) {}
 
 // Responders are children, so they're deleted here too: streams stop when the
 // server does, for example when streaming is turned off.
-MediaHttpServer::~MediaHttpServer() {}
+MediaHttpServer::~MediaHttpServer() {
+  // Before network_, which their requests are made with.
+  qDeleteAll(
+      findChildren<StreamResponder*>(QString(), Qt::FindDirectChildrenOnly));
+}
 
 int MediaHttpServer::CountResponders(const QByteArray* token,
                                      bool pipelines) const {
@@ -357,7 +363,7 @@ void MediaHttpServer::ServeItem(QTcpSocket* socket, const HttpRequest& request,
                                 bool head_only) {
   const QByteArray& token = path.token;
   const bool download = path.kind == MediaPath::Kind::Download;
-  const bool pipeline = item.plan.mode != StreamPlan::Direct;
+  const bool pipeline = item.plan.mode == StreamPlan::Pipeline;
   if (CountResponders(nullptr, false) >= kMaxResponses) {
     WriteError(socket, 503, "Service Unavailable");
     return;
@@ -383,9 +389,14 @@ void MediaHttpServer::ServeItem(QTcpSocket* socket, const HttpRequest& request,
          request.headers.value("if-range") != item.etag)) {
       range.clear();
     }
-    StreamResponder* responder =
-        new DirectResponder(socket, token, item, range, head_only,
-                            DlnaHeaders(item, request), this);
+    StreamResponder* responder = nullptr;
+    if (item.plan.mode == StreamPlan::Relay) {
+      responder = new RelayResponder(socket, token, item, range, head_only,
+                                     network_.get(), relay_resolver_, this);
+    } else {
+      responder = new DirectResponder(socket, token, item, range, head_only,
+                                      DlnaHeaders(item, request), this);
+    }
     if (download) KeepAwake(responder);
     return;
   }

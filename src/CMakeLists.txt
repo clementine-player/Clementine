@@ -292,6 +292,7 @@ set(SOURCES
   networkremote/remotesmartplaylists.cpp
   networkremote/songsender.cpp
   networkremote/streaming/directresponder.cpp
+  networkremote/streaming/relayresponder.cpp
   networkremote/streaming/mediahttpserver.cpp
   networkremote/streaming/pipelineresponder.cpp
   networkremote/streaming/remoteengine.cpp
@@ -670,6 +671,7 @@ set(HEADERS
   networkremote/remotesmartplaylists.h
   networkremote/songsender.h
   networkremote/streaming/directresponder.h
+  networkremote/streaming/relayresponder.h
   networkremote/streaming/mediahttpserver.h
   networkremote/streaming/pipelineresponder.h
   networkremote/streaming/remoteengine.h

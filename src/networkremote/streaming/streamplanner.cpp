@@ -183,6 +183,31 @@ QStringList RendererCaps::mime_types() const {
   return ret;
 }
 
+StreamPlan StreamPlanner::PlanDownload(const Song& song, Song::FileType type,
+                                       const RendererCaps& caps) {
+  StreamPlan plan;
+  plan.length_nanosec = song.length_nanosec();
+
+  const CodecInfo* codec = FindCodec(type);
+  // A part of a file, such as a track of a CUE sheet, has no file of its own.
+  if (song.has_cue() || song.beginning_nanosec() > 0 || !codec ||
+      !*codec->file_mime) {
+    return plan;
+  }
+  const RendererCaps::Format* format = caps.Find(codec->file_mime);
+  if (!format || !format->AcceptsSampleRate(song.samplerate())) return plan;
+
+  plan.mime_type = codec->file_mime;
+  if (song.url().isLocalFile()) {
+    plan.mode = StreamPlan::Direct;
+    plan.reason = "local file the remote can play";
+  } else {
+    plan.mode = StreamPlan::Relay;
+    plan.reason = "file on a service the remote can play";
+  }
+  return plan;
+}
+
 StreamPlan StreamPlanner::Plan(const MediaPlaybackRequest& req,
                                const Song& song, const RendererCaps& caps,
                                const StreamSettings& settings) {

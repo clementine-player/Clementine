@@ -97,6 +97,9 @@ struct StreamPlan {
     Direct,
     // Through a GStreamer pipeline.
     Pipeline,
+    // The original file, byte for byte, fetched from the Internet service
+    // it's on, such as Plex. Only for remotes that sync.
+    Relay,
   };
   enum Output {
     // Remux the source codec without decoding it.
@@ -133,6 +136,13 @@ class StreamPlanner {
   static StreamPlan Plan(const MediaPlaybackRequest& req, const Song& song,
                          const RendererCaps& caps,
                          const StreamSettings& settings);
+
+  // For a remote that syncs, which takes original files only: Direct for a
+  // local file it can play, Relay for a file it can play on an Internet
+  // service, and Unplayable for anything else. |type| is what the file is,
+  // as songs on services often don't say.
+  static StreamPlan PlanDownload(const Song& song, Song::FileType type,
+                                 const RendererCaps& caps);
 };
 
 #endif  // NETWORKREMOTE_STREAMING_STREAMPLANNER_H_
