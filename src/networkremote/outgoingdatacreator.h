@@ -43,6 +43,10 @@ class OutgoingDataCreator : public QObject {
   }
   void SetStreamingEnabled(bool enabled) { streaming_enabled_ = enabled; }
   void SetSyncEnabled(bool enabled) { sync_enabled_ = enabled; }
+  // What synced songs can be converted to, for encodable_formats.
+  void SetSyncEncodableFormats(const QStringList& mime_types) {
+    sync_encodable_formats_ = mime_types;
+  }
   // |keys| gives the public ES256 key Web Push messages to the paired remote
   // with a device id are signed with.
   void SetPushEs256Keys(std::function<QByteArray(const QString&)> keys) {
@@ -118,6 +122,7 @@ class OutgoingDataCreator : public QObject {
   bool allow_downloads_;
   bool streaming_enabled_;
   bool sync_enabled_;
+  QStringList sync_encodable_formats_;
   std::function<QByteArray(const QString&)> push_es256_keys_;
 
   LyricsFetcher* lyrics_fetcher_;

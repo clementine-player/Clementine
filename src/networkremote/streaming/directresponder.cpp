@@ -34,9 +34,21 @@ DirectResponder::DirectResponder(QTcpSocket* socket, const QByteArray& token,
                                  const QByteArray& range, bool head_only,
                                  const QByteArray& extra_headers,
                                  QObject* parent)
-    : StreamResponder(socket, token, Direct, parent),
-      file_(item.req.MediaUrl().toLocalFile()),
-      remaining_(0) {
+    : DirectResponder(socket, token, parent) {
+  Serve(item.req.MediaUrl().toLocalFile(), item.ContentType(), item.etag, range,
+        head_only, extra_headers);
+}
+
+DirectResponder::DirectResponder(QTcpSocket* socket, const QByteArray& token,
+                                 QObject* parent)
+    : StreamResponder(socket, token, Direct, parent), remaining_(0) {}
+
+DirectResponder::~DirectResponder() {}
+
+void DirectResponder::Serve(const QString& path, const QString& content_type,
+                            const QByteArray& etag, const QByteArray& range,
+                            bool head_only, const QByteArray& extra_headers) {
+  file_.setFileName(path);
   if (!file_.open(QIODevice::ReadOnly)) {
     qLog(Warning) << "Couldn't open" << file_.fileName() << "to stream";
     MediaHttpServer::WriteError(socket_, 404, "Not Found");
@@ -70,10 +82,10 @@ DirectResponder::DirectResponder(QTcpSocket* socket, const QByteArray& token,
   } else {
     head += "HTTP/1.1 200 OK\r\n";
   }
-  head += "Content-Type: " + item.ContentType().toLatin1() + "\r\n";
+  head += "Content-Type: " + content_type.toLatin1() + "\r\n";
   head += "Content-Length: " + QByteArray::number(last - first + 1) + "\r\n";
   head += "Accept-Ranges: bytes\r\n";
-  if (!item.etag.isEmpty()) head += "ETag: " + item.etag + "\r\n";
+  if (!etag.isEmpty()) head += "ETag: " + etag + "\r\n";
   head += "Cache-Control: no-store\r\n";
   head += extra_headers;
   head += "Connection: close\r\n\r\n";
@@ -89,8 +101,6 @@ DirectResponder::DirectResponder(QTcpSocket* socket, const QByteArray& token,
   connect(socket_, SIGNAL(bytesWritten(qint64)), SLOT(Pump()));
   Pump();
 }
-
-DirectResponder::~DirectResponder() {}
 
 void DirectResponder::Pump() {
   while (remaining_ > 0 && socket_->bytesToWrite() < kHighWater) {

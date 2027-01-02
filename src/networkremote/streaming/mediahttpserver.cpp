@@ -381,6 +381,15 @@ void MediaHttpServer::ServeItem(QTcpSocket* socket, const HttpRequest& request,
   // The responder owns the socket from here and deletes itself with it.
   disconnect(socket, SIGNAL(disconnected()), socket, SLOT(deleteLater()));
 
+  if (item.plan.mode == StreamPlan::Convert) {
+    // The ETag is the converted file's, so it's checked once there is one.
+    StreamResponder* responder = new ConvertResponder(
+        socket, token, item, request.headers.value("range"),
+        request.headers.value("if-range"), head_only, conversion_waiter_, this);
+    if (download) KeepAwake(responder);
+    return;
+  }
+
   if (!pipeline) {
     // A download resumes only from the same file: otherwise it starts over.
     QByteArray range = request.headers.value("range");

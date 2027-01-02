@@ -57,6 +57,10 @@ Song::FileType FileType(const Song& song);
 // original file).
 QString ItemVersion(const Song& song, const QString& preset = QString());
 
+// A short name for how |plan| converts, for ItemVersion: the same for the
+// same conversion, and different for another.
+QString ConversionName(const StreamPlan& plan);
+
 // Finds where songs on Internet services are fetched from, as the player does
 // before it plays one: with the UrlHandler |handler_for| gives for the song's
 // URL, or at the URL itself if there's none. Runs on |context|'s thread, where

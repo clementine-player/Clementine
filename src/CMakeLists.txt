@@ -291,6 +291,7 @@ set(SOURCES
   networkremote/remotesongloader.cpp
   networkremote/remotesmartplaylists.cpp
   networkremote/songsender.cpp
+  networkremote/streaming/convertresponder.cpp
   networkremote/streaming/directresponder.cpp
   networkremote/streaming/relayresponder.cpp
   networkremote/streaming/mediahttpserver.cpp
@@ -303,6 +304,7 @@ set(SOURCES
   networkremote/streaming/streamresponder.cpp
   networkremote/sync/mediasync.cpp
   networkremote/sync/serverid.cpp
+  networkremote/sync/syncconverter.cpp
   networkremote/sync/syncresolver.cpp
   networkremote/sync/syncsong.cpp
   networkremote/sync/syncsourceid.cpp
@@ -670,6 +672,7 @@ set(HEADERS
   networkremote/remotecovers.h
   networkremote/remotesmartplaylists.h
   networkremote/songsender.h
+  networkremote/streaming/convertresponder.h
   networkremote/streaming/directresponder.h
   networkremote/streaming/relayresponder.h
   networkremote/streaming/mediahttpserver.h
@@ -678,6 +681,7 @@ set(HEADERS
   networkremote/streaming/rendererregistry.h
   networkremote/streaming/streamresponder.h
   networkremote/sync/mediasync.h
+  networkremote/sync/syncconverter.h
 
   playlist/dbplaylistitem.h
   playlist/dynamicplaylistcontrols.h

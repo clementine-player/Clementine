@@ -24,6 +24,7 @@
 #include <limits>
 
 #include "core/logging.h"
+#include "core/timeconstants.h"
 #include "core/urlhandler.h"
 #include "networkremote/outgoingdatacreator.h"
 #include "networkremote/streaming/mediahttpserver.h"
@@ -160,10 +161,13 @@ void MediaSync::Manifest(Client* client,
       return;
   }
 
-  // Desktop sync currently only serves original files (SYNC_DELIVERY_ORIGINAL)
-  // and leaves ResponseClementineInfo.encodable_formats unset, so convert
-  // requests get playable originals too.
   const RendererCaps caps = RendererCaps::FromSyncManifest(req);
+  const SyncSettings settings = SyncSettings::FromSyncManifest(
+      req, hooks_.conversions.prepare ? hooks_.conversions.mime_types
+                                      : QStringList());
+  // Songs to convert, and where they are in the response.
+  QList<StreamItem> conversions;
+  QList<int> conversion_rows;
 
   QSet<int> old_ids = client->source_items.value(source_key);
   QSet<int> new_ids;
@@ -182,8 +186,9 @@ void MediaSync::Manifest(Client* client,
     const MediaPlaybackRequest playback(song.url());
     // A song on a service, such as Plex, is fetched from it as it's
     // downloaded.
-    const StreamPlan plan =
-        StreamPlanner::PlanDownload(song, SyncSong::FileType(song), caps);
+    const StreamPlan plan = StreamPlanner::PlanDownload(
+        song, SyncSong::FileType(song), caps, settings);
+    const bool convert = plan.mode == StreamPlan::Convert;
     if (key.isEmpty() ||
         SyncSong::Downloadability(song, handler) !=
             UrlHandler::Downloadability::Downloadable ||
@@ -193,7 +198,11 @@ void MediaSync::Manifest(Client* client,
     }
 
     // Clamp unknown (-1) sizes to 0 and subtract to avoid signed overflow.
-    const qint64 song_size = qMax<qint64>(0, song.filesize());
+    // A conversion's size isn't known until it's done, so it's estimated.
+    const qint64 song_size =
+        convert ? qMax<qint64>(0, song.length_nanosec() / kNsecPerSec) *
+                      plan.bitrate_kbps * 1000 / 8
+                : qMax<qint64>(0, song.filesize());
     if (req.limit_bytes() > 0 &&
         (bytes > req.limit_bytes() || song_size > req.limit_bytes() - bytes)) {
       break;
@@ -208,7 +217,10 @@ void MediaSync::Manifest(Client* client,
     item.req = playback;
     item.song = song;
     if (!cover_key.isEmpty()) item.cover_file = cover_file;
-    const QString version = SyncSong::ItemVersion(song);
+    // A conversion is kept apart from the original, and from other
+    // conversions.
+    const QString version = SyncSong::ItemVersion(
+        song, convert ? SyncSong::ConversionName(plan) : QString());
     item.etag = '"' + (key + ':' + version).toUtf8() + '"';
     const int id = Offer(client, source_key, key + ':' + version, item,
                          &old_ids, &new_ids, &added_ids);
@@ -244,8 +256,14 @@ void MediaSync::Manifest(Client* client,
                     .arg(id)
                     .toStdString());
     pb->set_mime_type(plan.mime_type.toStdString());
-    pb->set_size_bytes(song_size);
-    pb->set_delivery(cpb::remote::SYNC_DELIVERY_ORIGINAL);
+    if (convert) {
+      pb->set_delivery(cpb::remote::SYNC_DELIVERY_CONVERTED);
+      conversions << item;
+      conversion_rows << response->items_size() - 1;
+    } else {
+      pb->set_size_bytes(song_size);
+      pb->set_delivery(cpb::remote::SYNC_DELIVERY_ORIGINAL);
+    }
     if (!cover_key.isEmpty()) {
       cpb::remote::SyncArt* art = pb->mutable_art();
       art->set_key(cover_key.toStdString());
@@ -253,6 +271,14 @@ void MediaSync::Manifest(Client* client,
                        .arg(QString::fromLatin1(client->token))
                        .arg(id)
                        .toStdString());
+    }
+  }
+
+  // Converted songs' sizes, for those that are converted already.
+  if (!conversions.isEmpty()) {
+    const QList<qint64> sizes = hooks_.conversions.prepare(conversions);
+    for (int i = 0; i < conversion_rows.size() && i < sizes.size(); ++i) {
+      response->mutable_items(conversion_rows[i])->set_size_bytes(sizes[i]);
     }
   }
 

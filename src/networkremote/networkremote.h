@@ -34,6 +34,7 @@ class RemoteArtistImages;
 class RemoteCovers;
 class RemoteSmartPlaylists;
 class MediaSync;
+class SyncConverter;
 class MediaHttpServer;
 class OutgoingDataCreator;
 class PushSender;
@@ -329,6 +330,8 @@ class NetworkRemote : public QObject {
   RemoteArtistImages* artist_images_;
   // With --media-sync. Lives on the main thread, where open playlists are.
   MediaSync* media_sync_;
+  // Converts synced songs, with media_sync_.
+  SyncConverter* sync_converter_;
   // While the server runs, for Cast devices and renderers to fetch media.
   // Lives on this thread with the sockets.
   std::unique_ptr<MediaHttpServer> media_http_server_;

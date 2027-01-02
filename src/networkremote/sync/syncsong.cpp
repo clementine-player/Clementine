@@ -16,6 +16,7 @@
 */
 #include "syncsong.h"
 
+#include <QCryptographicHash>
 #include <QFileInfo>
 #include <QUrl>
 #include <memory>
@@ -103,6 +104,12 @@ QString ItemVersion(const Song& song, const QString& preset) {
       QString::number(song.mtime()) + '-' + QString::number(song.filesize());
   if (!preset.isEmpty()) version += '-' + preset;
   return version;
+}
+
+QString ConversionName(const StreamPlan& plan) {
+  const QByteArray hash = QCryptographicHash::hash(
+      (plan.mime_type + '\n' + plan.tail).toUtf8(), QCryptographicHash::Sha1);
+  return plan.extension + QString::fromLatin1(hash.toHex().left(8));
 }
 
 RelayResolver Resolver(QObject* context,
