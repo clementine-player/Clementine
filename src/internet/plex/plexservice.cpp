@@ -113,6 +113,7 @@ PlexService::PlexService(Application* app, InternetModel* parent)
   library_filter_->SetAgeFilterEnabled(false);
 
   library_sort_model_->setSourceModel(library_model_);
+  SetOwnLibrary(library_backend_.get(), library_model_, library_sort_model_);
   library_sort_model_->setSortRole(LibraryModel::Role_SortText);
   library_sort_model_->setDynamicSortFilter(true);
   library_sort_model_->setSortLocaleAware(true);
@@ -209,7 +210,7 @@ void PlexService::ShowContextMenu(const QPoint& global_pos) {
   GetAppendToPlaylistAction()->setEnabled(is_valid);
   GetReplacePlaylistAction()->setEnabled(is_valid);
   GetOpenInNewPlaylistAction()->setEnabled(is_valid);
-  context_menu_->popup(global_pos);
+  PopupContextMenu(global_pos);
 }
 
 QWidget* PlexService::HeaderWidget() const { return library_filter_; }

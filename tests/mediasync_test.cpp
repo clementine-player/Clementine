@@ -597,6 +597,96 @@ TEST_F(SyncResolverTest, OtherSourcesAreNotSupportedYet) {
             Resolve(SyncSourceId::ForInternetNode("plex", "42")).state);
 }
 
+// A service, such as Plex, that keeps a library of its own.
+class ServiceSyncResolverTest : public SyncResolverTest {
+ protected:
+  void SetUp() override {
+    SyncResolverTest::SetUp();
+    service_database_.reset(new MemoryDatabase(nullptr));
+    service_.reset(new LibraryBackend);
+    // As services keep theirs: no directories.
+    service_->Init(service_database_.get(), Library::kSongsTable, QString(),
+                   QString(), Library::kFtsTable);
+    services_.library = [this](const QString& name) -> LibraryBackend* {
+      return name == "Plex" ? service_.get() : nullptr;
+    };
+  }
+
+  void AddToService(const QString& title, int track) {
+    Song song;
+    song.Init(title, "Pixies", "Doolittle", kThreeMinutesNanosec);
+    song.set_track(track);
+    song.set_directory_id(0);
+    song.set_mtime(1);
+    song.set_ctime(1);
+    song.set_filesize(1000);
+    song.set_url(QUrl("plex://server/library/metadata/" + title));
+    song.set_basefilename(title + ".flac");
+    service_->AddOrUpdateSongs(SongList() << song);
+  }
+
+  SyncResolver::Result ResolveOnService(const QString& service,
+                                        const QString& key) {
+    return SyncResolver(library_.get(), playlists_, smart_playlists_, services_)
+        .Resolve(SyncSourceId::ForInternetNode(service, key));
+  }
+
+  std::unique_ptr<Database> service_database_;
+  std::unique_ptr<LibraryBackend> service_;
+  SyncResolver::Services services_;
+};
+
+TEST_F(ServiceSyncResolverTest, FindsAnAlbumOnTheService) {
+  AddToService("Hey", 2);
+  AddToService("Gouge Away", 3);
+  AddToService("Monkey Gone to Heaven", 1);
+  const SyncResolver::Result result = ResolveOnService(
+      "Plex", SyncSourceId::ForAlbum("Pixies", "Doolittle").ToString());
+  EXPECT_EQ(SyncResolver::State::Ready, result.state);
+  // Its songs, not the library's album of the same name.
+  EXPECT_EQ((QStringList{"Monkey Gone to Heaven", "Hey", "Gouge Away"}),
+            Titles(result));
+
+  EXPECT_EQ(
+      3, ResolveOnService("Plex", SyncSourceId::ForArtist("Pixies").ToString())
+             .songs.size());
+}
+
+TEST_F(ServiceSyncResolverTest, FindsASongByItsUrl) {
+  AddToService("Hey", 2);
+  const SyncResolver::Result result =
+      ResolveOnService("Plex", "plex://server/library/metadata/Hey");
+  EXPECT_EQ(SyncResolver::State::Ready, result.state);
+  EXPECT_EQ(QStringList{"Hey"}, Titles(result));
+
+  EXPECT_EQ(
+      SyncResolver::State::Gone,
+      ResolveOnService("Plex", "plex://server/library/metadata/Tame").state);
+  EXPECT_EQ(
+      SyncResolver::State::Gone,
+      ResolveOnService("Plex",
+                       SyncSourceId::ForAlbum("Pixies", "Bossanova").ToString())
+          .state);
+}
+
+TEST_F(ServiceSyncResolverTest, NothingIsGoneFromAServiceWithNoLibrary) {
+  // Not set up, or not loaded yet: the remote keeps what it has.
+  EXPECT_EQ(
+      SyncResolver::State::ServiceUnavailable,
+      ResolveOnService("Plex", "plex://server/library/metadata/Hey").state);
+
+  // And a service that keeps no library, or other keys, can't be synced.
+  AddToService("Hey", 2);
+  EXPECT_EQ(
+      SyncResolver::State::Unsupported,
+      ResolveOnService("Jamendo", "plex://server/library/metadata/Hey").state);
+  EXPECT_EQ(SyncResolver::State::Unsupported,
+            ResolveOnService("Plex", "42").state);
+  EXPECT_EQ(
+      SyncResolver::State::Unsupported,
+      ResolveOnService("Plex", SyncSourceId::ForSong(1).ToString()).state);
+}
+
 TEST(SmartPlaylistUuidTest, IsTheSameForTheSameSmartPlaylist) {
   const QString uuid = LibraryModel::UuidFor("Query", "data", {});
   EXPECT_FALSE(QUuid::fromString(uuid).isNull());
@@ -799,6 +889,21 @@ TEST_F(MediaSyncTest, SaysWhenASourceIsGone) {
 TEST_F(MediaSyncTest, KeepsRulesItCantSyncYet) {
   const cpb::remote::ResponseSyncManifest manifest =
       Manifest(SyncSourceId::ForInternetNode("plex", "42"));
+  EXPECT_EQ(cpb::remote::SYNC_MANIFEST_STATE_NEEDS_SETUP, manifest.state());
+  EXPECT_FALSE(manifest.message().empty());
+}
+
+TEST_F(MediaSyncTest, KeepsRulesForAServiceThatIsntThere) {
+  MediaSync::Hooks hooks;
+  hooks.services.library = [this](const QString&) { return library_.get(); };
+  library_->DeleteAll();
+  sync_.reset(new MediaSync(library_.get(), hooks, items_));
+  sent_.reset(
+      new QSignalSpy(sync_.get(), SIGNAL(SendToClient(int, QByteArray))));
+
+  const cpb::remote::ResponseSyncManifest manifest =
+      Manifest(SyncSourceId::ForInternetNode(
+          "Plex", SyncSourceId::ForAlbum("Pixies", "Doolittle").ToString()));
   EXPECT_EQ(cpb::remote::SYNC_MANIFEST_STATE_NEEDS_SETUP, manifest.state());
   EXPECT_FALSE(manifest.message().empty());
 }

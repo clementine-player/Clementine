@@ -106,10 +106,48 @@ QList<cpb::remote::SyncSource> LibrarySyncSources(const LibraryModel& model,
   }
 }
 
+QList<cpb::remote::SyncSource> ServiceSyncSources(const LibraryModel& model,
+                                                  const QModelIndex& index,
+                                                  const QString& service) {
+  if (!index.isValid() || service.isEmpty()) return {};
+
+  switch (model.data(index, LibraryModel::Role_Type).toInt()) {
+    case LibraryItem::Type_Song: {
+      // By URL: ids in the service's table change when it's loaded afresh.
+      const SongList songs = model.GetChildSongs(index);
+      if (songs.size() != 1 || songs[0].url().isEmpty() ||
+          songs[0].is_unavailable() || songs[0].has_cue()) {
+        return {};
+      }
+      return {Source(SyncSourceId::ForInternetNode(
+                         service, songs[0].url().toString(QUrl::FullyEncoded)),
+                     songs[0].PrettyTitle(),
+                     cpb::remote::SYNC_SOURCE_KIND_SONG)};
+    }
+    case LibraryItem::Type_Container:
+      break;
+    default:
+      return {};
+  }
+
+  // An album or artist, as the library's, in the service's library.
+  QList<cpb::remote::SyncSource> ret;
+  for (cpb::remote::SyncSource source : LibrarySyncSources(model, index)) {
+    source.set_source_id(
+        SyncSourceId::ForInternetNode(
+            service, QString::fromStdString(source.source_id()))
+            .ToString()
+            .toStdString());
+    ret << source;
+  }
+  return ret;
+}
+
 QList<cpb::remote::SyncSource> SongSyncSources(const SongList& songs) {
   QList<cpb::remote::SyncSource> ret;
   for (const Song& song : songs) {
-    if (!song.is_library_song() || song.is_unavailable() || song.has_cue()) {
+    if (!song.is_library_song() || !song.url().isLocalFile() ||
+        song.is_unavailable() || song.has_cue()) {
       continue;
     }
     ret << Source(SyncSourceId::ForSong(song.id()), song.PrettyTitle(),

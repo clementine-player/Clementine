@@ -134,7 +134,8 @@ void MediaSync::Manifest(Client* client,
 
   const SyncSourceId source = SyncSourceId::Parse(source_key);
   const SyncResolver::Result result =
-      SyncResolver(library_, hooks_.playlists, hooks_.smart_playlists)
+      SyncResolver(library_, hooks_.playlists, hooks_.smart_playlists,
+                   hooks_.services)
           .Resolve(source, req.has_seed(), req.seed());
   switch (result.state) {
     case SyncResolver::State::Ready:
@@ -149,6 +150,13 @@ void MediaSync::Manifest(Client* client,
       response->set_state(cpb::remote::SYNC_MANIFEST_STATE_NEEDS_SETUP);
       response->set_message(
           tr("This version of Clementine can't sync this yet.").toStdString());
+      return;
+    case SyncResolver::State::ServiceUnavailable:
+      // Kept too, with the songs already on the remote.
+      response->set_state(cpb::remote::SYNC_MANIFEST_STATE_NEEDS_SETUP);
+      response->set_message(
+          tr("Connect to this service in Clementine to sync it.")
+              .toStdString());
       return;
   }
 
