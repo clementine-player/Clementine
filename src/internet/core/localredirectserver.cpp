@@ -60,9 +60,16 @@ void LocalRedirectServer::ReadyRead(QTcpSocket* socket) {
   if (buffer_.contains("\r\n\r\n") || buffer_.contains("\n\n") ||
       socket->state() == QAbstractSocket::UnconnectedState) {
     socket->disconnect(this);
-    WriteTemplate(socket);
+    HttpStatus error = HttpStatus::BadRequest;
+    request_url_ = ParseUrlFromRequest(buffer_, &error);
+    // Only say it worked if there's a redirect to go on with.
+    if (request_url_.isValid()) {
+      WriteTemplate(socket);
+    } else {
+      socket->write(HttpResponseHead::Error(error));
+      socket->flush();
+    }
     socket->deleteLater();
-    request_url_ = ParseUrlFromRequest(buffer_);
     buffer_.clear();
     emit Finished();
   }
@@ -95,20 +102,30 @@ void LocalRedirectServer::WriteTemplate(QTcpSocket* socket) const {
       .save(&image_buffer, "PNG");
   page_data.replace("@IMAGE_DATA@", image_buffer.data().toBase64());
 
-  socket->write("HTTP/1.0 200 OK\r\n");
-  socket->write("Content-type: text/html;charset=UTF-8\r\n");
-  socket->write("\r\n\r\n");
-  socket->write(page_data.toUtf8());
+  const QByteArray body = page_data.toUtf8();
+  socket->write(HttpResponseHead(HttpStatus::Ok)
+                    .Add("Content-Type", "text/html;charset=UTF-8")
+                    .Add("Content-Length", body.size())
+                    .Serialize());
+  socket->write(body);
   socket->flush();
 }
 
-QUrl LocalRedirectServer::ParseUrlFromRequest(const QByteArray& request) const {
-  // Guard against truncated or malformed requests missing a target path.
-  const QList<QByteArray> lines = request.split('\r');
-  if (lines.isEmpty()) return QUrl();
-  const QList<QByteArray> parts = lines[0].split(' ');
-  if (parts.size() < 2) return QUrl();
-  const QByteArray& path = parts[1];
+QUrl LocalRedirectServer::ParseUrlFromRequest(const QByteArray& request,
+                                              HttpStatus* error) const {
+  // Without a whole, well-formed head there's no URL to trust.
+  *error = HttpStatus::BadRequest;
+  const int end = request.indexOf("\r\n\r\n");
+  HttpRequest parsed;
+  if (end == -1 || !HttpRequest::Parse(request.left(end), &parsed)) {
+    return QUrl();
+  }
+  // Browsers all speak HTTP/1.1.
+  if (parsed.version != "HTTP/1.1") {
+    *error = HttpStatus::HttpVersionNotSupported;
+    return QUrl();
+  }
+  const QByteArray& path = parsed.target;
   // url() already ends with '/'; strip at most one leading '/' from path.
   const QString relative =
       QString::fromUtf8(path.startsWith('/') ? path.mid(1) : path);

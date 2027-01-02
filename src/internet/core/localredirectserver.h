@@ -23,6 +23,8 @@
 #include <QObject>
 #include <QUrl>
 
+#include "core/httpmessage.h"
+
 class QTcpServer;
 class QTcpSocket;
 
@@ -50,7 +52,8 @@ class LocalRedirectServer : public QObject {
 
  private:
   void WriteTemplate(QTcpSocket* socket) const;
-  QUrl ParseUrlFromRequest(const QByteArray& request) const;
+  // The URL the browser was sent to, or an empty one and why not.
+  QUrl ParseUrlFromRequest(const QByteArray& request, HttpStatus* error) const;
 
  private:
   QTcpServer* server_;
