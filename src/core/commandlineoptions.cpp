@@ -90,7 +90,6 @@ CommandlineOptions::CommandlineOptions(int argc, char** argv)
       toggle_pretty_osd_(false),
       play_and_exit_timeout_secs_(-1),
       media_sync_(false),
-      remote_encryption_(false),
       karaoke_(false),
       crash_(false),
       log_levels_(logging::kDefaultLogLevels) {
@@ -162,10 +161,6 @@ bool CommandlineOptions::Parse() {
       // Undocumented while it's being built: let remotes keep songs on the
       // phone to play offline. Left out of kHelpText.
       {"media-sync", no_argument, 0, MediaSync},
-      // Undocumented while it's being built: take TLS with pre-shared keys
-      // from remotes, and pair them. See docs/remote-protocol.md. Left out of
-      // kHelpText.
-      {"remote-encryption", no_argument, 0, RemoteEncryption},
       // Undocumented while it's being built: offer timed lyrics full screen,
       // for karaoke, from the Song info pane. Left out of kHelpText.
       {"karaoke", no_argument, 0, Karaoke},
@@ -350,10 +345,6 @@ bool CommandlineOptions::Parse() {
 
       case MediaSync:
         media_sync_ = true;
-        break;
-
-      case RemoteEncryption:
-        remote_encryption_ = true;
         break;
 
       case Karaoke:

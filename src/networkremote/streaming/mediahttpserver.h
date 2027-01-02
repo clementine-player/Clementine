@@ -106,11 +106,6 @@ class MediaHttpServer : public QObject {
     sleep_inhibitor_ = inhibitor;
   }
 
-  // Whether /d/ downloads, and synced songs' covers, need a paired remote's
-  // TLS connection. Set with remote encryption on, so that everything media
-  // sync does is authenticated.
-  void SetSyncNeedsPairing(bool needs) { sync_needs_pairing_ = needs; }
-
   // Takes ownership of |socket|. It may already have data waiting. |paired|
   // says it's TLS from a paired remote.
   void HandleConnection(QTcpSocket* socket, bool paired = false);
@@ -171,7 +166,6 @@ class MediaHttpServer : public QObject {
   std::shared_ptr<StreamItemTable> items_;
   std::shared_ptr<EventCallbackTable> events_;
   std::shared_ptr<StreamItemTable> sync_items_;
-  bool sync_needs_pairing_ = false;
   SleepInhibitor* sleep_inhibitor_;
 };
 

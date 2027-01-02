@@ -902,12 +902,10 @@ class RemoteClementineIntegrationTest : public ::testing::Test {
     http_server_ =
         std::make_unique<MediaHttpServer>(std::make_shared<StreamItemTable>());
     http_server_->SetSyncItems(media_sync_->items());
-    http_server_->SetSyncNeedsPairing(true);
 
     outgoing_ = std::make_unique<OutgoingDataCreator>(app_.get());
     outgoing_->SetAllowDownloads(true);
     outgoing_->SetSyncEnabled(true);
-    outgoing_->SetEncryptionEnabled(true);
     outgoing_->SetClients(&clients_);
 
     QObject::connect(media_sync_.get(), &MediaSync::SendToClient,

@@ -59,21 +59,16 @@ TEST(NetworkRemoteTest, AllAddressesListensOnTheWildcards) {
 }
 
 TEST(NetworkRemoteTest, OnlyPairedDevicesRefusesTheRemoteProtocolInTheClear) {
-  EXPECT_FALSE(
-      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, true, true));
-  // Without the setting, or without encryption to pair over, it's taken.
-  EXPECT_TRUE(
-      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, true, false));
-  EXPECT_TRUE(
-      NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, false, true));
+  EXPECT_FALSE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, true));
+  // Without the setting, it's taken.
+  EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Remote, false));
 }
 
 TEST(NetworkRemoteTest, OnlyPairedDevicesStillServesSpeakersOverHttp) {
   // Speakers can't do TLS, so their media stays on plain HTTP.
-  EXPECT_TRUE(
-      NetworkRemote::TakesInTheClear(ProtocolSniffer::Http, true, true));
+  EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Http, true));
   // TLS goes on to its handshake.
-  EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Tls, true, true));
+  EXPECT_TRUE(NetworkRemote::TakesInTheClear(ProtocolSniffer::Tls, true));
 }
 
 TEST(NetworkRemoteTest, TlsThatNamedNoKeyIsRefused) {

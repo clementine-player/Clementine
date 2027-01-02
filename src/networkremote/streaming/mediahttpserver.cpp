@@ -323,7 +323,8 @@ void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
     WriteError(socket, 404, "Not Found");
     return;
   }
-  if (found->table == sync_items_.get() && sync_needs_pairing_ &&
+  // So that everything media sync does is authenticated.
+  if (found->table == sync_items_.get() &&
       !socket->property(kPairedProperty).toBool()) {
     WriteError(socket, 403, "Forbidden");
     return;

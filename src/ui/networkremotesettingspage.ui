@@ -209,29 +209,6 @@ When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address
         </property>
        </widget>
       </item>
-      <item row="2" column="0">
-       <widget class="QCheckBox" name="use_auth_code">
-        <property name="toolTip">
-         <string>A client can connect only, if the correct code was entered.</string>
-        </property>
-        <property name="text">
-         <string>Require authentication code</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <widget class="QSpinBox" name="auth_code">
-        <property name="enabled">
-         <bool>false</bool>
-        </property>
-        <property name="suffix">
-         <string/>
-        </property>
-        <property name="maximum">
-         <number>99999</number>
-        </property>
-       </widget>
-      </item>
       <item row="9" column="0">
        <widget class="QLabel" name="label_listen_addresses">
         <property name="toolTip">
@@ -528,22 +505,6 @@ When listening on a chosen address in 100.64.0.0/10, such as a Tailscale address
   <include location="../../data/data.qrc"/>
  </resources>
  <connections>
-  <connection>
-   <sender>use_auth_code</sender>
-   <signal>toggled(bool)</signal>
-   <receiver>auth_code</receiver>
-   <slot>setEnabled(bool)</slot>
-   <hints>
-    <hint type="sourcelabel">
-     <x>137</x>
-     <y>124</y>
-    </hint>
-    <hint type="destinationlabel">
-     <x>351</x>
-     <y>125</y>
-    </hint>
-   </hints>
-  </connection>
   <connection>
    <sender>use_remote</sender>
    <signal>toggled(bool)</signal>

@@ -11,6 +11,7 @@
 #include <QPointer>
 #include <QSet>
 #include <QStringList>
+#include <atomic>
 #include <memory>
 #include <vector>
 
@@ -180,11 +181,11 @@ class NetworkRemote : public QObject {
                             Listening listening);
 
   // Whether a connection that starts with |protocol| is taken as it is, with
-  // |encryption| on or off and "Only allow paired devices" as
-  // |only_paired_remotes|. Only the remote protocol in the clear is ever
-  // refused: HTTP in the clear is how speakers fetch their media.
+  // "Only allow paired devices" as |only_paired_remotes|. Only the remote
+  // protocol in the clear is ever refused: HTTP in the clear is how speakers
+  // fetch their media.
   static bool TakesInTheClear(ProtocolSniffer::Protocol protocol,
-                              bool encryption, bool only_paired_remotes);
+                              bool only_paired_remotes);
 
   // Whether a connection whose decrypted bytes start with |protocol| is
   // taken, after a handshake with |link|. One that named none of our keys,
@@ -225,14 +226,9 @@ class NetworkRemote : public QObject {
   // shown. Any thread.
   void ClearNotAppliedSyncEdits(const QString& device_id);
 
-  // The paired remotes and the pairing code, while encryption is enabled and
-  // the server has started; otherwise null.
-  RemotePairing* pairing() const { return pairing_.get(); }
-
-  // Whether remotes can connect with TLS and pair (from --remote-encryption).
-  // Off while it's being built. Set before the server starts.
-  static void SetEncryptionEnabled(bool enabled);
-  static bool EncryptionEnabled();
+  // The paired remotes and the pairing code. Null until the server first
+  // starts. Any thread.
+  RemotePairing* pairing() const { return shared_pairing_.load(); }
 
   // A DISCONNECT message giving |reason|, framed as on the wire.
   static QByteArray DisconnectMessage(cpb::remote::ReasonDisconnect reason);
@@ -242,9 +238,9 @@ class NetworkRemote : public QObject {
   void SetCurrentPlaylist(int id);
   void ClientDisconnected(int client_id);
   // The paired remotes, newest first, with whether each is connected and what
-  // it reported it keeps. Empty until the server first starts with encryption
-  // enabled. Emitted when a remote pairs or is forgotten, connects or
-  // disconnects, or reports what it keeps, and for SendPairedRemotes().
+  // it reported it keeps. Empty until the server first starts. Emitted when a
+  // remote pairs or is forgotten, connects or disconnects, or reports what it
+  // keeps, and for SendPairedRemotes().
   void PairedRemotesChanged(const PairedRemoteList& remotes);
   // What a paired remote keeps and the changes to it, with --media-sync:
   // emitted when it reports what it keeps, when a change is queued, taken
@@ -337,8 +333,10 @@ class NetworkRemote : public QObject {
   // Lives on this thread with the sockets.
   std::unique_ptr<MediaHttpServer> media_http_server_;
 
-  // With --remote-encryption, once the server first starts.
+  // Made once the server first starts.
   std::unique_ptr<RemotePairing> pairing_;
+  // pairing_, for other threads to read once it's loaded.
+  std::atomic<RemotePairing*> shared_pairing_;
   // The device ids of the paired remotes with a connection open.
   QSet<QString> connected_remotes_;
   // What paired remotes reported they keep, with --media-sync. Made with
@@ -356,9 +354,6 @@ class NetworkRemote : public QObject {
   // ids each has been sent. Each change goes once a connection: a remote
   // that doesn't answer gets it again when it next connects.
   QHash<int, QSet<QString>> sync_edits_sent_;
-  // Whether this server takes TLS: --remote-encryption, with a TLS backend
-  // that can do it.
-  bool encryption_;
   // Refuse connections in the clear.
   bool only_paired_remotes_;
 

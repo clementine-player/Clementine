@@ -45,9 +45,8 @@ cr watch                 # print state, position and output changes
 
 ## Pairing
 
-With encryption on (Clementine started with `--remote-encryption`, while
-it's being built), the tool can pair like the phones do, and then talks to
-that Clementine only inside TLS 1.3 with its own device key (see
+The tool can pair like the phones do, and then talks to that Clementine only
+inside TLS 1.3 with its own device key (see
 [`docs/remote-protocol.md`](../../docs/remote-protocol.md)). It needs
 Python 3.13 or later, for TLS pre-shared keys; uv fetches one if needed.
 
@@ -131,6 +130,5 @@ CLEMENTINE_BINARY=/path/to/build/clementine uv run pytest tools/remote-cli/tests
 
 Each test starts Clementine with a throwaway profile and its own `TMPDIR`, so
 it can't touch your library or hand off to a Clementine you're running.
-The encryption tests start it with `--remote-encryption` and a device
-already paired in its settings, since pairing needs the code its settings
-page shows.
+The encryption tests start it with a device already paired in its settings,
+since pairing needs the code its settings page shows.

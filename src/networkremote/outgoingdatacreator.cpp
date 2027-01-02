@@ -34,6 +34,7 @@
 #include "core/utilities.h"
 #include "library/librarybackend.h"
 #include "networkremote.h"
+#include "networkremote/pairing/remotetls.h"
 #include "networkremote/remotefiles.h"
 #include "networkremote/sync/serverid.h"
 #include "networkremote/sync/syncsong.h"
@@ -77,7 +78,6 @@ OutgoingDataCreator::OutgoingDataCreator(Application* app)
       allow_downloads_(false),
       streaming_enabled_(false),
       sync_enabled_(false),
-      encryption_enabled_(false),
       lyrics_fetcher_(nullptr) {
   connect(keep_alive_timer_, SIGNAL(timeout()), this, SLOT(SendKeepAlive()));
   connect(track_position_timer_, SIGNAL(timeout()), this,
@@ -188,14 +188,10 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
     info->add_features(cpb::remote::SERVER_FEATURE_RENDERING);
   }
   info->set_server_id(NetworkRemoteServerId().toStdString());
-  // With encryption on, media sync is only for paired remotes.
+  // Media sync is only for paired remotes.
   RemoteClient* client = FindClient(client_id);
-  if (sync_enabled_ &&
-      (!encryption_enabled_ || (client && !client->device_id().isEmpty()))) {
-    info->add_features(cpb::remote::SERVER_FEATURE_SYNC);
-  }
-  // Kept by device id, so only for paired remotes.
   if (sync_enabled_ && client && !client->device_id().isEmpty()) {
+    info->add_features(cpb::remote::SERVER_FEATURE_SYNC);
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_STATE);
     info->add_features(cpb::remote::SERVER_FEATURE_SYNC_EDITS);
     info->add_features(cpb::remote::SERVER_FEATURE_PUSH);
@@ -207,7 +203,8 @@ void OutgoingDataCreator::SendClementineInfo(int client_id,
       key->set_public_key(es256_key.toStdString());
     }
   }
-  if (encryption_enabled_) {
+  // A client that sees this never goes back to connecting in the clear.
+  if (remotetls::Available()) {
     info->add_features(cpb::remote::SERVER_FEATURE_TLS_PSK);
   }
   SendDataToClient(client_id, &msg);

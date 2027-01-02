@@ -640,12 +640,12 @@ def _hold_pairing(
 
 
 def test_the_cli_connects_inside_tls_once_paired(
-    clementine_with_encryption: Clementine,
+    clementine_with_paired_device: Clementine,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    port = clementine_with_encryption.port
+    port = clementine_with_paired_device.port
     _hold_pairing(tmp_path / "config", port, monkeypatch)
     cli.main(["--host", HOST, "--port", str(port), "info"])
     out = capsys.readouterr().out
@@ -659,11 +659,11 @@ def test_the_cli_connects_inside_tls_once_paired(
 
 
 def test_rekeying_moves_the_cli_to_a_new_secret(
-    clementine_with_encryption: Clementine,
+    clementine_with_paired_device: Clementine,
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    port = clementine_with_encryption.port
+    port = clementine_with_paired_device.port
     path = _hold_pairing(tmp_path / "config", port, monkeypatch)
     cli.main(["--host", HOST, "--port", str(port), "rekey"])
 
@@ -693,9 +693,9 @@ def test_a_removed_device_is_told_so(
 
 @run_async
 async def test_a_paired_renderer_plays_inside_tls(
-    clementine_with_encryption: Clementine, music: dict[str, Path]
+    clementine_with_paired_device: Clementine, music: dict[str, Path]
 ) -> None:
-    port = clementine_with_encryption.port
+    port = clementine_with_paired_device.port
     track = music["tone.mp3"]
     async with (
         Controller(port) as controller,
