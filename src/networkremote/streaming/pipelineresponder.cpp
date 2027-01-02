@@ -46,15 +46,14 @@ QString PipelineResponder::Description(const StreamPlan& plan) {
       .arg(kMaxQueuedBuffers);
 }
 
-PipelineResponder::PipelineResponder(QTcpSocket* socket,
-                                     const QByteArray& token,
-                                     const StreamItem& item, qint64 start_ms,
-                                     bool head_only,
-                                     const QByteArray& extra_headers,
-                                     QObject* parent)
+PipelineResponder::PipelineResponder(
+    QTcpSocket* socket, const QByteArray& token, const StreamItem& item,
+    qint64 start_ms, bool head_only, const QByteArray& http_version,
+    const HttpHeaderList& extra_headers, QObject* parent)
     : StreamResponder(socket, token, Pipeline, parent),
       item_(item),
       extra_headers_(extra_headers),
+      chunked_(!item.dlna && http_version == "HTTP/1.1"),
       start_nanosec_(item.plan.beginning_nanosec + start_ms * kNsecPerMsec),
       stop_nanosec_(-1),
       pipeline_(nullptr),
@@ -193,15 +192,14 @@ void PipelineResponder::WriteHead() {
   if (head_written_) return;
   head_written_ = true;
 
-  QByteArray head = "HTTP/1.1 200 OK\r\n";
-  head += "Content-Type: " + item_.ContentType().toLatin1() + "\r\n";
+  HttpResponseHead head(HttpStatus::Ok);
+  head.Add("Content-Type", item_.ContentType().toLatin1());
   // The output's size isn't known until it's finished.
-  if (!item_.dlna) head += "Transfer-Encoding: chunked\r\n";
-  head += "Accept-Ranges: none\r\n";
-  head += "Cache-Control: no-store\r\n";
-  head += extra_headers_;
-  head += "Connection: close\r\n\r\n";
-  socket_->write(head);
+  if (chunked_) head.Add("Transfer-Encoding", "chunked");
+  head.Add("Accept-Ranges", "none")
+      .Add("Cache-Control", "no-store")
+      .Add(extra_headers_);
+  socket_->write(head.Serialize());
 }
 
 void PipelineResponder::Pump() {
@@ -220,12 +218,11 @@ void PipelineResponder::Pump() {
     if (buffer && gst_buffer_map(buffer, &map, GST_MAP_READ)) {
       if (map.size > 0) {
         WriteHead();
-        if (item_.dlna) {
-          socket_->write(reinterpret_cast<const char*>(map.data), map.size);
+        const char* data = reinterpret_cast<const char*>(map.data);
+        if (chunked_) {
+          socket_->write(HttpChunk(data, map.size));
         } else {
-          socket_->write(QByteArray::number(qulonglong(map.size), 16) + "\r\n");
-          socket_->write(reinterpret_cast<const char*>(map.data), map.size);
-          socket_->write("\r\n");
+          socket_->write(data, map.size);
         }
       }
       gst_buffer_unmap(buffer, &map);
@@ -246,7 +243,7 @@ void PipelineResponder::Fail(const QString& message) {
     // response is incomplete.
     socket_->abort();
   } else {
-    MediaHttpServer::WriteError(socket_, 502, "Bad Gateway");
+    MediaHttpServer::WriteError(socket_, HttpStatus::BadGateway);
   }
 }
 
@@ -255,6 +252,6 @@ void PipelineResponder::Finish() {
   timer_->stop();
   WriteHead();
   // Otherwise closing the connection is the end.
-  if (!item_.dlna) socket_->write("0\r\n\r\n");
+  if (chunked_) socket_->write(kHttpLastChunk);
   socket_->disconnectFromHost();
 }

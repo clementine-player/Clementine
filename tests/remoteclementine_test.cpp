@@ -1495,6 +1495,14 @@ TEST_F(RemoteClementineIntegrationTest,
     EXPECT_TRUE(resp.startsWith("HTTP/1.1 400")) << resp.left(120).data();
   }
 
+  // 4) HTTP/1.0 -> 505 HTTP Version Not Supported.
+  {
+    const QByteArray resp =
+        HttpRequest(proxy.port(), "GET " + media_url.path().toLatin1() +
+                                      " HTTP/1.0\r\nHost: 127.0.0.1\r\n\r\n");
+    EXPECT_TRUE(resp.startsWith("HTTP/1.1 505")) << resp.left(120).data();
+  }
+
   proxy.Stop();
   conn.Disconnect();
 }

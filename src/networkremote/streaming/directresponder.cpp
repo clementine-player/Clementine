@@ -32,7 +32,7 @@ const qint64 kHighWater = 256 * 1024;
 DirectResponder::DirectResponder(QTcpSocket* socket, const QByteArray& token,
                                  const StreamItem& item,
                                  const QByteArray& range, bool head_only,
-                                 const QByteArray& extra_headers,
+                                 const HttpHeaderList& extra_headers,
                                  QObject* parent)
     : DirectResponder(socket, token, parent) {
   Serve(item.req.MediaUrl().toLocalFile(), item.ContentType(), item.etag, range,
@@ -47,11 +47,12 @@ DirectResponder::~DirectResponder() {}
 
 void DirectResponder::Serve(const QString& path, const QString& content_type,
                             const QByteArray& etag, const QByteArray& range,
-                            bool head_only, const QByteArray& extra_headers) {
+                            bool head_only,
+                            const HttpHeaderList& extra_headers) {
   file_.setFileName(path);
   if (!file_.open(QIODevice::ReadOnly)) {
     qLog(Warning) << "Couldn't open" << file_.fileName() << "to stream";
-    MediaHttpServer::WriteError(socket_, 404, "Not Found");
+    MediaHttpServer::WriteError(socket_, HttpStatus::NotFound);
     return;
   }
 
@@ -61,35 +62,23 @@ void DirectResponder::Serve(const QString& path, const QString& content_type,
   const ByteRange::Result result = ByteRange::Parse(range, size, &first, &last);
 
   if (result == ByteRange::Unsatisfiable) {
-    socket_->write(QString("HTTP/1.1 416 Range Not Satisfiable\r\n"
-                           "Content-Range: bytes */%1\r\n"
-                           "Content-Length: 0\r\n"
-                           "Connection: close\r\n\r\n")
-                       .arg(size)
-                       .toLatin1());
+    socket_->write(HttpResponseHead(HttpStatus::RangeNotSatisfiable)
+                       .AddUnsatisfiedRange(size)
+                       .Add("Content-Length", 0)
+                       .Serialize());
     socket_->disconnectFromHost();
     return;
   }
 
-  QByteArray head;
-  if (result == ByteRange::Partial) {
-    head += "HTTP/1.1 206 Partial Content\r\n";
-    head += QString("Content-Range: bytes %1-%2/%3\r\n")
-                .arg(first)
-                .arg(last)
-                .arg(size)
-                .toLatin1();
-  } else {
-    head += "HTTP/1.1 200 OK\r\n";
-  }
-  head += "Content-Type: " + content_type.toLatin1() + "\r\n";
-  head += "Content-Length: " + QByteArray::number(last - first + 1) + "\r\n";
-  head += "Accept-Ranges: bytes\r\n";
-  if (!etag.isEmpty()) head += "ETag: " + etag + "\r\n";
-  head += "Cache-Control: no-store\r\n";
-  head += extra_headers;
-  head += "Connection: close\r\n\r\n";
-  socket_->write(head);
+  const bool partial = result == ByteRange::Partial;
+  HttpResponseHead head(partial ? HttpStatus::PartialContent : HttpStatus::Ok);
+  if (partial) head.AddContentRange(first, last, size);
+  head.Add("Content-Type", content_type.toLatin1())
+      .Add("Content-Length", last - first + 1)
+      .Add("Accept-Ranges", "bytes");
+  if (!etag.isEmpty()) head.Add("ETag", etag);
+  head.Add("Cache-Control", "no-store").Add(extra_headers);
+  socket_->write(head.Serialize());
 
   if (head_only) {
     socket_->disconnectFromHost();

@@ -1070,12 +1070,13 @@ class SyncDownloadTest : public MediaSyncTest {
   }
 
   // The whole response: head and body.
-  QByteArray Get(const std::string& path, const QByteArray& headers = "") {
+  QByteArray Get(const std::string& path, const QByteArray& headers = "",
+                 const QByteArray& version = "HTTP/1.1") {
     QTcpSocket socket;
     socket.connectToHost(QHostAddress::LocalHost, server_.serverPort());
     EXPECT_TRUE(socket.waitForConnected(2000));
-    socket.write("GET " + QByteArray::fromStdString(path) +
-                 " HTTP/1.1\r\nHost: localhost\r\n" + headers + "\r\n");
+    socket.write("GET " + QByteArray::fromStdString(path) + " " + version +
+                 "\r\nHost: localhost\r\n" + headers + "\r\n");
     QByteArray response;
     EXPECT_TRUE(QTest::qWaitFor(
         [&]() {
@@ -1107,6 +1108,12 @@ class SyncDownloadTest : public MediaSyncTest {
 };
 
 const QByteArray SyncDownloadTest::kContents = "fLaC and then the song";
+
+TEST_F(SyncDownloadTest, OnlyOverHttp11) {
+  EXPECT_TRUE(Get(item_.url(), "", "HTTP/1.0").startsWith("HTTP/1.1 505 "));
+  EXPECT_TRUE(
+      Get(item_.art().url(), "", "HTTP/1.0").startsWith("HTTP/1.1 505 "));
+}
 
 TEST_F(SyncDownloadTest, DownloadsTheOriginalFile) {
   EXPECT_EQ(kContents.size(), item_.size_bytes());

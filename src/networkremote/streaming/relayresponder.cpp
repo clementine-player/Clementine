@@ -47,14 +47,14 @@ RelayResponder::RelayResponder(QTcpSocket* socket, const QByteArray& token,
       head_only_(head_only),
       resolve_timeout_(new QTimer(this)) {
   if (!resolver) {
-    Fail(404, "Not Found");
+    Fail(HttpStatus::NotFound);
     return;
   }
 
   resolve_timeout_->setSingleShot(true);
   connect(resolve_timeout_, &QTimer::timeout, this, [this]() {
     qLog(Warning) << "An Internet service took too long to send a song";
-    Fail(504, "Gateway Timeout");
+    Fail(HttpStatus::GatewayTimeout);
   });
   resolve_timeout_->start(kResolveTimeoutMsec);
 
@@ -74,7 +74,7 @@ void RelayResponder::Fetch(const RelaySource& source) {
   const QString scheme = source.url.scheme();
   if (!source.url.isValid() || (scheme != "http" && scheme != "https")) {
     qLog(Warning) << "Couldn't find where to fetch a song from";
-    Fail(502, "Bad Gateway");
+    Fail(HttpStatus::BadGateway);
     return;
   }
 
@@ -106,45 +106,43 @@ void RelayResponder::ReadHead() {
   if (status == 0 || (status >= 300 && status < 400)) return;
 
   resolve_timeout_->stop();
-  QByteArray head;
+  HttpResponseHead head(HttpStatus::Ok);
   switch (status) {
     case 200:
-      head += "HTTP/1.1 200 OK\r\n";
       break;
     case 206:
-      head += "HTTP/1.1 206 Partial Content\r\n";
-      head += "Content-Range: " + reply_->rawHeader("Content-Range") + "\r\n";
+      head = HttpResponseHead(HttpStatus::PartialContent);
+      head.Add("Content-Range", reply_->rawHeader("Content-Range"));
       break;
-    case 416:
-      head += "HTTP/1.1 416 Range Not Satisfiable\r\n";
+    case 416: {
+      HttpResponseHead unsatisfiable(HttpStatus::RangeNotSatisfiable);
       if (reply_->hasRawHeader("Content-Range")) {
-        head += "Content-Range: " + reply_->rawHeader("Content-Range") + "\r\n";
+        unsatisfiable.Add("Content-Range", reply_->rawHeader("Content-Range"));
       }
-      head += "Content-Length: 0\r\nConnection: close\r\n\r\n";
-      socket_->write(head);
+      socket_->write(unsatisfiable.Add("Content-Length", 0).Serialize());
       head_sent_ = true;
       End(false);
       return;
+    }
     case 404:
     case 410:
-      Fail(404, "Not Found");
+      Fail(HttpStatus::NotFound);
       return;
     default:
       qLog(Warning) << "An Internet service answered" << status << "for a song";
-      Fail(502, "Bad Gateway");
+      Fail(HttpStatus::BadGateway);
       return;
   }
 
-  head += "Content-Type: " + content_type_ + "\r\n";
+  head.Add("Content-Type", content_type_);
   // Without one, the end of the connection is the end of the song.
   if (reply_->hasRawHeader("Content-Length")) {
-    head += "Content-Length: " + reply_->rawHeader("Content-Length") + "\r\n";
+    head.Add("Content-Length", reply_->rawHeader("Content-Length"));
   }
-  head += "Accept-Ranges: bytes\r\n";
-  if (!etag_.isEmpty()) head += "ETag: " + etag_ + "\r\n";
-  head += "Cache-Control: no-store\r\n";
-  head += "Connection: close\r\n\r\n";
-  socket_->write(head);
+  head.Add("Accept-Ranges", "bytes");
+  if (!etag_.isEmpty()) head.Add("ETag", etag_);
+  head.Add("Cache-Control", "no-store");
+  socket_->write(head.Serialize());
   head_sent_ = true;
 
   if (head_only_) End(false);
@@ -175,7 +173,7 @@ void RelayResponder::Finished() {
     if (!head_sent_) {
       qLog(Warning) << "Couldn't fetch a song from an Internet service:"
                     << reply_->errorString();
-      Fail(502, "Bad Gateway");
+      Fail(HttpStatus::BadGateway);
       return;
     }
   }
@@ -198,7 +196,7 @@ void RelayResponder::End(bool failed) {
   }
 }
 
-void RelayResponder::Fail(int code, const char* reason) {
+void RelayResponder::Fail(HttpStatus status) {
   if (head_sent_) {
     End(true);
     return;
@@ -210,5 +208,5 @@ void RelayResponder::Fail(int code, const char* reason) {
     reply_->disconnect(this);
     if (!reply_->isFinished()) reply_->abort();
   }
-  MediaHttpServer::WriteError(socket_, code, reason);
+  MediaHttpServer::WriteError(socket_, status);
 }

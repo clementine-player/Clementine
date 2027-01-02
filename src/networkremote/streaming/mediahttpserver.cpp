@@ -60,6 +60,8 @@ void ArmSocketTimeout(QTcpSocket* socket, int msec) {
 const char* kHandledProperty = "clementine_http_handled";
 // Set on a connection that is TLS from a paired remote.
 const char* kPairedProperty = "clementine_http_paired";
+// Set on a connection whose request is HEAD, so that errors have no body.
+const char* kHeadRequestProperty = "clementine_http_head_request";
 
 }  // namespace
 
@@ -163,7 +165,7 @@ void MediaHttpServer::ReadyRead() {
         // Answer once, however much more the client sends.
         socket->setProperty(kHandledProperty, true);
         disconnect(socket, SIGNAL(readyRead()), this, SLOT(ReadyRead()));
-        WriteError(socket, 431, "Request Header Fields Too Large");
+        WriteError(socket, HttpStatus::RequestHeaderFieldsTooLarge);
       }
       continue;
     }
@@ -174,9 +176,10 @@ void MediaHttpServer::ReadyRead() {
 
     HttpRequest request;
     if (!HttpRequest::Parse(head, &request)) {
-      WriteError(socket, 400, "Bad Request");
+      WriteError(socket, HttpStatus::BadRequest);
       continue;
     }
+    socket->setProperty(kHeadRequestProperty, request.method == "HEAD");
     Dispatch(socket, request);
   }
 }
@@ -236,17 +239,17 @@ QList<MediaHttpServer::ItemSource> MediaHttpServer::Sources(
 void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
   MediaPath path;
   if (!MediaPath::Parse(request.path, &path)) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
 
   if (path.kind == MediaPath::Kind::Event) {
     if (request.method != "NOTIFY") {
-      WriteError(socket, 405, "Method Not Allowed");
+      WriteError(socket, HttpStatus::MethodNotAllowed, {{"Allow", "NOTIFY"}});
       return;
     }
     if (AtResponseLimit()) {
-      WriteError(socket, 503, "Service Unavailable");
+      WriteError(socket, HttpStatus::ServiceUnavailable);
       return;
     }
     ReadEvent(socket, request, path.token);
@@ -255,7 +258,7 @@ void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
 
   const bool head_only = request.method == "HEAD";
   if (request.method != "GET" && !head_only) {
-    WriteError(socket, 405, "Method Not Allowed");
+    WriteError(socket, HttpStatus::MethodNotAllowed, {{"Allow", "GET, HEAD"}});
     return;
   }
 
@@ -271,13 +274,20 @@ void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
     }
   }
   if (!found) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
+  // The phones speak HTTP/1.1. Renderers may not: DLNA has servers take
+  // HTTP/1.0 too.
+  if (found->table == sync_items_.get() && request.version != "HTTP/1.1") {
+    WriteError(socket, HttpStatus::HttpVersionNotSupported);
+    return;
+  }
+
   // So that everything media sync does is authenticated.
   if (found->table == sync_items_.get() &&
       !socket->property(kPairedProperty).toBool()) {
-    WriteError(socket, 403, "Forbidden");
+    WriteError(socket, HttpStatus::Forbidden);
     return;
   }
 
@@ -288,13 +298,13 @@ void MediaHttpServer::Dispatch(QTcpSocket* socket, const HttpRequest& request) {
           NormalisedAddress(allowed_peer)) {
     qLog(Warning) << "Media request from" << socket->peerAddress() << "for"
                   << allowed_peer;
-    WriteError(socket, 403, "Forbidden");
+    WriteError(socket, HttpStatus::Forbidden);
     return;
   }
 
   if (path.kind == MediaPath::Kind::Cover) {
     if (AtResponseLimit()) {
-      WriteError(socket, 503, "Service Unavailable");
+      WriteError(socket, HttpStatus::ServiceUnavailable);
       return;
     }
     WriteCover(socket, item, head_only);
@@ -310,13 +320,13 @@ void MediaHttpServer::ServeItem(QTcpSocket* socket, const HttpRequest& request,
   const bool download = path.kind == MediaPath::Kind::Download;
   const bool pipeline = item.plan.mode == StreamPlan::Pipeline;
   if (CountResponders(nullptr, false) >= kMaxResponses) {
-    WriteError(socket, 503, "Service Unavailable");
+    WriteError(socket, HttpStatus::ServiceUnavailable);
     return;
   }
   if (CountResponders(&token, false) >= kMaxResponsesPerRenderer ||
       (pipeline && CountResponders(&token, true) >= kMaxPipelinesPerRenderer)) {
     qLog(Warning) << "Too many media requests from" << socket->peerAddress();
-    WriteError(socket, 429, "Too Many Requests");
+    WriteError(socket, HttpStatus::TooManyRequests);
     return;
   }
 
@@ -367,7 +377,7 @@ void MediaHttpServer::ServeItem(QTcpSocket* socket, const HttpRequest& request,
 
   StreamResponder* responder =
       new PipelineResponder(socket, token, item, start_ms, head_only,
-                            DlnaHeaders(item, request), this);
+                            request.version, DlnaHeaders(item, request), this);
   if (download) KeepAwake(responder);
 }
 
@@ -383,25 +393,24 @@ void MediaHttpServer::ReadEvent(QTcpSocket* socket, const HttpRequest& request,
                                 const QByteArray& token) {
   QHostAddress allowed_peer;
   if (!events_ || !events_->Find(token, &allowed_peer)) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
   if (NormalisedAddress(socket->peerAddress()) !=
       NormalisedAddress(allowed_peer)) {
     qLog(Warning) << "Event from" << socket->peerAddress()
                   << "for a renderer at" << allowed_peer;
-    WriteError(socket, 403, "Forbidden");
+    WriteError(socket, HttpStatus::Forbidden);
     return;
   }
 
-  bool ok = false;
-  const qint64 length = request.headers.value("content-length").toLongLong(&ok);
-  if (!ok || length < 0) {
-    WriteError(socket, 411, "Length Required");
+  const qint64 length = request.content_length;
+  if (length < 0) {
+    WriteError(socket, HttpStatus::LengthRequired);
     return;
   }
   if (length > kMaxEventSize) {
-    WriteError(socket, 413, "Content Too Large");
+    WriteError(socket, HttpStatus::ContentTooLarge);
     return;
   }
 
@@ -419,15 +428,13 @@ void MediaHttpServer::ReadEvent(QTcpSocket* socket, const HttpRequest& request,
     disconnect(*connection);
 
     if (!events_->Deliver(token, *body)) {
-      WriteError(socket, 404, "Not Found");
+      WriteError(socket, HttpStatus::NotFound);
       return;
     }
     // Keep an idle timeout on the 200 OK write until disconnect finishes.
     ArmSocketTimeout(socket, kHeadTimeoutMsec);
     socket->write(
-        "HTTP/1.1 200 OK\r\n"
-        "Content-Length: 0\r\n"
-        "Connection: close\r\n\r\n");
+        HttpResponseHead(HttpStatus::Ok).Add("Content-Length", 0).Serialize());
     socket->disconnectFromHost();
   };
   *connection = connect(socket, &QTcpSocket::readyRead, socket, read);
@@ -446,20 +453,19 @@ void MediaHttpServer::WriteCover(QTcpSocket* socket, const StreamItem& item,
     const QByteArray& data = item.cover;
     qLog(Debug) << "Serving the cover of item" << item.id << "to"
                 << socket->peerAddress() << "," << data.size() << "bytes";
-    QByteArray head = "HTTP/1.1 200 OK\r\n";
-    head += "Content-Type: image/jpeg\r\n";
-    head += "Content-Length: " + QByteArray::number(data.size()) + "\r\n";
-    head += "Cache-Control: no-store\r\n";
-    head += "Connection: close\r\n\r\n";
     ArmSocketTimeout(socket, kHeadTimeoutMsec);
-    socket->write(head);
+    socket->write(HttpResponseHead(HttpStatus::Ok)
+                      .Add("Content-Type", "image/jpeg")
+                      .Add("Content-Length", data.size())
+                      .Add("Cache-Control", "no-store")
+                      .Serialize());
     if (!head_only) socket->write(data);
     socket->disconnectFromHost();
     return;
   }
 
   if (item.cover_file.isEmpty()) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
 
@@ -469,7 +475,7 @@ void MediaHttpServer::WriteCover(QTcpSocket* socket, const StreamItem& item,
   QFile* file = new QFile(item.cover_file, socket);
   if (!file->open(QIODevice::ReadOnly) || file->size() <= 0 ||
       file->size() > kMaxCoverFileSize) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
 
@@ -477,20 +483,19 @@ void MediaHttpServer::WriteCover(QTcpSocket* socket, const StreamItem& item,
   const QByteArray type =
       QMimeDatabase().mimeTypeForData(sniff).name().toLatin1();
   if (!type.startsWith("image/")) {
-    WriteError(socket, 404, "Not Found");
+    WriteError(socket, HttpStatus::NotFound);
     return;
   }
 
   const qint64 size = file->size();
   qLog(Debug) << "Serving the cover of item" << item.id << "to"
               << socket->peerAddress() << "," << size << "bytes";
-  QByteArray head = "HTTP/1.1 200 OK\r\n";
-  head += "Content-Type: " + type + "\r\n";
-  head += "Content-Length: " + QByteArray::number(size) + "\r\n";
-  head += "Cache-Control: no-store\r\n";
-  head += "Connection: close\r\n\r\n";
   ArmSocketTimeout(socket, kHeadTimeoutMsec);
-  socket->write(head);
+  socket->write(HttpResponseHead(HttpStatus::Ok)
+                    .Add("Content-Type", type)
+                    .Add("Content-Length", size)
+                    .Add("Cache-Control", "no-store")
+                    .Serialize());
   if (head_only) {
     file->close();
     socket->disconnectFromHost();
@@ -513,35 +518,30 @@ void MediaHttpServer::WriteCover(QTcpSocket* socket, const StreamItem& item,
   pump();
 }
 
-QByteArray MediaHttpServer::DlnaHeaders(const StreamItem& item,
-                                        const HttpRequest& request) {
-  QByteArray ret;
+HttpHeaderList MediaHttpServer::DlnaHeaders(const StreamItem& item,
+                                            const HttpRequest& request) {
+  HttpHeaderList ret;
   if (item.dlna ||
       request.headers.value("getcontentfeatures.dlna.org") == "1") {
-    ret += "contentFeatures.dlna.org: " + item.DlnaFeatures() + "\r\n";
+    ret << qMakePair(QByteArray("contentFeatures.dlna.org"),
+                     item.DlnaFeatures());
   }
   // What it asked for, which audio can always be.
   QByteArray mode = request.headers.value("transfermode.dlna.org");
   if (mode != "Streaming" && mode != "Background") mode.clear();
   if (item.dlna || !mode.isEmpty()) {
-    ret += "transferMode.dlna.org: " + (mode.isEmpty() ? "Streaming" : mode) +
-           "\r\n";
+    ret << qMakePair(QByteArray("transferMode.dlna.org"),
+                     mode.isEmpty() ? QByteArray("Streaming") : mode);
   }
   return ret;
 }
 
-void MediaHttpServer::WriteError(QTcpSocket* socket, int code,
-                                 const char* reason) {
+void MediaHttpServer::WriteError(QTcpSocket* socket, HttpStatus status,
+                                 const HttpHeaderList& headers) {
   ArmSocketTimeout(socket, kHeadTimeoutMsec);
-  const QByteArray body = QByteArray(reason) + "\n";
-  socket->write(QString("HTTP/1.1 %1 %2\r\n"
-                        "Content-Type: text/plain\r\n"
-                        "Content-Length: %3\r\n"
-                        "Connection: close\r\n\r\n")
-                    .arg(code)
-                    .arg(reason)
-                    .arg(body.size())
-                    .toLatin1());
-  socket->write(body);
+  socket->write(HttpResponseHead::Error(
+      status, headers,
+      socket->property(kHeadRequestProperty).toBool() ? HttpErrorBody::Omitted
+                                                      : HttpErrorBody::Sent));
   socket->disconnectFromHost();
 }
