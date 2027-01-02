@@ -28,6 +28,7 @@ SetCompressor /SOLID lzma
 ManifestDPIAware true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
+!include "LogicLib.nsh"
 !include "Capabilities.nsh"
 @NORMAL@!include "AppUserModelId.nsh"
 
@@ -143,32 +144,70 @@ ShowUnInstDetails show
 Function CheckPreviousInstall
 
   ReadRegStr $R0 ${PRODUCT_UNINST_ROOT_KEY} ${PRODUCT_UNINST_KEY} "UninstallString"
-  StrCmp $R0 "" 0 found
+  ${If} $R0 == ""
+    ; Older versions installed into Program Files (x86) and registered
+    ; themselves in the 32-bit registry view, so look there too.
+    SetRegView 32
+    ReadRegStr $R0 ${PRODUCT_UNINST_ROOT_KEY} ${PRODUCT_UNINST_KEY} "UninstallString"
+    SetRegView 64
+  ${EndIf}
+  ${If} $R0 == ""
+    Return
+  ${EndIf}
 
-  ; Older versions installed into Program Files (x86) and registered
-  ; themselves in the 32-bit registry view, so look there too.
-  SetRegView 32
-  ReadRegStr $R0 ${PRODUCT_UNINST_ROOT_KEY} ${PRODUCT_UNINST_KEY} "UninstallString"
-  SetRegView 64
-  StrCmp $R0 "" done
-
-found:
   ; Install over the previous location, unless it was the old 32-bit default.
   ${GetParent} $R0 $R1
-  StrCmp $R1 "$PROGRAMFILES32\Clementine" +2
+  ${If} $R1 != "$PROGRAMFILES32\Clementine"
     StrCpy $INSTDIR $R1
+  ${EndIf}
+
+  ; If the registered uninstaller is already gone (e.g. the install directory
+  ; was deleted manually), skip uninstalling so a reinstall isn't blocked.
+  ${IfNot} ${FileExists} "$R0"
+    Return
+  ${EndIf}
 
   MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION \
-  "${PRODUCT_NAME} is already installed. $\n$\nClick `OK` to remove the \
-  previous version or `Cancel` to cancel this upgrade." \
-  IDOK uninst
+    "${PRODUCT_NAME} is already installed. $\n$\nClick `OK` to remove the \
+    previous version or `Cancel` to cancel this upgrade." \
+    /SD IDOK IDOK uninst
   Abort
-; Run the uninstaller
-uninst:
-  ClearErrors
-  ExecWait '$R0' ; Do not copy the uninstaller to a temp file
 
-done:
+uninst:
+  ; Pass _?= so the uninstaller runs in place instead of copying itself to a
+  ; temp directory and exiting early; otherwise ExecWait returns immediately
+  ; and the old uninstaller races with the new install. _?= must be the last
+  ; parameter and its path must not be quoted.
+  ClearErrors
+  ${If} ${Silent}
+    ExecWait '"$R0" /S _?=$R1' $0
+  ${Else}
+    ExecWait '"$R0" _?=$R1' $0
+  ${EndIf}
+
+  ${If} ${Errors}
+    MessageBox MB_OK|MB_ICONSTOP \
+      "Failed to run the uninstaller for the previous version of ${PRODUCT_NAME}." \
+      /SD IDOK
+    Abort
+  ${EndIf}
+  ${If} $0 <> 0
+    ; Exit code 1 means the user clicked Cancel in the uninstaller.
+    ${If} $0 <> 1
+      MessageBox MB_OK|MB_ICONSTOP \
+        "Failed to uninstall the previous version of ${PRODUCT_NAME} (exit code $0)." \
+        /SD IDOK
+    ${EndIf}
+    Abort
+  ${EndIf}
+
+  ; Running with _?= prevents the uninstaller from deleting itself, leaving
+  ; Uninstall.exe and its directory behind. Clean them up now that it has
+  ; exited (important when migrating from Program Files (x86) or changing the
+  ; install folder; RMDir only removes an empty directory).
+  Delete "$R0"
+  RMDir "$R1"
+  ClearErrors
 
 FunctionEnd
 
