@@ -198,6 +198,15 @@ void DeviceView::SetApplication(Application* app) {
           SLOT(RecursivelyExpand(QModelIndex)));
 
   setModel(merged_model_);
+  if (NetworkRemote::MediaSyncEnabled()) {
+    connect(merged_model_, &QAbstractItemModel::rowsInserted, this,
+            &DeviceView::UpdateCursor);
+    connect(merged_model_, &QAbstractItemModel::rowsRemoved, this,
+            &DeviceView::UpdateCursor);
+    connect(merged_model_, &QAbstractItemModel::modelReset, this,
+            &DeviceView::UpdateCursor);
+    UpdateCursor();
+  }
   properties_dialog_->SetDeviceManager(app_->device_manager());
 
   if (NetworkRemote::MediaSyncEnabled()) {
@@ -215,6 +224,19 @@ void DeviceView::SetApplication(Application* app) {
   organise_dialog_->SetDestinationModel(app_->directory_model());
 }
 
+bool DeviceView::OffersPairing() const {
+  return NetworkRemote::MediaSyncEnabled() && model() &&
+         model()->rowCount() == 0;
+}
+
+void DeviceView::UpdateCursor() {
+  if (OffersPairing()) {
+    viewport()->setCursor(Qt::PointingHandCursor);
+  } else {
+    viewport()->unsetCursor();
+  }
+}
+
 void DeviceView::paintEvent(QPaintEvent* event) {
   if (model() && model()->rowCount() > 0) {
     AutoExpandingTreeView::paintEvent(event);
@@ -223,23 +245,60 @@ void DeviceView::paintEvent(QPaintEvent* event) {
 
   // Nothing to list yet, so say what will appear here.
   QPainter p(viewport());
-  p.setPen(palette().color(QPalette::Disabled, QPalette::Text));
-
   const int kMargin = 10;
   QRect rect = viewport()->rect().adjusted(kMargin, kMargin, -kMargin, 0);
   const int kFlags = Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap;
 
   QFont bold_font(font());
   bold_font.setBold(true);
-  p.setFont(bold_font);
-  QRect title_rect;
-  p.drawText(rect, kFlags, tr("No devices"), &title_rect);
 
-  rect.setTop(title_rect.bottom() + kMargin);
+  if (OffersPairing()) {
+    // Like the empty library: a picture, and a line saying what a click does.
+    const int kIconSize = 64;
+    const QPixmap icon = IconLoader::Load("phone", IconLoader::Base)
+                             .pixmap(kIconSize, kIconSize);
+    const QSize icon_size = icon.deviceIndependentSize().toSize();
+    const QRect icon_rect(rect.left() + (rect.width() - icon_size.width()) / 2,
+                          rect.top() + 40, icon_size.width(),
+                          icon_size.height());
+    p.drawPixmap(icon_rect, icon);
+
+    p.setFont(bold_font);
+    QRect title_rect;
+    p.drawText(rect.adjusted(0, icon_rect.bottom() + 20 - rect.top(), 0, 0),
+               kFlags, tr("No devices"), &title_rect);
+
+    p.setFont(font());
+    QRect click_rect;
+    p.drawText(rect.adjusted(0, title_rect.bottom() + 5 - rect.top(), 0, 0),
+               kFlags,
+               // TRANSLATORS: In the empty Devices tab. Clicking it opens the
+               // Network Remote settings, where a phone or tablet running
+               // Clementine Remote pairs with Clementine.
+               tr("Click here to pair a device"), &click_rect);
+
+    rect.setTop(click_rect.bottom() + kMargin);
+  } else {
+    p.setFont(bold_font);
+    QRect title_rect;
+    p.setPen(palette().color(QPalette::Disabled, QPalette::Text));
+    p.drawText(rect, kFlags, tr("No devices"), &title_rect);
+    rect.setTop(title_rect.bottom() + kMargin);
+  }
+
+  p.setPen(palette().color(QPalette::Disabled, QPalette::Text));
   p.setFont(font());
   p.drawText(rect, kFlags,
              tr("Phones, music players, USB drives and audio CDs appear here "
                 "when you connect them."));
+}
+
+void DeviceView::mouseReleaseEvent(QMouseEvent* event) {
+  AutoExpandingTreeView::mouseReleaseEvent(event);
+
+  if (event->button() == Qt::LeftButton && OffersPairing()) {
+    emit ShowPairingSettings();
+  }
 }
 
 void DeviceView::contextMenuEvent(QContextMenuEvent* e) {
