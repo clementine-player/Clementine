@@ -125,6 +125,9 @@ add_test_file(lrcparser_test.cpp false)
 add_test_file(messagereply_test.cpp false)
 add_test_file(lyricsfetcher_test.cpp false)
 add_test_file(machinedefaults_test.cpp false)
+# Checks the installer writes the settings the app reads.
+target_compile_definitions(machinedefaults_test PRIVATE
+  INSTALLER_SCRIPT="${CMAKE_SOURCE_DIR}/dist/windows/clementine.nsi.in")
 add_test_file(syncedlyricsview_test.cpp true)
 add_test_file(karaokepainter_test.cpp true)
 add_test_file(tagcompleter_test.cpp true)

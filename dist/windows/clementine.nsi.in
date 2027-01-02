@@ -263,10 +263,26 @@ FunctionEnd
 @NORMAL@  ${EndIf}
 @NORMAL@!macroend
 @NORMAL@
+@NORMAL@; Turns VAR off if the installer was started with OPTION, so a silent
+@NORMAL@; install can choose too.
+@NORMAL@!macro PrivacyOption VAR OPTION
+@NORMAL@  ClearErrors
+@NORMAL@  ${GetOptions} $R0 "${OPTION}" $R1
+@NORMAL@  ${IfNot} ${Errors}
+@NORMAL@    StrCpy ${VAR} 0
+@NORMAL@  ${EndIf}
+@NORMAL@!macroend
+@NORMAL@
 @NORMAL@Function PrivacyReadDefaults
 @NORMAL@  !insertmacro PrivacyDefault $PrivacyCrashReports "CrashReporting" "ask_after_crash"
 @NORMAL@  !insertmacro PrivacyDefault $PrivacyLyrics "SongInfo" "online_lyrics"
 @NORMAL@  !insertmacro PrivacyDefault $PrivacyInfo "SongInfo" "online_info"
+@NORMAL@
+@NORMAL@  ; ClementineSetup.exe /S /NOCRASHREPORTS /NOLYRICS /NOINFO
+@NORMAL@  ${GetParameters} $R0
+@NORMAL@  !insertmacro PrivacyOption $PrivacyCrashReports "/NOCRASHREPORTS"
+@NORMAL@  !insertmacro PrivacyOption $PrivacyLyrics "/NOLYRICS"
+@NORMAL@  !insertmacro PrivacyOption $PrivacyInfo "/NOINFO"
 @NORMAL@FunctionEnd
 @NORMAL@
 @NORMAL@Function PrivacyPage

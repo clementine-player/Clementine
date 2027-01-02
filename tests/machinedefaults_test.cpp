@@ -16,6 +16,9 @@
 
 #include "core/machinedefaults.h"
 
+#include <QFile>
+#include <QRegularExpression>
+#include <QSet>
 #include <QSettings>
 #include <QTemporaryDir>
 
@@ -115,6 +118,36 @@ TEST_F(MachineDefaultsTest, UserSettingWins) {
 
   EXPECT_TRUE(CrashReporting::IsEnabled());
   EXPECT_FALSE(SongInfoBase::OnlineInfoEnabled());
+}
+
+// The installer's privacy page writes a value for each setting that it
+// offers, and those must be the settings Clementine reads.
+TEST(MachineDefaultsInstallerTest, InstallerWritesTheSettingsRead) {
+  QFile file(INSTALLER_SCRIPT);
+  ASSERT_TRUE(file.open(QIODevice::ReadOnly | QIODevice::Text));
+  const QString script = QString::fromUtf8(file.readAll());
+
+  const QRegularExpression key_re(R"re(!define PRIVACY_KEY "([^"]+)")re");
+  const QRegularExpressionMatch key = key_re.match(script);
+  ASSERT_TRUE(key.hasMatch());
+  EXPECT_EQ(QString(MachineDefaults::kRegistryKey), key.captured(1));
+
+  QSet<QString> written;
+  const QRegularExpression write_re(
+      R"re(WriteRegDWORD HKLM "\$\{PRIVACY_KEY\}\\([^"]+)" "([^"]+)")re");
+  for (const QRegularExpressionMatch& match : write_re.globalMatch(script)) {
+    written << match.captured(1) + "/" + match.captured(2);
+  }
+
+  const QSet<QString> read = {
+      QString(CrashReporting::kSettingsGroup) + "/" +
+          CrashReporting::kAskAfterCrash,
+      QString(LyricsFetcher::kSettingsGroup) + "/" +
+          LyricsFetcher::kOnlineLyricsKey,
+      QString(SongInfoBase::kSettingsGroup) + "/" +
+          SongInfoBase::kOnlineInfoKey,
+  };
+  EXPECT_EQ(read, written);
 }
 
 }  // namespace
