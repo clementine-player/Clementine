@@ -35,6 +35,10 @@ class SongInfoProvider : public QObject {
 
   virtual QString name() const;
 
+  // Whether it sends details of the song to a service online, which the
+  // setting for online information turns off (see SongInfoBase).
+  virtual bool IsOnline() const { return true; }
+
   bool is_enabled() const { return enabled_; }
   void set_enabled(bool enabled) { enabled_ = enabled; }
 

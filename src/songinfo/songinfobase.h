@@ -42,6 +42,10 @@ class SongInfoBase : public QWidget {
   SongInfoBase(QWidget* parent = nullptr);
 
   static const char* kSettingsGroup;
+  // Whether providers that send details of the song online may fetch.
+  static const char* kOnlineInfoKey;
+
+  static bool OnlineInfoEnabled();
 
  public slots:
   void SongChanged(const Song& metadata);
@@ -64,6 +68,9 @@ class SongInfoBase : public QWidget {
   QScrollArea* scroll_area() const { return scroll_area_; }
   // What to say when nothing is playing.
   void SetPlaceholderText(const QString& text);
+  // What to say when every provider is online and online information is
+  // turned off.
+  void SetOfflinePlaceholderText(const QString& text);
 
   void AddWidget(QWidget* widget);
   void AddSection(CollapsibleInfoPane* section);
@@ -82,6 +89,9 @@ class SongInfoBase : public QWidget {
  private:
   void MaybeUpdate(const Song& metadata);
   void ConnectWidget(QWidget* widget);
+  // Enables the providers the online information setting allows, and returns
+  // whether there are any.
+  bool EnableProviders();
 
  private slots:
   void SectionToggled(bool value);
@@ -98,6 +108,9 @@ class SongInfoBase : public QWidget {
   WidgetFadeHelper* fader_;
   // Shown when nothing is playing.
   QLabel* placeholder_;
+  QString placeholder_text_;
+  QString offline_placeholder_text_;
+  bool online_;
 
   Song queued_metadata_;
   Song old_metadata_;

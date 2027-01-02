@@ -31,6 +31,9 @@ class LyricsInfoProvider : public SongInfoProvider {
   LyricsInfoProvider();
 
   void FetchInfo(int id, const Song& metadata) override;
+  // Lyrics come from the song's own files first, and LyricsFetcher has its
+  // own setting for looking them up online.
+  bool IsOnline() const override { return false; }
 
  private:
   void FetchFinished(int fetch_id, const Lyrics& lyrics);

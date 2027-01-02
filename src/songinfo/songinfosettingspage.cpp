@@ -21,6 +21,7 @@
 #include <QSettings>
 
 #include "songinfo/lyricsfetcher.h"
+#include "songinfo/songinfobase.h"
 #include "songinfotextview.h"
 #include "ui/iconloader.h"
 #include "ui/settingsdialog.h"
@@ -53,6 +54,9 @@ void SongInfoSettingsPage::Load() {
   s.beginGroup(LyricsFetcher::kSettingsGroup);
   ui_->online_lyrics->setChecked(
       s.value(LyricsFetcher::kOnlineLyricsKey, true).toBool());
+  s.endGroup();
+
+  ui_->online_info->setChecked(SongInfoBase::OnlineInfoEnabled());
 }
 
 void SongInfoSettingsPage::Save() {
@@ -66,6 +70,10 @@ void SongInfoSettingsPage::Save() {
   s.setValue(LyricsFetcher::kOnlineLyricsKey, ui_->online_lyrics->isChecked());
   // The lyrics websites Clementine used to search, in order.
   s.remove("search_order");
+  s.endGroup();
+
+  s.beginGroup(SongInfoBase::kSettingsGroup);
+  s.setValue(SongInfoBase::kOnlineInfoKey, ui_->online_info->isChecked());
   s.endGroup();
 }
 

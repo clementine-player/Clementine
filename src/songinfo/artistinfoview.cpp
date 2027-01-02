@@ -28,6 +28,9 @@ ArtistInfoView::ArtistInfoView(QWidget* parent) : SongInfoBase(parent) {
   SetPlaceholderText(
       tr("Play a song to see pictures of its artist and their biography "
          "here."));
+  SetOfflinePlaceholderText(
+      tr("Pictures of artists and their biographies are turned off. You can "
+         "turn them on in Preferences, under Song Information."));
 }
 
 ArtistInfoView::~ArtistInfoView() {}
