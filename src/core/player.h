@@ -153,6 +153,7 @@ class Player : public PlayerInterface {
   // The URL schemes that have a handler.
   QStringList UrlSchemes() const { return url_handlers_.keys(); }
   const UrlHandler* HandlerForUrl(const QUrl& url) const;
+  UrlHandler* HandlerForUrl(const QUrl& url);
 
   bool PreviousWouldRestartTrack() const;
 

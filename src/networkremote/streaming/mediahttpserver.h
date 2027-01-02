@@ -21,8 +21,12 @@
 #include <QByteArray>
 #include <QList>
 #include <QMap>
+#include <QNetworkAccessManager>
 #include <QObject>
 #include <memory>
+
+#include "core/lazy.h"
+#include "relayresponder.h"
 
 class QTcpSocket;
 class EventCallbackTable;
@@ -101,6 +105,11 @@ class MediaHttpServer : public QObject {
   void SetSyncItems(std::shared_ptr<StreamItemTable> items) {
     sync_items_ = items;
   }
+  // Finds where a synced song on an Internet service, such as Plex, is to be
+  // fetched from. Without one, those songs aren't found.
+  void SetRelayResolver(const RelayResolver& resolver) {
+    relay_resolver_ = resolver;
+  }
   // Keeps the computer awake while a remote downloads from /d/, if set.
   void SetSleepInhibitor(SleepInhibitor* inhibitor) {
     sleep_inhibitor_ = inhibitor;
@@ -166,6 +175,10 @@ class MediaHttpServer : public QObject {
   std::shared_ptr<StreamItemTable> items_;
   std::shared_ptr<EventCallbackTable> events_;
   std::shared_ptr<StreamItemTable> sync_items_;
+  RelayResolver relay_resolver_;
+  // For fetching songs from services. Made when it's first needed, on this
+  // thread.
+  Lazy<QNetworkAccessManager> network_;
   SleepInhibitor* sleep_inhibitor_;
 };
 

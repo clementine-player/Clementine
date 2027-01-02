@@ -865,6 +865,10 @@ void Player::UnregisterUrlHandler(UrlHandler* handler) {
              SLOT(HandleLoadResult(UrlHandler::LoadResult)));
 }
 
+UrlHandler* Player::HandlerForUrl(const QUrl& url) {
+  return url_handlers_.value(url.scheme(), nullptr);
+}
+
 const UrlHandler* Player::HandlerForUrl(const QUrl& url) const {
   QMap<QString, UrlHandler*>::const_iterator it =
       url_handlers_.constFind(url.scheme());
