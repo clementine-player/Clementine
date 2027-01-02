@@ -29,6 +29,7 @@ ManifestDPIAware true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 !include "LogicLib.nsh"
+!include "nsDialogs.nsh"
 !include "Capabilities.nsh"
 @NORMAL@!include "AppUserModelId.nsh"
 
@@ -41,6 +42,7 @@ ManifestDPIAware true
 
 ; Installer pages
 !insertmacro MUI_PAGE_WELCOME
+@NORMAL@Page custom PrivacyPage PrivacyPageLeave
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -223,6 +225,9 @@ Function .onInit
 
   ; Clementine is 64-bit, so keep its registry entries out of WOW6432Node.
   SetRegView 64
+@NORMAL@  ; Before the previous version's uninstaller removes them. Also what a
+@NORMAL@  ; silent install keeps.
+@NORMAL@  Call PrivacyReadDefaults
   Call CheckPreviousInstall
 
 FunctionEnd
@@ -232,6 +237,97 @@ Function un.onInit
   SetRegView 64
 FunctionEnd
 
+@NORMAL@; The privacy page: what Clementine sends to services on its own, as the
+@NORMAL@; privacy policy describes, and a checkbox to turn each off. The installer
+@NORMAL@; runs as an administrator for the whole computer, so the choices go in
+@NORMAL@; HKLM as defaults Clementine uses until a user changes them in
+@NORMAL@; Preferences (see src/core/machinedefaults.h). Each is a DWORD, 1 for on.
+@NORMAL@!define PRIVACY_KEY "Software\Clementine\Defaults"
+@NORMAL@
+@NORMAL@Var PrivacyCrashReports
+@NORMAL@Var PrivacyLyrics
+@NORMAL@Var PrivacyInfo
+@NORMAL@!if /FileExists "crashpad_handler.exe"
+@NORMAL@Var PrivacyCrashReportsBox
+@NORMAL@!endif
+@NORMAL@Var PrivacyLyricsBox
+@NORMAL@Var PrivacyInfoBox
+@NORMAL@
+@NORMAL@; Sets VAR to the state the checkbox starts in: as the last install left
+@NORMAL@; it, or on.
+@NORMAL@!macro PrivacyDefault VAR GROUP NAME
+@NORMAL@  ClearErrors
+@NORMAL@  ReadRegDWORD ${VAR} HKLM "${PRIVACY_KEY}\${GROUP}" "${NAME}"
+@NORMAL@  ${If} ${Errors}
+@NORMAL@    StrCpy ${VAR} 1
+@NORMAL@  ${EndIf}
+@NORMAL@!macroend
+@NORMAL@
+@NORMAL@Function PrivacyReadDefaults
+@NORMAL@  !insertmacro PrivacyDefault $PrivacyCrashReports "CrashReporting" "ask_after_crash"
+@NORMAL@  !insertmacro PrivacyDefault $PrivacyLyrics "SongInfo" "online_lyrics"
+@NORMAL@  !insertmacro PrivacyDefault $PrivacyInfo "SongInfo" "online_info"
+@NORMAL@FunctionEnd
+@NORMAL@
+@NORMAL@Function PrivacyPage
+@NORMAL@  !insertmacro MUI_HEADER_TEXT "Privacy" \
+@NORMAL@    "Choose what Clementine may send to other services."
+@NORMAL@
+@NORMAL@  nsDialogs::Create 1018
+@NORMAL@  Pop $0
+@NORMAL@  ${If} $0 == error
+@NORMAL@    Abort
+@NORMAL@  ${EndIf}
+@NORMAL@
+@NORMAL@  ${NSD_CreateLabel} 0 0 100% 30u \
+@NORMAL@    "Clementine has no accounts, analytics, advertising or tracking. \
+@NORMAL@    These features send details of what you're playing to other \
+@NORMAL@    services. Each user can change them later in Preferences."
+@NORMAL@  Pop $0
+@NORMAL@
+@NORMAL@!if /FileExists "crashpad_handler.exe"
+@NORMAL@  ${NSD_CreateCheckbox} 0 34u 100% 20u \
+@NORMAL@    "Offer to send a crash report to the developers after Clementine \
+@NORMAL@    crashes. Nothing is sent unless you agree each time."
+@NORMAL@  Pop $PrivacyCrashReportsBox
+@NORMAL@  ${NSD_SetState} $PrivacyCrashReportsBox $PrivacyCrashReports
+@NORMAL@!endif
+@NORMAL@
+@NORMAL@  ${NSD_CreateCheckbox} 0 58u 100% 20u \
+@NORMAL@    "Look up lyrics on LRCLIB. Sends the song's artist, title, album \
+@NORMAL@    and length to lrclib.net."
+@NORMAL@  Pop $PrivacyLyricsBox
+@NORMAL@  ${NSD_SetState} $PrivacyLyricsBox $PrivacyLyrics
+@NORMAL@
+@NORMAL@  ${NSD_CreateCheckbox} 0 82u 100% 30u \
+@NORMAL@    "Show pictures and biographies of artists, and information about \
+@NORMAL@    songs from Last.fm. Sends the song's artist to \
+@NORMAL@    data.clementine-player.org, and its artist and title to last.fm."
+@NORMAL@  Pop $PrivacyInfoBox
+@NORMAL@  ${NSD_SetState} $PrivacyInfoBox $PrivacyInfo
+@NORMAL@
+@NORMAL@  ${NSD_CreateLink} 0 118u 100% 12u \
+@NORMAL@    "Read the privacy policy for everything Clementine sends, and to whom"
+@NORMAL@  Pop $0
+@NORMAL@  SetCtlColors $0 0000FF transparent
+@NORMAL@  ${NSD_OnClick} $0 PrivacyOpenPolicy
+@NORMAL@
+@NORMAL@  nsDialogs::Show
+@NORMAL@FunctionEnd
+@NORMAL@
+@NORMAL@Function PrivacyOpenPolicy
+@NORMAL@  Pop $0
+@NORMAL@  ExecShell "open" "https://www.clementine-player.org/privacy"
+@NORMAL@FunctionEnd
+@NORMAL@
+@NORMAL@Function PrivacyPageLeave
+@NORMAL@!if /FileExists "crashpad_handler.exe"
+@NORMAL@  ${NSD_GetState} $PrivacyCrashReportsBox $PrivacyCrashReports
+@NORMAL@!endif
+@NORMAL@  ${NSD_GetState} $PrivacyLyricsBox $PrivacyLyrics
+@NORMAL@  ${NSD_GetState} $PrivacyInfoBox $PrivacyInfo
+@NORMAL@FunctionEnd
+@NORMAL@
 ; The installer runs elevated, so launch Clementine through Explorer to have
 ; it run as the logged-in user rather than inheriting admin rights.
 Function RunClementine
@@ -507,6 +603,12 @@ SectionEnd
 @NORMAL@  CreateShortCut "$SMPROGRAMS\${PRODUCT_NAME}\Uninstall.lnk" "$INSTDIR\Uninstall.exe"
 @NORMAL@SectionEnd
 
+@NORMAL@Section "-Privacy choices"
+@NORMAL@  WriteRegDWORD HKLM "${PRIVACY_KEY}\CrashReporting" "ask_after_crash" $PrivacyCrashReports
+@NORMAL@  WriteRegDWORD HKLM "${PRIVACY_KEY}\SongInfo" "online_lyrics" $PrivacyLyrics
+@NORMAL@  WriteRegDWORD HKLM "${PRIVACY_KEY}\SongInfo" "online_info" $PrivacyInfo
+@NORMAL@SectionEnd
+@NORMAL@
 Section "Uninstaller"
   ; Create uninstaller
 !ifdef PREBUILT_UNINSTALLER
@@ -576,6 +678,8 @@ Section "Uninstall"
   
   ; Remove the entry from 'installed programs list'
 @NORMAL@  DeleteRegKey ${PRODUCT_UNINST_ROOT_KEY} "${PRODUCT_UNINST_KEY}"
+@NORMAL@  DeleteRegKey HKLM "Software\Clementine\Defaults"
+@NORMAL@  DeleteRegKey /ifempty HKLM "Software\Clementine"
 
   ; Unregister from Default Programs
 @NORMAL@  ${UnRegisterCapabilities}

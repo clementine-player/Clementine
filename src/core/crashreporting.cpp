@@ -31,6 +31,7 @@
 
 #include "config.h"
 #include "core/logging.h"
+#include "core/machinedefaults.h"
 #include "core/utilities.h"
 
 #ifdef HAVE_SENTRY
@@ -296,7 +297,10 @@ __attribute__((noinline)) void CrashReporting::CrashForTesting() {
 bool CrashReporting::IsEnabled() {
   QSettings s;
   s.beginGroup(kSettingsGroup);
-  return s.value(kAskAfterCrash, true).toBool();
+  return s
+      .value(kAskAfterCrash,
+             MachineDefaults::Value(kSettingsGroup, kAskAfterCrash, true))
+      .toBool();
 }
 
 void CrashReporting::SetEnabled(bool enabled) {

@@ -115,6 +115,7 @@ set(SOURCES
   core/globalshortcuts.cpp
   core/gnomeglobalshortcutbackend.cpp
   core/kglobalaccelglobalshortcutbackend.cpp
+  core/machinedefaults.cpp
   core/mergedproxymodel.cpp
   core/metatypes.cpp
   core/multisortfilterproxy.cpp

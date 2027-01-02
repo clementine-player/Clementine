@@ -56,6 +56,9 @@ class LyricsFetcher : public QObject {
   // Whether to look on LRCLIB.
   static const char* kOnlineLyricsKey;
 
+  // Whether lyrics a song's files don't have are looked for on LRCLIB.
+  static bool OnlineEnabled();
+
   // Starts looking. Finished() is emitted with the returned id, always
   // after this returns.
   int Fetch(const Song& song);
