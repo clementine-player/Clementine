@@ -58,9 +58,14 @@ class DeviceView : public AutoExpandingTreeView {
 
   void SetApplication(Application* app);
 
+ signals:
+  // Clicked the empty view, which offers to pair a device.
+  void ShowPairingSettings();
+
  protected:
   void contextMenuEvent(QContextMenuEvent*);
   void mouseDoubleClickEvent(QMouseEvent* event);
+  void mouseReleaseEvent(QMouseEvent* event);
   void paintEvent(QPaintEvent* event);
 
  private slots:
@@ -93,6 +98,11 @@ class DeviceView : public AutoExpandingTreeView {
   bool CanRecursivelyExpand(const QModelIndex& index) const;
 
  private:
+  // With media sync, the empty view offers to pair a device when clicked.
+  bool OffersPairing() const;
+  // Shows a pointing hand over the view while it offers to pair a device.
+  void UpdateCursor();
+
   // The device id of the paired remote at |device_idx|, or empty if it isn't
   // one.
   QString RemoteDeviceId(const QModelIndex& device_idx) const;

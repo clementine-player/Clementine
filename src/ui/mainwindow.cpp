@@ -680,6 +680,9 @@ MainWindow::MainWindow(Application* app, SystemTrayIcon* tray_icon, OSD* osd,
   // Devices connections
   connect(device_view_, SIGNAL(AddToPlaylistSignal(QMimeData*)),
           SLOT(AddToPlaylist(QMimeData*)));
+  connect(device_view_, &DeviceView::ShowPairingSettings, this, [this]() {
+    OpenSettingsDialogAtPage(SettingsDialog::Page_NetworkRemote);
+  });
 
   // Library filter widget
   QActionGroup* library_view_group = new QActionGroup(this);
