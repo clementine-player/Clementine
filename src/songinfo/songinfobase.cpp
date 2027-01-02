@@ -27,8 +27,16 @@
 #include <QVBoxLayout>
 
 #include "core/network.h"
+#include "songinfo/songinfoprovider.h"
 
 const char* SongInfoBase::kSettingsGroup = "SongInfo";
+const char* SongInfoBase::kOnlineInfoKey = "online_info";
+
+bool SongInfoBase::OnlineInfoEnabled() {
+  QSettings s;
+  s.beginGroup(kSettingsGroup);
+  return s.value(kOnlineInfoKey, true).toBool();
+}
 
 SongInfoBase::SongInfoBase(QWidget* parent)
     : QWidget(parent),
@@ -39,6 +47,7 @@ SongInfoBase::SongInfoBase(QWidget* parent)
       container_(new QVBoxLayout),
       section_container_(nullptr),
       fader_(new WidgetFadeHelper(this, 1000)),
+      online_(OnlineInfoEnabled()),
       dirty_(false) {
   // Add the top-level scroll area
   setLayout(new QVBoxLayout);
@@ -133,6 +142,7 @@ void SongInfoBase::SongChanged(const Song& metadata) {
 
 void SongInfoBase::SongFinished() {
   dirty_ = false;
+  placeholder_->setText(placeholder_text_);
 
   // Nothing's playing: the last song's information goes, and replies still on
   // their way for it are ignored. Playing it again fetches it again.
@@ -144,7 +154,21 @@ void SongInfoBase::SongFinished() {
 }
 
 void SongInfoBase::SetPlaceholderText(const QString& text) {
+  placeholder_text_ = text;
   placeholder_->setText(text);
+}
+
+void SongInfoBase::SetOfflinePlaceholderText(const QString& text) {
+  offline_placeholder_text_ = text;
+}
+
+bool SongInfoBase::EnableProviders() {
+  bool any = false;
+  for (SongInfoProvider* provider : fetcher_->providers()) {
+    provider->set_enabled(online_ || !provider->IsOnline());
+    any |= provider->is_enabled();
+  }
+  return any;
 }
 
 void SongInfoBase::showEvent(QShowEvent* e) {
@@ -167,6 +191,17 @@ void SongInfoBase::MaybeUpdate(const Song& metadata) {
 }
 
 void SongInfoBase::Update(const Song& metadata) {
+  if (!EnableProviders() && !offline_placeholder_text_.isEmpty()) {
+    // Nothing to fetch: say why rather than show an empty pane.
+    current_request_id_ = -1;
+    Clear();
+    scroll_area_->hide();
+    placeholder_->setText(offline_placeholder_text_);
+    placeholder_->show();
+    return;
+  }
+
+  placeholder_->setText(placeholder_text_);
   placeholder_->hide();
   scroll_area_->show();
   current_request_id_ = fetcher_->FetchInfo(metadata);
@@ -235,6 +270,22 @@ void SongInfoBase::SectionToggled(bool value) {
 }
 
 void SongInfoBase::ReloadSettings() {
+  const bool online = OnlineInfoEnabled();
+  if (online != online_) {
+    online_ = online;
+    // Fetched again with the providers that are allowed now, if it's showing
+    // a song.
+    if (old_metadata_.is_valid()) {
+      if (isVisible()) {
+        Update(old_metadata_);
+      } else {
+        queued_metadata_ = old_metadata_;
+        old_metadata_ = Song();
+        dirty_ = true;
+      }
+    }
+  }
+
   for (CollapsibleInfoPane* pane : sections_) {
     QWidget* contents = pane->data().contents_;
     if (!contents) continue;

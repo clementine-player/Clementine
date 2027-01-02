@@ -108,6 +108,22 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="online_info_group">
+     <property name="title">
+      <string>Artists and songs</string>
+     </property>
+     <layout class="QVBoxLayout" name="online_info_layout">
+      <item>
+       <widget class="QCheckBox" name="online_info">
+        <property name="text">
+         <string>Show pictures and biographies of artists, and information about songs from Last.fm (sends the artist of the song that's playing to data.clementine-player.org, and its artist and title to last.fm)</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <spacer name="verticalSpacer">
      <property name="orientation">
       <enum>Qt::Vertical</enum>
