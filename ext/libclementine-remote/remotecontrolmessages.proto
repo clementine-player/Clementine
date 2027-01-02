@@ -502,8 +502,11 @@ message RequestRateSong {
 }
 
 message ResponseDownloadTotalSize {
+  // In bytes, capped at 2^31 - 1 for clients that don't read total_size_64.
   optional int32 total_size = 1;
   optional int32 file_count = 2;
+  // In bytes, not capped. Older Clementines don't send it.
+  optional int64 total_size_64 = 3;
 }
 
 message RequestGlobalSearch {
